@@ -931,6 +931,31 @@ test.describe("the saved language in the journal", () => {
     }
   });
 
+  // German, once offered (de-offered-live): the same rule. No switch unasked; the saved language wins.
+  test("English saved, a German browser: Today in English, and it stays there", async ({ browser }) => {
+    const context = await browser.newContext({ locale: "de-DE" });
+    const page = await context.newPage();
+    const email = newEmail();
+    const password = newPassword();
+    try {
+      await signedUpUnconfirmed(email, password);
+      await confirmEmail(email);
+      await page.goto("/sign-in");
+      await expect(page).toHaveURL(//de/sign-in/);
+      await signInForm(page, email, password);
+      await expect(page).toHaveURL(//app$/, { timeout: 20_000 });
+      await today(page);
+      await settled(page, "/app", "en");
+      await today(page);
+      await page.reload();
+      await settled(page, "/app", "en");
+      await today(page);
+    } finally {
+      await cleanup(email);
+      await context.close();
+    }
+  });
+
   test("French saved, an English browser: Today in French; a tab keeps it", async ({ page }) => {
     const email = newEmail();
     const password = newPassword();

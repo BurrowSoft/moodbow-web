@@ -133,7 +133,7 @@ test.describe("home", () => {
   });
 });
 
-// French, Spanish and Portuguese are offered. Thai, behind thai-offered-live,
+// French, Spanish, Portuguese and German are offered. Thai, behind thai-offered-live,
 // is unmet: this CI build is a draft build (NEXT_PUBLIC_SHOW_DRAFTS=1), so /th
 // is served there to be read, but it isn't offered (Production: a 404, see the
 // unit tests).
@@ -145,10 +145,30 @@ test.describe("language: the offered ones, and Thai as a draft (thai-offered-liv
     await expect(page).toHaveURL(/\/fr$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
     const switcher = page.locator('footer nav [lang]');
-    await expect(switcher).toHaveCount(4);
+    await expect(switcher).toHaveCount(5);
+    await expect(page.locator('footer nav [lang="de"]')).toHaveCount(1);
     await expect(page.locator('footer nav [lang="th"]')).toHaveCount(0);
+    await expect(page.locator('footer nav [lang="it"]')).toHaveCount(0);
     await context.close();
   });
+
+  // German (de-offered-live): every way a German browser says it lands on /de, as French does above.
+  for (const [label, acceptLanguage] of [
+    ["de", "de"],
+    ["de-AT", "de-AT"],
+    ["de-CH", "de-CH"],
+    ["a list where de-DE;q=0.8 is the best offered one", "nl, de-DE;q=0.8, en;q=0.5"],
+  ] as const) {
+    test(`a German browser (${label}) lands on German; the switcher lists the offered five`, async ({ browser }) => {
+      const context = await browser.newContext({ extraHTTPHeaders: { "accept-language": acceptLanguage } });
+      const page = await context.newPage();
+      await page.goto("/");
+      await expect(page).toHaveURL(//de$/);
+      await expect(page.locator("html")).toHaveAttribute("lang", "de");
+      await expect(page.locator('footer nav [lang]')).toHaveCount(5);
+      await context.close();
+    });
+  }
 
   test("/th: the home page in Thai, not in the switcher, no hreflang to it", async ({ page }) => {
     const res = await page.goto("/th");
