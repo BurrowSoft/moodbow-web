@@ -701,7 +701,13 @@
     "reportDeleteConfirmTitle": "Delete this report?",
     "reportDeleteConfirmBody": "You can get a new one for this week. This can't be undone.",
     "reportReady": "Your week is ready",
-    "reportDeleted": "Report deleted"
+    "reportDeleted": "Report deleted",
+    "planLeft": "Reflections left this week: {left} of {total}",
+    "planCredits": "Your credits: {balance}",
+    "planOutTitle": "You've used this week's reflections",
+    "planOutBody": "They refill on Monday. Your entry is saved.",
+    "planPlusLine": "Plus gives you 21 a week.",
+    "planOutOk": "OK"
   },
   "safety": {
     "safetyTitle": "You don't have to go through this alone",
@@ -1082,7 +1088,9 @@
     "liftsTitle": "What lifts me",
     "liftsRow": "On days with “{tag}”, your mood averaged {a} of 5; on other days, {b}.",
     "liftsFooter": "Patterns, not causes. Only you can see this.",
-    "liftsNone": "Keep tagging your days. Patterns show up after a few weeks."
+    "liftsNone": "Keep tagging your days. Patterns show up after a few weeks.",
+    "rowAiWeek": "AI reflections each week",
+    "rowAiDeeper": "Deeper AI replies (Claude Sonnet 5.5)"
   },
   "year": {
     "title": "Your year in Moodbow",

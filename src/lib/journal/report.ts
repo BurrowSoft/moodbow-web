@@ -15,7 +15,10 @@ export type ReportResult =
   | { status: "hidden" }
   // No answer from the function: only a retry with the SAME key is safe.
   | { status: "no_answer" }
-  | { status: "error"; message: ReportErrorKey };
+  | { status: "error"; message: ReportErrorKey }
+  // AI plans (a plan request, ai-plan.json): the report is Plus's and this account isn't Plus now (a lapse
+  // since the page was drawn). The page reads again and shows its Plus line (UX: no new copy).
+  | { status: "plus_required" };
 
 // Copy keys in the "ai" namespace.
 export type ReportErrorKey = "reportNotEnough" | "reportError" | "dailyLimit" | "errRateLimited" | "meAiOffHint";
@@ -67,6 +70,8 @@ export function reportOutcome(code: unknown): Exclude<ReportResult, { status: "o
       return { status: "error", message: "errRateLimited" };
     case "daily_limit":
       return { status: "error", message: "dailyLimit" };
+    case "plus_required":
+      return { status: "plus_required" };
     // report_failed, invalid_value (a week boundary passed mid-request: a
     // new tap asks again), ai_budget_exhausted and anything new.
     default:

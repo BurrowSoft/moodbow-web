@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { AiConsentSheet } from "@/components/AiConsentSheet";
+import { type PlanState, showCredits } from "@/lib/journal/aiPlan";
 import { FOCUS_AREAS, FOCUS_KEYS, TONE_KEYS, TONES, type FocusArea, type Tone } from "@/lib/journal/ai";
 import { POLICY_VERSIONS } from "@/lib/legalVersions";
 import { recordAiWithdrawal, saveFocusAreas, saveTone, setAiEnabled, type AiSaveResult, type AiSwitchResult } from "./actions";
@@ -23,7 +24,9 @@ type Field = keyof Values;
 // word for word. Only its "Turn on AI" records the consent; "Not now", Escape or a tap outside records
 // nothing and leaves AI off. With a current consent (an Off whose withdrawal didn't go through) there's
 // no sheet. Without scripts the switch does nothing (no form), so nothing is recorded that way either.
-export function AiSettings({ initial, consented, credits }: { initial: Values; consented: boolean; credits: { balance: number } }) {
+// plan: AI plans (specs/ai-plans.md §4) while they're on: this week's counts, and the credits only above 0, in
+// place of the Lite line. Null: today's section.
+export function AiSettings({ initial, consented, credits, plan = null }: { initial: Values; consented: boolean; credits: { balance: number }; plan?: PlanState | null }) {
   const untilLoaded = useUntilLoaded();
   const t = useTranslations("ai");
   const ta = useTranslations("app");
@@ -176,7 +179,12 @@ export function AiSettings({ initial, consented, credits }: { initial: Values; c
 
       {/* No credits product any more (14 Nov): no balance shown. The steady Lite state stays, as
           the server's switch does (creditsOut is only the one-time notice; decision 122). */}
-      {credits.balance <= 0 && (
+      {plan ? (
+        <div className="mt-6 border-t border-border pt-4 text-sm text-muted" data-testid="me-ai-plan">
+          <p data-testid="me-ai-plan-left">{t("planLeft", { left: plan.pool.left, total: plan.pool.total })}</p>
+          {showCredits(plan) && <p data-testid="me-ai-plan-credits">{t("planCredits", { balance: plan.credits.balance })}</p>}
+        </div>
+      ) : credits.balance <= 0 && (
         <p className="mt-6 border-t border-border pt-4 text-sm text-muted" data-testid="me-ai-lite">
           {t("creditsLiteNow")}
         </p>

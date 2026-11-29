@@ -17,10 +17,10 @@ vi.mock("@/i18n/navigation", () => ({
 const { PlusScreen } = await import("./PlusScreen");
 const m = messages.plus;
 
-const show = (view: PlusView, { started = false, safetyPlan, yourWeek }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean } = {}) =>
+const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean } = {}) =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <PlusScreen view={view} price="US$59.99" started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} />
+      <PlusScreen view={view} price="US$59.99" started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} />
     </NextIntlClientProvider>,
   );
 const fetchMock = vi.fn();
@@ -348,5 +348,33 @@ describe("PlusScreen: the footer's order, and the short screen (#271's unpin, re
     unmount();
     rect.mockRestore();
     vi.unstubAllGlobals();
+  });
+});
+
+// AI plans (specs/ai-plans.md §5): two rows, only while the plans are on (the page's aiPlans).
+describe("the AI plans' rows", () => {
+  it("off: neither row", () => {
+    show({ kind: "free", trial: true }, { yourWeek: true });
+    expect(screen.queryByTestId("plus-row-rowAiWeek")).toBeNull();
+    expect(screen.queryByTestId("plus-row-rowAiDeeper")).toBeNull();
+  });
+
+  it("on: the weekly reflections after No ads with 7 and 21; Deeper replies (Plus) after Insights, before Your week", () => {
+    show({ kind: "free", trial: true }, { yourWeek: true, aiPlans: true });
+    const order = screen.getAllByTestId(/^plus-row-/).map((r) => r.getAttribute("data-testid"));
+    expect(order.slice(0, 2)).toEqual(["plus-row-rowNoAds", "plus-row-rowAiWeek"]);
+    const insights = order.indexOf("plus-row-rowInsights");
+    expect(order.slice(insights, insights + 3)).toEqual(["plus-row-rowInsights", "plus-row-rowAiDeeper", "plus-row-rowYourWeek"]);
+    const week = screen.getByTestId("plus-row-rowAiWeek");
+    expect(within(week).getByRole("rowheader")).toHaveTextContent(m.rowAiWeek);
+    const [freeCell, plusCell] = within(week).getAllByRole("cell");
+    expect(freeCell).toHaveTextContent(/^7$/);
+    expect(plusCell).toHaveTextContent(/^21$/);
+    expect(within(week).queryByRole("img")).toBeNull();
+    const deeper = screen.getByTestId("plus-row-rowAiDeeper");
+    expect(within(deeper).getByRole("rowheader")).toHaveTextContent(m.rowAiDeeper);
+    const [dFree, dPlus] = within(deeper).getAllByRole("cell");
+    expect(within(dFree).getByRole("img", { name: m.plusOnly })).toBeInTheDocument();
+    expect(within(dPlus).getByRole("img", { name: m.included })).toBeInTheDocument();
   });
 });

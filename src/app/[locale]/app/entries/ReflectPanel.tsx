@@ -2,9 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { Link } from "@/i18n/navigation";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { GetHelpNow } from "@/components/SafetyCard";
 import { lastQuestion } from "@/lib/journal/answer";
+import { type PlanState, showCredits } from "@/lib/journal/aiPlan";
 import { IN_PROGRESS_LIMIT_MS, IN_PROGRESS_RETRY_MS, namesGetHelp, REFLECT_CLIENT_DEADLINE_MS, type Reflection, type ReflectErrorKey, type ReflectResult } from "@/lib/journal/reflect";
 import { deleteReflection, reflectOnEntry } from "./reflectActions";
 import { countTap } from "@/lib/analyticsEvents";
@@ -47,8 +50,15 @@ const isRedirect = (e: unknown) => typeof (e as { digest?: unknown })?.digest ==
 // (decision 120), never as HTML. One-shot: no Reflect while a reflection
 // exists (UX); Delete reflection stays, and brings Reflect back. onAnswer: "Write your answer" under the
 // reflection, with its closing question (the entry view, decision 151).
-type Props = { entryId: string; initial: Reflection | null; balance: number; country?: string | null; onAnswer?: (question: string) => void };
-export function ReflectPanel({ entryId, initial, balance, country, onAnswer }: Props) {
+// plan: AI plans (specs/ai-plans.md §4, ai-plan.json), only while they're on: the week's counts under
+// Reflect, and the out sheet when they're used up (pool_empty). plusOn: the out sheet's Plus line, for Basic,
+// links to the table only where it exists. Null: today's panel, nothing of the plans.
+type Props = { entryId: string; initial: Reflection | null; balance: number; plan?: PlanState | null; plusOn?: boolean; country?: string | null; onAnswer?: (question: string) => void };
+export function ReflectPanel({ entryId, initial, balance, plan = null, plusOn = false, country, onAnswer }: Props) {
+  const router = useRouter();
+  // The counts, as the last answer left them (a reply's `plan`), or as the page read them.
+  const [planNow, setPlanNow] = useState(plan);
+  const [planOut, setPlanOut] = useState(false);
   const t = useTranslations("ai");
   const ta = useTranslations("app");
   const tt = useTranslations("today");
@@ -107,6 +117,17 @@ export function ReflectPanel({ entryId, initial, balance, country, onAnswer }: P
         continue;
       }
       tapKey.current = null;
+      if (result.status === "pool_empty") {
+        setPhase({ kind: "idle" });
+        setPlanOut(true);
+        return;
+      }
+      // A stale screen (the inputs are unchanged since the reflection): the page reads again, no copy.
+      if (result.status === "nothing_new") {
+        setPhase({ kind: "idle" });
+        router.refresh();
+        return;
+      }
       if (result.status === "hidden") {
         setHidden(true);
         return;
@@ -121,6 +142,7 @@ export function ReflectPanel({ entryId, initial, balance, country, onAnswer }: P
       setReflection(result.reflection);
       setSaid("reflectReady");
       countTap("reflect_done");
+      if (result.plan) setPlanNow(result.plan);
       if (result.balance !== null) {
         setCreditsOut(lastBalance.current > 0 && result.balance <= 0);
         lastBalance.current = result.balance;
@@ -273,6 +295,12 @@ export function ReflectPanel({ entryId, initial, balance, country, onAnswer }: P
             {t("reflectButton")}
           </button>
         )}
+        {!reflection && planNow && (
+          <div data-testid="reflect-plan" className="mt-3 text-sm text-muted">
+            <p data-testid="reflect-plan-left">{t("planLeft", { left: planNow.pool.left, total: planNow.pool.total })}</p>
+            {showCredits(planNow) && <p data-testid="reflect-plan-credits">{t("planCredits", { balance: planNow.credits.balance })}</p>}
+          </div>
+        )}
         <p role="status" data-testid="reflect-status" className="mt-3 text-sm text-muted">
           {/* The card shows the wait; here it's for screen readers only. */}
           {loading ? <span className="sr-only">{t("reflectLoading")}</span> : said ? t(said) : null}
@@ -293,6 +321,30 @@ export function ReflectPanel({ entryId, initial, balance, country, onAnswer }: P
           </div>
         )}
       </div>
+
+      {/* The out sheet (spec §4, phase 1: no buying yet). The entry is saved before any of this. */}
+      {planOut && (
+        <Dialog
+          title={t("planOutTitle")}
+          body={t("planOutBody")}
+          // Basic only, and only where the Plus table exists: the line links to it.
+          details={
+            plusOn && planNow?.plan !== "plus" ? (
+              <p>
+                <Link href="/app/me/plus" data-testid="reflect-plan-plus" className="font-medium text-accent underline underline-offset-4">
+                  {t("planPlusLine")}
+                </Link>
+              </p>
+            ) : undefined
+          }
+          onCancel={() => setPlanOut(false)}
+          testId="reflect-plan-out"
+        >
+          <button type="button" data-testid="reflect-plan-out-ok" className={dialogButton(true)} onClick={() => setPlanOut(false)}>
+            {t("planOutOk")}
+          </button>
+        </Dialog>
+      )}
 
       {confirming && (
         <Dialog title={t("reflectDeleteConfirmTitle")} body={t("reflectDeleteConfirmBody")} onCancel={closeConfirm} testId="reflect-delete-dialog">

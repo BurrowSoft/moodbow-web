@@ -1,0 +1,220 @@
+{
+  "contract": "ai-plan",
+  "version": 1,
+  "about": "What get_my_ai_plan() answers (migration 047, design §6) and the codes a plan request to reflect or report can get (contracts/reflect.md, report.md: 'AI plans'). The app and the web code against these fixtures; their copies are byte-equal. Values are examples: the estimate is the server's, from app_config's plan_est_reply_cost_usd, markup and credits_per_usd (here 3.5 and 100: Haiku 0.0003 USD → 0.1, Sonnet 0.0055 USD → 1.9).",
+  "rpc": "get_my_ai_plan() (authenticated). The switch off: {enabled: false} only. On: enabled true plus the person's state.",
+  "fields": {
+    "enabled": "app_config.ai_plans.enabled. False: show today's credits block, nothing of the plans.",
+    "plan": "basic or plus (has_plus now).",
+    "reply_model": "Plus only: thoughtful (Sonnet 5.5) or quick (Haiku 5.5); set with set_ai_reply_model('thoughtful'|'quick'). null for Basic.",
+    "pool.total": "This week's reflections: Basic 7, Plus 21 (app_config.ai_plans).",
+    "pool.used": "Reflections counted this week (crisis entries never are; Your week never is).",
+    "pool.left": "max(total - used, 0).",
+    "pool.week_start": "The person's local Monday (YYYY-MM-DD).",
+    "pool.refills_on": "week_start + 7 days: the next Monday.",
+    "credits.balance": "Whole credits. Used only when the pool is empty.",
+    "estimate.credits": "One decimal: what one reply on this person's model costs when paid in credits. null when no price is configured for that model (show no estimate line)."
+  },
+  "states": {
+    "off": {
+      "enabled": false
+    },
+    "basic": {
+      "enabled": true,
+      "plan": "basic",
+      "reply_model": null,
+      "pool": {
+        "total": 7,
+        "used": 2,
+        "left": 5,
+        "week_start": "2026-11-30",
+        "refills_on": "2026-12-07"
+      },
+      "credits": {
+        "balance": 0
+      },
+      "estimate": {
+        "credits": 0.1
+      }
+    },
+    "plus_thoughtful": {
+      "enabled": true,
+      "plan": "plus",
+      "reply_model": "thoughtful",
+      "pool": {
+        "total": 21,
+        "used": 4,
+        "left": 17,
+        "week_start": "2026-11-30",
+        "refills_on": "2026-12-07"
+      },
+      "credits": {
+        "balance": 0
+      },
+      "estimate": {
+        "credits": 1.9
+      }
+    },
+    "plus_quick": {
+      "enabled": true,
+      "plan": "plus",
+      "reply_model": "quick",
+      "pool": {
+        "total": 21,
+        "used": 4,
+        "left": 17,
+        "week_start": "2026-11-30",
+        "refills_on": "2026-12-07"
+      },
+      "credits": {
+        "balance": 0
+      },
+      "estimate": {
+        "credits": 0.1
+      }
+    },
+    "pool_empty_with_credits": {
+      "enabled": true,
+      "plan": "basic",
+      "reply_model": null,
+      "pool": {
+        "total": 7,
+        "used": 7,
+        "left": 0,
+        "week_start": "2026-11-30",
+        "refills_on": "2026-12-07"
+      },
+      "credits": {
+        "balance": 12
+      },
+      "estimate": {
+        "credits": 0.1
+      }
+    },
+    "pool_empty_no_credits": {
+      "enabled": true,
+      "plan": "basic",
+      "reply_model": null,
+      "pool": {
+        "total": 7,
+        "used": 7,
+        "left": 0,
+        "week_start": "2026-11-30",
+        "refills_on": "2026-12-07"
+      },
+      "credits": {
+        "balance": 0
+      },
+      "estimate": {
+        "credits": 0.1
+      }
+    }
+  },
+  "reflect_200_plan": {
+    "about": "A plan request's 200 (and its replay) adds `plan`: the state above without `enabled`, after this reply was counted or paid.",
+    "example": {
+      "plan": "basic",
+      "reply_model": null,
+      "pool": {
+        "total": 7,
+        "used": 3,
+        "left": 4,
+        "week_start": "2026-11-30",
+        "refills_on": "2026-12-07"
+      },
+      "credits": {
+        "balance": 0
+      },
+      "estimate": {
+        "credits": 0.1
+      }
+    }
+  },
+  "errors": {
+    "about": "The body is always {\"error\": \"<code>\"}. The first three only reach a plan request (plans: 1) while the switch is on; the rest are reflect's and report's codes as before.",
+    "plan_only": [
+      {
+        "status": 429,
+        "error": "pool_empty",
+        "where": "reflect",
+        "when": "this week's reflections used and no credits",
+        "state": "pool_empty_no_credits"
+      },
+      {
+        "status": 409,
+        "error": "nothing_new",
+        "where": "reflect",
+        "when": "Reflect again with the prompt's inputs unchanged"
+      },
+      {
+        "status": 403,
+        "error": "plus_required",
+        "where": "report",
+        "when": "Your week on Basic"
+      }
+    ],
+    "as_before": [
+      {
+        "status": 400,
+        "error": "invalid_value",
+        "where": "reflect, report"
+      },
+      {
+        "status": 401,
+        "error": "not_authenticated",
+        "where": "reflect, report"
+      },
+      {
+        "status": 403,
+        "error": "ai_disabled",
+        "where": "reflect, report"
+      },
+      {
+        "status": 403,
+        "error": "ai_consent_required",
+        "where": "reflect, report"
+      },
+      {
+        "status": 404,
+        "error": "not_found",
+        "where": "reflect"
+      },
+      {
+        "status": 409,
+        "error": "in_progress",
+        "where": "reflect, report"
+      },
+      {
+        "status": 422,
+        "error": "not_enough",
+        "where": "report",
+        "when": "fewer than 3 check-ins that week"
+      },
+      {
+        "status": 429,
+        "error": "rate_limited",
+        "where": "reflect, report"
+      },
+      {
+        "status": 429,
+        "error": "daily_limit",
+        "where": "reflect, report"
+      },
+      {
+        "status": 502,
+        "error": "reflect_failed",
+        "where": "reflect"
+      },
+      {
+        "status": 502,
+        "error": "report_failed",
+        "where": "report"
+      },
+      {
+        "status": 503,
+        "error": "ai_budget_exhausted",
+        "where": "reflect, report"
+      }
+    ]
+  }
+}
