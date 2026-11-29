@@ -56,8 +56,24 @@ Network failure / no response → errOffline. Retry with the **same** client_key
 4. Call the model (`ai_models[tier]`; spec settings). **Whatever happens after a billed call, the request is closed**:
    - success → `ai_complete_reflection(...)`, which prices by `response.model` (incl. thinking in output_tokens, and cache read/write), debits and replaces the entry's reflection in one transaction;
    - refusal / max_tokens / language_mismatch / error → `ai_finish_request(..., 'failed', <code>)` with the real usage if any (logged, never debited). A reply discarded for the language retry goes as `p_discarded` {model, input, output, cache_read, cache_write}: a cost (caps, spend), never debited (decision 155, migration 008).
+   - An attempt that declined (#299): with the server-side fallback, `usage.iterations` has one entry per attempt and the top-level usage covers only the last. Every earlier entry goes in `p_discarded` too, priced by its own model (no model named: the first is the requested model's, a later one `_fallback`). Like the discarded reply, it counts toward the budget and the user's daily cost cap and is never debited (UX, 25 Nov). One cost goes as an object, more as a list of at most 10 (migration 046's limit; past it, the 10th entry merges the rest, priced as `_fallback`, so a reply is never lost to the accounting).
 5. Close the request in a `finally`: any path that doesn't reach complete/finish (a thrown error, a timeout) calls `ai_finish_request(..., 'failed', 'internal_error')`. If the function itself dies, the next begin of that user reaps its started rows older than 5 min as failed `abandoned`.
 6. Never log, store in ai_requests or send to Sentry any prompt, entry or reply text.
 
 ## Prices and models
 `ai_models` and `model_prices` are config rows seeded by migration 006. **Changing a price or a model takes its own reviewed migration** (never a hand edit in the dashboard), with UX's OK like any migration.
+
+## AI plans (migration 047; specs/ai-plans.md v1)
+A client that supports the weekly pools sends **`"plans": 1`** (an integer of 1 or more; anything else is `invalid_value`). Without it, everything above holds exactly: every 1.4.x app and the web until it opts in. The new rules apply only while `app_config.ai_plans.enabled` is true; with it off, a `plans` request also runs today's rules.
+- **Begin** gets `p_plans` and `p_crisis` (the shared crisis matcher on the entry, server-side). A request without `plans` sends exactly today's parameters.
+- **Pools:** Basic 7 a week on Haiku 5.5, Plus 21 on Sonnet 5.5 (or Haiku: Me → AI → Replies, `set_ai_reply_model`), per the person's local Monday. Then credits at the planned model's price, in thousandths with a carry, never below zero. A crisis entry is never counted, debited or capped (Haiku past the daily cap).
+- **The language retry** runs on `ai_models.plus` (Sonnet) for a plan request; a credits payer is still debited at the planned model's price.
+- **200:** as above, plus `"plan"`: `{plan, reply_model, pool: {total, used, left, week_start, refills_on}, credits: {balance}, estimate: {credits}}` (also on a replay of a plan request; a replayed legacy request answers as today).
+- **New codes (plan requests only):**
+
+| HTTP | code | When | Client |
+|---|---|---|---|
+| 429 | `pool_empty` | This week's reflections used and no credits | the "out" sheet (spec §4) |
+| 409 | `nothing_new` | Reflect again with the prompt's inputs unchanged (`_reflect_input_sha`) | refresh quietly, hide Reflect again |
+
+- **Reads:** `get_my_ai_plan()` (`{"enabled": false}` while the switch is off), `reflect_again_allowed(entry_id)`.

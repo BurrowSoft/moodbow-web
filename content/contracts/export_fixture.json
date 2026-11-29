@@ -16,7 +16,8 @@
     "focus_areas": ["sleep", "work"],
     "reminder_on": true,
     "reminder_time": "21:00:00",
-    "ai_enabled": false
+    "ai_enabled": false,
+    "ai_reply_model": null
   },
   "consents": [
     { "kind": "privacy", "version": "2026-10-02", "granted": true, "locale": "en", "created_at": "2026-09-01T02:58:00+00:00" }
@@ -98,11 +99,11 @@
   "ai_reflections": [
     {
       "id": "r1", "entry_id": "e2", "body": "Time outside seems to lift your mood.",
-      "tier": "lite", "model": "claude-haiku-5-5", "created_at": "2026-10-02T02:11:00+00:00"
+      "tier": "lite", "model": "claude-haiku-5-5", "input_sha": null, "created_at": "2026-10-02T02:11:00+00:00"
     },
     {
       "id": "r2", "entry_id": "e-deleted", "body": "You named what you needed.",
-      "tier": "lite", "model": "claude-haiku-5-5", "created_at": "2026-10-01T23:30:00+00:00"
+      "tier": "lite", "model": "claude-haiku-5-5", "input_sha": null, "created_at": "2026-10-01T23:30:00+00:00"
     }
   ],
   "ai_reports": [
