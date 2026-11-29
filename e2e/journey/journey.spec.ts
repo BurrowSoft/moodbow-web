@@ -941,9 +941,9 @@ test.describe("the saved language in the journal", () => {
       await signedUpUnconfirmed(email, password);
       await confirmEmail(email);
       await page.goto("/sign-in");
-      await expect(page).toHaveURL(//de/sign-in/);
+      await expect(page).toHaveURL(/\/de\/sign-in/);
       await signInForm(page, email, password);
-      await expect(page).toHaveURL(//app$/, { timeout: 20_000 });
+      await expect(page).toHaveURL(/\/app$/, { timeout: 20_000 });
       await today(page);
       await settled(page, "/app", "en");
       await today(page);

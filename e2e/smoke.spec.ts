@@ -163,7 +163,7 @@ test.describe("language: the offered ones, and Thai as a draft (thai-offered-liv
       const context = await browser.newContext({ extraHTTPHeaders: { "accept-language": acceptLanguage } });
       const page = await context.newPage();
       await page.goto("/");
-      await expect(page).toHaveURL(//de$/);
+      await expect(page).toHaveURL(/\/de$/);
       await expect(page.locator("html")).toHaveAttribute("lang", "de");
       await expect(page.locator('footer nav [lang]')).toHaveCount(5);
       await context.close();
