@@ -2,8 +2,11 @@
   "repo": "BurrowSoft/moodbow-app",
   "path": "supabase/contracts",
   "commit": "f27301b89bf8d79a56bfc78c4db9fec83e16b321",
-  "held": {},
+  "held": {
+    "ai-plan.json": "8bda2b348bc5b2bf043de935016512a9754258d3"
+  },
   "sha256": {
+    "ai-plan.json": "960667ccb339bd8c258b077cd62a509222a4fd5ce95cfa35b100a3d9f6412ea2",
     "appointment.json": "6a6f28ce4cda2f2e6c493567a15669b7b73490a01626e2f74be7f4e20ebf464d",
     "bo.md": "b6dbd3ff3158b4134ce92e4de0bc78dc1e010c4b27b62973c1d2f33747aca9fd",
     "colour-map.json": "2b861725dee87bd9e34f79a75fba0b0c26a3b5cab814b5aba1a8bc8f3c558269",
