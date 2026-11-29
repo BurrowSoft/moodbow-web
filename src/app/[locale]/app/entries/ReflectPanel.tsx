@@ -5,9 +5,7 @@ import { useTranslations } from "next-intl";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { GetHelpNow } from "@/components/SafetyCard";
 import { lastQuestion } from "@/lib/journal/answer";
-import getHelpLabel from "../../../../../content/contracts/get-help-label.json";
-import { IN_PROGRESS_LIMIT_MS, IN_PROGRESS_RETRY_MS, REFLECT_CLIENT_DEADLINE_MS, type Reflection, type ReflectErrorKey, type ReflectResult } from "@/lib/journal/reflect";
-import { normalizeForCrisis } from "@/lib/safety/crisis";
+import { IN_PROGRESS_LIMIT_MS, IN_PROGRESS_RETRY_MS, namesGetHelp, REFLECT_CLIENT_DEADLINE_MS, type Reflection, type ReflectErrorKey, type ReflectResult } from "@/lib/journal/reflect";
 import { deleteReflection, reflectOnEntry } from "./reflectActions";
 import { countTap } from "@/lib/analyticsEvents";
 
@@ -19,16 +17,7 @@ type Phase =
   // No answer reached the browser: Try again resends the same tap.
   | { kind: "offline" };
 
-// The reply names the button in the entry's language, which may not be the
-// UI's: any label in the shared contract counts (reviewer #35). Both sides go
-// through the crisis normalizer, as on the app (namesHelpLabel): a no-break
-// space, a curly apostrophe, a missing ? or ¿, or the case can't hide the button.
-const forMatch = (s: string) => normalizeForCrisis(s, false);
-const GET_HELP_LABELS = Object.values(getHelpLabel.labels).map(forMatch).filter(Boolean);
-const namesGetHelp = (body: string) => {
-  const reply = forMatch(body);
-  return GET_HELP_LABELS.some((label) => reply.includes(label));
-};
+// A crisis reply names the help button: namesGetHelp (lib/journal/reflect), the same rule as Insights → AI's list.
 
 // One call, or no answer after ms (a hung request): the late answer, if
 // any, is ignored; the same key is resent on Try again.
@@ -204,7 +193,7 @@ export function ReflectPanel({ entryId, initial, balance, country, onAnswer }: P
           <p className="mb-2 flex flex-wrap items-center gap-2 text-sm font-medium text-voice" data-testid="reflect-voice">
             <span>{ta("appName")}</span>
             {reflection.tier === "lite" && (
-              <span data-testid="reflect-lite" className="inline-block rounded-full border border-voice px-3 py-0.5 text-xs font-medium text-voice">
+              <span data-testid="reflect-lite" className="inline-block rounded-full border border-voice px-[12px] py-0.5 text-xs font-medium text-voice">
                 {t("reflectLiteBadge")}
               </span>
             )}
@@ -298,7 +287,7 @@ export function ReflectPanel({ entryId, initial, balance, country, onAnswer }: P
             <p role="alert" data-testid="reflect-error" className="text-sm font-medium text-accent">
               {t("errOffline")}
             </p>
-            <button type="button" data-testid="reflect-retry" onClick={retrySameTap} className="mt-2 min-h-11 rounded-full border border-border px-4 text-sm font-medium text-text">
+            <button type="button" data-testid="reflect-retry" onClick={retrySameTap} className="mt-2 min-h-11 rounded-full border border-border px-[16px] text-sm font-medium text-text">
               {ta("tryAgain")}
             </button>
           </div>

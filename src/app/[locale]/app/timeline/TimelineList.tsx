@@ -9,6 +9,7 @@ import { withOrigin } from "@/lib/journal/origin";
 import { dayLabel, groupByMonth, monthLabel, type TimelineDay } from "@/lib/journal/timeline";
 import { MonthShare, type MonthCounts } from "./MonthShare";
 import { PrintMonthLink } from "./PrintMonthLink";
+import { LABEL_TRACKING } from "@/lib/ui/largeText";
 import { loadTimeline } from "./actions";
 
 // The Timeline (M5, decision 161): days newest first under month headers
@@ -130,7 +131,7 @@ export function TimelineList({ initial, initialDone, momentsOnly, dateLocaleTag,
       {groupByMonth(days).map(({ month, days: monthDays }) => (
         <section key={month} aria-labelledby={`month-${month}`}>
           <div className="flex flex-wrap items-center justify-between gap-x-4">
-            <h2 id={`month-${month}`} className="text-sm font-medium uppercase tracking-wide text-muted">
+            <h2 id={`month-${month}`} className={`text-sm font-medium uppercase ${LABEL_TRACKING} text-muted`}>
               {monthLabel(month, dateLocaleTag)}
             </h2>
             <div className="flex flex-wrap items-center gap-x-4">
@@ -171,7 +172,7 @@ export function TimelineList({ initial, initialDone, momentsOnly, dateLocaleTag,
                   {day.tags && day.tags.length > 0 && (
                     <ul className="mt-2 flex flex-wrap gap-2" aria-label={tt("tagsLabel")} data-testid={`timeline-day-tags-${day.local_date}`}>
                       {day.tags.map((tag) => (
-                        <li key={tag} className="inline-flex max-w-full items-center rounded-full border border-border px-3 py-0.5 text-sm text-text [overflow-wrap:anywhere]">
+                        <li key={tag} className="inline-flex max-w-full items-center rounded-full border border-border px-[12px] py-0.5 text-sm text-text [overflow-wrap:anywhere]">
                           {tag}
                         </li>
                       ))}

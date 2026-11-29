@@ -9,6 +9,7 @@ import { offeredLocales } from "@/i18n/routing";
 import { savedLanguageRoute } from "@/lib/savedLanguage";
 import { pageGate } from "@/lib/conditions";
 import { getMe, onboardingStep } from "@/lib/journal/me";
+import { aiShown } from "@/lib/journal/ai";
 import { PROTECTIVE_ONBOARDING } from "@/lib/journal/setupLater";
 import { authUser } from "@/lib/journal/currentUser";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -21,8 +22,10 @@ import { boSpeaks } from "@/lib/journal/bo";
 import { CheckInDraftProvider } from "./CheckInDraft";
 import { KeyboardShortcuts } from "./KeyboardShortcuts";
 import { NavProgress } from "@/components/NavProgress";
-import { SavedLanguageRedirect } from "./SavedLanguageRedirect";
+import { languageGateCopy } from "@/lib/savedLanguageGate.server";
+import { SavedLanguageGate } from "./SavedLanguageGate";
 import { APP_MAIN_GUTTER } from "@/lib/ui/journalLayout";
+import { wholeNames } from "@/lib/wholeNames";
 
 // The signed-in web journal. Behind web-journal-live: the proxy 404s /app on
 // Production until it's met; this check is the backstop. Signed-out visitors
@@ -57,14 +60,19 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
     const { error: setupError } = await supabase.rpc("complete_onboarding", PROTECTIVE_ONBOARDING);
     if (setupError) return <NextIntlClientProvider messages={await getMessages()}><JournalUnavailable standalone /></NextIntlClientProvider>;
   }
-  // Their saved language wins in the journal, if it's offered (row RT4).
+  // Their saved language wins in the journal, if it's offered (row RT4): the gate moves them there. The page is still
+  // rendered here, so if the move can't happen it shows in this language, help and tabs as always (#401).
   const language = savedLanguageRoute(me.profile?.locale, locale, offeredLocales());
-  if (language) return <SavedLanguageRedirect locale={language} />;
+  const languageCopy = language ? await languageGateCopy(language, locale) : null;
 
   // Bo's button, where it could be: the flag, Bo's languages (decision 239) and the person's own
   // switch. Whether it shows is the function's status (decision 240), asked by the button once the
   // page is on screen, so no page waits on Bo. The function refuses whatever a client shows.
   const boMayShow = pageGate("bo-live") !== "hidden" && boSpeaks(locale) && me.settings?.bo_off !== true;
+
+  // Insights' name (insightsName): "AI & Insights" only where AI is shown to this person, worked out
+  // here once from this request's `me`, so the tab and the "i" shortcut never wait or flip.
+  const ai = aiShown(me);
 
   const t = await getTranslations("me");
   // The journal's client components get every message (the root layout sends
@@ -78,9 +86,9 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
         <Suspense fallback={null}>
           <NavProgress />
         </Suspense>
-        <AppNav />
+        <AppNav ai={ai} />
         {/* "/" opens Timeline search wherever search itself is shown. */}
-        {pageGate("shortcuts-live") !== "hidden" && <KeyboardShortcuts search={pageGate("search-live") !== "hidden"} />}
+        {pageGate("shortcuts-live") !== "hidden" && <KeyboardShortcuts search={pageGate("search-live") !== "hidden"} ai={ai} />}
         {/* At least a screen tall: the page streams in after a first paint
             (the loading fallback) that's shorter than the screen, and the
             footer under it would be pushed down in view. Kept below the fold,
@@ -97,13 +105,21 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
                   {t("meGetHelpNow")}
                 </Link>
               </p>
-              <p data-testid="app-noscript-journal" className="text-muted">{t("meNoScript")}</p>
+              <p data-testid="app-noscript-journal" className="text-muted">{wholeNames(t("meNoScript"))}</p>
             </div>
           </noscript>
           {/* Per user: another account signing in starts empty (#9765 M-01). */}
           <div className="mx-auto max-w-3xl">
             <AnnouncerProvider>
-              <CheckInDraftProvider key={user.id}>{children}</CheckInDraftProvider>
+              <CheckInDraftProvider key={user.id}>
+                {language && languageCopy ? (
+                  <SavedLanguageGate target={language} here={locale} copy={languageCopy} country={me.profile?.country}>
+                    {children}
+                  </SavedLanguageGate>
+                ) : (
+                  children
+                )}
+              </CheckInDraftProvider>
             </AnnouncerProvider>
           </div>
         </main>

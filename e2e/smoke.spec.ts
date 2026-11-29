@@ -30,12 +30,14 @@ test.describe("home", () => {
     await expect(page.getByTestId("home-sign-in")).toHaveAttribute("href", "/sign-in");
     await expect(page.getByTestId("home-coming-soon")).toHaveCount(0);
     await expect(page.getByTestId("home-notify")).toHaveCount(0);
-    for (const title of ["A 10-second check-in", "Write about your day", "See what goes together in your days", "Private by design"]) {
+    // The writing block says Moodbow writes back only once AI is live (ai-live; the AI go-live, UX 23 Nov).
+    const ai = conditions["ai-live"].met;
+    for (const title of ["A 10-second check-in", ai ? "Write it. Moodbow writes back." : "Write about your day", "See what goes together in your days", "Private by design"]) {
       await expect(page.getByRole("heading", { level: 2, name: title })).toBeVisible();
     }
     // No AI claim while AI isn't live; store badges are text only.
-    await expect(page.getByText("Moodbow writes back")).toHaveCount(0);
-    await expect(page.getByText(/\bAI\b/)).toHaveCount(0);
+    await expect(page.getByText("Moodbow writes back")).toHaveCount(ai ? 1 : 0);
+    if (!ai) await expect(page.getByText(/\bAI\b/)).toHaveCount(0);
     // Follows each store's flag, so a launch-day flip passes on its own.
     const play = conditions["play-live"].met;
     const appStore = conditions["appstore-live"].met;
@@ -191,13 +193,16 @@ test.describe("language: the offered ones, and Thai as a draft (thai-offered-liv
   });
 
   // Vitor, UX & PM 2026-11-06: on phone widths only, every public page.
-  test("Try the app: in the footer on a phone width, not on a desktop", async ({ page }) => {
+  test("Try the app: in the footer on a phone width, not on a desktop", async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 640 });
+    // On Android (the mobile project is a Pixel 7) it's the Play listing once that's public (play-live, group 5;
+    // TryAppButton); anywhere else, and before, Welcome.
+    const href = conditions["play-live"].met && testInfo.project.name === "mobile" ? "https://play.google.com/store/apps/details?id=com.burrowsoft.moodbow" : "/welcome";
     for (const path of ["/", "/help", "/privacy", "/terms"]) {
       await page.goto(path);
       const button = page.getByTestId("try-app");
       await expect(button, path).toBeVisible();
-      await expect(button, path).toHaveAttribute("href", "/welcome");
+      await expect(button, path).toHaveAttribute("href", href);
       expect((await button.boundingBox())?.height ?? 0, path).toBeGreaterThanOrEqual(44);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, path).toBeLessThanOrEqual(0);
@@ -211,8 +216,14 @@ test.describe("language: the offered ones, and Thai as a draft (thai-offered-liv
     await page.goto("/");
     await expect(page.getByTestId("try-app")).toBeHidden();
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.getByTestId("try-app").click();
-    await expect(page).toHaveURL(/\/welcome$/);
+    if (href === "/welcome") {
+      await page.getByTestId("try-app").click();
+      await expect(page).toHaveURL(/\/welcome$/);
+    } else {
+      // The Play listing is another site (its link is checked above), so Welcome is opened directly.
+      await page.goto("/welcome");
+    }
+    // Welcome itself never offers Try the app.
     await expect(page.getByTestId("try-app")).toHaveCount(0);
     // Mid sign-in, it's a link away from what the person is doing.
     await page.goto("/sign-in");
@@ -231,8 +242,10 @@ test.describe("language: the offered ones, and Thai as a draft (thai-offered-liv
     await expect(page.getByTestId("privacy-next-line")).toBeVisible();
     await expect(page.getByTestId("privacy-next-current")).toHaveAttribute("href", "/privacy");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    // The coming text is the policy with Moodbow Plus in (COMING_POLICY), which /privacy hides today.
-    await expect(page.locator(".legal-prose")).toContainText("Moodbow Plus purchases");
+    // The coming text is the policy with the AI features in (COMING_POLICY, the AI notice), which
+    // /privacy hides until ai-live: What changed and the withdraw line.
+    await expect(page.locator(".legal-prose")).toContainText("Moodbow now offers optional AI features");
+    await expect(page.locator(".legal-prose")).toContainText("withdraw your AI consent");
   });
 
   test("/th/privacy: the English text under the Thai line, as /privacy is (draft or live)", async ({ page }) => {
@@ -244,7 +257,9 @@ test.describe("language: the offered ones, and Thai as a draft (thai-offered-liv
     await expect(page.getByTestId("draft-banner")).toHaveCount(LEGAL ? 0 : 1);
   });
 
-  test("/th/account-deletion: treated as legal: the English page under the Thai line (UX, #112)", async ({ page }) => {
+  // A help page now (UX, 20 Nov), in each live language's words; Thai isn't live yet, so it stays the English page under
+  // the Thai line until it goes live (/fr/account-deletion is French: large-text.spec.ts).
+  test("/th/account-deletion: Thai not live yet: the English page under the Thai line", async ({ page }) => {
     const res = await page.goto("/th/account-deletion");
     expect(res?.status()).toBe(200);
     await expect(page.getByTestId("page-notice")).toHaveText("หน้านี้มีให้อ่านเป็นภาษาอังกฤษ");
@@ -288,15 +303,19 @@ test.describe("the live legal pages and account deletion (decision 164)", () => 
     await page.goto("/privacy");
     const article = page.locator('[data-content="article"]');
     await expect(article.getByRole("heading", { level: 2, name: "The short version" })).toBeVisible();
-    await expect(article.getByText("Last updated: 19 November 2026")).toBeVisible();
+    await expect(article.getByText("Last updated: 25 November 2026")).toBeVisible();
     // Every cookie the website sets, as the policy names them (the full-app audit, round 1, item 1).
     await expect(article).toContainText("one that keeps you signed in, one that remembers the language you chose, one that remembers list or calendar view, and, for a minute after you delete your account, one that tells your browser to clear its copies.");
     // The help card's country fallback, as the policy says it (decision 245, #269).
     await expect(article).toContainText("To show helplines near you when we don't know your country, we use the country your connection comes from, at that moment only; it isn't stored.");
-    await expect(article).not.toContainText("Google Play, Apple App Store");
+    // The Plus payments row of the processors table shows with the web's or the app's Plus (app-plus, group 5).
+    if (conditions.plus.met || conditions["app-plus"].met) await expect(article).toContainText("Google Play, Apple App Store");
+    else await expect(article).not.toContainText("Google Play, Apple App Store");
     await expect(article).toContainText("disappear automatically within 8 days");
-    // AI is off: no line may point at a Me → AI screen (decision 69).
-    await expect(article).not.toContainText("Me → AI");
+    // AI off: no line may point at a Me → AI screen (decision 69). AI live (ai-live): the AI lines are
+    // in, the withdraw line among them.
+    if (conditions["ai-live"].met) await expect(article).toContainText("withdraw your AI consent");
+    else await expect(article).not.toContainText("Me → AI");
     // What stays on the device, as the 0.9 app has it (Vitor's "ok device
     // sentences"): the app-lock PIN and the share cards.
     await expect(article).toContainText("unsent drafts, your app-lock PIN, and the share cards you create.");
@@ -456,10 +475,20 @@ test.describe("404s are server-rendered (no JS)", () => {
     });
   }
 
-  // A Help article that's missing or not out yet (safety-plan and letters are unmet on every
-  // build): the not-found page in the raw HTML, never Next's bare error shell (html
-  // id="__next_error__", no title, no h1; the Web Tester, 15 Nov).
-  for (const path of ["/help/no-such-article", "/help/safety-plan", "/help/letters", "/es/help/no-such-article", "/es/help/safety-plan"]) {
+  // A Help article that's missing or not out yet: the not-found page in the raw HTML, never Next's bare error shell
+  // (html id="__next_error__", no title, no h1; the Web Tester, 15 Nov). "Not out yet" is the first of these whose
+  // conditions are all still unmet on this build, so a flip never breaks it (ai-reflections and your-week came out with
+  // the AI go-live). Never bo: its article follows Bo's own gate, readable on a draft build, as CI's is.
+  const notOut = (
+    [
+      ["me-picture", ["me-picture-live", "app-me-picture"]],
+      ["calming-sounds", ["sounds-live", "app-sounds"]],
+      ["your-year", ["year-review-live"]],
+      ["mood-prompts", ["mood-prompts-live", "app-mood-prompts"]],
+    ] as const
+  ).find(([, ids]) => ids.every((id) => !conditions[id].met))?.[0];
+  const missing = ["/help/no-such-article", "/es/help/no-such-article", ...(notOut ? [`/help/${notOut}`, `/es/help/${notOut}`] : [])];
+  for (const path of missing) {
     test(`help 404 ${path}`, async ({ request }) => {
       const res = await request.get(path, { maxRedirects: 0 });
       expect(res.status()).toBe(404);
@@ -468,6 +497,17 @@ test.describe("404s are server-rendered (no JS)", () => {
       expect(html).toMatch(/<title>[^<]+ · Moodbow<\/title>/);
       expect(html).toMatch(/<h1[^>]*>[^<]+<\/h1>/);
       if (!path.startsWith("/es/")) expect(html).toContain("<title>Page not found · Moodbow</title>");
+    });
+  }
+
+  // Out with the app (group 5: app-safety-plan, app-letters): these articles render, server-side, with their heading.
+  for (const [path, title] of [["/help/safety-plan", "My safety plan"], ["/help/letters", "Letters to future me"], ["/es/help/safety-plan", "Mi plan de seguridad"]] as const) {
+    test(`help article out with the app ${path}`, async ({ request }) => {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status()).toBe(200);
+      const html = await res.text();
+      expect(html).not.toContain("__next_error__");
+      expect(html).toMatch(new RegExp(`<h1[^>]*>(?:<[^>]+>)*${title}`));
     });
   }
 
@@ -568,10 +608,11 @@ test.describe("auth links", () => {
     if (testInfo.project.name === "mobile") {
       await expect(page.getByTestId("email-confirmed-open-app")).toHaveText("Open Moodbow");
       await expect(page.getByTestId("email-confirmed-open-app")).toHaveAttribute("href", /^intent:\/\/app\/me\/backup#Intent;scheme=moodbow;package=com\.burrowsoft\.moodbow(\.staging)?;/);
-      // No app: back to this page on this host (not Play while it isn't public).
+      // No app: the Play listing once it's public (play-live, group 5; lib/stores openAppFallback), before that
+      // back to this page on this host.
       const href = (await page.getByTestId("email-confirmed-open-app").getAttribute("href")) ?? "";
       const fallback = decodeURIComponent(/S\.browser_fallback_url=([^;]+)/.exec(href)?.[1] ?? "");
-      expect(fallback).toBe(`${new URL(page.url()).origin}/email-confirmed?result=email_changed&app=missing`);
+      expect(fallback).toBe(conditions["play-live"].met ? "https://play.google.com/store/apps/details?id=com.burrowsoft.moodbow" : `${new URL(page.url()).origin}/email-confirmed?result=email_changed&app=missing`);
       await expect(page.getByTestId("email-confirmed-app-line")).toHaveCount(0);
     } else {
       await expect(page.getByTestId("email-confirmed-app-line")).toHaveText("Open the Moodbow app to finish backing up.");
@@ -633,7 +674,7 @@ test.describe("help with no script at all", () => {
   // Create account carries the consents now (1.3 §6): help before anything is agreed is there.
   // Welcome too (round 3, batch E): its lifebuoy is a real link to the help page.
   for (const [path, id] of [["/sign-in", "sign-in-get-help"], ["/forgot-password", "forgot-get-help"], ["/sign-up", "signup-get-help"], ["/welcome", "welcome-help"]]) {
-    for (const language of ["", "/fr", "/es", "/pt-br"]) {
+    for (const language of ["", "/fr", "/es", "/pt-br", "/de"]) {
       test(`${language}${path}: the help button leads to a page with the way to a helpline`, async ({ page }) => {
         await page.goto(`${language}${path}`);
         await page.getByTestId(id).click();
@@ -767,7 +808,7 @@ test.describe("onboarding (signed out)", () => {
   // least 24 × 24 px.
   test("Create account: every consent control is at least 24 × 24 px", async ({ page }) => {
     await page.goto("/sign-up");
-    const ids = ["consent-privacy", "consent-health", "consent-age", "consent-read-terms", "consent-read-privacy", "consent-read-health", "consent-ai"];
+    const ids = ["consent-privacy", "consent-health", "consent-age", "consent-read-terms", "consent-read-privacy", "consent-read-health"];
     let measured = 0;
     for (const id of ids) {
       const control = page.getByTestId(id);
@@ -780,7 +821,7 @@ test.describe("onboarding (signed out)", () => {
     expect(measured).toBeGreaterThanOrEqual(5);
   });
 
-  test("Create account: the summary above three separate unticked boxes, each with its link; the AI box optional", async ({ page }) => {
+  test("Create account: the summary above three separate unticked boxes, each with its link; no AI box", async ({ page }) => {
     await page.goto("/sign-up");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create your account");
     const summary = page.getByTestId("signup-summary");
@@ -799,13 +840,10 @@ test.describe("onboarding (signed out)", () => {
     await page.getByTestId("consent-health").check();
     await expect(cont).toBeDisabled();
     await page.getByTestId("consent-age").check();
-    // This build shows drafts, so ai-live is a draft and the optional AI box
-    // is there (#60; hidden on Production until ai-live is met): unticked,
-    // never required, and Continue doesn't wait for it.
-    const ai = page.getByTestId("consent-ai");
-    await expect(ai).toBeVisible();
-    await expect(ai).not.toBeChecked();
-    await expect(page.getByText("AI reflections and reports (optional)")).toBeVisible();
+    // No AI box, even with ai-live met (UX, 23 Nov, the AI go-live, as the app): the AI consent is
+    // asked only in Me → AI, on its own sheet, where AI is actually available.
+    await expect(page.getByTestId("consent-ai")).toHaveCount(0);
+    await expect(page.getByText("AI reflections and reports (optional)")).toHaveCount(0);
     await expect(cont).toBeEnabled();
     await expect(page.getByRole("contentinfo").locator('a[href$="/consumer-health-data"]'), "sign-up has the health data link").toBeVisible();
   });
@@ -907,4 +945,18 @@ test("sign-in shows the notice for why the session ended (decisions 68 + 70)", a
   await expect(page.getByTestId("signed-out-notice")).toHaveText("You've been signed out. Please sign in again.");
   await page.goto("/sign-in");
   await expect(page.getByTestId("signed-out-notice")).toHaveCount(0);
+});
+
+// A text link on its own line is at least 24 px tall (WCAG 2.5.8; UX, 20 Nov: the Web Tester measured 23 px at 100 %).
+// Me's links use the same class (lib/ui/linkTargets.test.ts); they need a session.
+test("standalone text links are at least 24 px tall at the normal size", async ({ page }) => {
+  for (const [path, testId] of [
+    ["/support", "support-account-deletion"],
+    ["/sign-up", "signup-to-signin"],
+    ["/help/getting-started", "help-back"],
+  ] as const) {
+    await page.goto(path);
+    const height = await page.getByTestId(testId).evaluate((el) => el.getBoundingClientRect().height);
+    expect(height, path).toBeGreaterThanOrEqual(24);
+  }
 });

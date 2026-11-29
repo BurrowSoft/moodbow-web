@@ -6,7 +6,7 @@ import { ALL_LOCALES, routing } from "@/i18n/routing";
 import messages from "@/messages/en.json";
 import thMessages from "@/messages/th.json";
 import { conditionMet, type ConditionId } from "./conditions";
-import { applyPending, isPendingMet, legalLocale, legalSource, pendingIds, renderLegal, scrollableTables, todos, type LegalSlug } from "./legalContent";
+import { applyNoticeDate, applyPending, COMING_POLICY, comingPolicyMet, isPendingMet, legalDate, legalLocale, legalSource, needsNoticeDate, pendingIds, renderLegal, scrollableTables, todos, type LegalSlug } from "./legalContent";
 import { BACKUP_RETENTION_DAYS } from "./site";
 
 const PAGES: { slug: LegalSlug; gate: ConditionId }[] = [
@@ -29,8 +29,9 @@ describe("Spanish, page by page, behind its approval", () => {
   it("other languages aren't touched by it", () => {
     for (const locale of ["fr", "pt-br", "de", "it", "th"]) expect(legalLocale(locale, "privacy", () => "live")).toBe("en");
   });
-  it("still off on Production: Vitor approves, and his word flips it", () => {
-    expect(conditionMet("legal-es-approved")).toBe(false);
+  it("on in Production since Vitor's word (20 Nov): /es shows the Spanish privacy policy and terms", () => {
+    expect(conditionMet("legal-es-approved")).toBe(true);
+    for (const slug of ["privacy", "terms"] as const) expect(legalLocale("es", slug)).toBe("es");
   });
 });
 
@@ -100,16 +101,17 @@ describe("legal content files", () => {
     const met = (on: boolean) => (id: string) => (id === "anon_start_live" ? on : isPendingMet(id));
     // The names are wrapped so they never hyphenate (wholeNames); the words are the same.
     const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("");
-    expect(words(renderLegal(source, met(false)).html)).not.toContain(heading);
-    expect(words(renderLegal(source, met(true)).html).split(heading)).toHaveLength(2);
-    expect(words(renderLegal(source).html).includes(heading)).toBe(conditionMet("anon-start-live"));
+    // null: an undated What changed block (it shows with ai-live); the day isn't what's tested here.
+    expect(words(renderLegal(source, met(false), null).html)).not.toContain(heading);
+    expect(words(renderLegal(source, met(true), null).html).split(heading)).toHaveLength(2);
+    expect(words(renderLegal(source, undefined, null).html).includes(heading)).toBe(conditionMet("anon-start-live"));
   });
 
   it("a journal with no email: the policy says it can be lost and can't be returned, only once that start is live", () => {
     const source = readFileSync(path.join(process.cwd(), "content/legal/en/privacy.md"), "utf8");
     const met = (on: boolean) => (id: string) => (id === "anon_start_live" ? on : isPendingMet(id));
-    expect(renderLegal(source, met(true)).html).toContain("sign-in can open your journal");
-    expect(renderLegal(source, met(false)).html).not.toContain("sign-in can open your journal");
+    expect(renderLegal(source, met(true), null).html).toContain("sign-in can open your journal");
+    expect(renderLegal(source, met(false), null).html).not.toContain("sign-in can open your journal");
   });
 
   it("todos() finds every kind of to-confirm mark, but not in editor comments", () => {
@@ -195,7 +197,8 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
 
   it("renders the tables and strips the source comment", () => {
     expect(page.html).toContain("<table>");
-    expect(page.html).toContain("Supabase (on Amazon Web Services)");
+    // The processor's name wrapped whole (wholeNames: 8+ letters).
+    expect(page.html).toContain('<span class="whole-name">Supabase</span> (on Amazon Web Services)');
     expect(page.html).not.toContain("Source: specs/");
   });
 
@@ -206,7 +209,8 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
     expect(words).not.toContain("Google Play, Apple App Store");
     expect(words).not.toContain("What Moodbow remembers");
     expect(page.html).not.toContain("{pending");
-    expect(page.hidden.map((h) => h.id)).toEqual(expect.arrayContaining(["plus", "ai_memory", "backup_retention", "app_app_lock", "app_share_cards"]));
+    // Plus's lines show with the web's or the app's Plus (legal/app-plus), so their blocks are "plus|app_plus".
+    expect(page.hidden.map((h) => h.id)).toEqual(expect.arrayContaining(["plus|app_plus", "ai_memory", "backup_retention", "app_app_lock", "app_share_cards"]));
   });
 
   it("highlights facts still to confirm (if any come back)", () => {
@@ -219,5 +223,107 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
     expect(terms.html).not.toContain("AI features");
     expect(terms.html).not.toContain("AI credits");
     expect(terms.html).toContain("<strong>not</strong> medical care");
+  });
+
+  // The 1.4.0 legal pack, G1: the Plus terms show only with plus, the Christmas offer only with
+  // offer-live as well, and the free journal no longer promises charts (Insights is Plus).
+  it("terms: the Moodbow Plus section only with plus, its Christmas offer only with offer-live too", () => {
+    const source = legalSource("terms", "en");
+    const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("");
+    const off = words(renderLegal(source, () => false).html);
+    const plus = words(renderLegal(source, (id) => id === "plus").html);
+    const offer = words(renderLegal(source, (id) => id === "plus" || id === "offer_live").html);
+    expect(off).not.toContain("Moodbow Plus");
+    expect(off).toContain("The journal (writing, check-ins, the timeline, help and export) is free.");
+    expect(plus).toContain("<strong>The free week.</strong>");
+    expect(plus).toContain("<strong>Refunds.</strong>");
+    expect(plus).not.toContain("The Christmas offer");
+    expect(offer).toContain("<strong>The Christmas offer.</strong>");
+  });
+});
+
+// #378: the What changed block names the day from the notice id, the same day Today's card and
+// /privacy/next give, or no day at all for an undated notice. Never a typed date that could drift.
+describe("the What changed block's date", () => {
+  const source = legalSource("privacy", "en");
+  // The AI notice (UX, 23 Nov): What changed is the AI one now, and shows with ai-live (Plus's went with it).
+  const aiMet = (id: string) => id === "ai_live" || isPendingMet(id);
+  const aiUnmet = (id: string) => id !== "ai_live" && isPendingMet(id);
+  const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("");
+  const markers = /\{\/?(?:dated|undated|notice_date)\}/;
+
+  it("names the notice's day, or reads without one, and leaves no marker", () => {
+    const dated = words(renderLegal(source, aiMet, legalDate("2026-12-01", "en")).html);
+    const undated = words(renderLegal(source, aiMet, null).html);
+    expect(dated).toContain("<strong>What changed on 1 December 2026:</strong> Moodbow now offers optional AI features: reflections on your entries and a weekly report.");
+    expect(undated).toContain("<strong>What changed:</strong> Moodbow now offers optional AI features: reflections on your entries and a weekly report.");
+    expect(dated).not.toMatch(markers);
+    expect(undated).not.toMatch(markers);
+    // Plus's What changed is gone: the AI one is the only one.
+    expect(dated).not.toContain("you can now subscribe to Moodbow Plus");
+    expect(dated.split("What changed")).toHaveLength(2);
+  });
+
+  it("is looked up only where the block shows, and can't render without its date", () => {
+    expect(needsNoticeDate(source, aiMet)).toBe(true);
+    expect(needsNoticeDate(source, aiUnmet)).toBe(false);
+    expect(needsNoticeDate(source)).toBe(conditionMet("ai-live"));
+    expect(() => renderLegal(source, aiMet)).toThrow(/notice date/);
+    expect(words(renderLegal(source, aiUnmet).html)).not.toContain("What changed");
+  });
+
+  it("writes the day as the legal text writes dates, in the text's own language", () => {
+    expect(legalDate("2026-12-01", "en")).toBe("1 December 2026");
+    expect(legalDate("2026-12-01", "es")).toBe("1 de diciembre de 2026");
+  });
+
+  it("the Spanish block names the same day, in Spanish, or none", () => {
+    const es = legalSource("privacy", "es");
+    expect(words(renderLegal(es, aiMet, legalDate("2026-12-01", "es")).html)).toContain("<strong>Qué ha cambiado el 1 de diciembre de 2026:</strong> Moodbow ahora ofrece funciones de IA opcionales: reflexiones sobre tus entradas y un informe semanal.");
+    expect(words(renderLegal(es, aiMet, null).html)).toContain("<strong>Qué ha cambiado:</strong> Moodbow ahora ofrece funciones de IA opcionales: reflexiones sobre tus entradas y un informe semanal.");
+    expect(needsNoticeDate(es, aiUnmet)).toBe(false);
+  });
+
+  it("the coming policy (what the notice's /privacy/next shows) is the AI one: COMING_POLICY", () => {
+    expect(COMING_POLICY).toEqual(["ai_live"]);
+    const coming = words(renderLegal(source, comingPolicyMet, legalDate("2026-12-01", "en")).html);
+    expect(coming).toContain("<strong>What changed on 1 December 2026:</strong> Moodbow now offers optional AI features");
+    expect(coming).toContain("withdraw your AI consent");
+    expect(coming).toContain("Our Terms also gain a short section on these features.");
+  });
+
+  it("dated and undated blocks; a stray marker is an error, not text", () => {
+    const text = "Changed{dated} on {notice_date}{/dated}{undated}, soon{/undated}.";
+    expect(applyNoticeDate(text, "2 May 2027")).toBe("Changed on 2 May 2027.");
+    expect(applyNoticeDate(text, null)).toBe("Changed, soon.");
+    expect(() => applyNoticeDate("On {notice_date}.", "2 May 2027")).toThrow();
+    expect(() => applyNoticeDate("Open {dated} block.", "2 May 2027")).toThrow();
+  });
+});
+
+// The 1.4.0 legal pack (specs/legal-pack-1.4.md, G1c/G3/G4/G5): each line only once its feature is out on the web or in
+// the app ("web|app" gates), and Stripe's billing country with Plus.
+describe("the 1.4.0 privacy lines", () => {
+  const source = legalSource("privacy", "en");
+  const IDS = ["routine_live", "app_routine", "trusted_share_live", "app_trusted_share", "app_voice"];
+  // As text: the name spans out, and the renderer's &#39; back to an apostrophe.
+  const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("").split("&#39;").join("'");
+  // Without the 1.4.0 lines and without Plus (the web's or, since group 5, the app's). Undated (null):
+  // with ai-live met, the AI What changed block shows here too, and only these lines are checked.
+  const without = words(renderLegal(source, (id) => !IDS.includes(id) && id !== "plus" && id !== "app_plus" && isPendingMet(id), null).html);
+  const appOnly = words(renderLegal(source, (id) => ["app_routine", "app_trusted_share", "app_voice", "plus"].includes(id) || isPendingMet(id), null).html);
+
+  it("show with their feature on either client, and not before", () => {
+    for (const line of ["<strong>Your routine:</strong>", "<strong>Weeks you share:</strong>", "Sharing a summary of your week with someone you choose", "<strong>Speaking instead of typing (app):</strong>"]) {
+      expect(without, line).not.toContain(line);
+      expect(appOnly, line).toContain(line);
+    }
+  });
+
+  it("say what the code does: the link keeps a one-way code, a voice entry no recording, Stripe the billing country", () => {
+    expect(appOnly).toContain("We keep only a one-way code made from the link's key, so we can't rebuild the link.");
+    expect(appOnly).toContain("Moodbow makes no recording, keeps no audio and sends none anywhere.");
+    expect(appOnly).toContain("Stripe receives your card details, your email address to send receipts and, where the card form asks for them, your billing country and postcode, to take the payment");
+    expect(appOnly).not.toContain("to work out the tax");
   });
 });

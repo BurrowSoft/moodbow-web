@@ -3,12 +3,13 @@
 import { useActionState, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { AuthField, primaryButtonClass, textLinkClass } from "@/components/AuthField";
+import { AuthField, primaryButtonClass, standaloneLinkClass, textLinkClass } from "@/components/AuthField";
 import { FocusOnMount } from "@/components/FocusOnMount";
 import { signUpFlow, type SignUpState } from "./actions";
 import { countTap } from "@/lib/analyticsEvents";
 import { CONSENT_NOTICE_CLASS } from "@/lib/legalVersions";
 import { wholeNames } from "@/lib/wholeNames";
+import { LARGE_TEXT_CAP } from "@/lib/ui/largeText";
 
 const ERROR_KEYS = {
   emailInvalid: ["auth", "errEmailInvalid"],
@@ -58,12 +59,12 @@ function Box({ name, label, checked, onChange, testId, describedBy, invalid }: {
 // without asking again (decision: web-only button). Nothing is stored.
 // The consents are here too (1.3 §6; the Reviewer's rulings): what Moodbow is, in the welcome's
 // three lines, above the boxes; Terms and Privacy, health data, and 18+, each its own unticked box
-// with its link (opened in a new tab, so what's typed stays); AI only where it's asked, optional.
+// with its link (opened in a new tab, so what's typed stays). No AI box: AI consent is asked only in
+// Me → AI, where AI is actually available (UX, 23 Nov, the AI go-live, as the app).
 // Create account stays off until the required boxes are ticked, once the page runs.
-export function SignUpForm({ askAi = false, healthLink = false, legalInEnglish = false }: { askAi?: boolean; healthLink?: boolean; legalInEnglish?: boolean }) {
+export function SignUpForm({ healthLink = false, legalInEnglish = false }: { healthLink?: boolean; legalInEnglish?: boolean }) {
   const t = useTranslations("onboarding");
   const ta = useTranslations("auth");
-  const tai = useTranslations("ai");
   const tc = useTranslations("common");
   const [privacy, setPrivacy] = useState(false);
   const [health, setHealth] = useState(false);
@@ -140,7 +141,8 @@ export function SignUpForm({ askAi = false, healthLink = false, legalInEnglish =
   const smallText = "leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))]";
   return (
     <div className="space-y-6">
-      <ul data-testid="signup-summary" data-hyphenate className="list-disc space-y-1 ps-5 text-muted">
+      {/* Decision 231's cap, as the form under it (UX, 20 Nov: "montren / t" at fr 320 px / 300 %). */}
+      <ul data-testid="signup-summary" data-hyphenate className={`list-disc space-y-1 ps-5 text-muted ${LARGE_TEXT_CAP}`}>
         <li>{wholeNames(t("welcome1Body"))}</li>
         <li>{wholeNames(t("welcome2Body"))}</li>
         <li>{wholeNames(t("welcome3BodyNoAi"))}</li>
@@ -205,17 +207,6 @@ export function SignUpForm({ askAi = false, healthLink = false, legalInEnglish =
           </p>
         )}
         <Box name="age" testId="consent-age" label={t("ageConfirm")} checked={age} onChange={setAge} describedBy={errorOn === "age" ? "signup-error" : undefined} invalid={errorOn === "age"} />
-        {askAi && (
-          <label className="flex items-start gap-[12px] rounded-2xl border border-border bg-surface p-[16px] text-text">
-            <input type="checkbox" name="ai" data-testid="consent-ai" aria-describedby="consent-ai-body" className="mt-[2px] h-[24px] w-[24px] shrink-0 accent-[var(--accent)]" />
-            <span className="flex min-w-0 flex-col gap-[4px]">
-              <span className="font-medium">{wholeNames(tai("consentAiTitle"))}</span>
-              <span id="consent-ai-body" aria-hidden="true" className={`text-muted ${smallText}`}>
-                {wholeNames(tai("consentAiBody"))}
-              </span>
-            </span>
-          </label>
-        )}
         {message && (
           <p id="signup-error" role="alert" data-testid="signup-error" className="font-medium text-accent">
             {message}
@@ -226,7 +217,7 @@ export function SignUpForm({ askAi = false, healthLink = false, legalInEnglish =
         </button>
       </form>
       <p>
-        <Link href="/sign-in" data-testid="signup-to-signin" className={textLinkClass}>
+        <Link href="/sign-in" data-testid="signup-to-signin" className={standaloneLinkClass}>
           {wholeNames(t("signupHaveAccount"))}
         </Link>
       </p>

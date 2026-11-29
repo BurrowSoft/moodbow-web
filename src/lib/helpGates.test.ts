@@ -6,6 +6,7 @@ import { helpArticles, renderArticle } from "./helpContent";
 import { gatePublished, helpArticlePublished, type HelpGate } from "./helpGates";
 import gates from "./helpGates.json";
 import { pendingIds } from "./legalContent";
+import { conditionMet } from "./conditions";
 
 const LOCALES = Object.keys(gates);
 
@@ -41,8 +42,11 @@ describe("helpGates.json (the proxy's list of published Help articles)", () => {
     expect(helpArticlePublished("en", "check-ins")).toBe(true);
     expect(helpArticlePublished("es", "get-help-now")).toBe(true);
     expect(helpArticlePublished("en", "no-such-article")).toBe(false);
-    // Unmet on every build: safety-plan-live; letters also need Plus.
-    expect(helpArticlePublished("en", "safety-plan")).toBe(false);
-    expect(helpArticlePublished("fr", "letters")).toBe(false);
+    // Not out yet: each AI article is published exactly when its condition is met (the AI go-live flips
+    // them, UX 23 Nov), in every language.
+    for (const locale of ["en", "fr"]) {
+      expect(helpArticlePublished(locale, "ai-reflections"), `${locale} ai-reflections`).toBe(conditionMet("ai-live"));
+      expect(helpArticlePublished(locale, "your-week"), `${locale} your-week`).toBe(conditionMet("weekly-report-live"));
+    }
   });
 });
