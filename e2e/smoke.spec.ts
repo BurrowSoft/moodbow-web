@@ -152,15 +152,11 @@ test.describe("language: the offered ones, and Thai as a draft (thai-offered-liv
     await context.close();
   });
 
-  // German (de-offered-live): every way a German browser says it lands on /de, as French does above.
-  for (const [label, acceptLanguage] of [
-    ["de", "de"],
-    ["de-AT", "de-AT"],
-    ["de-CH", "de-CH"],
-    ["a list where de-DE;q=0.8 is the best offered one", "nl, de-DE;q=0.8, en;q=0.5"],
-  ] as const) {
-    test(`a German browser (${label}) lands on German; the switcher lists the offered five`, async ({ browser }) => {
-      const context = await browser.newContext({ extraHTTPHeaders: { "accept-language": acceptLanguage } });
+  // German (de-offered-live): a German browser lands on /de, as French does above. The browser sends its own
+  // Accept-Language from its locale; exact header lists (q-values) are in src/proxy.de.test.ts.
+  for (const locale of ["de", "de-AT", "de-CH"]) {
+    test(`a German browser (${locale}) lands on German; the switcher lists the offered five`, async ({ browser }) => {
+      const context = await browser.newContext({ locale });
       const page = await context.newPage();
       await page.goto("/");
       await expect(page).toHaveURL(/\/de$/);
