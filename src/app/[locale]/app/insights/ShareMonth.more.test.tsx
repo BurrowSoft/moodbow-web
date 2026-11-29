@@ -1,7 +1,9 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { IntlMessageFormat } from "intl-messageformat";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
+import { pageGate } from "@/lib/conditions";
 import { MOOD_HEX } from "@/lib/share/moodbow";
 import type { ComponentProps } from "react";
 
@@ -14,6 +16,9 @@ const drawCard = vi.fn();
 vi.mock("@/lib/share/drawCard", () => ({ drawCard: (...a: unknown[]) => drawCard(...a) }));
 const { ShareMonth } = await import("./ShareMonth");
 const m = messages.share;
+// The cards' count line follows showed-up-live (1.4 C) as ShareMonth does: "Showed up on n days" once it's on,
+// else "n days journaled". ShareMonth.showedUp.test.tsx pins the "on" words.
+const daysLine = (n: number) => String(new IntlMessageFormat(pageGate("showed-up-live") !== "hidden" ? m.shareShowedUp : m.shareDaysJournaled, "en").format({ n }));
 
 const days = (n: number) => Array.from({ length: n }, (_, i) => ({ local_date: `2026-10-${String(i + 1).padStart(2, "0")}`, mood: (i % 5) + 1 }));
 const milestone = { n: 100 as const, colours: [MOOD_HEX[0], MOOD_HEX[4]] };
@@ -86,7 +91,7 @@ describe("ShareMonth: the 1.1 cards", () => {
     fireEvent.click(screen.getByTestId("share-open"));
     fireEvent.click(await screen.findByTestId("share-type-chart"));
     await download();
-    expect(lastDraw()).toMatchObject({ monthLabel: m.shareRangeWeek, daysLabel: "4 days journaled", lineChart: chart.moods, colours: [], titleSize: undefined });
+    expect(lastDraw()).toMatchObject({ monthLabel: m.shareRangeWeek, daysLabel: daysLine(4), lineChart: chart.moods, colours: [], titleSize: undefined });
     expect(names).toEqual(["moodbow-chart-week.png"]);
   });
 
@@ -129,7 +134,7 @@ describe("ShareMonth: the 1.1 cards", () => {
         <ShareMonth month="2026-10" dateLocaleTag="en-US" chart={{ range: "week", moods }} />
       </NextIntlClientProvider>,
     );
-    await waitFor(() => expect(lastDraw()).toMatchObject({ lineChart: moods, daysLabel: "4 days journaled" }));
+    await waitFor(() => expect(lastDraw()).toMatchObject({ lineChart: moods, daysLabel: daysLine(4) }));
   });
 
   it("an initialType that isn't offered falls back to the moodbow card", async () => {
@@ -153,7 +158,7 @@ describe("ShareMonth: My year's moodbow (1.1 J, decision 184)", () => {
     expect(screen.getByTestId("share-type-year")).toHaveTextContent(m.shareYear);
     await download();
     const drawn = lastDraw();
-    expect(drawn).toMatchObject({ monthLabel: "My 2026 in colour", daysLabel: "15 days journaled" });
+    expect(drawn).toMatchObject({ monthLabel: "My 2026 in colour", daysLabel: daysLine(15) });
     expect(drawn.colours).toHaveLength(12);
     expect(drawn.colours[0]).toBe(MOOD_HEX[3]);
     expect(names).toEqual(["moodbow-2026.png"]);

@@ -1,12 +1,17 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { IntlMessageFormat } from "intl-messageformat";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
+import { pageGate } from "@/lib/conditions";
 
 const loadMonthCheckIns = vi.fn();
 vi.mock("./shareActions", () => ({ loadMonthCheckIns: (...a: unknown[]) => loadMonthCheckIns(...a) }));
 const { ShareMonth } = await import("./ShareMonth");
 const m = messages.share;
+// The cards' count line follows showed-up-live (1.4 C) as ShareMonth does: "Showed up on n days" once it's on,
+// else "n days journaled". ShareMonth.showedUp.test.tsx pins the "on" words.
+const daysLine = (n: number) => String(new IntlMessageFormat(pageGate("showed-up-live") !== "hidden" ? m.shareShowedUp : m.shareDaysJournaled, "en").format({ n }));
 
 const days = (n: number) => Array.from({ length: n }, (_, i) => ({ local_date: `2026-10-${String(i + 1).padStart(2, "0")}`, mood: (i % 5) + 1 }));
 const renderIt = () =>
@@ -157,7 +162,7 @@ describe("ShareMonth", () => {
     renderIt();
     fireEvent.click(screen.getByTestId("share-open"));
     fireEvent.change(await screen.findByTestId("share-line"), { target: { value: "Calmer" } });
-    expect(screen.getByTestId("share-preview")).toHaveAccessibleDescription("October 2026 7 days journaled Calmer");
+    expect(screen.getByTestId("share-preview")).toHaveAccessibleDescription(`October 2026 ${daysLine(7)} Calmer`);
   });
 
   it("a failed load says so", async () => {
