@@ -1946,6 +1946,8 @@ test("large text: the Plus screen at 300 % on a 320 px phone, free and in the fr
     // the renewal line and the button together, below Not now; nothing scrolls sideways.
     await page.setViewportSize({ width: 320, height: 480 });
     for (const [route, saved] of [["", "en"], ["/de", "de"]] as const) {
+      // German is offered: an earlier /de visit left NEXT_LOCALE=de, which would send the unprefixed route to /de.
+      if (!route) await page.context().clearCookies({ name: "NEXT_LOCALE" });
       await setProfileLocale(email, password, saved);
       await open(route);
       await expect(page.getByTestId("plus-screen")).toHaveAttribute("data-unpinned", "true");
@@ -1973,6 +1975,8 @@ test("large text: the Plus screen at 300 % on a 320 px phone, free and in the fr
     await page.setViewportSize({ width: 320, height: 640 });
     await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32, fixed: 26 } });
     for (const [route, saved] of [["", "en"], ["/de", "de"]] as const) {
+      // German is offered: an earlier /de visit left NEXT_LOCALE=de, which would send the unprefixed route to /de.
+      if (!route) await page.context().clearCookies({ name: "NEXT_LOCALE" });
       await setProfileLocale(email, password, saved);
       await page.goto(`${route}/app/me/plus`);
       await expect(page.getByTestId("plus-title")).toBeVisible({ timeout: 15_000 });
@@ -2012,6 +2016,8 @@ test("large text: the Plus screen at 300 % on a 320 px phone, free and in the fr
     await page.setViewportSize({ width: 320, height: 640 });
     await grantPlusTrial(email);
     for (const [route, saved] of [["", "en"], ["/de", "de"]] as const) {
+      // German is offered: an earlier /de visit left NEXT_LOCALE=de, which would send the unprefixed route to /de.
+      if (!route) await page.context().clearCookies({ name: "NEXT_LOCALE" });
       await setProfileLocale(email, password, saved);
       await open(route);
       // In the free week: nothing pinned, so the content has the whole screen; Manage at the end.
@@ -2462,6 +2468,8 @@ test("Insights for a free person: the example, its watermark whole at 320 and 12
   try {
     const password = await accountAtSetup(page, email);
     for (const [route, saved] of [["", "en"], ["/de", "de"]] as const) {
+      // German is offered: an earlier /de visit left NEXT_LOCALE=de, which would send the unprefixed route to /de.
+      if (!route) await page.context().clearCookies({ name: "NEXT_LOCALE" });
       await setProfileLocale(email, password, saved);
       for (const width of [320, 1280]) {
         await page.setViewportSize({ width, height: 800 });
@@ -3434,6 +3442,8 @@ test("letter reminders: labels whole at 390 and 320 px / 300 %, en and de, contr
         return { clipped, overlaps, sticksOut, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
       });
     for (const [route, saved] of [["", "en"], ["/de", "de"]] as const) {
+      // German is offered: an earlier /de visit left NEXT_LOCALE=de, which would send the unprefixed route to /de.
+      if (!route) await page.context().clearCookies({ name: "NEXT_LOCALE" });
       await setProfileLocale(email, password, saved);
       for (const [width, percent] of [[390, 100], [320, 300]] as const) {
         await page.setViewportSize({ width, height: 800 });
