@@ -61,5 +61,8 @@ The others: 400 `invalid_value` (bad body, or a week boundary passed mid-request
 3. Read the week's and the previous week's check-ins and the week's entries (as the user). Fewer than 3 check-ins that week: `not_enough`.
 4. `ai_begin_request(uid, 'weekly_report', client_key, NULL, week)`. The DB refuses another week (`invalid_value`), an existing report (`report_exists`, so return the stored one) and a second in-flight request for the same week (`in_progress`).
 5. Call the model: four tagged parts or `<crisis>`. Anything else fails as `format`.
-6. Run the language guard + one full-model retry, with the first call passed as `p_discarded`. Then `ai_complete_report` (debits the delivered call only, decision 155) or `ai_finish_request(..., 'failed', <code>)`, always closed in a `finally`.
+6. Run the language guard + one full-model retry, with the first call passed as `p_discarded`. Then `ai_complete_report` (debits the delivered call only, decision 155) or `ai_finish_request(..., 'failed', <code>)`, always closed in a `finally`. The attempts that declined in either call (#299, `usage.iterations`) go in `p_discarded` too, as in reflect: costs for the budget and the daily cap, never debited; more than one cost goes as a list of at most 10, as in reflect (migration 046).
 7. Never log, store in ai_requests or send to Sentry any entry, prompt or report text.
+
+## AI plans (migration 047)
+As reflect: `"plans": 1` from a client that supports them, the new rules only while `app_config.ai_plans.enabled`. **Your week is Plus only** (`plus_required`, 403, Basic on a plan request), included (not counted in the pool, never debited), on `ai_models.report_plus` (Sonnet 5.5), the language retry on the same model. A plan request's 200 and replay add `"plan"` as reflect's; a legacy request answers exactly as above.

@@ -63,7 +63,9 @@ describe("helplinesFor", () => {
   });
   it("hours only for a line that isn't always open, in the UI language, else English", () => {
     expect(helplinesFor("AR", "es").helpline?.hours).toBe("Todos los días, de 8:00 a 24:00");
-    expect(helplinesFor("AR", "de").helpline?.hours).toBe("8 am to midnight, every day");
+    // German hours since the app's #318 (countries.json); Italian has none yet, so English.
+    expect(helplinesFor("AR", "de").helpline?.hours).toBe("Täglich 8 bis 24 Uhr");
+    expect(helplinesFor("AR", "it").helpline?.hours).toBe("8 am to midnight, every day");
     expect(helplinesFor("FR", "fr").helpline?.hours).toBeNull();
   });
   it("a country with no verified line: the emergency number only", () => {
