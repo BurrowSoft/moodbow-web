@@ -98,3 +98,24 @@ describe("de typography: U+00A0 right before every «…»", () => {
     expect(pages.filter((f) => deEllipsisWithoutNbsp(readFileSync(join(dir, f), "utf8")))).toEqual([]);
   });
 });
+
+// German long compounds (#391, the Web Tester's 320 px / 200 % pass, UX): the browser's own hyphenation split them
+// badly («Nutzungsbedin-/gungen», «zusammeng / ehört» with no hyphen, a lone «.»), so a soft hyphen (U+00AD) marks
+// the seam. Invisible unless the line breaks there. Keep it when the copy changes.
+describe("de soft hyphens at the compound seams", () => {
+  const SHY = "­";
+  const at = (ns: string, key: string) => (de as unknown as Record<string, Record<string, string>>)[ns]![key]!;
+  it.each([
+    ["common", "terms", `Nutzungs${SHY}bedingungen`],
+    ["common", "consumerHealthData", `Gesundheits${SHY}daten`],
+    ["home", "featureInsightsTitle", `zusammen${SHY}gehört`],
+    ["home", "heroSub", `zusammen${SHY}gehört.`],
+  ])("%s.%s has «%s»", (ns, key, word) => {
+    expect(at(ns, key)).toContain(word);
+  });
+  it("only at the seam: one soft hyphen in each", () => {
+    for (const [ns, key] of [["common", "terms"], ["common", "consumerHealthData"], ["home", "featureInsightsTitle"], ["home", "heroSub"]]) {
+      expect(at(ns!, key!).split(SHY).length - 1, `${ns}.${key}`).toBe(1);
+    }
+  });
+});

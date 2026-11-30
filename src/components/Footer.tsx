@@ -7,8 +7,10 @@ import { wholeNames } from "@/lib/wholeNames";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { TryAppButton } from "./TryAppButton";
 
+// Centred inside too: a long name that wraps (de at 320 px / 200 %: «Nutzungs-bedingungen») keeps its lines
+// centred like the one-line links around it (the Web Tester's #391 pass).
 const linkClass =
-  "inline-flex min-h-12 max-w-full items-center rounded-full px-[12px] font-medium text-accent underline-offset-4 hover:underline";
+  "inline-flex min-h-12 max-w-full items-center justify-center rounded-full px-[12px] text-center font-medium text-accent underline-offset-4 hover:underline";
 
 export async function Footer() {
   const t = await getTranslations("common");
