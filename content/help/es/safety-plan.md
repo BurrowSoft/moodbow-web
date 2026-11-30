@@ -5,7 +5,7 @@ topic: Help
 ---
 {pending:app_safety_plan|safety_plan_live}Si estás en peligro ahora mismo, llama al número de emergencias de tu zona.
 
-En **Yo → Mi plan de seguridad**, apunta lo que puede ayudarte a pasar un momento difícil, para tenerlo a mano cuando lo necesites. Rellénalo en un día más tranquilo. Cada parte es opcional.
+En **Yo → Mi plan de seguridad**, apunta lo que puede ayudarte a pasar un momento difícil, para tenerlo a mano cuando lo necesites. Complétalo en un día más tranquilo. Cada parte es opcional.
 
 Tiene seis partes:
 1. **Señales de alerta:** lo que te indica que quizá empieza un momento difícil.

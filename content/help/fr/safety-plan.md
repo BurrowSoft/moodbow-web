@@ -19,7 +19,7 @@ Appuyez sur **Enregistrer** sous une partie quand vous y avez écrit. Les partie
 
 Dès que votre plan contient quelque chose, **Mon plan de sécurité** apparaît aussi sous les numéros dans **Envie de parler à quelqu'un ?**{pending:your_week_live}, et à côté sur une **Votre semaine** difficile{/pending}. Un plan vide n'affiche aucun bouton.
 
-**Qui peut le voir :** vous seul. L'IA de Moodbow ne lit jamais votre plan. Il est inclus quand vous exportez vos données, et supprimé avec votre compte.{pending:app_safety_plan}
+**Qui peut le voir :** vous uniquement. L'IA de Moodbow ne lit jamais votre plan. Il est inclus quand vous exportez vos données, et supprimé avec votre compte.{pending:app_safety_plan}
 
 Dans l'app, votre plan s'ouvre aussi sans connexion, tel qu'il était lors de son dernier chargement. Avec le **Verrouillage de l'app** activé, le plan reste derrière le verrou. Pour y accéder sans déverrouiller, activez **Afficher mon plan de sécurité sans déverrouiller** dans **Moi → Verrouillage de l'app** : vous confirmez d'abord avec votre code, votre empreinte ou votre visage. L'écran de verrouillage affiche alors **Mon plan de sécurité**, pour le lire et pour **Appeler**. Toute personne qui a votre téléphone pourrait le lire, c'est pourquoi c'est désactivé tant que vous ne l'activez pas.{/pending}
 
