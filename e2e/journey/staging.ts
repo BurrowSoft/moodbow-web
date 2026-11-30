@@ -6,9 +6,11 @@ import { grantedAtConsent } from "../../src/lib/onboardingConsent";
 
 // Staging-only helpers for the launch journeys. Rules (UX & PM, 1.0):
 // - the STAGING project only: anything else throws before a single call;
-// - throwaway users e2e-ci-<run>-<n>@example.invalid, a random password per
+// - throwaway users e2e-ci-web-<run>-<n>@example.invalid, a random password per
 //   run, never printed; each test deletes what it made, and every run first
-//   sweeps e2e-ci-* users a crashed run left behind (older than 2 h);
+//   sweeps e2e-ci-web-* users a crashed run left behind (older than 2 h);
+// - the sweep matches only what this suite creates: "e2e-ci-web-", never the
+//   wider "e2e-ci-" (30 Nov: it deleted another tester's e2e-ci-* fixtures).
 // - no env value is ever logged.
 // Env (CI: repo secrets, only given to the journeys job's test step):
 // SUPABASE_STAGING_URL, SUPABASE_STAGING_PUBLISHABLE_KEY (also baked into
@@ -26,7 +28,7 @@ if (URL_ && new URL(URL_).hostname !== `${STAGING_REF}.supabase.co`) {
   throw new Error("journeys refuse this Supabase project: staging only");
 }
 
-const PREFIX = "e2e-ci-";
+const PREFIX = "e2e-ci-web-";
 const RUN = `${Date.now().toString(36)}${randomBytes(3).toString("hex")}`;
 let n = 0;
 export const newEmail = () => `${PREFIX}${RUN}-${++n}@example.invalid`;
@@ -310,7 +312,7 @@ export async function pictureFiles(email: string): Promise<{ name: string; bytes
 
 // Deletes the user if it's still there (the journey may have deleted it).
 export async function cleanup(email: string): Promise<void> {
-  if (!ours(email)) throw new Error("cleanup only deletes e2e-ci-* users");
+  if (!ours(email)) throw new Error("cleanup only deletes e2e-ci-web-* users");
   const id = await userId(email);
   // Pictures (035): the files of this run's user go through the Storage API now (Preview runs no
   // cron), and their queue rows after the user (the rows' trigger queues them on the cascade).
@@ -369,7 +371,7 @@ export async function plusOnStaging(): Promise<boolean> {
 // 7 days, with no store ids (so no cron or Stripe call ever touches it). It goes with the user.
 // Staging only (the URL check above), never store ids or grace_until.
 export async function grantPlusTrial(email: string): Promise<void> {
-  if (!ours(email)) throw new Error("only e2e-ci-* users get Plus");
+  if (!ours(email)) throw new Error("only e2e-ci-web-* users get Plus");
   if (!createdHere.has(email)) throw new Error("grantPlusTrial only writes for a user this run created");
   const id = await userId(email);
   if (!id) throw new Error("the signed-up user isn't on staging");
