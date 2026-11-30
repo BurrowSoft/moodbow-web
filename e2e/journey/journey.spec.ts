@@ -1861,6 +1861,70 @@ test("large text, set in the browser: Print this month stays inside a 320 px pho
   }
 });
 
+// The shortcuts dialog (?) at 200 % on a 320 px phone, in German (#391, the Web Tester's pass; UX: stack the rows at
+// large text). Each row is the key, then its label full width under it; no label breaks inside a word (only at a
+// space or its soft hyphen), and the dialog never scrolls sideways.
+test("large text: the shortcuts dialog at 200 % on a 320 px phone stacks its rows, de", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
+  const email = newEmail();
+  const password = newPassword();
+  try {
+    await signedUpUnconfirmed(email, password, { locale: "de" });
+    await confirmEmail(email);
+    await page.goto("/de/sign-in");
+    await page.locator("#email").fill(email);
+    await page.locator("#password").fill(password);
+    await page.locator("main form button[type=submit]").first().click();
+    await expect(page).toHaveURL(/\/de\/app$/, { timeout: 20_000 });
+    await expect(page.getByTestId("checkin-card")).toBeVisible({ timeout: 15_000 });
+    await page.setViewportSize({ width: 320, height: 640 });
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32, fixed: 26 } });
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), "the text really is at 200 %").toBe("32px");
+    await page.keyboard.press("?");
+    const dialog = page.getByTestId("shortcuts-dialog");
+    await expect(dialog).toBeVisible();
+    const report = await dialog.evaluate((d) => {
+      const rows = [...d.querySelectorAll('[data-testid="shortcuts-row"]')];
+      // Where each label's text breaks to a new line: the characters on either side of every break.
+      const breaks = (el: Element) => {
+        const text = el.firstChild;
+        if (!text || text.nodeType !== Node.TEXT_NODE) return [];
+        const s = text.textContent ?? "";
+        const range = document.createRange();
+        const tops: number[] = [];
+        for (let i = 0; i < s.length; i++) {
+          range.setStart(text, i);
+          range.setEnd(text, i + 1);
+          const r = range.getClientRects()[0];
+          tops.push(r ? Math.round(r.top) : NaN);
+        }
+        const out: string[] = [];
+        for (let i = 1; i < s.length; i++) if (tops[i]! > tops[i - 1]! + 2) out.push(`${s[i - 1]}|${s[i]}`);
+        return out;
+      };
+      return {
+        overflow: d.scrollWidth - d.clientWidth,
+        rows: rows.map((row) => {
+          const key = row.querySelector("kbd")!.getBoundingClientRect();
+          const label = row.querySelector("dd")!;
+          return { key: row.querySelector("kbd")!.textContent, stacked: label.getBoundingClientRect().top >= key.bottom - 1, breaks: breaks(label) };
+        }),
+      };
+    });
+    console.log(`Shortcuts dialog at 200 %, de: ${JSON.stringify(report)}`);
+    expect(report.overflow, "the dialog doesn't scroll sideways").toBeLessThanOrEqual(0);
+    expect(report.rows.length).toBeGreaterThanOrEqual(5);
+    for (const row of report.rows) {
+      expect(row.stacked, `${row.key}: the label under its key`).toBe(true);
+      // A break is fine only after a space or at the soft hyphen.
+      for (const at of row.breaks) expect(/^[ ­]\|| \|/.test(at) || at.endsWith("| "), `${row.key}: breaks inside a word at ${at}`).toBe(true);
+    }
+  } finally {
+    await cleanup(email);
+  }
+});
+
 // The Plus screen at 300 % on a 320 × 640 phone (the Web Tester's long-language pass, UX 12 Nov):
 // the table had a 36 px slit under a footer of 1,009 px. The page scrolls as a whole and the phone
 // bar steps aside. UX, 20 Nov (#410), for large text where the page is a 13em column (320 px at

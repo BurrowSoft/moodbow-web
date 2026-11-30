@@ -85,12 +85,15 @@ export function KeyboardShortcuts({ search, ai = false }: { search: boolean; ai?
       <dl className="mt-4 space-y-2">
         {/* The keys, then "?" itself (this list; UX). */}
         {[...SHORTCUTS.filter((s) => s.action !== "search" || search), { key: "?", label: "shortcutsTitle" } as const].map((s) => (
-          <div key={s.key} className="flex items-center gap-3">
+          // At large text each row stacks (UX, #391: «Einblic/ke» in a 110 px column at 320 px / 200 %, de): the key on
+          // its own line, the label full width under it, as the Plus table's rows do. 19em is in the reader's text
+          // size (media em), so a 320 px phone at 100 % keeps one line per row and any phone at 200 % stacks.
+          <div key={s.key} data-testid="shortcuts-row" className="flex items-center gap-3 max-[19em]:flex-col max-[19em]:items-start max-[19em]:gap-1">
             <dt>
               <kbd className="inline-flex h-8 min-w-8 items-center justify-center rounded-lg border border-border bg-bg px-2 font-mono text-sm">{s.key}</kbd>
             </dt>
-            {/* min-w-0: a long label (de «Tasten­kürzel» at 320 px / 200 %) wraps inside the dialog instead of past it. */}
-            <dd className="min-w-0">{t(s.label === "shortcutInsights" ? insightsLabel : s.label)}</dd>
+            {/* min-w-0: a label longer than the line still wraps inside the dialog, at its soft hyphen. */}
+            <dd className="min-w-0 max-[19em]:w-full">{t(s.label === "shortcutInsights" ? insightsLabel : s.label)}</dd>
           </div>
         ))}
       </dl>
