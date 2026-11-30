@@ -110,11 +110,15 @@ describe("de soft hyphens at the compound seams", () => {
     ["common", "consumerHealthData", `Gesundheits${SHY}daten`],
     ["home", "featureInsightsTitle", `zusammen${SHY}gehört`],
     ["home", "heroSub", `zusammen${SHY}gehört.`],
+    // Me's links and the shortcuts dialog's «?» row: whole, they pushed Me 86 px sideways at 320 px / 200 % (#391).
+    ["me", "mePrivacy", `Datenschutz${SHY}erklärung`],
+    ["me", "meTerms", `Nutzungs${SHY}bedingungen`],
+    ["me", "shortcutsTitle", `Tasten${SHY}kürzel`],
   ])("%s.%s has «%s»", (ns, key, word) => {
     expect(at(ns, key)).toContain(word);
   });
   it("only at the seam: one soft hyphen in each", () => {
-    for (const [ns, key] of [["common", "terms"], ["common", "consumerHealthData"], ["home", "featureInsightsTitle"], ["home", "heroSub"]]) {
+    for (const [ns, key] of [["common", "terms"], ["common", "consumerHealthData"], ["home", "featureInsightsTitle"], ["home", "heroSub"], ["me", "mePrivacy"], ["me", "meTerms"], ["me", "shortcutsTitle"]]) {
       expect(at(ns!, key!).split(SHY).length - 1, `${ns}.${key}`).toBe(1);
     }
   });

@@ -89,7 +89,8 @@ export function KeyboardShortcuts({ search, ai = false }: { search: boolean; ai?
             <dt>
               <kbd className="inline-flex h-8 min-w-8 items-center justify-center rounded-lg border border-border bg-bg px-2 font-mono text-sm">{s.key}</kbd>
             </dt>
-            <dd>{t(s.label === "shortcutInsights" ? insightsLabel : s.label)}</dd>
+            {/* min-w-0: a long label (de «Tasten­kürzel» at 320 px / 200 %) wraps inside the dialog instead of past it. */}
+            <dd className="min-w-0">{t(s.label === "shortcutInsights" ? insightsLabel : s.label)}</dd>
           </div>
         ))}
       </dl>
