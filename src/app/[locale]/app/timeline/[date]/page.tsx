@@ -10,6 +10,7 @@ import { SessionEnded } from "@/components/SessionEnded";
 import { currentUser } from "@/lib/journal/currentUser";
 import type { CheckIn } from "@/lib/journal/checkIn";
 import { getMe } from "@/lib/journal/me";
+import { aiShown } from "@/lib/journal/ai";
 import { isIsoDate } from "@/lib/journal/timeline";
 import { withOrigin } from "@/lib/journal/origin";
 import { BackLink } from "@/components/BackLink";
@@ -22,6 +23,7 @@ import { tabMetadata, titledMetadata } from "../../pageMeta";
 import { DayCheckIn } from "./DayCheckIn";
 import { readCardTags } from "@/lib/journal/tagsData";
 import { readCardRoutine } from "@/lib/journal/routineData";
+import { DAY_ADD_ENTRY } from "@/lib/ui/largeText";
 
 // A stuck request ends here at the latest (UX, the timeout audit); each
 // data call gives up after 15 s on its own (lib/supabase/deadline).
@@ -72,7 +74,7 @@ export default async function DayPage({ params }: PageProps<"/[locale]/app/timel
       {/* Opened from the Timeline (decision 152). */}
       {/* Help everywhere (audit batch H): the lifebuoy beside Back. */}
       <div className="flex items-center gap-1">
-        <BackLink href="/app/timeline" label={await backLabel("/app/timeline", dateLocaleTag)} testId="nav-back" />
+        <BackLink href="/app/timeline" label={await backLabel("/app/timeline", dateLocaleTag, aiShown(me))} testId="nav-back" />
         <GetHelpNow country={me.profile?.country} testId="day-help" counted neutral icon />
       </div>
       <h1 className={JOURNAL_HEADING} data-testid="day-date">
@@ -89,7 +91,8 @@ export default async function DayPage({ params }: PageProps<"/[locale]/app/timel
       <Link
         href={withOrigin(`/app/write?date=${date}`, `/app/timeline/${date}`)}
         data-testid="day-add-entry"
-        className="inline-flex min-h-12 max-w-full items-center justify-center rounded-full bg-pill px-8 text-center font-medium text-accent max-[9em]:hyphens-auto max-[9em]:[hyphenate-limit-chars:7_3_3] [overflow-wrap:anywhere] hover:brightness-95"
+        // px padding and decision 231's cap (UX, 20 Nov; lib/ui/largeText.ts).
+        className={DAY_ADD_ENTRY}
       >
         {t("dayAddEntry")}
       </Link>

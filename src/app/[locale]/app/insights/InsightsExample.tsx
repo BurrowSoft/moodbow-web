@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { insightsName } from "@/lib/journal/insightsName";
 import { valueHex } from "@/lib/journal/valueColours";
 import { EXAMPLE_RANGES, INSIGHTS_EXAMPLE, WEEK_EXAMPLE, type ExampleCard, type ExampleRange } from "@/lib/plus/insightsExample";
 import { MoodPair } from "@/components/MoodPair";
@@ -25,7 +26,9 @@ const TITLE: Record<ExampleCard["metric"], string> = { mood: "chartMood", sleep_
 
 // yearRow: Your year in Moodbow's row (1.4 A): the person's own, for everyone, so it's above the
 // example's strip and outside the example's cards.
-export function InsightsExample({ help, yearRow }: { help: React.ReactNode; yearRow?: React.ReactNode }) {
+// heading: false inside the Patterns | AI tabs (decision 258), which have Insights' heading above them.
+// ai: aiShown(me), from the page: Insights' name in the heading (insightsName).
+export function InsightsExample({ help, yearRow, heading = true, ai = false }: { help?: React.ReactNode; yearRow?: React.ReactNode; heading?: boolean; ai?: boolean }) {
   const t = useTranslations("insights");
   const tp = useTranslations("plus");
   const locale = useLocale();
@@ -44,20 +47,29 @@ export function InsightsExample({ help, yearRow }: { help: React.ReactNode; year
           {tp("exampleWatermark")}
         </text>
       </svg>
-      <div className="flex flex-wrap items-center justify-between gap-x-[12px] gap-y-[8px]">
-        <h1 className={JOURNAL_HEADING}>{t("insightsTitle")}</h1>
-        {help}
-      </div>
+      {heading && (
+        <div className="flex flex-wrap items-center justify-between gap-x-[12px] gap-y-[8px]">
+          <h1 className={JOURNAL_HEADING}>{t(insightsName(ai).title)}</h1>
+          {help}
+        </div>
+      )}
       {yearRow}
-      {/* The dark strip with the gold See Plus, first (board 3 v58), in every theme. */}
+      {/* The dark strip with the gold See Plus, first (board 3 v58), in every theme. Its words and See Plus share the
+          line while they fit; at large text they stack as a switch row does (switchRow.ts; UX, 20 Nov: at 360 px / 200 %,
+          de, the words had 16 px, one letter a line, beside "Plus ansehen"). The words' basis is in em, so they take the
+          line, and See Plus goes under them, at the end. At the normal size nothing moves. */}
       <div data-testid="insights-example-strip" className="flex flex-wrap items-center gap-3 rounded-2xl bg-[#2B2438] px-[16px] py-[12px] text-white">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2C66D" strokeWidth="2" strokeLinecap="round" className="shrink-0">
-          <path d="M3 18a9 9 0 0 1 18 0" />
-          <path d="M6.5 18a5.5 5.5 0 0 1 11 0" />
-          <path d="M10 18a2 2 0 0 1 4 0" />
-        </svg>
-        <p className="min-w-0 flex-1 text-sm [overflow-wrap:anywhere]">{tp("exampleStrip")}</p>
-        <Link href="/app/me/plus" data-testid="insights-example-see" className="inline-flex min-h-11 items-center font-medium text-[#F2C66D] underline underline-offset-4">
+        <div className="flex min-w-0 grow basis-[9em] items-center gap-3">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2C66D" strokeWidth="2" strokeLinecap="round" className="shrink-0">
+            <path d="M3 18a9 9 0 0 1 18 0" />
+            <path d="M6.5 18a5.5 5.5 0 0 1 11 0" />
+            <path d="M10 18a2 2 0 0 1 4 0" />
+          </svg>
+          <p data-testid="insights-example-strip-text" className="min-w-0 flex-1 text-sm [overflow-wrap:anywhere]">
+            {tp("exampleStrip")}
+          </p>
+        </div>
+        <Link href="/app/me/plus" data-testid="insights-example-see" className="ml-auto inline-flex min-h-11 items-center font-medium text-[#F2C66D] underline underline-offset-4">
           {tp("seePlus")}
         </Link>
       </div>
@@ -76,7 +88,7 @@ export function InsightsExample({ help, yearRow }: { help: React.ReactNode; year
             <span key={c.metric} data-testid={`insights-example-${c.metric}`} className={`block min-w-0 [overflow-wrap:anywhere] ${JOURNAL_CARD}`}>
               <span className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="min-w-0 font-medium text-text">{t(TITLE[c.metric])}</span>
-                <span className="rounded-full border border-border px-2 py-0.5 text-sm text-text">{change(c)}</span>
+                <span className="rounded-full border border-border px-[8px] py-0.5 text-sm text-text">{change(c)}</span>
               </span>
               <span className="mt-1 block text-sm text-muted">{average(c)}</span>
               {/* Gaps in px, never rem: at 300 % the month's 30 bars with rem gaps were 113 px wider
@@ -101,8 +113,9 @@ export function InsightsExample({ help, yearRow }: { help: React.ReactNode; year
   );
 }
 
-// Week (board 3): Your week (7 bars in the mood palette, one sentence), then What lifts me and
-// Patterns as #301's colour-bar pairs. Inside the sample's aria-hidden area, like the cards.
+// Week (board 3): Mood this week (7 bars in the mood palette, one sentence; named so since "Your week"
+// is the AI report's name, decision 258, UX 25 Nov), then What lifts me and Patterns as #301's
+// colour-bar pairs. Inside the sample's aria-hidden area, like the cards.
 function WeekExample() {
   const t = useTranslations("insights");
   const tp = useTranslations("plus");
@@ -117,7 +130,7 @@ function WeekExample() {
       <div data-testid="insights-example-week" className={`min-w-0 [overflow-wrap:anywhere] ${JOURNAL_CARD}`}>
         {/* Wraps at large text (300 % on a 320 px phone: the label went 9 px past the edge). */}
         <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-          <span className="min-w-0 font-medium text-text">{t("yourWeekTitle")}</span>
+          <span className="min-w-0 font-medium text-text">{t("insightsMoodThisWeek")}</span>
           <span className="text-xs text-muted">{tp("exampleLabel")}</span>
         </div>
         <div className="mt-3 flex h-24 items-end gap-2">

@@ -4,7 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
 
 // Days you showed up (1.4 C): with showed-up-live met, the cards' count line is "Showed up on n
-// days" (one family with Insights' line). Off, it stays "n days journaled" (ShareMonth.test).
+// days" (one family with Insights' line). Off, it stays "n days journaled". ShareMonth.test and ShareMonth.more.test
+// follow the real condition (#360 meets it).
 vi.mock("@/lib/conditions", async (orig) => ({ ...(await orig<typeof import("@/lib/conditions")>()), pageGate: () => "live" }));
 const loadMonthCheckIns = vi.fn();
 vi.mock("./shareActions", () => ({ loadMonthCheckIns: (...a: unknown[]) => loadMonthCheckIns(...a), loadYearCheckIns: vi.fn() }));
