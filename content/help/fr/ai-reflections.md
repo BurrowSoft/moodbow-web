@@ -6,8 +6,18 @@ fr-draft: true
 ---
 {pending:ai_live}Sur une note enregistrée, appuyez sur **Réfléchir avec Moodbow** pour recevoir une courte réflexion bienveillante sur ce que vous avez écrit, et une question douce à laquelle penser. Appuyez sur **Écrire votre réponse** pour ajouter la question à votre note et y répondre avec vos propres mots. Chaque note a une seule réflexion ; supprimez-la si vous en voulez une nouvelle.
 
-**Activer ou désactiver l'IA :** l'IA est facultative et demande votre accord. Activez-la ou désactivez-la dans **Moi → IA**. Pour écrire une réflexion, Moodbow envoie cette note et les chiffres de vos bilans récents à notre fournisseur d'IA, Anthropic. Ils ne servent pas à entraîner des modèles d'IA.
+{pending:ai_plans_live}**Réflexions chaque semaine :** vous avez 7 réflexions IA par semaine gratuitement, et 21 avec Moodbow Plus. Elles reviennent chaque lundi, selon votre fuseau horaire. Celles que vous n'utilisez pas ne sont pas reportées.
 
-**Moodbow AI Lite :** quand le Moodbow AI complet n'est pas disponible, Moodbow continue avec **Moodbow AI Lite**, un modèle plus simple aux réponses plus courtes, avec une quantité gratuite chaque jour.
+**Ensuite :** si vous avez des crédits, Moodbow les utilise pour d'autres réflexions. Sinon, la suivante attend lundi. Votre note est toujours enregistrée.
 
-L'IA de Moodbow ne remplace pas un thérapeute et ne donne pas de conseils médicaux. Si c'est difficile en ce moment, utilisez **Envie de parler à quelqu'un ?**.{/pending}
+**Réfléchir à nouveau** (dans l'app) : si vous modifiez la note, un bilan des jours qui la précèdent ou vos réglages d'IA (ton, thèmes suivis, langue ou style de réponse), vous pouvez en demander une nouvelle. Elle remplace l'ancienne et utilise une de vos réflexions, ou des crédits si votre semaine est épuisée.
+
+**Approfondi ou Rapide** (Plus, dans l'app) : dans **Moi → IA → Réponses**, choisissez **Approfondi** pour des réponses plus approfondies (Claude Sonnet 5.5) ou **Rapide** pour des réponses plus courtes qui utilisent moins de crédits (Claude Haiku 5.5). L'offre gratuite utilise Claude Haiku 5.5.
+
+**Quand c'est difficile :** si une note laisse penser que vous traversez un moment très difficile, sa réflexion est toujours gratuite et ne compte jamais dans votre semaine. L'aide ne dépend jamais de votre offre.
+
+{/pending}**Activer ou désactiver l'IA :** l'IA est facultative et demande votre accord. Activez-la ou désactivez-la dans **Moi → IA**. Pour écrire une réflexion, Moodbow envoie cette note et les chiffres de vos bilans récents à notre fournisseur d'IA, Anthropic. Ils ne servent pas à entraîner des modèles d'IA.
+
+{pending:!ai_plans_live}**Moodbow AI Lite :** quand le Moodbow AI complet n'est pas disponible, Moodbow continue avec **Moodbow AI Lite**, un modèle plus simple aux réponses plus courtes, avec une quantité gratuite chaque jour.
+
+{/pending}L'IA de Moodbow ne remplace pas un thérapeute et ne donne pas de conseils médicaux. Si c'est difficile en ce moment, utilisez **Envie de parler à quelqu'un ?**.{/pending}

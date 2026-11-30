@@ -10,7 +10,9 @@ es-draft: true
 
 **Plus añade:** el Resumen (semana, mes, 3 meses, año y todo el historial), los patrones y Lo que me levanta el ánimo, el resumen del año, las cartas para mi yo del futuro, más temas (e iconos en la app), un PDF cuidado de tu diario y una biblioteca de preguntas para escribir. Las preguntas de «Días difíciles» de la biblioteca de preguntas son gratis para todos.{pending:plus} En la web, Plus también añade más formas de respirar en **Lo que me ayuda** y más recordatorios.{/pending}
 
-**Más patrones** puede incluir tus propias etiquetas, cuando empieces a usarlas.
+{pending:ai_plans_live}**Reflexiones con IA:** 7 a la semana con el plan gratis, 21 con Plus, y con Plus puedes elegir respuestas más profundas (Claude Sonnet 5.5). **Tu semana**, el informe semanal con IA, viene con Plus y no cuenta para las 21.
+
+{/pending}**Más patrones** puede incluir tus propias etiquetas, cuando empieces a usarlas.
 
 {pending:lifts_live}**Lo que me levanta el ánimo** compara tu estado de ánimo los días con una etiqueta y los días sin ella, cuando una etiqueta se ha usado al menos 5 días. Muestra patrones, no causas, y nunca muestra algunas etiquetas, como las de alcohol o saltarse comidas.{/pending}
 

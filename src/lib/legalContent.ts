@@ -13,6 +13,9 @@ import { supportAddressHtml, wholeNamesHtml } from "./wholeNames";
 //   {pending:a|b} renders when either is met (a Help article about a
 //   feature in the app build people have OR on the web). Unmet blocks are
 //   removed exactly as Production would remove them.
+//   {pending:!<id>} is the opposite: it renders only while <id> is NOT met
+//   (text that a feature's flip retires, e.g. Moodbow AI Lite when the AI
+//   plans go on), so the old and the new text turn over on the same flag.
 // - ⏳(…), ⏳[…] and [VITOR] mark facts still to confirm. They're
 //   highlighted on drafts, and a page can't go live while any remain
 //   (legalContent.test.ts).
@@ -23,17 +26,20 @@ export type HiddenBlock = { id: string; text: string };
 
 const LEGAL_DIR = path.join(process.cwd(), "content", "legal");
 // Innermost first: a block whose content holds no other {pending:…}.
-const PENDING = /\{pending:([a-z_]+(?:\|[a-z_]+)*)\}((?:(?!\{pending:)[\s\S])*?)\{\/pending\}/;
+const PENDING = /\{pending:(!?[a-z_]+(?:\|!?[a-z_]+)*)\}((?:(?!\{pending:)[\s\S])*?)\{\/pending\}/;
 const TODO = /⏳\([^)]*\)|⏳\[[^\]]*\]|⏳|\[VITOR\]/g;
 
 export function conditionForPending(id: string): string {
   return id.replace(/_/g, "-");
 }
 
-// Every condition id named, each alternative of an "a|b" block on its own.
+// Every condition id named, each alternative of an "a|b" block on its own, without a "!".
 export function pendingIds(source: string): string[] {
-  return [...source.matchAll(/\{pending:([a-z_]+(?:\|[a-z_]+)*)\}/g)].flatMap((m) => m[1].split("|"));
+  return [...source.matchAll(/\{pending:(!?[a-z_]+(?:\|!?[a-z_]+)*)\}/g)].flatMap((m) => m[1].split("|").map((one) => one.replace(/^!/, "")));
 }
+
+// One alternative of a block: "x" is met when x is; "!x" when x isn't.
+const alternativeMet = (one: string, met: (id: string) => boolean) => (one.startsWith("!") ? !met(one.slice(1)) : met(one));
 
 export function isPendingMet(id: string): boolean {
   const entry = (conditions as Record<string, { met: boolean }>)[conditionForPending(id)];
@@ -46,7 +52,7 @@ export function applyPending(source: string, met: (id: string) => boolean = isPe
   const hidden: HiddenBlock[] = [];
   for (let m = PENDING.exec(text); m; m = PENDING.exec(text)) {
     const [whole, id, content] = m;
-    const keep = id.split("|").some((one) => met(one));
+    const keep = id.split("|").some((one) => alternativeMet(one, met));
     if (!keep) hidden.push({ id, text: content.trim() });
     let end = m.index + whole.length;
     // An unmet block that fills its whole line (e.g. a table row) takes its

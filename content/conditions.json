@@ -111,6 +111,10 @@
     "met": true,
     "what": "AI reflections and reports are switched on for users (the AI flag on, decision D2), with the free Lite allowance enforced server-side."
   },
+  "ai-plans-live": {
+    "met": false,
+    "what": "The AI plans are on in Production (specs/ai-plans.md; app_config.ai_plans.enabled with the starter credits at 0, on the owner's go): weekly reflections (7 free, 21 with Plus), credits after them, Reflect again and Plus's reply choice in the app. Help explains the plans (pending blocks ai_plans_live), and Moodbow AI Lite's text retires (the negated block !ai_plans_live). Met in the same release as the flip, never before."
+  },
   "starter-credits": {
     "met": true,
     "what": "New accounts get starter credits after confirming their email (app_config.starter_credits > 0, enforced server-side). Flips with ai-live (the same AI go-live day: starter credits only mean something with AI; UX)."
