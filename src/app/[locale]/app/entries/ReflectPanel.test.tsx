@@ -393,6 +393,12 @@ describe("ReflectPanel with AI plans", () => {
     expect(screen.getByTestId("reflect-plan-credits")).toHaveTextContent(say("planCredits", { balance: 12 }));
   });
 
+  it("under Reflect, credits only once none are left: reflections left and credits too shows just the count", () => {
+    renderPlan({ ...state("basic"), credits: { balance: 12 } });
+    expect(screen.getByTestId("reflect-plan-left")).toHaveTextContent(say("planLeft", { left: 5, total: 7 }));
+    expect(screen.queryByTestId("reflect-plan-credits")).toBeNull();
+  });
+
   it("no counts while a reflection is shown (the line is the button's)", () => {
     renderPlan(state("basic"), true, reflection());
     expect(screen.queryByTestId("reflect-plan")).toBeNull();

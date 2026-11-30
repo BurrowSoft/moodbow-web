@@ -298,7 +298,9 @@ export function ReflectPanel({ entryId, initial, balance, plan = null, plusOn = 
         {!reflection && planNow && (
           <div data-testid="reflect-plan" className="mt-3 text-sm text-muted">
             <p data-testid="reflect-plan-left">{t("planLeft", { left: planNow.pool.left, total: planNow.pool.total })}</p>
-            {showCredits(planNow) && <p data-testid="reflect-plan-credits">{t("planCredits", { balance: planNow.credits.balance })}</p>}
+            {/* Under Reflect, the credits only once the week's are used (they pay for the next one); Me → AI
+                shows them whenever there are some (the AI plans copy). */}
+            {planNow.pool.left === 0 && showCredits(planNow) && <p data-testid="reflect-plan-credits">{t("planCredits", { balance: planNow.credits.balance })}</p>}
           </div>
         )}
         <p role="status" data-testid="reflect-status" className="mt-3 text-sm text-muted">

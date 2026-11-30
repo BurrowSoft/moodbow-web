@@ -268,4 +268,9 @@ describe("Me → AI with AI plans", () => {
     renderPlan(plan("pool_empty_with_credits"));
     expect(screen.getByTestId("me-ai-plan-credits")).toHaveTextContent(m.planCredits.replace("{balance}", "12"));
   });
+  it("Me → AI shows the credits whenever there are some, reflections left or not", () => {
+    renderPlan({ ...plan("basic"), credits: { balance: 12 } });
+    expect(screen.getByTestId("me-ai-plan-left")).toHaveTextContent(m.planLeft.replace("{left}", "5").replace("{total}", "7"));
+    expect(screen.getByTestId("me-ai-plan-credits")).toHaveTextContent(m.planCredits.replace("{balance}", "12"));
+  });
 });
