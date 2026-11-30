@@ -702,7 +702,7 @@
     "reportDeleteConfirmBody": "Du kannst für diese Woche einen neuen bekommen. Das lässt sich nicht rückgängig machen.",
     "reportReady": "Deine Woche ist fertig",
     "reportDeleted": "Bericht gelöscht",
-    "planLeft": "Übrige Reflexionen diese Woche: {left} von {total}",
+    "planLeft": "Verbleibende Reflexionen diese Woche: {left} von {total}",
     "planCredits": "Deine Credits: {balance}",
     "planOutTitle": "Du hast die Reflexionen dieser Woche aufgebraucht",
     "planOutBody": "Am Montag gibt es neue. Dein Eintrag ist gespeichert.",

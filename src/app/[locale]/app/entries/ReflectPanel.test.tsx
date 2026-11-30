@@ -446,4 +446,21 @@ describe("ReflectPanel with AI plans", () => {
     expect(screen.queryByTestId("reflect-error")).toBeNull();
     expect(screen.queryByTestId("reflect-plan-out")).toBeNull();
   });
+
+  // Safety (the Reviewer): the page never decides from its own count. A crisis entry is free on the server and never
+  // counted, so with 0 left and no credits Reflect still asks the server, and only a server pool_empty opens the sheet.
+  it("0 left and no credits: Reflect stays on and asks the server; a crisis reply shows, no out sheet", async () => {
+    const crisisBody = `That sounds really hard. ${getHelpLabel.labels.en}`;
+    reflectOnEntry.mockResolvedValueOnce({ ...ok({ body: crisisBody }), plan: state("pool_empty_no_credits") });
+    renderPlan(state("pool_empty_no_credits"));
+    const button = screen.getByTestId("reflect-button");
+    expect(button).toHaveAttribute("aria-disabled", "false");
+    expect(screen.queryByTestId("reflect-plan-out")).toBeNull();
+    fireEvent.click(button);
+    await settle();
+    expect(reflectOnEntry).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId("reflect-body")).toHaveTextContent(crisisBody);
+    expect(screen.getByTestId("reflect-get-help")).toBeInTheDocument();
+    expect(screen.queryByTestId("reflect-plan-out")).toBeNull();
+  });
 });

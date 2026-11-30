@@ -705,7 +705,7 @@
     "planLeft": "Réflexions restantes cette semaine : {left} sur {total}",
     "planCredits": "Vos crédits : {balance}",
     "planOutTitle": "Vous avez utilisé vos réflexions de la semaine",
-    "planOutBody": "Elles reviennent lundi. Votre entrée est enregistrée.",
+    "planOutBody": "Elles se renouvellent lundi. Votre entrée est enregistrée.",
     "planPlusLine": "Plus vous en donne 21 par semaine.",
     "planOutOk": "OK"
   },
