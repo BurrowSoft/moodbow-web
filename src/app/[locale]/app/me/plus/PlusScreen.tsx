@@ -21,8 +21,15 @@ import { LABEL_TRACKING, OFFER_STRIP_LIGHTS } from "@/lib/ui/largeText";
 // Large text on a narrow screen: the page is a 13em column or narrower (the hyphen rule's query, globals.css).
 const narrowLargeText = () => typeof window !== "undefined" && window.matchMedia?.("(max-width: 13em)").matches === true;
 
+// AI plans (specs/ai-plans.md §5), only while the plans are on and AI is available (the page's aiPlans):
+// rowAiWeek, with a number in each column (each plan's weekly reflections), and rowAiDeeper (Plus).
+// Their place is the app's (#328, UX): after Insights, then Your week.
 const FREE_ROWS = ["rowNoAds", "rowJournal", "rowTimeline", "rowHelp", "rowAppointment", "rowData"] as const;
-const PLUS_ROWS = ["rowInsights", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes"] as const;
+const PLUS_ROWS = ["rowInsights", "rowAiWeek", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes"] as const;
+
+// Rows that show a value in each column instead of a tick (Free, Plus).
+const VALUES: Partial<Record<(typeof FREE_ROWS)[number] | (typeof PLUS_ROWS)[number], [string, string]>> = { rowAiWeek: ["7", "21"] };
+const PLAN_ROWS: readonly string[] = ["rowAiWeek", "rowAiDeeper"];
 
 function Tick({ label, plus }: { label: string; plus?: boolean }) {
   return (
@@ -50,8 +57,8 @@ function Lock({ label }: { label: string }) {
 // UX, 26 Nov: a claim never goes live before the feature). Without it, the same row without the plan (its test id
 // unchanged).
 // yourWeek: whether the Your week row shows (decision 265): weekly-report-live met and aiShown(me), from the page.
-// Left out, no AI row.
-export function PlusScreen({ view, price, offer = null, started, safetyPlan = false, yourWeek = false }: { view: PlusView; price: string; offer?: PlusOfferPrices | null; started: boolean; safetyPlan?: boolean; yourWeek?: boolean }) {
+// Left out, no AI row. aiPlans: the AI plans' two rows (above). Left out, neither.
+export function PlusScreen({ view, price, offer = null, started, safetyPlan = false, yourWeek = false, aiPlans = false }: { view: PlusView; price: string; offer?: PlusOfferPrices | null; started: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean }) {
   const t = useTranslations("plus");
   const tt = useTranslations("today");
   const locale = useLocale();
@@ -103,8 +110,9 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
     setBusy(false);
   };
 
-  const rows = FREE_ROWS.map((k) => ({ k, free: true }));
-  const plusRows = PLUS_ROWS.filter((k) => k !== "rowYourWeek" || yourWeek).map((k) => ({ k, free: false }));
+  const shown = (k: string) => (PLAN_ROWS.includes(k) ? aiPlans : true);
+  const rows = FREE_ROWS.filter(shown).map((k) => ({ k, free: true }));
+  const plusRows = PLUS_ROWS.filter((k) => (k !== "rowYourWeek" || yourWeek) && shown(k)).map((k) => ({ k, free: false }));
 
   // Large text (UX, 12 Nov, the Web Tester's long-language pass): when the whole footer would take
   // more than 40 % of the screen's height, the table was left a slit. Then the page scrolls as a
@@ -425,10 +433,10 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
                   {t(k === "rowHelp" && !safetyPlan ? "rowHelpNoPlan" : k)}
                 </th>
                 <td role="cell" data-label={t("colFree")} className="px-1 py-2">
-                  {free ? <Tick label={t("included")} /> : <Lock label={t("plusOnly")} />}
+                  {VALUES[k] ? <span className="block text-center font-medium tabular-nums">{VALUES[k][0]}</span> : free ? <Tick label={t("included")} /> : <Lock label={t("plusOnly")} />}
                 </td>
                 <td role="cell" data-label={t("colPlus")} data-plus-col="" className="px-1 py-2">
-                  <Tick label={t("included")} plus />
+                  {VALUES[k] ? <span className="block text-center font-medium tabular-nums text-accent">{VALUES[k][1]}</span> : <Tick label={t("included")} plus />}
                 </td>
               </tr>
             ))}

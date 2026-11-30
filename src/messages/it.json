@@ -701,7 +701,13 @@
     "reportDeleteConfirmTitle": "Eliminare questo resoconto?",
     "reportDeleteConfirmBody": "Potrai riceverne uno nuovo per questa settimana. Non si può annullare.",
     "reportReady": "La tua settimana è pronta",
-    "reportDeleted": "Resoconto eliminato"
+    "reportDeleted": "Resoconto eliminato",
+    "planLeft": "Riflessioni rimaste questa settimana: {left} su {total}",
+    "planCredits": "I tuoi crediti: {balance}",
+    "planOutTitle": "Hai usato le riflessioni di questa settimana",
+    "planOutBody": "Si rinnovano lunedì. La tua voce è salvata.",
+    "planPlusLine": "Plus te ne dà 21 a settimana.",
+    "planOutOk": "OK"
   },
   "safety": {
     "safetyTitle": "Non devi affrontare tutto questo senza nessuno",
@@ -1082,7 +1088,9 @@
     "liftsTitle": "Cosa mi fa stare bene",
     "liftsRow": "Nei giorni con il tag «{tag}» il tuo umore è stato in media {a} su 5; negli altri giorni, {b}.",
     "liftsFooter": "Andamenti, non cause. Solo tu puoi vederlo.",
-    "liftsNone": "Continua ad aggiungere tag alle tue giornate. Gli andamenti compaiono dopo qualche settimana."
+    "liftsNone": "Continua ad aggiungere tag alle tue giornate. Gli andamenti compaiono dopo qualche settimana.",
+    "rowAiWeek": "Riflessioni IA a settimana",
+    "rowAiDeeper": "Risposte IA più approfondite (Claude Sonnet 5.5)"
   },
   "year": {
     "title": "Il tuo anno in Moodbow",

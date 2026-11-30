@@ -111,6 +111,10 @@
     "met": true,
     "what": "AI reflections and reports are switched on for users (the AI flag on, decision D2), with the free Lite allowance enforced server-side."
   },
+  "ai-plans-live": {
+    "met": false,
+    "what": "The AI plans are on in Production (specs/ai-plans.md; app_config.ai_plans.enabled with the starter credits at 0, on the owner's go): weekly reflections (7 free, 21 with Plus), credits after them, Reflect again and Plus's reply choice in the app. Help explains the plans (pending blocks ai_plans_live), and Moodbow AI Lite's text retires (the negated block !ai_plans_live). Met in the same release as the flip, never before."
+  },
   "starter-credits": {
     "met": true,
     "what": "New accounts get starter credits after confirming their email (app_config.starter_credits > 0, enforced server-side). Flips with ai-live (the same AI go-live day: starter credits only mean something with AI; UX)."
@@ -224,8 +228,8 @@
     "what": "Portuguese (Brazil) is offered on the web (Vitor 2026-11-05: no native review; instead the AI back-translation safety check, specs/i18n/safety-check-fr-es-pt.md, its fixes applied, and the Web Tester's rows, plans/PLAN-web-i18n-rows.md). Until then /pt-br is a draft on test builds only."
   },
   "de-offered-live": {
-    "met": false,
-    "what": "German is offered on the web: a native reader has read the UI, Help, dates and crisis list (de_reviewed, localization plan), with UX's go. Until then /de is a draft on test builds only."
+    "met": true,
+    "what": "German is offered on the web, with app 1.4.0: Vitor, 20 Nov via UX, \"German used as it is\" (in place of the native read the localization plan named). /de is served on Production and in the switcher, Me → Language, hreflang and the sitemap; the legal pages stay English under their line."
   },
   "it-offered-live": {
     "met": false,

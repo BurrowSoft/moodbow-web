@@ -2,6 +2,8 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
+const refresh = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 vi.mock("@/i18n/navigation", () => ({
   Link: ({ href, prefetch, children, ...rest }: { href: string; prefetch?: boolean; children: React.ReactNode }) => (
     <a href={href} data-prefetch={String(prefetch)} {...rest}>
@@ -174,5 +176,18 @@ describe("WeeklyReport: the week's range comes from the server, as is (#418)", (
       </NextIntlClientProvider>,
     );
     expect(screen.getByTestId("weekly-report-range")).toHaveTextContent("SERVER LABEL");
+  });
+});
+
+// AI plans: a plan request on an account that isn't Plus now (plus_required) makes the page read again.
+describe("WeeklyReport with AI plans", () => {
+  it("plus_required: the page reads again, with no error", async () => {
+    refresh.mockReset();
+    requestWeeklyReport.mockResolvedValueOnce({ status: "plus_required" });
+    renderIt();
+    fireEvent.click(screen.getByTestId("weekly-report-button"));
+    await settle();
+    expect(refresh).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId("weekly-report-error")).toBeNull();
   });
 });

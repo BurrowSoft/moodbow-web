@@ -2,6 +2,7 @@
 // answers (content/contracts/reflect.md) mapped to what the page shows.
 import getHelpLabel from "../../../content/contracts/get-help-label.json";
 import { normalizeForCrisis } from "@/lib/safety/crisis";
+import type { PlanState } from "./aiPlan";
 
 export type Reflection = { id: string; body: string; tier: "full" | "lite"; created_at: string };
 
@@ -19,7 +20,8 @@ export function namesGetHelp(body: string): boolean {
 
 // What one call of the reflect server action came back with.
 export type ReflectResult =
-  | { status: "ok"; reflection: Reflection; balance: number | null }
+  // plan: a plan request's counts after this reply (the 200's `plan`, ai-plan.json); null otherwise.
+  | { status: "ok"; reflection: Reflection; balance: number | null; plan: PlanState | null }
   // The same tap (client_key), or another reflection of this entry, is still
   // running: ask again with the same key in ~2 s.
   | { status: "in_progress" }
@@ -29,7 +31,12 @@ export type ReflectResult =
   // the contract's {error} code): it may have run, so only a retry with the
   // SAME client_key is safe (reflect.md; reviewer #34). Shown as errOffline.
   | { status: "no_answer" }
-  | { status: "error"; message: ReflectErrorKey };
+  | { status: "error"; message: ReflectErrorKey }
+  // AI plans (plan requests only, ai-plan.json): this week's reflections are used and there are no
+  // credits (the out sheet); or nothing changed since this entry's reflection (a stale screen: refresh
+  // quietly, no copy).
+  | { status: "pool_empty" }
+  | { status: "nothing_new" };
 
 // Copy keys in the "ai" namespace.
 export type ReflectErrorKey = "reflectError" | "dailyLimit" | "errRateLimited" | "meAiOffHint";
@@ -51,6 +58,10 @@ export function reflectOutcome(code: unknown): Exclude<ReflectResult, { status: 
       return { status: "error", message: "errRateLimited" };
     case "daily_limit":
       return { status: "error", message: "dailyLimit" };
+    case "pool_empty":
+      return { status: "pool_empty" };
+    case "nothing_new":
+      return { status: "nothing_new" };
     // invalid_value, not_found, ai_budget_exhausted, reflect_failed, and
     // anything new: the friendly error ("…Your entry is saved.").
     default:

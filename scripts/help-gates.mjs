@@ -12,7 +12,8 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const TOKEN = /\{pending:([a-z_]+(?:\|[a-z_]+)*)\}|\{\/pending\}/g;
+// An id may start with "!" ({pending:!x}: shown while x isn't met); it's kept as written, and helpGates.ts reads it.
+const TOKEN = /\{pending:(!?[a-z_]+(?:\|!?[a-z_]+)*)\}|\{\/pending\}/g;
 
 export function gateOf(source) {
   const text = source.replace(/<!--[\s\S]*?-->/g, "");

@@ -140,6 +140,27 @@ describe("applyPending", () => {
     expect(pendingIds(src)).toEqual(["app_y", "web_y", "z"]);
   });
 
+  // Text a flip retires (UX 2026-11-30: Moodbow AI Lite when the AI plans go on): the old and the new
+  // turn over on the same flag, never both and never neither.
+  it("{pending:!x} shows only while x is unmet; it pairs with {pending:x}", () => {
+    const src = "a {pending:x}NEW{/pending}{pending:!x}OLD{/pending} b";
+    expect(applyPending(src, () => false).text).toBe("a OLD b");
+    expect(applyPending(src, (id) => id === "x").text).toBe("a NEW b");
+    expect(applyPending(src, (id) => id === "x").hidden).toEqual([{ id: "!x", text: "OLD" }]);
+    // In an "a|b" block too, and nested: the condition named is the bare id.
+    const mixed = "{pending:y|!x}M{/pending}";
+    expect(applyPending(mixed, () => false).text).toBe("M");
+    expect(applyPending(mixed, (id) => id === "x").text).toBe("");
+    expect(applyPending(mixed, (id) => id === "x" || id === "y").text).toBe("M");
+    expect(pendingIds(src + mixed)).toEqual(["x", "x", "y", "x"]);
+  });
+
+  it("whole paragraphs: the blank line goes with the block, so the text reads the same as before either way", () => {
+    const article = (met: boolean) => applyPending("intro\n\n{pending:p}NEW\n\n{/pending}{pending:!p}OLD\n\n{/pending}rest", (id) => (id === "p" ? met : true)).text;
+    expect(article(false)).toBe("intro\n\nOLD\n\nrest");
+    expect(article(true)).toBe("intro\n\nNEW\n\nrest");
+  });
+
   it("an unmet block filling a whole line removes the line (tables stay tables)", () => {
     const table = "| A | B |\n|---|---|\n| 1 | 2 |\n{pending:x}| 3 | 4 |{/pending}\n| 5 | 6 |\n";
     expect(applyPending(table, () => false).text).toBe("| A | B |\n|---|---|\n| 1 | 2 |\n| 5 | 6 |\n");

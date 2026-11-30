@@ -9,7 +9,9 @@ topic: Privacy & account
 
 **Plus adds:** Insights (week, month, 3 months, year and all time), patterns and What lifts me, Year in review, letters to future me, more themes (and app icons in the app), a designed PDF of your journal and a prompt library to write from. The prompt library's Hard days prompts are free for everyone.{pending:plus} On the web, Plus also adds more ways to breathe in **Things that help me**, and more reminders.{/pending}
 
-**More patterns** can include your own tags, once you use them.
+{pending:ai_plans_live}**AI reflections:** 7 a week on the free plan, 21 with Plus, and with Plus you can choose deeper replies (Claude Sonnet 5.5). **Your week**, the weekly AI report, comes with Plus and doesn't count toward the 21.
+
+{/pending}**More patterns** can include your own tags, once you use them.
 
 {pending:lifts_live}**What lifts me** compares your mood on days with a tag to days without it, once a tag has been used on at least 5 days. It shows patterns, not causes, and it never shows some tags, such as ones about alcohol or skipping meals.{/pending}
 

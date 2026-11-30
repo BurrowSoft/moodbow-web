@@ -7,6 +7,7 @@ import { SessionEnded } from "@/components/SessionEnded";
 import { currentUser } from "@/lib/journal/currentUser";
 import { conditionMet, pageGate } from "@/lib/conditions";
 import { aiShown, FOCUS_AREAS, isTone } from "@/lib/journal/ai";
+import { PLAN_OFF, readAiPlan } from "@/lib/journal/aiPlan";
 import { getMe, hasCurrentConsent } from "@/lib/journal/me";
 import { SUPPORT_EMAIL } from "@/lib/site";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -82,11 +83,13 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
   // Share your week (1.4 G): the number of active links, in the same round, for the always-visible
   // line (UX, the coercion defence). A failed read shows the row without the line.
   const shareOn = pageGate("trusted-share-live") !== "hidden";
-  const [plusPage, reports, letterCount, activeShares] = await Promise.all([
+  // AI plans (ai-plan.json): Me → AI's counts, in the same round, only where AI is shown. Off or unreadable: today's section.
+  const [plusPage, reports, letterCount, activeShares, aiPlan] = await Promise.all([
     plusOn ? withTimeout(readPlusPage(supabase, user.id, me.profile?.country, locale), PLUS_ON_ME_MS).catch(() => null) : null,
     plusOn ? supabase.from("ai_reports").select("id", { count: "exact", head: true }).eq("kind", "weekly") : null,
     lettersOn && plusOn ? supabase.from("letters").select("id", { count: "exact", head: true }) : null,
     shareOn ? supabase.from("share_links").select("id", { count: "exact", head: true }).is("revoked_at", null).gt("expires_at", new Date().toISOString()) : null,
+    aiShown(me) ? readAiPlan(supabase) : PLAN_OFF,
   ]);
   const activeShareCount = activeShareLine(activeShares);
   const plus = plusPage?.view ?? null;
@@ -133,6 +136,7 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
           }}
           consented={hasCurrentConsent(me, "ai")}
           credits={{ balance: me.credits?.balance ?? 0 }}
+          plan={aiPlan.enabled ? aiPlan : null}
         />
       )}
       {pastReports && (
