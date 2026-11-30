@@ -496,7 +496,9 @@
     "exportRoutineStarted": "เริ่ม {date}",
     "exportRoutineInAppointment": "อยู่ในสรุปสำหรับนัดหมายของฉัน",
     "exportRoutineTicked": "ทำแล้ว: {dates}",
-    "exportRoutineNoTicks": "ยังไม่ได้ทำ"
+    "exportRoutineNoTicks": "ยังไม่ได้ทำ",
+    "exportSuggestions": "ข้อเสนอแนะของฉัน",
+    "exportSuggestionReply": "คำตอบจากทีม Moodbow ({date})"
   },
   "help": {
     "helpTitle": "ความช่วยเหลือและคำถามที่พบบ่อย",

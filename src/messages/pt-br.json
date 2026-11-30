@@ -496,7 +496,9 @@
     "exportRoutineStarted": "começou em {date}",
     "exportRoutineInAppointment": "no meu resumo para a consulta",
     "exportRoutineTicked": "Dias marcados: {dates}",
-    "exportRoutineNoTicks": "Nenhum dia marcado ainda"
+    "exportRoutineNoTicks": "Nenhum dia marcado ainda",
+    "exportSuggestions": "Minhas sugestões",
+    "exportSuggestionReply": "Resposta da equipe do Moodbow ({date})"
   },
   "help": {
     "helpTitle": "Ajuda e perguntas frequentes",
