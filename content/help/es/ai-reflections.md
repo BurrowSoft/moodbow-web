@@ -12,7 +12,7 @@ es-draft: true
 
 **Reflexionar de nuevo** (en la app): si cambias la entrada, un registro de los días anteriores o tus ajustes de IA (tono, temas de interés, idioma o estilo de respuesta), puedes pedir una nueva. Reemplaza la anterior y usa una de tus reflexiones, o créditos si ya usaste las de la semana.
 
-**Profunda o Rápida** (Plus, en la app): en **Yo → IA → Respuestas**, elige **Profunda** para respuestas más profundas (Claude Sonnet 5.5) o **Rápida** para respuestas más cortas que usan menos créditos (Claude Haiku 5.5). El plan gratis usa Claude Haiku 5.5.
+**Detalladas o Rápidas** (Plus, en la app): en **Yo → IA → Respuestas**, elige **Detalladas** para respuestas más profundas (Claude Sonnet 5.5) o **Rápidas** para respuestas más cortas que usan menos créditos (Claude Haiku 5.5). El plan gratis usa Claude Haiku 5.5.
 
 **Cuando las cosas son difíciles:** si una entrada parece mostrar que estás pasando por un momento muy difícil, su reflexión siempre es gratis y nunca cuenta para tu semana. La ayuda nunca depende de tu plan.
 

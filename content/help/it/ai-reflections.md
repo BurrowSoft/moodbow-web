@@ -12,7 +12,7 @@ it-draft: true
 
 **Rifletti di nuovo** (nell'app): se modifichi la pagina, un check-in dei giorni prima o le tue impostazioni AI (tono, temi a cui fare attenzione, lingua o stile di risposta), puoi chiederne una nuova. Sostituisce quella precedente e usa una delle tue riflessioni, o crediti se hai finito quelle della settimana.
 
-**Approfondita o Rapida** (Plus, nell'app): in **Profilo → AI → Risposte**, scegli **Approfondita** per risposte più approfondite (Claude Sonnet 5.5) o **Rapida** per risposte più brevi che usano meno crediti (Claude Haiku 5.5). Il piano gratuito usa Claude Haiku 5.5.
+**Approfondite o Rapide** (Plus, nell'app): in **Profilo → AI → Risposte**, scegli **Approfondite** per risposte più approfondite (Claude Sonnet 5.5) o **Rapide** per risposte più brevi che usano meno crediti (Claude Haiku 5.5). Il piano gratuito usa Claude Haiku 5.5.
 
 **Quando è difficile:** se una pagina fa pensare che tu stia passando un momento molto difficile, la sua riflessione è sempre gratis e non conta mai nella tua settimana. L'aiuto non dipende mai dal tuo piano.
 

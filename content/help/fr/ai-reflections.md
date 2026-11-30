@@ -12,7 +12,7 @@ fr-draft: true
 
 **Réfléchir à nouveau** (dans l'app) : si vous modifiez la note, un bilan des jours qui la précèdent ou vos réglages d'IA (ton, thèmes suivis, langue ou style de réponse), vous pouvez en demander une nouvelle. Elle remplace l'ancienne et utilise une de vos réflexions, ou des crédits si votre semaine est épuisée.
 
-**Approfondi ou Rapide** (Plus, dans l'app) : dans **Moi → IA → Réponses**, choisissez **Approfondi** pour des réponses plus approfondies (Claude Sonnet 5.5) ou **Rapide** pour des réponses plus courtes qui utilisent moins de crédits (Claude Haiku 5.5). L'offre gratuite utilise Claude Haiku 5.5.
+**Approfondies ou Rapides** (Plus, dans l'app) : dans **Moi → IA → Réponses**, choisissez **Approfondies** pour des réponses plus approfondies (Claude Sonnet 5.5) ou **Rapides** pour des réponses plus courtes qui utilisent moins de crédits (Claude Haiku 5.5). L'offre gratuite utilise Claude Haiku 5.5.
 
 **Quand c'est difficile :** si une note laisse penser que vous traversez un moment très difficile, sa réflexion est toujours gratuite et ne compte jamais dans votre semaine. L'aide ne dépend jamais de votre offre.
 
