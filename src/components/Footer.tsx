@@ -48,7 +48,7 @@ export async function Footer() {
             <span className="min-w-0">{wholeNames(t("burrowsoftProduct"))}</span>
           </a>
           <span aria-hidden="true" className="hidden sm:inline">·</span>
-          <span className="max-w-full px-[12px]">{wholeNames(t("copyright"))}</span>
+          <span className="max-w-full px-[12px] text-center">{wholeNames(t("copyright"))}</span>
         </p>
       </div>
     </footer>
