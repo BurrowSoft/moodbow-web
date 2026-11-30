@@ -23,8 +23,9 @@ const narrowLargeText = () => typeof window !== "undefined" && window.matchMedia
 
 // AI plans (specs/ai-plans.md §5), only while the plans are on and AI is available (the page's aiPlans):
 // rowAiWeek, with a number in each column (each plan's weekly reflections), and rowAiDeeper (Plus).
-const FREE_ROWS = ["rowNoAds", "rowAiWeek", "rowJournal", "rowTimeline", "rowHelp", "rowAppointment", "rowData"] as const;
-const PLUS_ROWS = ["rowInsights", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes"] as const;
+// Their place is the app's (#328, UX): after Insights, then Your week.
+const FREE_ROWS = ["rowNoAds", "rowJournal", "rowTimeline", "rowHelp", "rowAppointment", "rowData"] as const;
+const PLUS_ROWS = ["rowInsights", "rowAiWeek", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes"] as const;
 
 // Rows that show a value in each column instead of a tick (Free, Plus).
 const VALUES: Partial<Record<(typeof FREE_ROWS)[number] | (typeof PLUS_ROWS)[number], [string, string]>> = { rowAiWeek: ["7", "21"] };

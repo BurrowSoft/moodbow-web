@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
+import aiPlan from "../../../../../../content/contracts/ai-plan.json";
 import { SAVE_WAIT_MS } from "@/lib/ui/withTimeout";
 import type { PlusView } from "@/lib/plus/view";
 
@@ -359,17 +360,19 @@ describe("the AI plans' rows", () => {
     expect(screen.queryByTestId("plus-row-rowAiDeeper")).toBeNull();
   });
 
-  it("on: the weekly reflections after No ads with 7 and 21; Deeper replies (Plus) after Insights, before Your week", () => {
+  it("on: the app's order (#328): Insights, the weekly reflections (7 | 21), Deeper replies (Plus), then Your week", () => {
     show({ kind: "free", trial: true }, { yourWeek: true, aiPlans: true });
     const order = screen.getAllByTestId(/^plus-row-/).map((r) => r.getAttribute("data-testid"));
-    expect(order.slice(0, 2)).toEqual(["plus-row-rowNoAds", "plus-row-rowAiWeek"]);
-    const insights = order.indexOf("plus-row-rowInsights");
-    expect(order.slice(insights, insights + 3)).toEqual(["plus-row-rowInsights", "plus-row-rowAiDeeper", "plus-row-rowYourWeek"]);
+    expect(order).toEqual(
+      ["rowNoAds", "rowJournal", "rowTimeline", "rowHelp", "rowAppointment", "rowData", "rowInsights", "rowAiWeek", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes"].map((k) => `plus-row-${k}`),
+    );
     const week = screen.getByTestId("plus-row-rowAiWeek");
     expect(within(week).getByRole("rowheader")).toHaveTextContent(m.rowAiWeek);
     const [freeCell, plusCell] = within(week).getAllByRole("cell");
-    expect(freeCell).toHaveTextContent(/^7$/);
-    expect(plusCell).toHaveTextContent(/^21$/);
+    // Each plan's weekly total, as the server answers it (ai-plan.json).
+    expect(freeCell).toHaveTextContent(new RegExp(`^${aiPlan.states.basic.pool.total}$`));
+    expect(plusCell).toHaveTextContent(new RegExp(`^${aiPlan.states.plus_thoughtful.pool.total}$`));
+    expect([aiPlan.states.basic.pool.total, aiPlan.states.plus_thoughtful.pool.total]).toEqual([7, 21]);
     expect(within(week).queryByRole("img")).toBeNull();
     const deeper = screen.getByTestId("plus-row-rowAiDeeper");
     expect(within(deeper).getByRole("rowheader")).toHaveTextContent(m.rowAiDeeper);
