@@ -264,7 +264,7 @@
     "what": "Help only (decision 212 pattern): Three good things, with its evening reminder, is in the app build people have, so its Help lines show ({pending:app_good_things|good_things_live}); the reminder sentence is the app's alone. Not good-things-live (the web's own switch)."
   },
   "safety-plan-live": {
-    "met": true,
+    "met": false,
     "what": "1.2: My safety plan (specs/1.2-features.md §2, content/contracts/safety-plan.json): Me's plan, its button on the help card below the helplines and on a hard Your week. Needs the clinician's read of every string (Vitor), the privacy policy's text on other people's details (Vitor), migration 026 on Production (Vitor), the Reviewer's read, the tester rows and Vitor's look."
   },
   "app-safety-plan": {
@@ -400,7 +400,7 @@
     "what": "1.4 G Share with someone I trust (plans/PLAN-trusted-share.md, passed by the Reviewer 18 Nov; moodbow-app migration 040): /s (the viewer, no account; nothing loads before \"Show the week\") and /api/share/view (the only caller of share_view, with the service role; the token hashed in the route). Hides the UI only: the real off switch is app_config share_enabled in the database (Vitor's on Production). Before it's met: Me → Share and the Today note, the Reviewer's read, the Web Tester's rows, Vitor's privacy line, legal basis and MHMDA wording."
   },
   "late-note-live": {
-    "met": true,
+    "met": false,
     "what": "1.4 D Gentle late-night note (specs/1.4-features.md §D, UX 19 Nov; the cases in content/contracts/late-note.json, for moodbow-app supabase/contracts/late-note.json): a check-in the person saves from the card between 00:00 and 04:59 in their profile's zone, with mood 1 or 2, shows one line under the saved check-in with Get help now, at most once a night per user. Never a notification, nothing on the server, never counted. A safety copy: before it's met, the clinician's read (the safety-plan G1 pack), the Reviewer's read and the Web Tester's row."
   },
   "routine-live": {
