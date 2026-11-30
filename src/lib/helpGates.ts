@@ -16,8 +16,11 @@ export const helpIdMet = (id: string, build?: Parameters<typeof pageGate>[1]): b
   return id === "bo_live" ? pageGate("bo-live", build) !== "hidden" : conditionMet(condition);
 };
 
+// "!x" (legalContent's {pending:!x}) is met while x isn't.
+const idMet = (id: string, met: (id: string) => boolean) => (id.startsWith("!") ? !met(id.slice(1)) : met(id));
+
 export function gatePublished(gate: HelpGate, met: (id: string) => boolean): boolean {
-  return gate === true || gate.some((b) => b.ids.some(met) && gatePublished(b.then, met));
+  return gate === true || gate.some((b) => b.ids.some((id) => idMet(id, met)) && gatePublished(b.then, met));
 }
 
 // A language whose Help isn't in yet reads the English articles (helpContent.helpArticles).

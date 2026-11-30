@@ -10,7 +10,9 @@ pt-BR-draft: true
 
 **O Plus acrescenta:** os Insights (semana, mês, 3 meses, ano e todo o histórico), os padrões e O que me faz bem, a retrospectiva do ano, as cartas para o meu eu do futuro, mais temas (e ícones no app), um PDF caprichado do seu diário e uma biblioteca de perguntas para escrever. As perguntas de "Dias difíceis" da biblioteca de perguntas são grátis para todos.{pending:plus} Na web, o Plus também acrescenta mais formas de respirar em **O que me ajuda** e mais lembretes.{/pending}
 
-**Mais padrões** pode incluir suas próprias tags, quando você começar a usá-las.
+{pending:ai_plans_live}**Reflexões com IA:** 7 por semana no plano grátis, 21 com o Plus, e com o Plus você pode escolher respostas mais profundas (Claude Sonnet 5.5). **Sua semana**, o relatório semanal com IA, vem com o Plus e não conta nas 21.
+
+{/pending}**Mais padrões** pode incluir suas próprias tags, quando você começar a usá-las.
 
 {pending:lifts_live}**O que me faz bem** compara seu humor nos dias com uma tag e nos dias sem ela, quando uma tag já foi usada em pelo menos 5 dias. Mostra padrões, não causas, e nunca mostra algumas tags, como as sobre álcool ou pular refeições.{/pending}
 
