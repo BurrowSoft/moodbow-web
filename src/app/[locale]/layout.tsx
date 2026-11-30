@@ -75,9 +75,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: `${THEME_PRE_PAINT}${PALETTE_PRE_PAINT}` }} />
       </head>
       <body className="flex min-h-dvh flex-col font-sans">
+        {/* The padding only while focused: beside sr-only it overrode sr-only's padding 0, so the hidden link was a
+            33 px box that could reach past a 320 px page (#391, de at 200 %). Focused, it looks as before. */}
         <a
           href="#main"
-          className="sr-only rounded-full bg-accent px-[16px] py-2 text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
+          className="sr-only rounded-full bg-accent text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:px-[16px] focus:py-2"
         >
           {t("skipToContent")}
         </a>
