@@ -1,6 +1,6 @@
 ---
 title: Riflessioni dell'AI
-summary: Come funziona "Rifletti con Moodbow" e cos'è Moodbow AI Lite.
+summary: Come funziona "Rifletti con Moodbow".
 topic: AI
 it-draft: true
 ---

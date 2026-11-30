@@ -1,6 +1,6 @@
 ---
 title: Reflexiones de IA
-summary: Cómo funciona "Reflexionar con Moodbow" y qué es Moodbow AI Lite.
+summary: Cómo funciona "Reflexionar con Moodbow".
 topic: AI
 es-draft: true
 ---

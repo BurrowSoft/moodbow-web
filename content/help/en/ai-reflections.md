@@ -1,6 +1,6 @@
 ---
 title: AI reflections
-summary: How "Reflect with Moodbow" works, and what Moodbow AI Lite is.
+summary: How "Reflect with Moodbow" works.
 topic: AI
 ---
 {pending:ai_live}On a saved entry, tap **Reflect with Moodbow** for a short, kind reflection on what you wrote and one gentle question to think about. Tap **Write your answer** to add the question to your entry and answer it in your own words. Each entry has one reflection; delete it if you'd like a new one.

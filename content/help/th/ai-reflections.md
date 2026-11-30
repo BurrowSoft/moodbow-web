@@ -1,6 +1,6 @@
 ---
 title: การสะท้อนความคิดจาก AI
-summary: ปุ่ม "สะท้อนความคิดกับ Moodbow" ทำงานอย่างไร และ Moodbow AI Lite คืออะไร
+summary: ปุ่ม "สะท้อนความคิดกับ Moodbow" ทำงานอย่างไร
 topic: AI
 th-draft: true
 ---

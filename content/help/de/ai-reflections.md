@@ -1,6 +1,6 @@
 ---
 title: KI-Reflexionen
-summary: So funktioniert „Mit Moodbow reflektieren“, und das ist Moodbow AI Lite.
+summary: So funktioniert „Mit Moodbow reflektieren“.
 topic: AI
 de-draft: true
 ---
