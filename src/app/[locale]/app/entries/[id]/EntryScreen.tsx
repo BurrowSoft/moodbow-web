@@ -12,6 +12,7 @@ import { MoodFace } from "@/components/MoodFace";
 import { ValueDot } from "@/components/ValueDot";
 import type { Entry } from "@/lib/journal/entry";
 import type { Origin } from "@/lib/journal/origin";
+import type { PlanState } from "@/lib/journal/aiPlan";
 import type { Reflection } from "@/lib/journal/reflect";
 import { dateLine } from "@/lib/journal/today";
 import { checkInChips } from "../../checkInChips";
@@ -45,7 +46,8 @@ type Props = {
   today: string;
   country?: string | null;
   // null: no Reflect (AI off, not consented, or its reflection unreadable).
-  reflect: { initial: Reflection | null; balance: number } | null;
+  // plan: AI plans' counts (get_my_ai_plan) while the plans are on, else null; plusOn: the Plus table exists.
+  reflect: { initial: Reflection | null; balance: number; plan?: PlanState | null; plusOn?: boolean } | null;
   // Pictures (035), only where pictures-live is on: this entry's own, and whether adding is open
   // (true: Plus; false: no Plus, a lock to the Plus screen; null: Plus off or unreadable, no add).
   pictures?: { list: EntryPicture[]; plus: boolean | null };
@@ -380,7 +382,7 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
       )}
 
       {reflect && (
-        <ReflectPanel entryId={entry.id} initial={reflect.initial} balance={reflect.balance} country={country} onAnswer={(question) => edit({ at: "end", question })} />
+        <ReflectPanel entryId={entry.id} initial={reflect.initial} balance={reflect.balance} plan={reflect.plan ?? null} plusOn={reflect.plusOn ?? false} country={country} onAnswer={(question) => edit({ at: "end", question })} />
       )}
 
       <button

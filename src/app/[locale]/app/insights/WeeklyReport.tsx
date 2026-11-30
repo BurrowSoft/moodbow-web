@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { GetHelpNow } from "@/components/SafetyCard";
 import { IN_PROGRESS_LIMIT_MS, IN_PROGRESS_RETRY_MS, REFLECT_CLIENT_DEADLINE_MS } from "@/lib/journal/reflect";
@@ -51,6 +52,7 @@ const SECTIONS = [
 type Props = { initial: Report | null; weekStart: string; weekLabel: string; dateLocaleTag: string; balance: number; country?: string | null };
 export function WeeklyReport({ initial, weekStart, weekLabel, dateLocaleTag, balance, country }: Props) {
   const rangeOf = (start: string) => (start === weekStart ? weekLabel : weekRange(start, dateLocaleTag));
+  const router = useRouter();
   const t = useTranslations("ai");
   const ta = useTranslations("app");
   const tt = useTranslations("today");
@@ -105,6 +107,12 @@ export function WeeklyReport({ initial, weekStart, weekLabel, dateLocaleTag, bal
         continue;
       }
       tapKey.current = null;
+      // Plus lapsed since the page was drawn: the page reads again and shows its Plus line instead.
+      if (result.status === "plus_required") {
+        setPhase({ kind: "idle" });
+        router.refresh();
+        return;
+      }
       if (result.status === "hidden") {
         setHidden(true);
         return;

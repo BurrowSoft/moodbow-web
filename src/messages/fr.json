@@ -701,7 +701,13 @@
     "reportDeleteConfirmTitle": "Supprimer ce rapport ?",
     "reportDeleteConfirmBody": "Vous pourrez en obtenir un nouveau pour cette semaine. Cette action est irréversible.",
     "reportReady": "Votre semaine est prête",
-    "reportDeleted": "Rapport supprimé"
+    "reportDeleted": "Rapport supprimé",
+    "planLeft": "Réflexions restantes cette semaine : {left} sur {total}",
+    "planCredits": "Vos crédits : {balance}",
+    "planOutTitle": "Vous avez utilisé vos réflexions de la semaine",
+    "planOutBody": "Elles se renouvellent lundi. Votre entrée est enregistrée.",
+    "planPlusLine": "Plus vous en donne 21 par semaine.",
+    "planOutOk": "OK"
   },
   "safety": {
     "safetyTitle": "Vous n'avez pas à traverser ça sans soutien",
@@ -1082,7 +1088,9 @@
     "liftsTitle": "Ce qui me fait du bien",
     "liftsRow": "Les jours avec l'étiquette « {tag} », votre humeur était en moyenne de {a} sur 5 ; les autres jours, de {b}.",
     "liftsFooter": "Des tendances, pas des causes. Ceci n'est visible que par vous.",
-    "liftsNone": "Continuez à ajouter des étiquettes à vos journées. Les tendances apparaissent au bout de quelques semaines."
+    "liftsNone": "Continuez à ajouter des étiquettes à vos journées. Les tendances apparaissent au bout de quelques semaines.",
+    "rowAiWeek": "Réflexions IA par semaine",
+    "rowAiDeeper": "Réponses IA plus approfondies (Claude Sonnet 5.5)"
   },
   "year": {
     "title": "Votre année dans Moodbow",

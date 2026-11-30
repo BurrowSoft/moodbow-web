@@ -2,6 +2,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
+import aiPlan from "../../../../../content/contracts/ai-plan.json";
+import { parsePlanState } from "@/lib/journal/aiPlan";
 
 const setAiEnabled = vi.fn();
 const saveTone = vi.fn();
@@ -245,5 +247,30 @@ describe("Me → AI: keyboard focus survives a save (a11y pass)", () => {
     await act(async () => finish({ ok: true }));
     expect(direct).not.toHaveAttribute("aria-disabled", "true");
     expect(direct).toBeChecked();
+  });
+});
+
+// AI plans (specs/ai-plans.md §4): the week's counts in place of the Lite line while the plans are on.
+describe("Me → AI with AI plans", () => {
+  const plan = (name: keyof typeof aiPlan.states) => parsePlanState(aiPlan.states[name])!;
+  const renderPlan = (p: ReturnType<typeof plan>) =>
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <AiSettings initial={{ on: true, tone: "warm", focus: ["sleep"] }} consented credits={{ balance: 0 }} plan={p} />
+      </NextIntlClientProvider>,
+    );
+  it("the counts, no Lite line; the credits only above 0", () => {
+    renderPlan(plan("plus_thoughtful"));
+    expect(screen.getByTestId("me-ai-plan-left")).toHaveTextContent(m.planLeft.replace("{left}", "17").replace("{total}", "21"));
+    expect(screen.queryByTestId("me-ai-plan-credits")).toBeNull();
+    expect(screen.queryByTestId("me-ai-lite")).toBeNull();
+    cleanup();
+    renderPlan(plan("pool_empty_with_credits"));
+    expect(screen.getByTestId("me-ai-plan-credits")).toHaveTextContent(m.planCredits.replace("{balance}", "12"));
+  });
+  it("Me → AI shows the credits whenever there are some, reflections left or not", () => {
+    renderPlan({ ...plan("basic"), credits: { balance: 12 } });
+    expect(screen.getByTestId("me-ai-plan-left")).toHaveTextContent(m.planLeft.replace("{left}", "5").replace("{total}", "7"));
+    expect(screen.getByTestId("me-ai-plan-credits")).toHaveTextContent(m.planCredits.replace("{balance}", "12"));
   });
 });

@@ -8,6 +8,7 @@ import { conditionMet, pageGate } from "@/lib/conditions";
 import { aiShown } from "@/lib/journal/ai";
 import { currentUser } from "@/lib/journal/currentUser";
 import { getMe } from "@/lib/journal/me";
+import { readAiPlan } from "@/lib/journal/aiPlan";
 import { readPlusPage } from "@/lib/plus/page";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { titledMetadata } from "../../pageMeta";
@@ -34,6 +35,8 @@ export default async function PlusPage({ params, searchParams }: PageProps<"/[lo
   // A row that can't be read: never an offer to someone who may already pay.
   if (!me || !plus) return <JournalUnavailable />;
   const started = (await searchParams).started === "1";
+  // The AI plans' rows (spec §5): while the plans are on (get_my_ai_plan) and AI is available here.
+  const aiPlans = aiShown(me) && (await readAiPlan(supabase)).enabled;
   // The free help row names the safety plan only once the web has it (UX, 26 Nov): a claim, so the condition
   // itself (as the Help article reads it), never a Preview's draft.
   // Your week's row (decision 265), only while AI is available here, as the app's: the weekly report's
@@ -41,7 +44,7 @@ export default async function PlusPage({ params, searchParams }: PageProps<"/[lo
   // account (aiShown, decision 257), the two that put the report under Insights' AI tab.
   return (
     <section className="space-y-2">
-      <PlusScreen view={plus.view} price={plus.price} offer={plus.offer} started={started} safetyPlan={conditionMet("safety-plan-live")} yourWeek={conditionMet("weekly-report-live") && aiShown(me)} />
+      <PlusScreen view={plus.view} price={plus.price} offer={plus.offer} started={started} safetyPlan={conditionMet("safety-plan-live")} yourWeek={conditionMet("weekly-report-live") && aiShown(me)} aiPlans={aiPlans} />
     </section>
   );
 }

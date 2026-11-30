@@ -8,6 +8,7 @@ import { currentUser } from "@/lib/journal/currentUser";
 import type { CheckIn } from "@/lib/journal/checkIn";
 import { ENTRY_COLUMNS, isEntryId, type Entry } from "@/lib/journal/entry";
 import { aiShown, canReflect } from "@/lib/journal/ai";
+import { PLAN_OFF, readAiPlan } from "@/lib/journal/aiPlan";
 import { getMe } from "@/lib/journal/me";
 import { pageGate } from "@/lib/conditions";
 import { parseRecall } from "@/lib/journal/momentRecall";
@@ -59,6 +60,8 @@ export default async function EntryPage({ params, searchParams }: PageProps<"/[l
     if (readError) reflect = false;
     else reflection = (row as Reflection | null) ?? null;
   }
+  // AI plans (ai-plan.json): the week's counts under Reflect, only while the plans are on.
+  const aiPlan = reflect ? await readAiPlan(supabase) : PLAN_OFF;
   // Opened from Today, the Timeline or a day (decision 152): Back
   // returns there.
   // No ?from= at all (a direct load): the Timeline, for the tab and for Back (audit B).
@@ -98,7 +101,7 @@ export default async function EntryPage({ params, searchParams }: PageProps<"/[l
       uid={user.id}
       today={me.today}
       country={me.profile?.country}
-      reflect={reflect ? { initial: reflection, balance: me.credits?.balance ?? 0 } : null}
+      reflect={reflect ? { initial: reflection, balance: me.credits?.balance ?? 0, plan: aiPlan.enabled ? aiPlan : null, plusOn: pageGate("plus") !== "hidden" } : null}
       pictures={pictures}
       recall={recall}
     />

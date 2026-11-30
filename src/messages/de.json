@@ -701,7 +701,13 @@
     "reportDeleteConfirmTitle": "Diesen Bericht löschen?",
     "reportDeleteConfirmBody": "Du kannst für diese Woche einen neuen bekommen. Das lässt sich nicht rückgängig machen.",
     "reportReady": "Deine Woche ist fertig",
-    "reportDeleted": "Bericht gelöscht"
+    "reportDeleted": "Bericht gelöscht",
+    "planLeft": "Verbleibende Reflexionen diese Woche: {left} von {total}",
+    "planCredits": "Deine Credits: {balance}",
+    "planOutTitle": "Du hast die Reflexionen dieser Woche aufgebraucht",
+    "planOutBody": "Am Montag gibt es neue. Dein Eintrag ist gespeichert.",
+    "planPlusLine": "Mit Plus bekommst du 21 pro Woche.",
+    "planOutOk": "OK"
   },
   "safety": {
     "safetyTitle": "Du musst da nicht allein durch",
@@ -1082,7 +1088,9 @@
     "liftsTitle": "Was mir guttut",
     "liftsRow": "An Tagen mit dem Tag „{tag}“ lag deine Stimmung im Schnitt bei {a} von 5, an anderen Tagen bei {b}.",
     "liftsFooter": "Muster, keine Ursachen. Nur du kannst das sehen.",
-    "liftsNone": "Vergib weiter Tags für deine Tage. Muster zeigen sich nach ein paar Wochen."
+    "liftsNone": "Vergib weiter Tags für deine Tage. Muster zeigen sich nach ein paar Wochen.",
+    "rowAiWeek": "KI-Reflexionen pro Woche",
+    "rowAiDeeper": "Tiefere KI-Antworten (Claude Sonnet 5.5)"
   },
   "year": {
     "title": "Dein Jahr in Moodbow",

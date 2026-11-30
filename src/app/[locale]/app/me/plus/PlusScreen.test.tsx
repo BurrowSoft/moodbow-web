@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
+import aiPlan from "../../../../../../content/contracts/ai-plan.json";
 import { SAVE_WAIT_MS } from "@/lib/ui/withTimeout";
 import type { PlusView } from "@/lib/plus/view";
 
@@ -17,10 +18,10 @@ vi.mock("@/i18n/navigation", () => ({
 const { PlusScreen } = await import("./PlusScreen");
 const m = messages.plus;
 
-const show = (view: PlusView, { started = false, safetyPlan, yourWeek }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean } = {}) =>
+const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean } = {}) =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <PlusScreen view={view} price="US$59.99" started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} />
+      <PlusScreen view={view} price="US$59.99" started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} />
     </NextIntlClientProvider>,
   );
 const fetchMock = vi.fn();
@@ -348,5 +349,35 @@ describe("PlusScreen: the footer's order, and the short screen (#271's unpin, re
     unmount();
     rect.mockRestore();
     vi.unstubAllGlobals();
+  });
+});
+
+// AI plans (specs/ai-plans.md §5): two rows, only while the plans are on (the page's aiPlans).
+describe("the AI plans' rows", () => {
+  it("off: neither row", () => {
+    show({ kind: "free", trial: true }, { yourWeek: true });
+    expect(screen.queryByTestId("plus-row-rowAiWeek")).toBeNull();
+    expect(screen.queryByTestId("plus-row-rowAiDeeper")).toBeNull();
+  });
+
+  it("on: the app's order (#328): Insights, the weekly reflections (7 | 21), Deeper replies (Plus), then Your week", () => {
+    show({ kind: "free", trial: true }, { yourWeek: true, aiPlans: true });
+    const order = screen.getAllByTestId(/^plus-row-/).map((r) => r.getAttribute("data-testid"));
+    expect(order).toEqual(
+      ["rowNoAds", "rowJournal", "rowTimeline", "rowHelp", "rowAppointment", "rowData", "rowInsights", "rowAiWeek", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes"].map((k) => `plus-row-${k}`),
+    );
+    const week = screen.getByTestId("plus-row-rowAiWeek");
+    expect(within(week).getByRole("rowheader")).toHaveTextContent(m.rowAiWeek);
+    const [freeCell, plusCell] = within(week).getAllByRole("cell");
+    // Each plan's weekly total, as the server answers it (ai-plan.json).
+    expect(freeCell).toHaveTextContent(new RegExp(`^${aiPlan.states.basic.pool.total}$`));
+    expect(plusCell).toHaveTextContent(new RegExp(`^${aiPlan.states.plus_thoughtful.pool.total}$`));
+    expect([aiPlan.states.basic.pool.total, aiPlan.states.plus_thoughtful.pool.total]).toEqual([7, 21]);
+    expect(within(week).queryByRole("img")).toBeNull();
+    const deeper = screen.getByTestId("plus-row-rowAiDeeper");
+    expect(within(deeper).getByRole("rowheader")).toHaveTextContent(m.rowAiDeeper);
+    const [dFree, dPlus] = within(deeper).getAllByRole("cell");
+    expect(within(dFree).getByRole("img", { name: m.plusOnly })).toBeInTheDocument();
+    expect(within(dPlus).getByRole("img", { name: m.included })).toBeInTheDocument();
   });
 });

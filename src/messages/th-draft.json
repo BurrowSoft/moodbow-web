@@ -3923,5 +3923,45 @@
     "key": "app.tabInsightsSpoken",
     "en": "AI and Insights",
     "reason": "UX draft (native read pending; the tab's accessible name, with และ for the ampersand, UX 27 Nov)"
+  },
+  {
+    "key": "ai.planLeft",
+    "en": "Reflections left this week: {left} of {total}",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "ai.planCredits",
+    "en": "Your credits: {balance}",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "ai.planOutTitle",
+    "en": "You've used this week's reflections",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "ai.planOutBody",
+    "en": "They refill on Monday. Your entry is saved.",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "ai.planPlusLine",
+    "en": "Plus gives you 21 a week.",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "ai.planOutOk",
+    "en": "OK",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "plus.rowAiWeek",
+    "en": "AI reflections each week",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "plus.rowAiDeeper",
+    "en": "Deeper AI replies (Claude Sonnet 5.5)",
+    "reason": "UX draft (native read pending)"
   }
 ]
