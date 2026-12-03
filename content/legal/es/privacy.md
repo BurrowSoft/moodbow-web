@@ -1,7 +1,7 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: f1bfb917349de90fafbea5f9cc859a9ca49ad796940567530f4532f5e60e9a5f
+  en-sha256: c965feb78254e3c92ce4940785b976b538178183427cef8032cdbe0dae3c86f6
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
@@ -56,7 +56,7 @@ No recopilamos tu nombre, tus contactos{pending:safety_plan_live|app_safety_plan
 
 Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos el país del que proviene tu conexión, solo en ese momento; no se guarda.
 
-{pending:web_analytics}**Recuento de uso (sitio web y diario web):** contamos en conjunto las vistas de página y los toques de botones, con una herramienta sin cookies de nuestro proveedor de alojamiento, Vercel, para ver qué partes de Moodbow se usan: qué página se abrió o qué botón se tocó, desde qué tipo de dispositivo y país, y cuál de nuestros enlaces de campaña te llevó ahí, si es el caso. No usa cookies ni ningún identificador duradero (Vercel distingue a los visitantes con un código que cambia cada día y no se guarda), nunca ve lo que escribes, cómo te sientes ni nada de lo que introduces, y no puede saber quién eres. Si tu navegador envía Global Privacy Control o Do Not Track, no se cuenta nada. La app para teléfonos no envía analítica.{/pending}
+{pending:web_analytics}**Recuento de uso (sitio web y diario web):** contamos en conjunto las vistas de página y los toques de botones, con una herramienta sin cookies de nuestro proveedor de alojamiento, Vercel, para ver qué partes de Moodbow se usan: qué página se abrió o qué botón se tocó, desde qué tipo de dispositivo y país, y cuál de nuestros enlaces de campaña te llevó ahí, si es el caso. No usa cookies ni ningún identificador duradero (Vercel distingue a los visitantes con un código que cambia cada día y no se guarda), nunca ve lo que escribes, cómo te sientes ni nada de lo que introduces, y no puede saber quién eres. Si tu navegador envía Global Privacy Control o Do Not Track, no se cuenta nada.{/pending}
 
 {pending:play_live}**Enlaces de campaña a Google Play:** si llegaste desde uno de nuestros enlaces de campaña y sigues nuestro enlace a Google Play, el enlace le indica a Google Play qué campaña fue, y Google lo ve junto con tu instalación. Nosotros solo vemos totales por campaña, nunca quién.{/pending}
 
