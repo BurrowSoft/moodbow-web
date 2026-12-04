@@ -175,7 +175,8 @@ describe("the first-run strings (A2)", () => {
   it("the title and Skip for now are the app's, word for word", () => {
     const app: Record<string, [string, string]> = {
       en: ["How was your day?", "Skip for now"],
-      fr: ["Comment s'est passée votre journée ?", "Passer pour l'instant"],
+      // fr: a no-break space before "?", as in the ARB (the 1.4.3 fr spacing rule).
+      fr: ["Comment s'est passée votre journée ?", "Passer pour l'instant"],
       es: ["¿Qué tal tu día?", "Omitir por ahora"],
       "pt-br": ["Como foi o seu dia?", "Pular por enquanto"],
       de: ["Wie war dein Tag?", "Jetzt nicht"],
