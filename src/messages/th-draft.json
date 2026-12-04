@@ -3973,5 +3973,35 @@
     "key": "auth.errPasswordMissing",
     "en": "Enter your password",
     "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "onboarding.oneTickOperator",
+    "en": "Moodbow is run by Vitor Carvalho, trading as BurrowSoft, Thailand.",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "onboarding.oneTickNotice",
+    "en": "Moodbow keeps what you log, including your mood and health notes, so you can look back on it. It's never sold or used for ads, and you can delete it any time in Me.",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "onboarding.oneTickHealth",
+    "en": "Yes, Moodbow can store my journal, including mood and health notes.",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "onboarding.oneTickError",
+    "en": "Tick the box to save your journal. Moodbow can't keep it without your yes.",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "onboarding.oneTickLegalCreate",
+    "en": "By creating an account, you confirm you're 18 or older and agree to the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>.",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "onboarding.oneTickLegalContinue",
+    "en": "By continuing, you confirm you're 18 or older and agree to the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>.",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
   }
 ]

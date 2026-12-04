@@ -5,7 +5,8 @@ import { redirect } from "@/i18n/navigation";
 import { gateChanged } from "@/lib/journal/gateChanged";
 import { getMe, hasCurrentConsent } from "@/lib/journal/me";
 import { dataLocale } from "@/i18n/routing";
-import { consentItem, withLanguage, type ConsentItem } from "@/lib/legalVersions";
+import { pageGate } from "@/lib/conditions";
+import { consentItem, oneTickItems, withLanguage, type ConsentItem } from "@/lib/legalVersions";
 import { grantedAtConsent } from "@/lib/onboardingConsent";
 import { isAuthOutage } from "@/lib/supabase/proxy";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -19,8 +20,12 @@ export type ConsentState = { status: "idle" } | { status: "error"; error: "requi
 // - Signed in without current consents (an older account, a new policy
 //   version): record_consents now, then on to the journal. The 18+ box is
 //   asked here too only when that account has no 18+ consent yet.
+// - One tick (one-tick-live, 1.4.4 A1): the health box is the only one; Continue itself agrees to the
+//   Terms, the Privacy Policy and 18+ (the legal line under it). All four are recorded, at the same
+//   versions, each with the screen's wording ("text"), as the app's consent screen does.
 export async function giveConsent(_prev: ConsentState, form: FormData): Promise<ConsentState> {
-  if (form.get("privacy") !== "on" || form.get("health") !== "on") return { status: "error", error: "required" };
+  const oneTick = pageGate("one-tick-live") !== "hidden";
+  if (form.get("health") !== "on" || (!oneTick && form.get("privacy") !== "on")) return { status: "error", error: "required" };
   const locale = await getLocale();
   const supabase = await createSupabaseServerClient();
   const { data, error: userError } = supabase ? await supabase.auth.getUser() : { data: { user: null }, error: null };
@@ -32,12 +37,15 @@ export async function giveConsent(_prev: ConsentState, form: FormData): Promise<
   // A new account gives its consents on Create account now (1.3 §6), never through here.
   if (!supabase || !user) return redirect({ href: "/sign-up", locale });
 
-  const me = await getMe(supabase);
-  const needsAge = !me || !hasCurrentConsent(me, "age_18");
-  if (needsAge && form.get("age") !== "on") return { status: "error", error: "age" };
   // Never the AI consent, whatever the form sent: it's asked only in Me → AI, on its own sheet,
   // where AI is actually available (UX, 23 Nov, the AI go-live, as the app).
-  const items: ConsentItem[] = [...grantedAtConsent(), ...(needsAge ? [consentItem("age_18")] : [])];
+  let items: ConsentItem[] = oneTickItems();
+  if (!oneTick) {
+    const me = await getMe(supabase);
+    const needsAge = !me || !hasCurrentConsent(me, "age_18");
+    if (needsAge && form.get("age") !== "on") return { status: "error", error: "age" };
+    items = [...grantedAtConsent(), ...(needsAge ? [consentItem("age_18")] : [])];
+  }
   const { error } = await supabase.rpc("record_consents", { p_items: withLanguage(items, dataLocale(locale)) });
   if (error) return { status: "error", error: "generic" };
   gateChanged();

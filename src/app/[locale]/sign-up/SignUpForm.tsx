@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useActionState, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AuthField, primaryButtonClass, standaloneLinkClass, textLinkClass } from "@/components/AuthField";
 import { FocusOnMount } from "@/components/FocusOnMount";
+import { OneTickConsent } from "@/components/OneTickConsent";
 import { signUpFlow, type SignUpState } from "./actions";
 import { countTap } from "@/lib/analyticsEvents";
 import { CONSENT_NOTICE_CLASS } from "@/lib/legalVersions";
@@ -62,13 +63,19 @@ function Box({ name, label, checked, onChange, testId, describedBy, invalid }: {
 // with its link (opened in a new tab, so what's typed stays). No AI box: AI consent is asked only in
 // Me → AI, where AI is actually available (UX, 23 Nov, the AI go-live, as the app).
 // Create account stays off until the required boxes are ticked, once the page runs.
-export function SignUpForm({ healthLink = false, legalInEnglish = false }: { healthLink?: boolean; legalInEnglish?: boolean }) {
+// oneTick (one-tick-live, 1.4.4 A1): instead of the summary and the three boxes, the one-tick consent
+// (OneTickConsent, "create"): one health box, Create account always enabled, and the legal line under it.
+// The old boxes stay until a cleanup PR after the flip.
+export function SignUpForm({ healthLink = false, legalInEnglish = false, oneTick = false }: { healthLink?: boolean; legalInEnglish?: boolean; oneTick?: boolean }) {
   const t = useTranslations("onboarding");
   const ta = useTranslations("auth");
   const tc = useTranslations("common");
   const [privacy, setPrivacy] = useState(false);
   const [health, setHealth] = useState(false);
   const [age, setAge] = useState(false);
+  // One tick: Create account used without it (the error line until it's ticked), and the box for focus.
+  const [tapMissing, setTapMissing] = useState(false);
+  const healthBox = useRef<HTMLInputElement>(null);
   const hydrated = useSyncExternalStore(subscribe, hydratedNow, notHydrated);
   const [state, action, pending] = useActionState<SignUpState, FormData>(signUpFlow, { status: "idle" });
   const [password, setPassword] = useState("");
@@ -94,6 +101,10 @@ export function SignUpForm({ healthLink = false, legalInEnglish = false }: { hea
   useEffect(() => {
     if (accepted) countTap("signup_submitted");
   }, [accepted]);
+  // The server's answer to a missing tick (sent before the page's code ran): focus on the box, as a tap does.
+  useEffect(() => {
+    if (oneTick && state.status === "error" && state.error === "consentRequired") healthBox.current?.focus();
+  }, [oneTick, state]);
 
   if (state.status === "checkEmail") {
     const NOTICES = {
@@ -135,19 +146,43 @@ export function SignUpForm({ healthLink = false, legalInEnglish = false }: { hea
   }
 
   const error = state.status === "error" ? state.error : null;
-  const message = error ? (ERROR_KEYS[error][0] === "auth" ? ta(ERROR_KEYS[error][1]) : t(ERROR_KEYS[error][1])) : null;
+  // With one tick, a missing tick is said under its box (OneTickConsent), not here.
+  const missing = oneTick && !health && (tapMissing || error === "consentRequired");
+  const message = error && !(oneTick && error === "consentRequired") ? (ERROR_KEYS[error][0] === "auth" ? ta(ERROR_KEYS[error][1]) : t(ERROR_KEYS[error][1])) : null;
   // The error is tied to the field it's about (aria-invalid + described by).
   const errorOn = error === "passwordShort" ? "password" : error === "ageRequired" ? "age" : error === "consentRequired" ? "consent" : error === "emailInvalid" || error === "emailTaken" ? "email" : null;
   const smallText = "leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))]";
+  // One tick: Create account without the tick shows the error under the box, focuses it and sends nothing.
+  const checkTick = (e: FormEvent<HTMLFormElement>) => {
+    if (health) return;
+    e.preventDefault();
+    setTapMissing(true);
+    healthBox.current?.focus();
+  };
+  const submitRow = (
+    <>
+      {message && (
+        <p id="signup-error" role="alert" data-testid="signup-error" className="font-medium text-accent">
+          {message}
+        </p>
+      )}
+      <button type="submit" disabled={pending || (!oneTick && hydrated && !(privacy && health && age))} data-testid="signup-submit" className={primaryButtonClass}>
+        {wholeNames(t("signupSubmit"))}
+      </button>
+    </>
+  );
   return (
     <div className="space-y-6">
-      {/* Decision 231's cap, as the form under it (UX, 20 Nov: "montren / t" at fr 320 px / 300 %). */}
-      <ul data-testid="signup-summary" data-hyphenate className={`list-disc space-y-1 ps-5 text-muted ${LARGE_TEXT_CAP}`}>
-        <li>{wholeNames(t("welcome1Body"))}</li>
-        <li>{wholeNames(t("welcome2Body"))}</li>
-        <li>{wholeNames(t("welcome3BodyNoAi"))}</li>
-      </ul>
-      <form action={action} noValidate data-hyphenate className="space-y-5 max-sm:[font-size:min(1rem,max(10vw,32px))]">
+      {/* Decision 231's cap, as the form under it (UX, 20 Nov: "montren / t" at fr 320 px / 300 %).
+          With one tick it goes: the notice carries the privacy promise. */}
+      {!oneTick && (
+        <ul data-testid="signup-summary" data-hyphenate className={`list-disc space-y-1 ps-5 text-muted ${LARGE_TEXT_CAP}`}>
+          <li>{wholeNames(t("welcome1Body"))}</li>
+          <li>{wholeNames(t("welcome2Body"))}</li>
+          <li>{wholeNames(t("welcome3BodyNoAi"))}</li>
+        </ul>
+      )}
+      <form action={action} onSubmit={oneTick ? checkTick : undefined} noValidate data-hyphenate className="space-y-5 max-sm:[font-size:min(1rem,max(10vw,32px))]">
         <input type="hidden" name="intent" value="signup" />
         <input type="hidden" name="time_zone" value={timeZone} />
         <AuthField
@@ -179,42 +214,43 @@ export function SignUpForm({ healthLink = false, legalInEnglish = false }: { hea
             {wholeNames(t("passwordHint"))}
           </p>
         </div>
-        {/* Who keeps what, right above the boxes, never collapsed (decisions 224, 226; as on Consent). */}
-        <p data-testid="consent-notice" className={CONSENT_NOTICE_CLASS}>
-          {wholeNames(t("consentNotice"))}
-        </p>
-        <Box name="privacy" testId="consent-privacy" label={t("consentPrivacy")} checked={privacy} onChange={setPrivacy} describedBy={errorOn === "consent" ? "signup-error" : undefined} invalid={errorOn === "consent" && !privacy} />
-        <p className={`flex flex-wrap gap-x-[24px] gap-y-[4px] px-[4px] ${smallText}`}>
-          <Link href="/terms" target="_blank" rel="noopener" data-testid="consent-read-terms" className={`${textLinkClass} ${LEGAL_LINK}`}>
-            {wholeNames(t("consentReadTerms"))} <span className="sr-only">{wholeNames(tc("opensInNewTab"))}</span>
-          </Link>
-          <Link href="/privacy" target="_blank" rel="noopener" data-testid="consent-read-privacy" className={`${textLinkClass} ${LEGAL_LINK}`}>
-            {wholeNames(t("consentReadPrivacy"))} <span className="sr-only">{wholeNames(tc("opensInNewTab"))}</span>
-          </Link>
-        </p>
-        {/* Said only where the Terms and Privacy Policy really are in English here (as on Consent). */}
-        {legalInEnglish && (
-          <p data-testid="consent-legal-english" className={`px-[4px] text-muted ${smallText}`}>
-            {wholeNames(t("consentLegalEnglish"))}
-          </p>
+        {oneTick ? (
+          <OneTickConsent variant="create" checked={health} onChange={setHealth} boxRef={healthBox} missing={missing} legalInEnglish={legalInEnglish} healthLink={healthLink}>
+            {submitRow}
+          </OneTickConsent>
+        ) : (
+          <>
+            {/* Who keeps what, right above the boxes, never collapsed (decisions 224, 226; as on Consent). */}
+            <p data-testid="consent-notice" className={CONSENT_NOTICE_CLASS}>
+              {wholeNames(t("consentNotice"))}
+            </p>
+            <Box name="privacy" testId="consent-privacy" label={t("consentPrivacy")} checked={privacy} onChange={setPrivacy} describedBy={errorOn === "consent" ? "signup-error" : undefined} invalid={errorOn === "consent" && !privacy} />
+            <p className={`flex flex-wrap gap-x-[24px] gap-y-[4px] px-[4px] ${smallText}`}>
+              <Link href="/terms" target="_blank" rel="noopener" data-testid="consent-read-terms" className={`${textLinkClass} ${LEGAL_LINK}`}>
+                {wholeNames(t("consentReadTerms"))} <span className="sr-only">{wholeNames(tc("opensInNewTab"))}</span>
+              </Link>
+              <Link href="/privacy" target="_blank" rel="noopener" data-testid="consent-read-privacy" className={`${textLinkClass} ${LEGAL_LINK}`}>
+                {wholeNames(t("consentReadPrivacy"))} <span className="sr-only">{wholeNames(tc("opensInNewTab"))}</span>
+              </Link>
+            </p>
+            {/* Said only where the Terms and Privacy Policy really are in English here (as on Consent). */}
+            {legalInEnglish && (
+              <p data-testid="consent-legal-english" className={`px-[4px] text-muted ${smallText}`}>
+                {wholeNames(t("consentLegalEnglish"))}
+              </p>
+            )}
+            <Box name="health" testId="consent-health" label={t("consentHealth")} checked={health} onChange={setHealth} describedBy={errorOn === "consent" ? "signup-error" : undefined} invalid={errorOn === "consent" && !health} />
+            {healthLink && (
+              <p className={`px-[4px] ${smallText}`}>
+                <Link href="/consumer-health-data" target="_blank" rel="noopener" data-testid="consent-read-health" className={`${textLinkClass} ${LEGAL_LINK}`}>
+                  {wholeNames(tc("consumerHealthData"))} <span className="sr-only">{wholeNames(tc("opensInNewTab"))}</span>
+                </Link>
+              </p>
+            )}
+            <Box name="age" testId="consent-age" label={t("ageConfirm")} checked={age} onChange={setAge} describedBy={errorOn === "age" ? "signup-error" : undefined} invalid={errorOn === "age"} />
+            {submitRow}
+          </>
         )}
-        <Box name="health" testId="consent-health" label={t("consentHealth")} checked={health} onChange={setHealth} describedBy={errorOn === "consent" ? "signup-error" : undefined} invalid={errorOn === "consent" && !health} />
-        {healthLink && (
-          <p className={`px-[4px] ${smallText}`}>
-            <Link href="/consumer-health-data" target="_blank" rel="noopener" data-testid="consent-read-health" className={`${textLinkClass} ${LEGAL_LINK}`}>
-              {wholeNames(tc("consumerHealthData"))} <span className="sr-only">{wholeNames(tc("opensInNewTab"))}</span>
-            </Link>
-          </p>
-        )}
-        <Box name="age" testId="consent-age" label={t("ageConfirm")} checked={age} onChange={setAge} describedBy={errorOn === "age" ? "signup-error" : undefined} invalid={errorOn === "age"} />
-        {message && (
-          <p id="signup-error" role="alert" data-testid="signup-error" className="font-medium text-accent">
-            {message}
-          </p>
-        )}
-        <button type="submit" disabled={pending || (hydrated && !(privacy && health && age))} data-testid="signup-submit" className={primaryButtonClass}>
-          {wholeNames(t("signupSubmit"))}
-        </button>
       </form>
       <p>
         <Link href="/sign-in" data-testid="signup-to-signin" className={standaloneLinkClass}>

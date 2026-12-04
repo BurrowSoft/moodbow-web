@@ -115,6 +115,10 @@
     "met": false,
     "what": "The AI plans are on in Production (specs/ai-plans.md; app_config.ai_plans.enabled with the starter credits at 0, on the owner's go): weekly reflections (7 free, 21 with Plus), credits after them, Reflect again and Plus's reply choice in the app. Help explains the plans (pending blocks ai_plans_live), and Moodbow AI Lite's text retires (the negated block !ai_plans_live). Met in the same release as the flip, never before."
   },
+  "one-tick-live": {
+    "met": false,
+    "what": "1.4.4 A1 on the web (decision 269): Create account and Consent show the one-tick consent (the notice, one unticked health-data box, an always-enabled button and the legal line for the Terms, the Privacy Policy and 18+), and record privacy, terms, age_18 and health_data at the unchanged policy versions, each item with \"text\": \"one-tick-2026-12\". Met only after moodbow-app migration 050 (consents.text_version) is on prod, with the Reviewer's CLEAN and the Web Tester's rows."
+  },
   "starter-credits": {
     "met": true,
     "what": "New accounts get starter credits after confirming their email (app_config.starter_credits > 0, enforced server-side). Flips with ai-live (the same AI go-live day: starter credits only mean something with AI; UX)."

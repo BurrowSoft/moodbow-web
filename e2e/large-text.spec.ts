@@ -151,7 +151,8 @@ test("large text: Create account's heading and consent boxes keep their words wh
       const split = await page.evaluate(() => {
         const out: string[] = [];
         // The summary list and "Started in the app?" too (UX, 19 Nov: "Stimmu / ng" at 300 %).
-        const roots = [document.querySelector("h1"), document.querySelector("[data-testid=consent-notice]"), ...document.querySelectorAll("form label span"), document.querySelector("form button[type=submit]"), ...document.querySelectorAll("[data-testid=signup-summary] li"), document.querySelector("[data-testid=auth-started-in-app]")];
+        // The one tick's legal line too (1.4.4 A1).
+        const roots = [document.querySelector("h1"), document.querySelector("[data-testid=consent-notice]"), ...document.querySelectorAll("form label span"), document.querySelector("form button[type=submit]"), ...document.querySelectorAll("[data-testid=signup-summary] li"), document.querySelector("[data-testid=auth-started-in-app]"), document.querySelector("[data-testid=one-tick-legal]")];
         for (const root of roots) {
           if (!root) continue;
           const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -657,7 +658,7 @@ test("large text at 320 px / 300 %: no word in the fixed components is cut witho
     expect.soft(labels.map((l) => l[3]), `${language} short forms hidden`).toEqual(Array(7).fill("none"));
     for (let i = 1; i < labels.length; i++) expect.soft(labels[i][0] as number, `${language} day ${i + 1} after day ${i}`).toBeGreaterThanOrEqual(labels[i - 1][1] as number);
     // Public pages, as they are.
-    for (const [path, roots] of [["/sign-up", "[data-testid=signup-summary]"], ["/help", "article h1 + div p, article section h2"], ["/support", "article"], ["/account-deletion", "article"]] as const) {
+    for (const [path, roots] of [["/sign-up", "[data-testid=consent-notice], [data-testid=one-tick-legal]"], ["/help", "article h1 + div p, article section h2"], ["/support", "article"], ["/account-deletion", "article"]] as const) {
       await page.goto(`${language}${path}`);
       // The rule is live under 13em: the 8-letter minimum holds, only Chromium's "after" part bends (the Reviewer).
       expect(await page.evaluate((sel) => getComputedStyle(document.querySelector(`${sel} p, ${sel} li`) ?? document.querySelector(sel)!).getPropertyValue("hyphenate-limit-chars"), roots.split(",")[0]), `${language}${path}: hyphenate-limit-chars`).toBe("8 3 3");

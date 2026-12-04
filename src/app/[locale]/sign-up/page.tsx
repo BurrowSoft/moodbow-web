@@ -53,7 +53,11 @@ export default async function SignUpPage({ params }: PageProps<"/[locale]/sign-u
           <GetHelpNow country={null} testId="signup-get-help" counted neutral />
         </div>
       </NextIntlClientProvider>
-      <SignUpForm healthLink={conditionMet("consumer-health-data-approved")} legalInEnglish={legalLocale(locale, "privacy") !== locale || legalLocale(locale, "terms") !== locale} />
+      <SignUpForm
+        healthLink={conditionMet("consumer-health-data-approved")}
+        legalInEnglish={legalLocale(locale, "privacy") !== locale || legalLocale(locale, "terms") !== locale}
+        oneTick={pageGate("one-tick-live") !== "hidden"}
+      />
     </PageShell>
   );
 }

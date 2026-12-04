@@ -64,6 +64,8 @@ export default async function ConsentPage({ params }: PageProps<"/[locale]/conse
 
   const t = await getTranslations("onboarding");
   const ta = await getTranslations("auth");
+  // One tick (1.4.4 A1): the form brings its own notice (OneTickConsent).
+  const oneTick = pageGate("one-tick-live") !== "hidden";
   const page = (
     <PageShell title={t("consentTitle")} capTitle>
       {user && <SignedInMark />}
@@ -81,10 +83,12 @@ export default async function ConsentPage({ params }: PageProps<"/[locale]/conse
       </NextIntlClientProvider>
       {/* Who keeps what, above the boxes and never collapsed, so nobody consents with it off screen
           (decisions 224, 226). Small print: CONSENT_NOTICE_CLASS. */}
-      <p data-testid="consent-notice" data-hyphenate className={CONSENT_NOTICE_CLASS}>
-        {wholeNames(t("consentNotice"))}
-      </p>
-      <ConsentForm askAge={askAge} showBack={!user && !outage} legalInEnglish={legalLocale(locale, "privacy") !== locale || legalLocale(locale, "terms") !== locale} />
+      {!oneTick && (
+        <p data-testid="consent-notice" data-hyphenate className={CONSENT_NOTICE_CLASS}>
+          {wholeNames(t("consentNotice"))}
+        </p>
+      )}
+      <ConsentForm askAge={askAge} showBack={!user && !outage} legalInEnglish={legalLocale(locale, "privacy") !== locale || legalLocale(locale, "terms") !== locale} oneTick={oneTick} />
     </PageShell>
   );
   return move ? (

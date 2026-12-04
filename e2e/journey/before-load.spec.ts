@@ -209,22 +209,21 @@ test.describe("typing before the page has loaded", () => {
     await expect(page.locator("#email")).toHaveValue("a@b.co");
   });
 
-  // What's typed stays; the consent boxes go back to unticked and Create account waits: nobody
-  // consents by something the page didn't take in (UX; 1.3 §6 keeps it on Create account).
-  test("sign-up: the email and the password stay; the boxes go back to unticked", async ({ page }) => {
+  // What's typed stays; the consent box goes back to unticked: nobody consents by something the page
+  // didn't take in (UX; 1.3 §6 keeps it on Create account). With the one tick (1.4.4 A1) Create account is
+  // always enabled, and without the tick it says so under the box.
+  test("sign-up: the email and the password stay; the box goes back to unticked", async ({ page }) => {
     await beforeLoad(page, "/sign-up", async () => {
       await page.locator("#email").click();
       await page.keyboard.type("a@b.co");
       await page.locator("#password").click();
       await page.keyboard.type("secret123");
-      await page.getByTestId("consent-privacy").check();
       await page.getByTestId("consent-health").check();
-      await page.getByTestId("consent-age").check();
     });
     await expect(page.locator("#email")).toHaveValue("a@b.co");
     await expect(page.locator("#password")).toHaveValue("secret123");
-    for (const id of ["consent-privacy", "consent-health", "consent-age"]) await expect(page.getByTestId(id)).not.toBeChecked();
-    await expect(page.getByTestId("signup-submit")).toBeDisabled();
+    await expect(page.getByTestId("consent-health")).not.toBeChecked();
+    await expect(page.getByTestId("signup-submit")).toBeEnabled();
     // It's in the page's state too: one more key, and it's all there.
     await page.locator("#password").click();
     await page.keyboard.press("End");
