@@ -74,6 +74,16 @@ describe("conditions", () => {
     expect(conditionMet("app-open-link")).toBe(true);
     expect(conditionMet("anon-start-live")).toBe(true);
   });
+
+  // 1.4.4 A1 (decision 269): the one tick is what Production serves, flipped only once moodbow-app migration 050
+  // (consents.text_version) is on prod. The rollback is this flag back to false: the gate is then hidden on
+  // Production again, so Create account and Consent go back to the three boxes. That path keeps its own tests with
+  // the gate "hidden" (onboarding.test.ts), since the CI e2e build is a draft build and never serves it.
+  it("the one tick is live on Production, and met: false hides it there again (the rollback)", () => {
+    expect(conditionMet("one-tick-live")).toBe(true);
+    expect(pageGate("one-tick-live", { vercelEnv: "production" })).toBe("live");
+    expect(pageGate("one-tick-live", { vercelEnv: "production" }, () => false)).toBe("hidden");
+  });
 });
 
 describe("pageGate (fails closed)", () => {
