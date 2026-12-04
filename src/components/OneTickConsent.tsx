@@ -50,8 +50,9 @@ export function OneTickConsent({ variant, checked, onChange, boxRef, missing, le
     };
   return (
     <>
-      {/* Above the box and never collapsed, so nobody consents with it off screen (decisions 224, 226). */}
-      <p data-testid="consent-notice" data-hyphenate className={CONSENT_NOTICE_CLASS}>
+      {/* Above the box and never collapsed, so nobody consents with it off screen (decisions 224, 226).
+          No data-hyphenate of its own here or on the line: both forms carry it (the large-text checks' scope). */}
+      <p data-testid="consent-notice" className={CONSENT_NOTICE_CLASS}>
         {wholeNames(`${t("oneTickOperator")} ${t("oneTickNotice")}`)}
       </p>
       <label className="flex items-start gap-[12px] rounded-2xl border border-border bg-surface p-[16px] text-text">
@@ -82,7 +83,7 @@ export function OneTickConsent({ variant, checked, onChange, boxRef, missing, le
         </p>
       )}
       {children}
-      <p data-testid="one-tick-legal" data-hyphenate className={SMALL_TEXT}>
+      <p data-testid="one-tick-legal" className={SMALL_TEXT}>
         {t.rich(variant === "create" ? "oneTickLegalCreate" : "oneTickLegalContinue", {
           terms: legalLink("/terms", "consent-read-terms"),
           privacy: legalLink("/privacy", "consent-read-privacy"),
