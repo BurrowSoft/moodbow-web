@@ -40,6 +40,7 @@ describe("names stay whole at large text", () => {
       "common.burrowsoftProduct": "Footer",
       "common.copyright": "Footer",
       "onboarding.consentNotice": "consent/page, sign-up/page",
+      "onboarding.oneTickOperator": "OneTickConsent (with oneTickNotice)",
       "ai.consentAiBody": "AiSettings, ConsentForm, SignUpForm",
       "app.policyNoticeAiBody": "PolicyNotice (the AI notice's body names Anthropic)",
       "bo.consentBody": "BoConsent",

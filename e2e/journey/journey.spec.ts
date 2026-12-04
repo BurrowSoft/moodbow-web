@@ -23,7 +23,7 @@ test.beforeAll(async () => {
 
 const ENTRY = "A calm walk by the river after work, then tea with a friend.";
 
-// Home's Start → Create account, with its consent boxes (no AI box: AI is asked only in Me → AI) →
+// Home's Start → Create account, with its one tick (1.4.4 A1; no AI box: AI is asked only in Me → AI) →
 // confirmed → Today (1.3 §6).
 // The real form sends a real email, and staging limits those: heavy days failed CI on "Please wait a
 // minute". So the journeys that test the form are tagged @real-email and run on PRs that touch
@@ -33,17 +33,16 @@ async function signUp(page: Page, email: string): Promise<string> {
   await page.goto("/");
   await page.getByTestId("home-start").click();
   await expect(page).toHaveURL(/\/sign-up$/);
-  await expect(page.getByTestId("signup-summary")).toBeVisible();
+  await expect(page.getByTestId("one-tick-legal")).toBeVisible();
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
-  // Separate, unticked boxes; Create account waits for all three.
-  for (const id of ["consent-privacy", "consent-health", "consent-age"]) await expect(page.getByTestId(id)).not.toBeChecked();
-  await expect(page.getByTestId("signup-submit")).toBeDisabled();
-  await page.getByTestId("consent-privacy").check();
+  // One unticked box; Create account is always there, and without the tick it says so under the box.
+  await expect(page.getByTestId("consent-health")).not.toBeChecked();
+  for (const id of ["consent-privacy", "consent-age", "consent-ai"]) await expect(page.getByTestId(id)).toHaveCount(0);
+  await page.getByTestId("signup-submit").click();
+  await expect(page.getByTestId("one-tick-error")).toBeVisible();
+  await expect(page.getByTestId("consent-health")).toBeFocused();
   await page.getByTestId("consent-health").check();
-  await expect(page.getByTestId("signup-submit")).toBeDisabled();
-  await page.getByTestId("consent-age").check();
-  await expect(page.getByTestId("consent-ai")).toHaveCount(0);
   await page.getByTestId("signup-submit").click();
 
   // Staging asks for confirmation: confirm through the admin API, then the
@@ -485,9 +484,7 @@ test.describe("a first run reaches Today without a reload", () => {
       await expect(page.getByTestId("email-confirmed-continue")).toBeVisible({ timeout: 20_000 });
       await page.getByTestId("email-confirmed-continue").click();
       await expect(page).toHaveURL(/\/consent$/, { timeout: 20_000 });
-      await page.getByTestId("consent-privacy").check();
       await page.getByTestId("consent-health").check();
-      await page.getByTestId("consent-age").check();
       await page.getByTestId("consent-continue").click();
       await finishSetup(page);
     } finally {
@@ -624,9 +621,10 @@ test.describe("a first run reaches Today without a reload", () => {
       await page.getByLabel("Password").fill(password);
       await page.getByRole("button", { name: messages.auth.signinSubmit }).click();
       await expect(page).toHaveURL(/\/consent$/, { timeout: 20_000 });
-      await page.getByTestId("consent-privacy").check();
+      // The one tick, "continue": one box, and the line under Continue.
+      await expect(page.getByTestId("one-tick-legal")).toContainText("By continuing, you confirm you're 18 or older");
+      await expect(page.getByTestId("consent-age")).toHaveCount(0);
       await page.getByTestId("consent-health").check();
-      await page.getByTestId("consent-age").check();
       await page.getByTestId("consent-continue").click();
       await expect(page).toHaveURL(/\/app$/, { timeout: 20_000 });
       await finishSetup(page);
@@ -1091,9 +1089,7 @@ test.describe("the saved language in the journal", () => {
       await expect(page).toHaveURL(/\/pt-br\/sign-up$/);
       await page.locator("#email").fill(email);
       await page.locator("#password").fill(password);
-      await page.getByTestId("consent-privacy").check();
       await page.getByTestId("consent-health").check();
-      await page.getByTestId("consent-age").check();
       await page.getByTestId("signup-submit").click();
       await expect(page.getByTestId("check-email")).toBeVisible({ timeout: 20_000 });
       await confirmEmail(email);

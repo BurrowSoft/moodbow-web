@@ -14,7 +14,13 @@ export const POLICY_VERSIONS = {
 } as const;
 
 export type ConsentKind = keyof typeof POLICY_VERSIONS;
-export type ConsentItem = { kind: ConsentKind; version: string; granted: boolean; locale?: string };
+// The wording of the consent screen someone saw, recorded with each item (moodbow-app migration 050,
+// consents.text_version; the item key is "text"). Only the one-tick UI sends it (1.4.4 A1, decision 269):
+// the versions stay as they are, so nobody is asked again. A value 050 doesn't know is stored as NULL,
+// and before 050 the key is ignored. A new wording gets a new id in a migration first, then here.
+export const CONSENT_TEXT = "one-tick-2026-12";
+
+export type ConsentItem = { kind: ConsentKind; version: string; granted: boolean; locale?: string; text?: typeof CONSENT_TEXT };
 
 // Required before any journal write (the DB's consent_required): privacy,
 // terms, 18+ and health data. AI is optional and separate.
@@ -22,6 +28,12 @@ export const REQUIRED_KINDS = ["privacy", "terms", "age_18", "health_data"] as c
 
 export function consentItem(kind: ConsentKind, granted = true): ConsentItem {
   return { kind, version: POLICY_VERSIONS[kind], granted };
+}
+
+// The one-tick consent (Create account and Consent): privacy, terms and 18+ by the button, health data by
+// the tick, all four at today's versions with the screen's wording, as the app records them.
+export function oneTickItems(): ConsentItem[] {
+  return (["privacy", "terms", "health_data", "age_18"] as const).map((kind) => ({ ...consentItem(kind), text: CONSENT_TEXT }));
 }
 
 // The language someone consented in: the UI's, on every kind, as stored (dataLocale, so "pt" for

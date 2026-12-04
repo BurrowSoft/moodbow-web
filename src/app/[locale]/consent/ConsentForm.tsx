@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState, useState, useSyncExternalStore } from "react";
+import { useActionState, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { primaryButtonClass, textLinkClass } from "@/components/AuthField";
 import { BackLink } from "@/components/BackLink";
+import { OneTickConsent } from "@/components/OneTickConsent";
 import { wholeNames } from "@/lib/wholeNames";
 import { giveConsent, type ConsentState } from "./actions";
 
@@ -33,7 +34,9 @@ function Checkbox({ name, label, checked, onChange, testId }: { name: string; la
 // check, then the server's. No AI box: AI consent is asked only in Me → AI,
 // where AI is actually available (UX, 23 Nov, the AI go-live, as the app).
 // showBack: new accounts only (Back → Welcome slide 3, the privacy promise).
-export function ConsentForm({ askAge, showBack, legalInEnglish = false }: { askAge: boolean; showBack: boolean; legalInEnglish?: boolean }) {
+// oneTick (one-tick-live, 1.4.4 A1): the one-tick consent (OneTickConsent, "continue") instead: one health
+// box and Continue always enabled; without the tick, the error under the box, focus on it, nothing sent.
+export function ConsentForm({ askAge, showBack, legalInEnglish = false, oneTick = false }: { askAge: boolean; showBack: boolean; legalInEnglish?: boolean; oneTick?: boolean }) {
   const t = useTranslations("onboarding");
   const ta = useTranslations("auth");
   const tc = useTranslations("common");
@@ -43,6 +46,40 @@ export function ConsentForm({ askAge, showBack, legalInEnglish = false }: { askA
   const [age, setAge] = useState(false);
   const ready = privacy && health && (!askAge || age);
   const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const [tapMissing, setTapMissing] = useState(false);
+  const healthBox = useRef<HTMLInputElement>(null);
+  const serverMissing = state.status === "error" && state.error === "required";
+  // The server's answer to a missing tick (sent before the page's code ran): focus on the box, as a tap does.
+  useEffect(() => {
+    if (oneTick && serverMissing) healthBox.current?.focus();
+  }, [oneTick, serverMissing, state]);
+
+  if (oneTick) {
+    const checkTick = (e: FormEvent<HTMLFormElement>) => {
+      if (health) return;
+      e.preventDefault();
+      setTapMissing(true);
+      healthBox.current?.focus();
+    };
+    return (
+      <form action={action} onSubmit={checkTick} noValidate data-hyphenate className="space-y-[16px] max-sm:[font-size:min(1rem,max(10vw,32px))]">
+        <OneTickConsent variant="continue" checked={health} onChange={setHealth} boxRef={healthBox} missing={!health && (tapMissing || serverMissing)} legalInEnglish={legalInEnglish}>
+          {/* A server error: said, and Continue stays there to try again (never a dead screen). */}
+          {state.status === "error" && state.error === "generic" && (
+            <p role="alert" data-testid="consent-error" className="font-medium text-accent">
+              {ta("errGeneric")}
+            </p>
+          )}
+          <div className="flex flex-wrap items-center gap-[24px] pt-[8px]">
+            <button type="submit" data-testid="consent-continue" data-count="consent_continue" disabled={pending} className={`${primaryButtonClass} max-sm:[font-size:min(1rem,max(10vw,32px))]`}>
+              {wholeNames(t("consentContinue"))}
+            </button>
+            {showBack && <BackLink href="/welcome?slide=3" label={t("back")} testId="consent-back" />}
+          </div>
+        </OneTickConsent>
+      </form>
+    );
+  }
 
   return (
     // Below the wide layout (rem-based, so large text counts as narrow), type stops growing at about

@@ -6,7 +6,8 @@ import { redirect } from "@/i18n/navigation";
 import { dataLocale } from "@/i18n/routing";
 import { isRateLimit, logAuthFailure } from "@/lib/authErrors";
 import { isValidEmail, normalizeEmail } from "@/lib/email";
-import { consentItem, withLanguage } from "@/lib/legalVersions";
+import { pageGate } from "@/lib/conditions";
+import { consentItem, oneTickItems, withLanguage } from "@/lib/legalVersions";
 import { CONSENT_COOKIE, grantedAtConsent } from "@/lib/onboardingConsent";
 import { PASSWORD_MIN_LENGTH } from "@/lib/password";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -44,13 +45,18 @@ async function signUp(form: FormData): Promise<SignUpState> {
   const password = String(form.get("password") ?? "");
   if (!isValidEmail(email)) return fail("emailInvalid");
   if ([...password].length < PASSWORD_MIN_LENGTH) return fail("passwordShort");
+  // One tick (one-tick-live, 1.4.4 A1): the health box is the only one, checked here again whatever the
+  // browser sent. Create account itself agrees to the Terms, the Privacy Policy and 18+ (the legal line
+  // under it), so all four are recorded, at the same versions, each with the screen's wording ("text").
+  const oneTick = pageGate("one-tick-live") !== "hidden";
+  if (oneTick && form.get("health") !== "on") return fail("consentRequired");
   // The consents, on this form (1.3 §6): each its own box, never pre-ticked, checked here again
   // whatever the browser sent. Per item with POLICY_VERSIONS, as Consent records them.
-  if (form.get("privacy") !== "on" || form.get("health") !== "on") return fail("consentRequired");
-  if (form.get("age") !== "on") return fail("ageRequired");
+  if (!oneTick && (form.get("privacy") !== "on" || form.get("health") !== "on")) return fail("consentRequired");
+  if (!oneTick && form.get("age") !== "on") return fail("ageRequired");
   // Never the AI consent, whatever the form sent: it's asked only in Me → AI, on its own sheet,
   // where AI is actually available (UX, 23 Nov, the AI go-live, as the app).
-  const consents = grantedAtConsent();
+  const consents = oneTick ? oneTickItems() : [...grantedAtConsent(), consentItem("age_18")];
   const store = await cookies();
 
   const supabase = await createSupabaseServerClient();
@@ -64,7 +70,7 @@ async function signUp(form: FormData): Promise<SignUpState> {
     password,
     // Read by the auth trigger (moodbow-app migration 001): profile + consents.
     // No country: the web doesn't know it (the registry default applies).
-    options: { data: { locale: dataLocale(locale), time_zone: TIME_ZONE.test(tz) ? tz : null, consents: withLanguage([...consents, consentItem("age_18")], dataLocale(locale)) } },
+    options: { data: { locale: dataLocale(locale), time_zone: TIME_ZONE.test(tz) ? tz : null, consents: withLanguage(consents, dataLocale(locale)) } },
   });
   if (error) {
     if (error.code === "user_already_exists" || error.code === "email_exists") return fail("emailTaken");

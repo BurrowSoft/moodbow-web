@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { withLanguage } from "@/lib/legalVersions";
 import { CONSENT_COOKIE, grantedAtConsent } from "@/lib/onboardingConsent";
 import { onboardingStep } from "@/lib/journal/me";
-import { POLICY_VERSIONS } from "@/lib/legalVersions";
+import { CONSENT_TEXT, oneTickItems, POLICY_VERSIONS } from "@/lib/legalVersions";
 
 // W0 part 2: the onboarding actions with mocked Supabase, cookies and
 // next-intl redirects.
@@ -34,9 +34,11 @@ vi.mock("@/i18n/navigation", () => ({
 
 // Whatever "ai-live" says, Consent and Create account never grant AI (it's asked only in Me → AI).
 let aiGate: "live" | "draft" | "hidden" = "hidden";
+// The one tick (1.4.4 A1): off unless a test turns it on, so the three-box path stays tested until the cleanup PR.
+let oneTickGate: "live" | "draft" | "hidden" = "hidden";
 vi.mock("@/lib/conditions", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/conditions")>()),
-  pageGate: (id: string) => (id === "ai-live" ? aiGate : "live"),
+  pageGate: (id: string) => (id === "ai-live" ? aiGate : id === "one-tick-live" ? oneTickGate : "live"),
 }));
 
 const { giveConsent } = await import("./consent/actions");
@@ -69,6 +71,7 @@ beforeEach(() => {
   jar.clear();
   rpc.mockReset();
   aiGate = "hidden";
+  oneTickGate = "hidden";
   for (const fn of Object.values(auth)) fn.mockReset();
 });
 
@@ -152,6 +155,63 @@ describe("giveConsent", () => {
     expect(await redirected(giveConsent(idle, form({ privacy: "on", health: "on", age: "on" })))).toEqual({ redirect: "/app" });
     const items = rpc.mock.calls.find((c) => c[0] === "record_consents")![1].p_items;
     expect(items.map((i: { kind: string }) => i.kind)).toEqual(["privacy", "terms", "health_data", "age_18"]);
+  });
+});
+
+// 1.4.4 A1 (decision 269), behind one-tick-live: one box (health data), and the button agrees to the Terms, the Privacy
+// Policy and 18+. All four recorded at the unchanged versions (nobody is asked again), each with "text" (050).
+describe("the one tick (one-tick-live)", () => {
+  const oneTick = (kinds: string[]) => oneTickItems().filter((i) => kinds.includes(i.kind));
+  const all = withLanguage(oneTick(["privacy", "terms", "health_data", "age_18"]), "en");
+
+  it("the items: the four kinds at today's versions, each with the screen's wording, never AI", () => {
+    expect(CONSENT_TEXT).toBe("one-tick-2026-12");
+    expect(oneTickItems()).toEqual(
+      (["privacy", "terms", "health_data", "age_18"] as const).map((kind) => ({ kind, version: POLICY_VERSIONS[kind], granted: true, text: "one-tick-2026-12" })),
+    );
+  });
+
+  for (const gate of ["live", "draft"] as const) {
+    it(`Create account (${gate}): only the health box is required; all four recorded with "text"`, async () => {
+      oneTickGate = gate;
+      auth.signUp.mockResolvedValue({ data: { user: { identities: [{}] }, session: null }, error: null });
+      const valid = { email: "new@example.invalid", password: "secret-123", time_zone: "Asia/Bangkok", intent: "signup" };
+      expect(await signUpFlow(idle, form(valid))).toMatchObject({ status: "error", error: "consentRequired", email: "new@example.invalid" });
+      // The old boxes don't stand in for the tick.
+      expect(await signUpFlow(idle, form({ ...valid, privacy: "on", age: "on" }))).toMatchObject({ status: "error", error: "consentRequired" });
+      expect(auth.signUp).not.toHaveBeenCalled();
+      expect(await signUpFlow(idle, form({ ...valid, health: "on", ai: "on" }))).toEqual({ status: "checkEmail", email: "new@example.invalid" });
+      expect(auth.signUp.mock.calls[0][0].options.data.consents).toEqual(all);
+    });
+
+    it(`Consent (${gate}), signed in: only the health box; all four with "text", 18+ too, as the app's screen`, async () => {
+      oneTickGate = gate;
+      signedIn();
+      me({ age_18: { version: "1", granted: true } });
+      expect(await giveConsent(idle, form({ privacy: "on", age: "on" }))).toEqual({ status: "error", error: "required" });
+      expect(rpc).not.toHaveBeenCalled();
+      expect(await redirected(giveConsent(idle, form({ health: "on", ai: "on" })))).toEqual({ redirect: "/app" });
+      expect(rpc).toHaveBeenCalledWith("record_consents", { p_items: all });
+      expect(rpc.mock.calls.map((c) => c[0])).toEqual(["record_consents"]);
+    });
+  }
+
+  it("Consent: a server error is the generic error (Continue stays, to try again)", async () => {
+    oneTickGate = "draft";
+    signedIn();
+    rpc.mockResolvedValue({ data: null, error: { message: "x" } });
+    expect(await giveConsent(idle, form({ health: "on" }))).toEqual({ status: "error", error: "generic" });
+  });
+
+  it("off (hidden): no \"text\" anywhere, as before", async () => {
+    auth.signUp.mockResolvedValue({ data: { user: { identities: [{}] }, session: null }, error: null });
+    await signUpFlow(idle, form({ email: "new@example.invalid", password: "secret-123", privacy: "on", health: "on", age: "on", intent: "signup" }));
+    expect(auth.signUp.mock.calls[0][0].options.data.consents.some((c: object) => "text" in c)).toBe(false);
+    signedIn();
+    me({});
+    await redirected(giveConsent(idle, form({ privacy: "on", health: "on", age: "on" })));
+    const items = rpc.mock.calls.find((c) => c[0] === "record_consents")![1].p_items;
+    expect(items.some((c: object) => "text" in c)).toBe(false);
   });
 });
 
