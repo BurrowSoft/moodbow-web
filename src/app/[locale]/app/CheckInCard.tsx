@@ -393,6 +393,9 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
   const firstRunShown = firstRun && row === null && !offline && !keptEarlier && !skippedEarlier && !skippedNow;
   // Save with no mood on the first-run card: the line under the row (no mood, nothing saved).
   const [pickMood, setPickMood] = useState(false);
+  // The card's element, the form or the summary: focus moves inside it. Declared before the first
+  // handler that reads it (Save, Skip for now), so the React Compiler still treats it as a ref.
+  const root = useRef<HTMLElement | null>(null);
   // The pending copies being sent right now (by key), so none goes twice.
   const flushing = useRef(new Set<string>());
   // Signed out in another tab (UX & PM 2026-11-03, option C; Reviewer #147
@@ -778,7 +781,6 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
 
   // Switching between the form and the summary replaces what had focus
   // (Save, Edit): move it to the new view, and say "Saved" (a11y pass).
-  const root = useRef<HTMLElement | null>(null);
   const seen = useRef(false);
   const showsSummary = !editing && fields.mood !== null;
   const moodTitle = useId();
