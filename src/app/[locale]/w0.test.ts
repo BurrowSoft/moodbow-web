@@ -43,6 +43,25 @@ describe("signIn", () => {
     expect(auth.signInWithPassword).not.toHaveBeenCalled();
   });
 
+  // 1.4.4 A3, as the app: an empty field is named, and nothing goes to Supabase.
+  it("an empty or spaces-only email: emailMissing, before the shape check; nothing sent", async () => {
+    expect(await signIn(idle, form({ email: "", password: "x" }))).toEqual({ status: "error", error: "emailMissing", email: "" });
+    expect(await signIn(idle, form({ email: "   ", password: "" }))).toEqual({ status: "error", error: "emailMissing", email: "   " });
+    expect(await signIn(idle, form({ password: "x" }))).toMatchObject({ status: "error", error: "emailMissing" });
+    expect(auth.signInWithPassword).not.toHaveBeenCalled();
+  });
+
+  it("an empty password with a valid email: passwordMissing, never badCredentials; nothing sent", async () => {
+    expect(await signIn(idle, form({ email: "a@b.co", password: "" }))).toEqual({ status: "error", error: "passwordMissing", email: "a@b.co" });
+    expect(await signIn(idle, form({ email: "a@b.co" }))).toMatchObject({ status: "error", error: "passwordMissing" });
+    expect(auth.signInWithPassword).not.toHaveBeenCalled();
+  });
+
+  it("an empty password with an invalid email: the email is named first", async () => {
+    expect(await signIn(idle, form({ email: "nope", password: "" }))).toMatchObject({ status: "error", error: "emailInvalid" });
+    expect(auth.signInWithPassword).not.toHaveBeenCalled();
+  });
+
   it("success: trims/lowercases the email, then redirects to /app", async () => {
     auth.signInWithPassword.mockResolvedValue({ error: null });
     const result = await signIn(idle, form({ email: "  Jane@Example.invalid ", password: "secret-123" })).catch((e) => e);

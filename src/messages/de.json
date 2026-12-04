@@ -166,6 +166,8 @@
     "checkEmailResend": "Erneut senden",
     "checkEmailResent": "Erneut gesendet. Schau in deinen Posteingang und deinen Spam-Ordner.",
     "errEmailInvalid": "Gib eine gültige E-Mail-Adresse ein",
+    "errEmailMissing": "Gib deine E-Mail-Adresse ein",
+    "errPasswordMissing": "Gib dein Passwort ein",
     "errGeneric": "Etwas ist schiefgelaufen. Bitte versuch es noch einmal.",
     "errRateLimited": "Bitte warte eine Minute und versuch es dann noch einmal.",
     "resetTitle": "Passwort zurücksetzen",

@@ -166,6 +166,8 @@
     "checkEmailResend": "Enviar de novo",
     "checkEmailResent": "Enviado de novo. Confira a caixa de entrada e o spam.",
     "errEmailInvalid": "Digite um e-mail válido",
+    "errEmailMissing": "Digite seu e-mail",
+    "errPasswordMissing": "Digite sua senha",
     "errGeneric": "Algo deu errado. Tente de novo.",
     "errRateLimited": "Espere um minuto e tente de novo.",
     "resetTitle": "Redefina sua senha",

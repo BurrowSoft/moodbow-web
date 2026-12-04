@@ -52,6 +52,7 @@ describe("SignInForm", () => {
   });
 
   for (const [error, key] of [
+    ["emailMissing", "errEmailMissing"],
     ["emailInvalid", "errEmailInvalid"],
     ["badCredentials", "errBadCredentials"],
     ["rateLimited", "errRateLimited"],
@@ -63,8 +64,42 @@ describe("SignInForm", () => {
       expect(screen.getByTestId("signin-error")).toHaveTextContent(a[key]);
       expect(screen.getByLabelText(a.emailLabel)).toHaveValue("a@b.co");
       expect(screen.getByLabelText(a.emailLabel).getAttribute("aria-describedby")).toContain("signin-error");
+      expect(screen.getByLabelText(a.passwordLabel).getAttribute("aria-describedby") ?? "").not.toContain("signin-error");
+      // Marked and focused: the email field, never the password (1.4.4 A3, the Web Tester's W9).
+      expect(screen.getByLabelText(a.emailLabel)).toHaveAttribute("aria-invalid", "true");
+      expect(screen.getByLabelText(a.passwordLabel)).not.toHaveAttribute("aria-invalid");
+      expect(screen.getByLabelText(a.emailLabel)).toHaveFocus();
     });
   }
+
+  it("passwordMissing (1.4.4 A3): Enter your password, tied to the password field, not the email; the email is kept", () => {
+    state = { status: "error", error: "passwordMissing", email: "a@b.co" };
+    wrap(<SignInForm />);
+    expect(screen.getByTestId("signin-error")).toHaveTextContent(a.errPasswordMissing);
+    expect(screen.getByLabelText(a.passwordLabel).getAttribute("aria-describedby")).toContain("signin-error");
+    expect(screen.getByLabelText(a.passwordLabel)).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText(a.emailLabel).getAttribute("aria-describedby") ?? "").not.toContain("signin-error");
+    expect(screen.getByLabelText(a.emailLabel)).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByLabelText(a.emailLabel)).toHaveValue("a@b.co");
+    expect(screen.getByLabelText(a.passwordLabel)).toHaveFocus();
+  });
+
+  it("no error, no focus move (idle, not confirmed, sent again)", () => {
+    for (const s of [{ status: "idle" }, { status: "notConfirmed", email: "a@b.co" }, { status: "resent", email: "a@b.co" }] as const) {
+      state = s;
+      const { unmount } = wrap(<SignInForm />);
+      expect(screen.getByLabelText(a.emailLabel)).not.toHaveFocus();
+      expect(screen.getByLabelText(a.passwordLabel)).not.toHaveFocus();
+      unmount();
+    }
+  });
+
+  it("both fields are required (the browser's own check, with the server's behind it)", () => {
+    state = { status: "idle" };
+    wrap(<SignInForm />);
+    expect(screen.getByLabelText(a.emailLabel)).toBeRequired();
+    expect(screen.getByLabelText(a.passwordLabel)).toBeRequired();
+  });
 
   it("email not confirmed: says so, and offers Send it again (the resend intent)", () => {
     state = { status: "notConfirmed", email: "a@b.co" };
