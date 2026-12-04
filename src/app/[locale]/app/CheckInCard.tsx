@@ -914,7 +914,14 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       {/* One group, named once (a fieldset + a radiogroup were read twice;
           a11y pass): the title labels the radiogroup. */}
       <div>
-        <h2 id={moodTitle} className="text-lg font-medium text-text" data-testid={firstRunShown ? "first-run-title" : undefined}>
+        {/* The first-run title wraps at word boundaries only (UX, 4 Dec, the Web Tester's F9: fr at 320 px / 300 %
+            cut "Commen / t s'est" bare). A balanced heading narrows its lines, and the page's break-word then cut
+            a word that fits the card's full width. 8+ letter words still hyphenate at large text (the body's rule). */}
+        <h2
+          id={moodTitle}
+          className={firstRunShown ? "text-lg font-medium text-text [overflow-wrap:normal]" : "text-lg font-medium text-text"}
+          data-testid={firstRunShown ? "first-run-title" : undefined}
+        >
           {firstRunShown ? t("firstOpenTitle") : t("checkinTitle")}
         </h2>
         {/* The faces (mood-faces.json) with all five labels under them, the

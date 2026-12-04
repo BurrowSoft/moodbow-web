@@ -57,6 +57,8 @@ describe("CheckInCard: the first check-in (A2)", () => {
     show(true);
     expect(title()).toHaveTextContent(t.firstOpenTitle);
     expect(screen.getByTestId("first-run-title")).toBe(title());
+    // Word boundaries only (F9: fr "Commen / t s'est" at 320 px / 300 %).
+    expect(title()).toHaveClass("[overflow-wrap:normal]");
     expect(screen.getAllByRole("radio")).toHaveLength(5);
     expect(screen.getByTestId("first-run-add-words")).toHaveAttribute("href", "/app/write");
     expect(screen.getByTestId("first-run-add-words")).toHaveTextContent(t.firstOpenAddWords);
