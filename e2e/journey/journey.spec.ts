@@ -1257,9 +1257,14 @@ test.describe("the tab bar in every language", () => {
       await page.keyboard.press("Escape");
       await expect(deleting).toHaveCount(0);
 
-      // Today's check-in once a mood is picked, where its details open.
+      // Today's check-in once a mood is picked, where its details open. This account has never checked
+      // in, so Today opens on the first check-in (A2, first-run-live, on in this draft build): it fits
+      // at 200 % too; "Skip for now" then gives the usual card for this tab's session.
       await textAt(200);
       await page.goto("/app");
+      await expect(page.getByTestId("first-run-title")).toBeVisible({ timeout: 15_000 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), "the first check-in at 200%").toBeLessThanOrEqual(0);
+      await page.getByTestId("first-run-skip").click();
       await page.getByTestId("checkin-mood-3").click();
       await expect(page.getByTestId("checkin-sleep-quality-good")).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), "Today's details at 200%").toBeLessThanOrEqual(0);

@@ -33,7 +33,7 @@ vi.mock("@/components/SafetyCard", () => ({
   ),
 }));
 vi.mock("@/components/Logo", () => ({ Logo: () => null }));
-vi.mock("./WelcomeSlides", () => ({ WelcomeSlides: () => null }));
+vi.mock("./WelcomeSlides", () => ({ WelcomeSlides: () => null, WelcomeOne: () => null }));
 vi.mock("next/navigation", () => ({ notFound: () => null, useSearchParams: () => new URLSearchParams() }));
 vi.mock("@/i18n/navigation", () => ({
   Link: ({ href, children, ...rest }: { href: string; children: ReactNode }) => (

@@ -796,40 +796,42 @@ test.describe("onboarding (signed out)", () => {
     await expect(page.getByTestId("consent-health")).toBeVisible();
   });
 
-  test("welcome: Next, Skip to slide 3, Get started → Create account", async ({ page }) => {
+  // A2, 1.4.5 (first-run-live, on in this draft build): Welcome is one screen, the first slide's words
+  // with Get started and I already have an account; an old link to any slide shows the same screen.
+  test("welcome (one screen): Get started → Create account; old ?slide= links show it", async ({ page }) => {
+    for (const path of ["/welcome?slide=2", "/welcome?slide=3"]) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 }), path).toHaveText("A private journal for your days");
+      for (const id of ["welcome-next", "welcome-skip", "welcome-back"]) await expect(page.getByTestId(id), `${path}: ${id}`).toHaveCount(0);
+    }
     await page.goto("/welcome");
     await expect(page.getByTestId("welcome-slide-1")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("A private journal for your days");
-    await page.getByTestId("welcome-next").click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("See your patterns");
-    await page.getByTestId("welcome-skip").click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Private, and yours");
-    await expect(page.getByText("Your journal is private to your account, and you can delete everything in Me.")).toBeVisible();
-    await expect(page.getByTestId("welcome-skip")).toHaveCount(0);
-    await expect(page).toHaveURL(/\/welcome\?slide=3$/);
+    await expect(page.getByText("Log your mood, sleep and movement in seconds, and write about your day when you feel like it.")).toBeVisible();
+    await expect(page.getByTestId("welcome-have-account")).toHaveAttribute("href", "/sign-in");
     await page.getByTestId("welcome-start").click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create your account");
   });
 
   // Round 3, batch E (S3): help before any account, as the app's pre-account screens have it: a
-  // quiet lifebuoy at the top right of every welcome slide, named with the shared help words.
-  test("welcome 1–3: the lifebuoy at the top right, named, leading to help; it opens the card", async ({ page }) => {
-    for (const slide of [1, 2, 3]) {
-      await page.goto(`/welcome?slide=${slide}`);
+  // quiet lifebuoy at the top right of Welcome (and of every old slide link), named with the shared help words.
+  test("welcome: the lifebuoy at the top right, named, leading to help; it opens the card", async ({ page }) => {
+    for (const path of ["/welcome", "/welcome?slide=2", "/welcome?slide=3"]) {
+      await page.goto(path);
       const help = page.getByTestId("welcome-help");
-      await expect(help, `slide ${slide}`).toHaveAttribute("href", "/help/get-help-now");
+      await expect(help, path).toHaveAttribute("href", "/help/get-help-now");
       await expect(help).toHaveAttribute("aria-label", "Want to talk to someone?");
       const box = (await help.boundingBox())!;
       const width = page.viewportSize()!.width;
-      expect(box.x + box.width, `slide ${slide}: at the right`).toBeGreaterThan(width - 80);
-      expect(box.y, `slide ${slide}: at the top`).toBeLessThan(80);
+      expect(box.x + box.width, `${path}: at the right`).toBeGreaterThan(width - 80);
+      expect(box.y, `${path}: at the top`).toBeLessThan(80);
       expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(24);
     }
     await page.getByTestId("welcome-help").click();
     await expect(page.getByTestId("safety-card")).toBeVisible();
     await page.getByTestId("safety-close").click();
     await expect(page.getByTestId("safety-card")).toHaveCount(0);
-    await expect(page.getByTestId("welcome-slide-3")).toBeVisible();
+    await expect(page.getByTestId("welcome-slide-1")).toBeVisible();
   });
 
   // Round 3, batch E (S3, WCAG 2.5.8): the consent box and a link on its own line are targets of at
@@ -901,12 +903,7 @@ test.describe("onboarding (signed out)", () => {
 
     test("welcome → Create account, and the form answers", async ({ page }) => {
       await page.goto("/welcome");
-      await page.getByTestId("welcome-next").click();
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText("See your patterns");
-      await page.getByTestId("welcome-back").click();
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("A private journal for your days");
-      await page.getByTestId("welcome-skip").click();
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Private, and yours");
       await page.getByTestId("welcome-start").click();
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create your account");
       // Create account is enabled without JS: the server checks the tick.

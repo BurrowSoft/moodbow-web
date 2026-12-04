@@ -179,7 +179,7 @@ type Props = {
   firstRun?: boolean;
 };
 
-// 1.4.4 A2 (first-run-live): "Skip for now" lasts for this browser session only, per user, so
+// A2, 1.4.5 (first-run-live): "Skip for now" lasts for this browser session only, per user, so
 // the next visit offers the first check-in again until one exists (UX, 4 Dec). Session storage
 // holds no journal data; unreadable storage just means the first-run card shows.
 export const firstRunSkipKey = (uid: string) => localKey("first-run-skipped", uid);
@@ -382,12 +382,15 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
   }, [drafts, cardDate, editing, fields, row, expected]);
   const [offline, setOffline] = useState(false);
   const [storageFailed, setStorageFailed] = useState(false);
-  // 1.4.4 A2: someone who has never checked in (the page says so) meets "How was your day?" with the
+  // A2, 1.4.5: someone who has never checked in (the page says so) meets "How was your day?" with the
   // mood row only, until a check-in exists (saved, or kept offline) or they skip for this session.
-  // The server's snapshot says "not skipped", so the first paint matches; a skip shows once scripts run.
+  // A copy kept offline on an earlier visit counts as a check-in too, though the server hasn't seen it.
+  // The server's snapshots say "not skipped" and "nothing kept", so the first paint matches; either
+  // shows once scripts run.
   const skippedEarlier = useSyncExternalStore(noSubscribe, () => readFirstRunSkipped(uid), () => false);
+  const keptEarlier = useSyncExternalStore(noSubscribe, () => firstRun && readAllPending(uid).length > 0, () => false);
   const [skippedNow, setSkippedNow] = useState(false);
-  const firstRunShown = firstRun && row === null && !offline && !skippedEarlier && !skippedNow;
+  const firstRunShown = firstRun && row === null && !offline && !keptEarlier && !skippedEarlier && !skippedNow;
   // Save with no mood on the first-run card: the line under the row (no mood, nothing saved).
   const [pickMood, setPickMood] = useState(false);
   // The pending copies being sent right now (by key), so none goes twice.
@@ -910,7 +913,7 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
           a11y pass): the title labels the radiogroup. */}
       <div>
         <h2 id={moodTitle} className="text-lg font-medium text-text" data-testid={firstRunShown ? "first-run-title" : undefined}>
-          {firstRunShown ? t("firstRunTitle") : t("checkinTitle")}
+          {firstRunShown ? t("firstOpenTitle") : t("checkinTitle")}
         </h2>
         {/* The faces (mood-faces.json) with all five labels under them, the
             chosen one in the accent (UX, superseding decision 105's hidden
@@ -951,13 +954,13 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
         {/* A2: Save with no mood on the first-run card. It quotes "Skip for now" as the button says it. */}
         {pickMood && firstRunShown && (
           <p id={`${moodTitle}-pick`} role="alert" data-testid="first-run-pick-mood" className="mt-3 font-medium text-accent [overflow-wrap:anywhere]">
-            {t("firstRunPickMood")}
+            {t("firstOpenMoodMissing")}
           </p>
         )}
         {/* A2: writing is optional; Write for today, with its own crisis check. */}
         {firstRunShown && (
           <Link href="/app/write" data-testid="first-run-add-words" className="mt-4 inline-flex min-h-[44px] max-w-full items-center font-medium text-accent underline underline-offset-4 [overflow-wrap:anywhere]">
-            {t("firstRunAddWords")}
+            {t("firstOpenAddWords")}
           </Link>
         )}
       </div>
@@ -1108,7 +1111,7 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       </button>
       {firstRunShown && (
         <button type="button" data-testid="first-run-skip" onClick={skipFirstRun} className="mt-3 inline-flex min-h-[44px] max-w-full items-center font-medium text-muted underline underline-offset-4 hover:text-text [overflow-wrap:anywhere]">
-          {t("firstRunSkip")}
+          {t("firstOpenSkip")}
         </button>
       )}
     </form>

@@ -11,7 +11,7 @@ vi.mock("@/i18n/navigation", () => ({
     </a>
   ),
 }));
-const { WelcomeSlides } = await import("./WelcomeSlides");
+const { WelcomeOne, WelcomeSlides } = await import("./WelcomeSlides");
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
@@ -45,5 +45,27 @@ describe("WelcomeSlides (a11y pass)", () => {
     const link = screen.getByTestId("welcome-have-account");
     expect(link).toHaveAttribute("href", "/sign-in");
     expect(link.className.split(" ")).toEqual(expect.arrayContaining(["inline-flex", "min-h-11", "items-center"]));
+  });
+});
+
+// A2, 1.4.5 (first-run-live): one screen, the first slide's words, Get started → Create account and
+// I already have an account. No Next, Skip, Back, dots or "step n of 3".
+describe("WelcomeOne (A2)", () => {
+  it("the first slide's words and the two ways on, nothing else", () => {
+    const { container } = render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <WelcomeOne />
+      </NextIntlClientProvider>,
+    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(messages.onboarding.welcome1Title);
+    expect(screen.getByTestId("welcome-slide-1")).toHaveTextContent(messages.onboarding.welcome1Body);
+    expect(screen.getByTestId("welcome-start")).toHaveAttribute("href", "/sign-up");
+    expect(screen.getByTestId("welcome-start")).toHaveTextContent(messages.onboarding.welcomeStart);
+    expect(screen.getByTestId("welcome-have-account")).toHaveAttribute("href", "/sign-in");
+    expect(screen.getByTestId("welcome-have-account").className.split(" ")).toEqual(expect.arrayContaining(["inline-flex", "min-h-11", "items-center"]));
+    for (const id of ["welcome-next", "welcome-skip", "welcome-back"]) expect(screen.queryByTestId(id), id).toBeNull();
+    expect(container.querySelector(".sr-only")).toBeNull();
+    expect(container.querySelector("[aria-hidden=true]")).toBeNull();
+    expect(screen.getAllByRole("link")).toHaveLength(2);
   });
 });

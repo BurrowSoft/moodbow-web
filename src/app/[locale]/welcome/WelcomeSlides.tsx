@@ -24,6 +24,29 @@ export function slideFromQuery(value: string | null): number {
   return Number.isInteger(n) && n >= 1 && n <= 3 ? n - 1 : 0;
 }
 
+// A2, 1.4.5 (first-run-live): Welcome is one screen, the first slide's words with Get started →
+// Create account and I already have an account. No Next, Skip, Back or dots, and ?slide= is ignored,
+// so an old link to any slide shows this screen. The block keeps slide 1's test id (the same words).
+export function WelcomeOne() {
+  const t = useTranslations("onboarding");
+  return (
+    <div className="flex flex-col items-center text-center">
+      <div className="min-h-48" data-testid="welcome-slide-1">
+        <h1 id="welcome-title" tabIndex={-1} className="outline-none text-balance [font-size:min(1.75rem,max(11.2vw,36px))] font-medium leading-tight tracking-tight sm:text-4xl">{t("welcome1Title")}</h1>
+        <p className="mt-4 [font-size:min(1rem,max(10vw,32px))] leading-relaxed text-muted sm:text-[1.0625rem]">{t("welcome1Body")}</p>
+      </div>
+      <div className="mt-10 flex w-full flex-col items-center gap-4">
+        <Link href="/sign-up" data-testid="welcome-start" data-count="welcome_start" className={`${primaryButtonClass} max-sm:[font-size:min(1rem,max(10vw,32px))]`}>
+          {t("welcomeStart")}
+        </Link>
+        <Link href="/sign-in" data-testid="welcome-have-account" data-count="welcome_have_account" className={`${textLinkClass} mt-1 inline-flex min-h-11 items-center text-sm max-sm:[font-size:min(0.875rem,max(8.75vw,28px))]`}>
+          {t("welcomeHaveAccount")}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 export function WelcomeSlides() {
   const t = useTranslations("onboarding");
   // Read on mount from the live URL: after browser Back from Consent, Next
