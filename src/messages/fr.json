@@ -166,6 +166,8 @@
     "checkEmailResend": "Renvoyer",
     "checkEmailResent": "C'est renvoyé. Regardez dans votre boîte de réception et vos spams.",
     "errEmailInvalid": "Saisissez une adresse e-mail valide",
+    "errEmailMissing": "Saisissez votre e-mail",
+    "errPasswordMissing": "Saisissez votre mot de passe",
     "errGeneric": "Un problème est survenu. Veuillez réessayer.",
     "errRateLimited": "Patientez une minute, puis réessayez.",
     "resetTitle": "Réinitialiser votre mot de passe",

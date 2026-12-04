@@ -658,6 +658,17 @@ test.describe("web journal (signed out)", () => {
 
   test("sign-in validates the email, then fails closed", async ({ page }) => {
     await page.goto("/sign-in");
+    // 1.4.4 A3: empty fields are named, never a wrong-password line.
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByTestId("signin-error")).toHaveText("Enter your email");
+    await expect(page.getByLabel("Email")).toBeFocused();
+    await expect(page.getByLabel("Email")).toHaveAttribute("aria-invalid", "true");
+    await page.getByLabel("Email").fill("w0@example.invalid");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByTestId("signin-error")).toHaveText("Enter your password");
+    await expect(page.getByLabel("Password")).toBeFocused();
+    await expect(page.getByLabel("Password")).toHaveAttribute("aria-invalid", "true");
+    await expect(page.getByLabel("Email")).not.toHaveAttribute("aria-invalid");
     await page.getByLabel("Email").fill("not-an-email");
     await page.getByLabel("Password").fill("whatever-123");
     await page.getByRole("button", { name: "Sign in" }).click();

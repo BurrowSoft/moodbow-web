@@ -166,6 +166,8 @@
     "checkEmailResend": "ส่งอีกครั้ง",
     "checkEmailResent": "ส่งอีกครั้งแล้ว ตรวจสอบกล่องจดหมายและโฟลเดอร์สแปม",
     "errEmailInvalid": "กรุณากรอกอีเมลที่ถูกต้อง",
+    "errEmailMissing": "กรอกอีเมลของคุณ",
+    "errPasswordMissing": "กรอกรหัสผ่านของคุณ",
     "errGeneric": "มีบางอย่างผิดพลาด กรุณาลองอีกครั้ง",
     "errRateLimited": "กรุณารอสักครู่แล้วลองอีกครั้ง",
     "resetTitle": "ตั้งรหัสผ่านใหม่",

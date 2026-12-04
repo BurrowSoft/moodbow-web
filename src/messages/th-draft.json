@@ -3963,5 +3963,15 @@
     "key": "plus.rowAiDeeper",
     "en": "Deeper AI replies (Claude Sonnet 5.5)",
     "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "auth.errEmailMissing",
+    "en": "Enter your email",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "auth.errPasswordMissing",
+    "en": "Enter your password",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
   }
 ]

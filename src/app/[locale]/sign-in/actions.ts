@@ -8,7 +8,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type SignInState =
   | { status: "idle" }
-  | { status: "error"; error: "emailInvalid" | "badCredentials" | "rateLimited" | "generic"; email?: string }
+  | { status: "error"; error: "emailMissing" | "emailInvalid" | "passwordMissing" | "badCredentials" | "rateLimited" | "generic"; email?: string }
   // The email is kept so "Send it again" can resend the confirmation link.
   | { status: "notConfirmed"; email: string }
   | { status: "resent"; email: string };
@@ -21,8 +21,11 @@ export async function signIn(prev: SignInState, form: FormData): Promise<SignInS
   const email = normalizeEmail(form.get("email"));
   const password = String(form.get("password") ?? "");
   const typed = String(form.get("email") ?? "");
+  // Empty fields are named before anything is sent (1.4.4 A3, as the app): an empty or spaces-only
+  // email is "Enter your email", an empty password "Enter your password", never a wrong-password line.
+  if (!email) return { status: "error", error: "emailMissing", email: typed };
   if (!isValidEmail(email)) return { status: "error", error: "emailInvalid", email: typed };
-  if (!password) return { status: "error", error: "badCredentials", email: typed };
+  if (!password) return { status: "error", error: "passwordMissing", email: typed };
 
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
