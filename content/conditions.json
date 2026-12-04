@@ -119,6 +119,10 @@
     "met": false,
     "what": "1.4.4 A1 on the web (decision 269): Create account and Consent show the one-tick consent (the notice, one unticked health-data box, an always-enabled button and the legal line for the Terms, the Privacy Policy and 18+), and record privacy, terms, age_18 and health_data at the unchanged policy versions, each item with \"text\": \"one-tick-2026-12\". Met only after moodbow-app migration 050 (consents.text_version) is on prod, with the Reviewer's CLEAN and the Web Tester's rows."
   },
+  "first-run-live": {
+    "met": false,
+    "what": "A2 on the web, in 1.4.5 (specs/1.4.4-scope.md, decision 269; moved out of 1.4.4 on 4 Dec, when 1.4.4 was locked to A3 and A1): Welcome is one screen (welcome1Title and welcome1Body, Get started, I already have an account), and someone who has never checked in meets Today's check-in card as \"How was your day?\" with the mood row only: a tap selects a mood, one always-enabled Save saves it as today's check-in (no mood: the inline line, focus on the row, nothing saved), \"Add a few words\" opens Write, \"Skip for now\" shows the usual card for that browser session. Independent of the one tick (one-tick-live). Before it's met: the Reviewer's read and language gate, the Storybook board and the Web Tester's W5, W6 and W8 rows."
+  },
   "starter-credits": {
     "met": true,
     "what": "New accounts get starter credits after confirming their email (app_config.starter_credits > 0, enforced server-side). Flips with ai-live (the same AI go-live day: starter credits only mean something with AI; UX)."
