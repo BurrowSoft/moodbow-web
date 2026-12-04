@@ -316,7 +316,8 @@ test("home and the plain pages' headings follow the browser's setting", async ({
     expect.soft(await size("h1"), `${route} at 300 %`).toBe(large);
     expect.soft(await size(body), `${route} at 300 %`).toBe("32px");
   }
-  expect.soft(await page.goto("/welcome").then(() => size("[data-testid=welcome-next]")), "Next at 300 %").toBe("32px");
+  // Welcome's button at 300 %: Get started, the one screen's (A2, first-run-live, on in this draft build).
+  expect.soft(await page.goto("/welcome").then(() => size("[data-testid=welcome-start]")), "Get started at 300 %").toBe("32px");
 });
 
 // #246: the help in the card stops growing at about 200 % on narrow screens, like the page behind it

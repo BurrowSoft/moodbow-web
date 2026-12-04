@@ -1,6 +1,7 @@
 "use client";
 
-import { startTransition, useActionState, useCallback, useEffect, useId, useRef, useState, useTransition } from "react";
+import { startTransition, useActionState, useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, useTransition } from "react";
+import { Link } from "@/i18n/navigation";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { EXERCISE_MINUTES, MOODS, SLEEP_HOURS, SLEEP_QUALITIES, SLEEP_START, STRESS_LEVELS, type CheckIn, type SleepQuality } from "@/lib/journal/checkIn";
@@ -175,7 +176,21 @@ type Props = {
   country?: string | null;
   routine?: CardRoutine | null;
   lateNote?: { zone: string | null } | null;
+  firstRun?: boolean;
 };
+
+// A2, 1.4.5 (first-run-live): "Skip for now" lasts for this browser session only, per user, so
+// the next visit offers the first check-in again until one exists (UX, 4 Dec). Session storage
+// holds no journal data; unreadable storage just means the first-run card shows.
+export const firstRunSkipKey = (uid: string) => localKey("first-run-skipped", uid);
+const noSubscribe = () => () => {};
+function readFirstRunSkipped(uid: string): boolean {
+  try {
+    return window.sessionStorage.getItem(firstRunSkipKey(uid)) === "1";
+  } catch {
+    return false;
+  }
+}
 
 // An offline copy the server refused ("rejected": e.g. a day that is in the
 // future for the account's zone). Never silent (decision 72): one notice per
@@ -317,7 +332,7 @@ export function CheckInCard(props: Props) {
   );
 }
 
-function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, autoFocus, keepDraft, loadFailed, initialTags = null, recentTags = [], country = null, routine = null, lateNote = null }: Props & { notify: Notify; announce: (text: string) => void }) {
+function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, autoFocus, keepDraft, loadFailed, initialTags = null, recentTags = [], country = null, routine = null, lateNote = null, firstRun = false }: Props & { notify: Notify; announce: (text: string) => void }) {
   // The late-night note (1.4 D): judged at the moment the person saves, from the card only (online
   // or offline; a queued copy syncing later never shows it), once a night per user.
   const [lateShown, setLateShown] = useState(false);
@@ -367,6 +382,20 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
   }, [drafts, cardDate, editing, fields, row, expected]);
   const [offline, setOffline] = useState(false);
   const [storageFailed, setStorageFailed] = useState(false);
+  // A2, 1.4.5: someone who has never checked in (the page says so) meets "How was your day?" with the
+  // mood row only, until a check-in exists (saved, or kept offline) or they skip for this session.
+  // A copy kept offline on an earlier visit counts as a check-in too, though the server hasn't seen it.
+  // The server's snapshots say "not skipped" and "nothing kept", so the first paint matches; either
+  // shows once scripts run.
+  const skippedEarlier = useSyncExternalStore(noSubscribe, () => readFirstRunSkipped(uid), () => false);
+  const keptEarlier = useSyncExternalStore(noSubscribe, () => firstRun && readAllPending(uid).length > 0, () => false);
+  const [skippedNow, setSkippedNow] = useState(false);
+  const firstRunShown = firstRun && row === null && !offline && !keptEarlier && !skippedEarlier && !skippedNow;
+  // Save with no mood on the first-run card: the line under the row (no mood, nothing saved).
+  const [pickMood, setPickMood] = useState(false);
+  // The card's element, the form or the summary: focus moves inside it. Declared before the first
+  // handler that reads it (Save, Skip for now), so the React Compiler still treats it as a ref.
+  const root = useRef<HTMLElement | null>(null);
   // The pending copies being sent right now (by key), so none goes twice.
   const flushing = useRef(new Set<string>());
   // Signed out in another tab (UX & PM 2026-11-03, option C; Reviewer #147
@@ -581,7 +610,14 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
 
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (fields.mood === null) return;
+    if (fields.mood === null) {
+      // First run: Save is always there, so say what's missing and put focus on the row (A2).
+      if (firstRunShown) {
+        setPickMood(true);
+        root.current?.querySelector<HTMLElement>("[role=radio][tabindex='0']")?.focus();
+      }
+      return;
+    }
     setStorageFailed(false);
     // The crisis list reads the tags, as it reads writing (UX): help is offered, the save goes on.
     if (tagsChanged && tagsFlagCrisis(tags, CRISIS_KEYWORDS)) setHelpOpen(true);
@@ -695,7 +731,21 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
   }, [pending]);
   useEffect(() => () => window.clearTimeout(waitTimer.current), []);
 
-  const set = (patch: Partial<Fields>) => setFields((f) => ({ ...f, ...patch }));
+  const set = (patch: Partial<Fields>) => {
+    if (patch.mood != null) setPickMood(false);
+    setFields((f) => ({ ...f, ...patch }));
+  };
+  // "Skip for now" (A2): the usual card, for this browser session; focus stays in the mood row.
+  const skipFirstRun = () => {
+    try {
+      window.sessionStorage.setItem(firstRunSkipKey(uid), "1");
+    } catch {
+      // storage unavailable: skipped for this page only
+    }
+    setSkippedNow(true);
+    setPickMood(false);
+    requestAnimationFrame(() => root.current?.querySelector<HTMLElement>("[role=radio][tabindex='0']")?.focus());
+  };
   // One step through SLEEP_HOURS (half an hour), stopping at both ends; from
   // empty, either button starts at SLEEP_START (the app).
   const stepSleep = (dir: 1 | -1) =>
@@ -731,7 +781,6 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
 
   // Switching between the form and the summary replaces what had focus
   // (Save, Edit): move it to the new view, and say "Saved" (a11y pass).
-  const root = useRef<HTMLElement | null>(null);
   const seen = useRef(false);
   const showsSummary = !editing && fields.mood !== null;
   const moodTitle = useId();
@@ -865,8 +914,15 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       {/* One group, named once (a fieldset + a radiogroup were read twice;
           a11y pass): the title labels the radiogroup. */}
       <div>
-        <h2 id={moodTitle} className="text-lg font-medium text-text">
-          {t("checkinTitle")}
+        {/* The first-run title wraps at word boundaries only (UX, 4 Dec, the Web Tester's F9: fr at 320 px / 300 %
+            cut "Commen / t s'est" bare). A balanced heading narrows its lines, and the page's break-word then cut
+            a word that fits the card's full width. 8+ letter words still hyphenate at large text (the body's rule). */}
+        <h2
+          id={moodTitle}
+          className={firstRunShown ? "text-lg font-medium text-text [overflow-wrap:normal]" : "text-lg font-medium text-text"}
+          data-testid={firstRunShown ? "first-run-title" : undefined}
+        >
+          {firstRunShown ? t("firstOpenTitle") : t("checkinTitle")}
         </h2>
         {/* The faces (mood-faces.json) with all five labels under them, the
             chosen one in the accent (UX, superseding decision 105's hidden
@@ -874,7 +930,15 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
             a face grows to its label's longest word and the row wraps, so a
             label never breaks mid-word. */}
         <div className="@container mt-4">
-          <div className={MOOD_ROW} role="radiogroup" aria-labelledby={moodTitle} aria-required="true" onKeyDown={moveMood}>
+          <div
+            className={MOOD_ROW}
+            role="radiogroup"
+            aria-labelledby={moodTitle}
+            aria-required="true"
+            aria-invalid={pickMood && firstRunShown ? true : undefined}
+            aria-describedby={pickMood && firstRunShown ? `${moodTitle}-pick` : undefined}
+            onKeyDown={moveMood}
+          >
             {MOODS.map((mood) => (
               <button
                 key={mood}
@@ -896,9 +960,21 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
             ))}
           </div>
         </div>
+        {/* A2: Save with no mood on the first-run card. It quotes "Skip for now" as the button says it. */}
+        {pickMood && firstRunShown && (
+          <p id={`${moodTitle}-pick`} role="alert" data-testid="first-run-pick-mood" className="mt-3 font-medium text-accent [overflow-wrap:anywhere]">
+            {t("firstOpenMoodMissing")}
+          </p>
+        )}
+        {/* A2: writing is optional; Write for today, with its own crisis check. */}
+        {firstRunShown && (
+          <Link href="/app/write" data-testid="first-run-add-words" className="mt-4 inline-flex min-h-[44px] max-w-full items-center font-medium text-accent underline underline-offset-4 [overflow-wrap:anywhere]">
+            {t("firstOpenAddWords")}
+          </Link>
+        )}
       </div>
 
-      {fields.mood !== null && (
+      {fields.mood !== null && !firstRunShown && (
         <div className="mt-6 space-y-6">
           <fieldset>
             <legend className="text-sm font-medium text-text">
@@ -1000,7 +1076,7 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
         </div>
       )}
 
-      {tagsOn && (
+      {tagsOn && !firstRunShown && (
         <TagsField
           tags={tags}
           recent={recentTags}
@@ -1015,7 +1091,7 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
           {t("errGeneric")}
         </p>
       )}
-      {routine && (
+      {routine && !firstRunShown && (
         <RoutineField
           items={routine.items}
           ticks={ticks}
@@ -1033,14 +1109,20 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
           {t(errorKey)}
         </p>
       )}
+      {/* Off until a mood is picked, except on the first-run card, where it's always there (A2). */}
       <button
         type="submit"
         data-testid="checkin-save"
-        disabled={fields.mood === null || pending}
+        disabled={pending || (fields.mood === null && !firstRunShown)}
         className={`mt-6 ${PRIMARY_SAVE}`}
       >
         {t("checkinSave")}
       </button>
+      {firstRunShown && (
+        <button type="button" data-testid="first-run-skip" onClick={skipFirstRun} className="mt-3 inline-flex min-h-[44px] max-w-full items-center font-medium text-muted underline underline-offset-4 hover:text-text [overflow-wrap:anywhere]">
+          {t("firstOpenSkip")}
+        </button>
+      )}
     </form>
   );
 }

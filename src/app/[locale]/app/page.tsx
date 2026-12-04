@@ -93,7 +93,10 @@ export default async function TodayPage({ params, searchParams }: PageProps<"/[l
   // Share your week (1.4 G): the notes about a link created or first opened (UX's coercion defence),
   // read with the rest. A failed read shows no note this time, and the next Today tries again.
   const shareOn = pageGate("trusted-share-live") !== "hidden";
-  const [checkIn, todaysEntries, requestHeaders, plusPage, weekRead, momentsRead, toolboxRead, planHas, lettersRead, shareRead] = await Promise.all([
+  // The first check-in (A2, first-run-live): has this account ever checked in? One row is enough to
+  // say yes. Read in the same round; a failed read is a yes, so the card is the usual one.
+  const firstRunOn = pageGate("first-run-live") !== "hidden";
+  const [checkIn, todaysEntries, requestHeaders, plusPage, weekRead, momentsRead, toolboxRead, planHas, lettersRead, shareRead, everRead] = await Promise.all([
     supabase.from("check_ins").select("local_date, mood, sleep_hours, sleep_quality, exercise_minutes, stress, updated_at").eq("local_date", me.today).maybeSingle(),
     // Today's entries, newest first (previews only; the editor loads the rest).
     supabase.from("entries").select("id, body, is_moment, entry_date, created_at").eq("entry_date", me.today).order("created_at", { ascending: false }),
@@ -106,7 +109,9 @@ export default async function TodayPage({ params, searchParams }: PageProps<"/[l
     planOn ? safetyPlanHasContent().catch(() => false) : false,
     lettersOn ? supabase.from("letters").select("id, body, written_on, opens_on, card_from, opened_at") : null,
     shareOn ? supabase.from("share_links").select(SHARE_LINK_COLUMNS) : null,
+    firstRunOn ? supabase.from("check_ins").select("local_date").limit(1) : null,
   ]);
+  const firstRun = Boolean(everRead && !everRead.error && Array.isArray(everRead.data) && everRead.data.length === 0);
   const shareNotesToShow = shareRead && !shareRead.error ? shareNotes(parseShareLinks(shareRead.data)) : [];
   const { data, error: checkInError } = checkIn;
   const { data: entries, error: entriesError } = todaysEntries;
@@ -233,6 +238,7 @@ export default async function TodayPage({ params, searchParams }: PageProps<"/[l
         {...cardRoutine}
         country={me.profile?.country}
         lateNote={pageGate("late-note-live") !== "hidden" ? { zone: me.profile?.time_zone ?? null } : null}
+        firstRun={firstRun}
       />
       {/* Today's order (UX ruling, audit 14 Nov; the app and board 22): check-in → Your week (first,
           so its hard-week help is high) → Plus card → setup/reminder offer → things that help →

@@ -12,7 +12,7 @@ import { APP_STORE_URL, liveStores } from "@/lib/stores";
 import { PlayStoreLink } from "@/components/PlayStoreLink";
 import { StoreBadges } from "@/components/StoreBadges";
 import { GetHelpNow } from "@/components/SafetyCard";
-import { WelcomeSlides } from "./WelcomeSlides";
+import { WelcomeOne, WelcomeSlides } from "./WelcomeSlides";
 
 // The first onboarding screen on the web (no Language step while one locale
 // ships). Behind web-journal-live.
@@ -52,10 +52,15 @@ export default async function WelcomePage({ params }: PageProps<"/[locale]/welco
         <div className="mb-10 w-[120px]">
           <Logo variant="stacked" width={120} alt={tc("logoAlt")} />
         </div>
-        {/* useSearchParams needs a Suspense boundary. */}
-        <Suspense>
-          <WelcomeSlides />
-        </Suspense>
+        {/* A2, 1.4.5 (first-run-live): one screen. Otherwise the three slides; useSearchParams needs a
+            Suspense boundary. */}
+        {pageGate("first-run-live") !== "hidden" ? (
+          <WelcomeOne />
+        ) : (
+          <Suspense>
+            <WelcomeSlides />
+          </Suspense>
+        )}
         {/* The app's stores, once each listing is public (decision 185, play-live / appstore-live):
             Home's words and links, on every device (the footer's button offers Play on Android
             phones only). Nothing before then: no "coming soon" on the way into the journal. */}

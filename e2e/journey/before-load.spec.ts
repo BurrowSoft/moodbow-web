@@ -290,10 +290,13 @@ test.describe("typing before the page has loaded", () => {
       await expect(page).toHaveURL(/\/app$/);
       await expect(page.locator("[data-until-loaded]")).toHaveCount(0);
       await expect(page.getByTestId("checkin-mood-4")).toHaveAttribute("aria-checked", "false");
-      await expect(page.getByTestId("checkin-save")).toBeDisabled();
+      // A new account's first check-in (A2, first-run-live, on in this draft build): Save is always
+      // there, so the tap is what's checked. The usual card's Save-after-a-mood is in its unit tests.
+      await expect(page.getByTestId("first-run-title")).toBeVisible();
+      await expect(page.getByTestId("checkin-save")).toBeEnabled();
       // Works from here on.
       await page.getByTestId("checkin-mood-4").click();
-      await expect(page.getByTestId("checkin-save")).toBeEnabled();
+      await expect(page.getByTestId("checkin-mood-4")).toHaveAttribute("aria-checked", "true");
       await beforeLoad(page, "/app/timeline", async () => {
         await expect(page.getByTestId("tab-today")).toBeVisible();
         await expect(page.getByTestId("timeline-search-input")).toHaveCount(0);

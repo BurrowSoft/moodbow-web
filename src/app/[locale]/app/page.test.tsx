@@ -7,16 +7,28 @@ let entriesError: unknown = null;
 // Your week's own reads (last week's check-ins and moments: .gte/.lte, no .maybeSingle).
 let weekError: unknown = null;
 let momentsError: unknown = null;
+// The first check-in's read (A2: check_ins .limit(1)): has this account ever checked in?
+let everRows: unknown[] | null = [{ local_date: "2026-11-01" }];
+let everError: unknown = null;
+const everAsked = vi.fn();
 const query = (table: string) => {
   let week = false;
+  let ever = false;
   const chain: Record<string, unknown> = {};
   for (const step of ["select", "eq", "order", "lte"]) chain[step] = () => chain;
   chain.gte = () => {
     week = true;
     return chain;
   };
+  chain.limit = () => {
+    ever = true;
+    everAsked(table);
+    return chain;
+  };
   const result = () =>
-    table === "check_ins"
+    ever
+      ? { data: everError ? null : everRows, error: everError }
+      : table === "check_ins"
       ? week
         ? { data: weekError ? null : [], error: weekError }
         : { data: null, error: checkInError }
@@ -66,9 +78,9 @@ vi.mock("@/lib/share/milestoneData", () => ({ loadMilestone: async () => null })
 // first: what the card had when it mounted, as the real card only reads `initial` then.
 vi.mock("./CheckInCard", async () => {
   const { useState } = await import("react");
-  const CheckInCard = ({ loadFailed }: { loadFailed?: boolean }) => {
+  const CheckInCard = ({ loadFailed, firstRun }: { loadFailed?: boolean; firstRun?: boolean }) => {
     const [first] = useState(loadFailed);
-    return <div data-testid="checkin-card" data-load-failed={String(loadFailed)} data-first={String(first)} />;
+    return <div data-testid="checkin-card" data-load-failed={String(loadFailed)} data-first={String(first)} data-first-run={String(firstRun)} />;
   };
   return { CheckInCard };
 });
@@ -93,6 +105,9 @@ beforeEach(() => {
   entriesError = null;
   weekError = null;
   momentsError = null;
+  everRows = [{ local_date: "2026-11-01" }];
+  everError = null;
+  everAsked.mockClear();
   gates = {};
   plusRead = async () => null;
   plusAsked.mockClear();
@@ -266,5 +281,43 @@ describe("Today with Your week and Plus: each part stands alone", () => {
     plusRead = async () => ({ view: { kind: "free", trial: false }, price: "US$59.99", offer: null });
     await open();
     expect(screen.getByTestId("today-plus-card")).toBeInTheDocument();
+  });
+});
+
+// A2, 1.4.5 (first-run-live): the card opens as the first check-in only for an account with no
+// check-in row at all, read in the same round as the rest. A failed read is the usual card.
+describe("Today: the first check-in (A2)", () => {
+  const firstRun = () => screen.getByTestId("checkin-card").getAttribute("data-first-run");
+
+  it("first-run-live hidden: no read, the usual card", async () => {
+    everRows = [];
+    await open();
+    expect(everAsked).not.toHaveBeenCalled();
+    expect(firstRun()).toBe("false");
+  });
+
+  it("never checked in: the first check-in", async () => {
+    gates = { "first-run-live": "draft" };
+    everRows = [];
+    await open();
+    expect(everAsked).toHaveBeenCalledWith("check_ins");
+    expect(firstRun()).toBe("true");
+  });
+
+  it("any check-in at all: the usual card", async () => {
+    gates = { "first-run-live": "live" };
+    await open();
+    expect(everAsked).toHaveBeenCalledTimes(1);
+    expect(firstRun()).toBe("false");
+  });
+
+  it("the read failed: the usual card, nothing else changes", async () => {
+    gates = { "first-run-live": "live" };
+    everRows = [];
+    everError = { message: "boom" };
+    await open();
+    expect(firstRun()).toBe("false");
+    expect(screen.getByTestId("checkin-card")).toHaveAttribute("data-load-failed", "false");
+    expect(screen.queryByTestId("journal-unavailable")).toBeNull();
   });
 });
