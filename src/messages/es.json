@@ -701,7 +701,13 @@
     "reportDeleteConfirmTitle": "¿Eliminar este informe?",
     "reportDeleteConfirmBody": "Puedes recibir uno nuevo para esta semana. No se puede deshacer.",
     "reportReady": "Tu semana está lista",
-    "reportDeleted": "Informe eliminado"
+    "reportDeleted": "Informe eliminado",
+    "planLeft": "Reflexiones restantes esta semana: {left} de {total}",
+    "planCredits": "Tus créditos: {balance}",
+    "planOutTitle": "Ya usaste tus reflexiones de esta semana",
+    "planOutBody": "Se renuevan el lunes. Tu entrada está guardada.",
+    "planPlusLine": "Plus te da 21 por semana.",
+    "planOutOk": "Aceptar"
   },
   "safety": {
     "safetyTitle": "No tienes que pasar por esto a solas",
@@ -976,6 +982,8 @@
     "rowLetters": "Cartas para mi yo del futuro",
     "rowExtras": "Más preguntas, ejercicios de respiración y recordatorios",
     "rowThemes": "Más temas e iconos de la app",
+    "rowNoAds": "Sin anuncios",
+    "rowYourWeek": "Tu semana, un informe de IA semanal",
     "rowPdf": "PDF cuidado de tu diario",
     "rowReminders": "Más de un recordatorio diario",
     "rowAiPlus": "Más reflexiones de IA y un informe de IA semanal",
@@ -1080,7 +1088,9 @@
     "liftsTitle": "Lo que me levanta el ánimo",
     "liftsRow": "Los días con la etiqueta «{tag}», tu estado de ánimo fue de {a} de 5 de media; los demás días, de {b}.",
     "liftsFooter": "Patrones, no causas. Solo tú puedes ver esto.",
-    "liftsNone": "Sigue etiquetando tus días. Los patrones aparecen después de unas semanas."
+    "liftsNone": "Sigue etiquetando tus días. Los patrones aparecen después de unas semanas.",
+    "rowAiWeek": "Reflexiones con IA por semana",
+    "rowAiDeeper": "Respuestas de IA más profundas (Claude Sonnet 5.5)"
   },
   "year": {
     "title": "Tu año en Moodbow",

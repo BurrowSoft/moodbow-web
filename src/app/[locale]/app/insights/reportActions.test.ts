@@ -1,12 +1,16 @@
 // @vitest-environment node
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import aiPlan from "../../../../../content/contracts/ai-plan.json";
 
 // The report server action (report.md): only the tap's client_key is sent,
 // with the user's token; the function's answers map to what Insights shows.
 const invoke = vi.fn();
 const del = vi.fn();
+// get_my_ai_plan (AI plans): off unless a test says otherwise.
+const rpc = vi.fn();
 const client = {
+  rpc: (...a: unknown[]) => rpc(...a),
   auth: { getSession: vi.fn(async () => ({ data: { session: { access_token: "jwt" } } })) },
   functions: { invoke: (...a: unknown[]) => invoke(...a) },
   from: vi.fn(() => ({ delete: () => ({ eq: (...a: unknown[]) => ({ eq: (...b: unknown[]) => del(a, b) }) }) })),
@@ -27,6 +31,24 @@ beforeEach(() => {
   invoke.mockReset();
   del.mockReset();
   redirect.mockClear();
+  rpc.mockReset().mockResolvedValue({ data: aiPlan.states.off, error: null });
+});
+
+describe("requestWeeklyReport with AI plans (ai-plan.json)", () => {
+  it("plans on: \"plans\": 1 is sent; Basic's plus_required makes the page read again", async () => {
+    rpc.mockResolvedValue({ data: aiPlan.states.plus_thoughtful, error: null });
+    invoke.mockResolvedValueOnce({ data: null, error: httpError(403, { error: "plus_required" }) });
+    expect(await requestWeeklyReport(KEY)).toEqual({ status: "plus_required" });
+    expect(invoke).toHaveBeenCalledWith("report", expect.objectContaining({ body: { client_key: KEY, plans: 1 } }));
+  });
+  it("plans off or unreadable: today's request", async () => {
+    for (const answer of [{ data: aiPlan.states.off, error: null }, { data: null, error: { code: "PGRST202", message: "x" } }]) {
+      rpc.mockResolvedValue(answer);
+      invoke.mockReset().mockResolvedValueOnce({ data: null, error: httpError(502, { error: "report_failed" }) });
+      await requestWeeklyReport(KEY);
+      expect(invoke.mock.calls[0]![1].body).toEqual({ client_key: KEY });
+    }
+  });
 });
 
 describe("requestWeeklyReport", () => {

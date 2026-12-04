@@ -40,15 +40,15 @@
     "support": "Support",
     "accountDeletion": "Konto löschen",
     "privacy": "Datenschutz",
-    "terms": "Nutzungsbedingungen",
+    "terms": "Nutzungs­bedingungen",
     "draftBanner": "Entwurf, nicht in Kraft. Diese Seite ist nur in Test-Builds sichtbar.",
     "opensInNewTab": "(öffnet in einem neuen Tab)",
-    "consumerHealthData": "Richtlinie zu Gesundheitsdaten"
+    "consumerHealthData": "Richtlinie zu Gesundheits­daten"
   },
   "home": {
     "comingSoon": "Bald verfügbar",
     "heroTitle": "Dein Monat als Regenbogen",
-    "heroSub": "Ein privates Tagebuch, das dir zeigt, was in deinen Tagen zusammengehört.",
+    "heroSub": "Ein privates Tagebuch, das dir zeigt, was in deinen Tagen zusammen­gehört.",
     "notify": "Benachrichtige mich",
     "notifyAria": "Per E-Mail benachrichtigt werden, wenn Moodbow startet",
     "notifySubject": "Bitte benachrichtigt mich über Moodbow",
@@ -68,7 +68,7 @@
     "featureWriteBody": "Eine freundliche Reflexion, wenn du eine möchtest.",
     "featureWriteNoAiTitle": "Über deinen Tag schreiben",
     "featureWriteNoAiBody": "In deinen eigenen Worten, wann immer dir danach ist.",
-    "featureInsightsTitle": "Sieh, was in deinen Tagen zusammengehört",
+    "featureInsightsTitle": "Sieh, was in deinen Tagen zusammen­gehört",
     "featureInsightsBody": "Diagramme für Woche, Monat und 3 Monate.",
     "privateTitle": "Privat von Grund auf",
     "privateBody": "Dein Tagebuch ist privat und an dein Konto gebunden. Exportiere oder lösche alles unter Ich."
@@ -407,14 +407,14 @@
     "signOutOfflineCheckIn": "Du bist offline. Verbinde dich mit dem Internet, um dich abzumelden. Dein Check-in ist auf diesem Gerät sicher.",
     "signOutOfflineWriting": "Du bist offline. Verbinde dich mit dem Internet, um dich abzumelden. Dein Text ist auf diesem Gerät sicher.",
     "meFaq": "Hilfe & FAQ",
-    "mePrivacy": "Datenschutzerklärung",
-    "meTerms": "Nutzungsbedingungen",
+    "mePrivacy": "Datenschutz­erklärung",
+    "meTerms": "Nutzungs­bedingungen",
     "meContact": "Kontakt",
     "meAppearance": "Darstellung",
     "themeSystem": "Wie Gerät",
     "themeLight": "Hell",
     "themeDark": "Dunkel",
-    "shortcutsTitle": "Tastenkürzel",
+    "shortcutsTitle": "Tasten­kürzel",
     "shortcutsEnabled": "Tastenkürzel",
     "shortcutsHint": "Drücke ?, um die Tastenkürzel zu sehen.",
     "shortcutsOff": "Du kannst sie unter Ich → Darstellung ausschalten.",
@@ -701,7 +701,13 @@
     "reportDeleteConfirmTitle": "Diesen Bericht löschen?",
     "reportDeleteConfirmBody": "Du kannst für diese Woche einen neuen bekommen. Das lässt sich nicht rückgängig machen.",
     "reportReady": "Deine Woche ist fertig",
-    "reportDeleted": "Bericht gelöscht"
+    "reportDeleted": "Bericht gelöscht",
+    "planLeft": "Verbleibende Reflexionen diese Woche: {left} von {total}",
+    "planCredits": "Deine Credits: {balance}",
+    "planOutTitle": "Du hast die Reflexionen dieser Woche aufgebraucht",
+    "planOutBody": "Am Montag gibt es neue. Dein Eintrag ist gespeichert.",
+    "planPlusLine": "Mit Plus bekommst du 21 pro Woche.",
+    "planOutOk": "OK"
   },
   "safety": {
     "safetyTitle": "Du musst da nicht allein durch",
@@ -976,6 +982,8 @@
     "rowLetters": "Briefe an mein zukünftiges Ich",
     "rowExtras": "Mehr Fragen, Atemübungen und Erinnerungen",
     "rowThemes": "Mehr Themes und App-Symbole",
+    "rowNoAds": "Keine Werbung",
+    "rowYourWeek": "Deine Woche, ein wöchentlicher KI-Bericht",
     "rowPdf": "Gestaltetes PDF deines Tagebuchs",
     "rowReminders": "Mehr als eine tägliche Erinnerung",
     "rowAiPlus": "Mehr KI-Reflexionen und ein wöchentlicher KI-Bericht",
@@ -1080,7 +1088,9 @@
     "liftsTitle": "Was mir guttut",
     "liftsRow": "An Tagen mit dem Tag „{tag}“ lag deine Stimmung im Schnitt bei {a} von 5, an anderen Tagen bei {b}.",
     "liftsFooter": "Muster, keine Ursachen. Nur du kannst das sehen.",
-    "liftsNone": "Vergib weiter Tags für deine Tage. Muster zeigen sich nach ein paar Wochen."
+    "liftsNone": "Vergib weiter Tags für deine Tage. Muster zeigen sich nach ein paar Wochen.",
+    "rowAiWeek": "KI-Reflexionen pro Woche",
+    "rowAiDeeper": "Tiefere KI-Antworten (Claude Sonnet 5.5)"
   },
   "year": {
     "title": "Dein Jahr in Moodbow",

@@ -2,6 +2,7 @@
 import { FunctionsFetchError, FunctionsHttpError, FunctionsRelayError } from "@supabase/supabase-js";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { reflectOutcome } from "@/lib/journal/reflect";
+import aiPlan from "../../../../../content/contracts/ai-plan.json";
 
 // The reflect server action (M9) against reflect.md, with a mocked client.
 const invoke = vi.fn();
@@ -9,7 +10,9 @@ const getSession = vi.fn();
 const eq = vi.fn();
 const del = vi.fn(() => ({ eq }));
 const from = vi.fn(() => ({ delete: del }));
-vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: async () => ({ auth: { getSession }, functions: { invoke }, from }) }));
+// get_my_ai_plan (AI plans): off unless a test says otherwise.
+const rpc = vi.fn();
+vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: async () => ({ auth: { getSession }, functions: { invoke }, from, rpc }) }));
 vi.mock("next-intl/server", () => ({ getLocale: async () => "en" }));
 class Redirect {
   constructor(public args: { href: string; locale: string }) {}
@@ -30,6 +33,7 @@ beforeEach(() => {
   invoke.mockReset();
   getSession.mockReset().mockResolvedValue({ data: { session: { access_token: "jwt-123" } } });
   eq.mockReset();
+  rpc.mockReset().mockResolvedValue({ data: aiPlan.states.off, error: null });
 });
 
 describe("reflectOnEntry", () => {
@@ -39,6 +43,7 @@ describe("reflectOnEntry", () => {
       status: "ok",
       reflection: { id: REFLECTION.id, body: REFLECTION.body, tier: "full", created_at: REFLECTION.created_at },
       balance: 691,
+      plan: null,
     });
     expect(invoke).toHaveBeenCalledWith("reflect", { body: { entry_id: ENTRY, client_key: KEY }, headers: { Authorization: "Bearer jwt-123" }, timeout: 45_000 });
   });
@@ -98,6 +103,40 @@ describe("reflectOnEntry", () => {
   it("a Lite reply keeps its tier", async () => {
     invoke.mockResolvedValue({ data: { reflection: { ...REFLECTION, tier: "lite" }, credits: { balance: 0 } }, error: null });
     expect(await reflectOnEntry(ENTRY, KEY)).toMatchObject({ reflection: { tier: "lite" }, balance: 0 });
+  });
+});
+
+describe("reflectOnEntry with AI plans (ai-plan.json)", () => {
+  it("plans on: \"plans\": 1 is sent, and the 200's plan comes back", async () => {
+    rpc.mockResolvedValue({ data: aiPlan.states.basic, error: null });
+    invoke.mockResolvedValue({ data: { reflection: REFLECTION, plan: aiPlan.reflect_200_plan.example }, error: null });
+    const r = await reflectOnEntry(ENTRY, KEY);
+    expect(rpc).toHaveBeenCalledWith("get_my_ai_plan");
+    expect(invoke).toHaveBeenCalledWith("reflect", expect.objectContaining({ body: { entry_id: ENTRY, client_key: KEY, plans: 1 } }));
+    expect(r).toMatchObject({ status: "ok", plan: aiPlan.reflect_200_plan.example });
+  });
+
+  it("plans off, unreadable, or before 047 (PGRST202): today's request, no plan", async () => {
+    for (const answer of [{ data: aiPlan.states.off, error: null }, { data: null, error: { code: "PGRST202", message: "x" } }, { data: null, error: { message: "timeout" } }]) {
+      rpc.mockResolvedValue(answer);
+      invoke.mockReset().mockResolvedValue({ data: { reflection: REFLECTION, plan: aiPlan.reflect_200_plan.example }, error: null });
+      expect(await reflectOnEntry(ENTRY, KEY)).toMatchObject({ status: "ok", plan: null });
+      expect(invoke.mock.calls[0]![1].body).toEqual({ entry_id: ENTRY, client_key: KEY });
+    }
+  });
+
+  it("the plan codes: pool_empty opens the out sheet, nothing_new refreshes", async () => {
+    rpc.mockResolvedValue({ data: aiPlan.states.pool_empty_no_credits, error: null });
+    invoke.mockResolvedValueOnce({ data: null, error: httpError(429, "pool_empty") });
+    expect(await reflectOnEntry(ENTRY, KEY)).toEqual({ status: "pool_empty" });
+    invoke.mockResolvedValueOnce({ data: null, error: httpError(409, "nothing_new") });
+    expect(await reflectOnEntry(ENTRY, KEY)).toEqual({ status: "nothing_new" });
+  });
+
+  it("a malformed plan in a 200: the reflection, without counts", async () => {
+    rpc.mockResolvedValue({ data: aiPlan.states.basic, error: null });
+    invoke.mockResolvedValue({ data: { reflection: REFLECTION, plan: { plan: "basic" } }, error: null });
+    expect(await reflectOnEntry(ENTRY, KEY)).toMatchObject({ status: "ok", plan: null });
   });
 });
 
