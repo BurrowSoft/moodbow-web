@@ -22,6 +22,14 @@ export const WEEK_HEADING = "font-semibold text-text";
 export const WEEK_DAYS = "grid grid-cols-7 gap-[6px]";
 export const WEEK_DAY = "flex flex-col items-center gap-[4px]";
 export const WEEK_DAY_LABEL = "text-[0.75em] text-muted";
+// The calendar's month title between its two 44 px arrows (the Web Tester: id "Desembe / r 2026" at 320 px / 200 %;
+// UX 7 Dec, option b). The gaps in px, so the title keeps 192 px of a 320 px phone at any text size (gap-2, in rem,
+// left it 176); and decision 231's cap on its size (10vw, never under 32 px), so every language's longest month word
+// fits it whole (es "septiembre", the widest, ~186 px at 32 px). Where 10vw is at least 1.125rem (wider screens, the
+// normal size) it's text-lg exactly: the same size and line height.
+export const CALENDAR_TITLE_ROW = "flex items-center justify-between gap-[8px]";
+export const CALENDAR_TITLE = "min-w-0 flex-1 text-center [font-size:min(1.125rem,max(10vw,32px))] leading-[calc(1.75/1.125)] font-medium text-text [overflow-wrap:anywhere]";
+export const CALENDAR_ARROW = "inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-text hover:bg-pill";
 
 // Your year's colour strip (the Web Tester's D2, UX 20 Nov; UX 25 Nov after #426's sweep): Jan–Apr, May–Aug, Sep–Dec
 // (4 across), 6 across, or 12, by the strip's OWN width in em (a container query: YEAR_STRIP_BOX around it), so that
