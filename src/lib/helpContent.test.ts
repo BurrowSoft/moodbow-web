@@ -56,7 +56,7 @@ describe("help articles (content/help, copied verbatim from specs/help)", () => 
     for (const locale of [...routing.locales, ...ALL_LOCALES]) expect(helpArticles(locale).length).toBeGreaterThan(0);
   });
 
-  it.each(["th", "fr", "es", "pt-br", "de", "it"])("%s has every English article: the same slugs, topics and pending blocks, each parsing", (locale) => {
+  it.each(["th", "fr", "es", "pt-br", "de", "it", "vi", "id"])("%s has every English article: the same slugs, topics and pending blocks, each parsing", (locale) => {
     const en = helpArticles("en");
     const articles = helpArticles(locale);
     expect(articles.map((a) => a.slug)).toEqual(en.map((a) => a.slug));
@@ -271,7 +271,7 @@ describe("Help → Want to talk to someone?: Today's lifebuoy", () => {
   const ui = (locale: string) => JSON.parse(readFileSync(`src/messages/${locale}.json`, "utf8")) as { app: { tabToday: string }; me: { meGetHelpNow: string } };
   const text = (html: string) => html.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
   const render = (locale: string, on: boolean) => text(renderArticle(findArticle(locale, "get-help-now")!, (id) => (id === "app_today_help" ? on : isPendingMet(id))));
-  for (const locale of ["en", "de", "es", "fr", "it", "pt-br", "th"]) {
+  for (const locale of ["en", "de", "es", "fr", "it", "pt-br", "th", "vi", "id"]) {
     it(`${locale}: the button's name and Today's tab, exactly as the UI says them, once it's met`, () => {
       const { app, me } = ui(locale);
       const shown = render(locale, true);
@@ -308,7 +308,7 @@ describe("Help with Plus off: no article names Plus", () => {
 // UX, 26 Nov: Moodbow Plus's Free list names the safety plan only once the web has it (safety-plan-live), in every
 // language; the rest of the list stays as it is.
 describe("Moodbow Plus's Free list and the safety plan", () => {
-  const PLAN: Record<string, string> = { en: "safety plan", fr: "plan de sécurité", es: "plan de seguridad", "pt-br": "plano de segurança", de: "Sicherheitsplan", it: "piano di sicurezza", th: "แผนความปลอดภัย" };
+  const PLAN: Record<string, string> = { en: "safety plan", fr: "plan de sécurité", es: "plan de seguridad", "pt-br": "plano de segurança", de: "Sicherheitsplan", it: "piano di sicurezza", th: "แผนความปลอดภัย", vi: "kế hoạch an toàn", id: "rencana keselamatan" };
   it.each(ALL_LOCALES)("%s", (language) => {
     const article = findArticle(language, "moodbow-plus");
     expect(article, language).not.toBeNull();

@@ -11,7 +11,7 @@ import { DELETE_WORD, deleteWordTyped, exportFileName, journalFileName, localDay
 
 // The typed word (app #141's cases, delete_word_test.dart).
 describe("deleteWordTyped", () => {
-  for (const [locale, word] of [["en", "DELETE"], ["th", "ลบ"], ["fr", "SUPPRIMER"], ["es", "ELIMINAR"], ["pt-br", "EXCLUIR"], ["de", "LÖSCHEN"], ["it", "ELIMINA"]]) {
+  for (const [locale, word] of [["en", "DELETE"], ["th", "ลบ"], ["fr", "SUPPRIMER"], ["es", "ELIMINAR"], ["pt-br", "EXCLUIR"], ["de", "LÖSCHEN"], ["it", "ELIMINA"], ["vi", "XÓA"], ["id", "HAPUS"]]) {
     it(`${locale}: ${word}, in any case, or DELETE`, () => {
       expect(deleteWordTyped(word, locale)).toBe(true);
       expect(deleteWordTyped(` ${word.toLowerCase()} `, locale)).toBe(true);
@@ -22,6 +22,13 @@ describe("deleteWordTyped", () => {
       expect(deleteWordTyped("   ", locale)).toBe(false);
     });
   }
+  // UX, 7 Dec: many phones have no Vietnamese keyboard, so XÓA typed without its accent counts too (the fold does it).
+  it("Vietnamese: XÓA, or XOA without the accent, in any case; xo isn't the word", () => {
+    for (const t of ["XÓA", "xóa", "XOA", " xoa ", "Xoa", "DELETE"]) expect(deleteWordTyped(t, "vi"), JSON.stringify(t)).toBe(true);
+    for (const t of ["XO", "XÓAA", "HAPUS"]) expect(deleteWordTyped(t, "vi"), t).toBe(false);
+    expect(deleteWordTyped("XÓA", "en")).toBe(false);
+  });
+
   it("Thai (audit batch E, as the app): ลบ with spaces around, or English DELETE in any case; ลบบัญชี isn't the word", () => {
     for (const t of ["ลบ", " ลบ ", "\tลบ\n", "DELETE", " Delete "]) expect(deleteWordTyped(t, "th"), JSON.stringify(t)).toBe(true);
     for (const t of ["ลบบัญชี", "บ", "ล บ"]) expect(deleteWordTyped(t, "th"), t).toBe(false);

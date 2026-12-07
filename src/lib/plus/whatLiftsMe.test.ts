@@ -99,6 +99,7 @@ describe("the rules (content/contracts/what-lifts-me.json)", () => {
 });
 
 describe("the substances and eating list, in every language", () => {
+  // vi and id come with the contract (the app repo, V2/V3; decision 273): not here until then.
   const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th"];
   it("has each language, with lower-case, non-empty entries", () => {
     expect(Object.keys(contract.exclude).sort()).toEqual([...LANGUAGES].sort());
@@ -149,7 +150,7 @@ describe("strings", () => {
     ]);
   });
   it("every language has the four, its row with {tag}, {a} and {b}; nothing negative or advising in en", () => {
-    for (const l of ["en", "fr", "es", "pt-br", "de", "it", "th"]) {
+    for (const l of ["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"]) {
       const p = plus(l);
       for (const k of ["liftsTitle", "liftsRow", "liftsFooter", "liftsNone"]) expect(p[k]?.trim(), `${l} ${k}`).toBeTruthy();
       for (const ph of ["{tag}", "{a}", "{b}"]) expect(p.liftsRow, `${l} ${ph}`).toContain(ph);

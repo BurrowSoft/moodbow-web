@@ -9,7 +9,7 @@ import { ALL_LOCALES, dataLocale, offeredLocales, routeLocale, routing, servedLo
 // once met; Production is English only until then.
 const unmet = () => false;
 const met = () => true;
-const ALL = ["en", "th", "fr", "es", "pt-br", "de", "it"];
+const ALL = ["en", "th", "fr", "es", "pt-br", "de", "it", "vi", "id"];
 const BUILDS = [{ vercelEnv: "production" }, { vercelEnv: "preview" }, { nodeEnv: "development" }, { nodeEnv: "production", showDrafts: "1" }, {}];
 
 describe("servedLocales: which languages a build serves", () => {
@@ -75,7 +75,7 @@ describe("dataLocale / routeLocale", () => {
   it("/pt-br is stored as pt, and pt comes back as /pt-br; the rest are their own code", () => {
     expect(dataLocale("pt-br")).toBe("pt");
     expect(routeLocale("pt")).toBe("pt-br");
-    for (const l of ["en", "th", "fr", "es", "de", "it"]) {
+    for (const l of ["en", "th", "fr", "es", "de", "it", "vi", "id"]) {
       expect(dataLocale(l)).toBe(l);
       expect(routeLocale(l)).toBe(l);
     }

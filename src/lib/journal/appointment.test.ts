@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import contract from "../../../content/contracts/appointment.json";
-import yourWeek from "../../../content/contracts/your-week.json";
+import { diagnosisWords } from "./pendingContractWords";
 import { APPOINTMENT_RULES, checkInCount, firstLine, rangeAverage, starredIn, weeksDays } from "./appointment";
 import type { InsightRow } from "./insights";
 
-const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th"] as const;
+const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"] as const;
 const messages = (l: string) => JSON.parse(readFileSync(`src/messages/${l}.json`, "utf8")) as Record<string, Record<string, string>>;
 const row = (local_date: string, mood: number, more: Partial<InsightRow> = {}): InsightRow => ({ local_date, mood, sleep_hours: null, stress: null, exercise_minutes: null, ...more });
 
@@ -88,7 +88,7 @@ describe("appointment words, in every language", () => {
     for (const l of LANGUAGES) {
       const m = messages(l);
       const shown = { ...m.appointment, chartMood: m.insights.chartMood, chartSleep: m.insights.chartSleep, chartStress: m.insights.chartStress, chartExercise: m.insights.chartExercise, chartAverage: m.insights.chartAverage, chartAverageOfFive: m.insights.chartAverageOfFive };
-      const words = [...(yourWeek.diagnosisWords as Record<string, string[]>)[l], ...(SCORING[l] ?? [])];
+      const words = [...diagnosisWords(l), ...(SCORING[l] ?? [])];
       for (const [k, v] of Object.entries(shown)) {
         const text = v.toLocaleLowerCase(l);
         for (const w of words) expect(text.includes(w), `${l} ${k}: "${w}"`).toBe(false);

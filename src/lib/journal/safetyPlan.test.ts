@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import contract from "../../../content/contracts/safety-plan.json";
-import yourWeek from "../../../content/contracts/your-week.json";
+import { diagnosisWords } from "./pendingContractWords";
 import { canCall, EMPTY_PLAN, parsePlan, personProblem, planHasContent, planTextTooLong, SAFETY_PLAN_RULES } from "./safetyPlan";
 
-const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th"] as const;
+const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"] as const;
 const messages = (l: string) => JSON.parse(readFileSync(`src/messages/${l}.json`, "utf8")) as Record<string, Record<string, string>>;
 
 describe("safety plan rules (content/contracts/safety-plan.json)", () => {
@@ -58,6 +58,9 @@ const HEADINGS: Record<(typeof LANGUAGES)[number], [string, string, string, stri
   de: ["Mein Sicherheitsplan", "Warnzeichen", "Menschen und Orte, die mich ablenken", "Menschen, die ich um Hilfe bitten kann", "Fachleute und Hilfsangebote", "Meine Umgebung sicherer machen"],
   it: ["Il mio piano di sicurezza", "Segnali di allarme", "Persone e luoghi che mi distraggono", "Persone a cui posso chiedere aiuto", "Professionisti e servizi", "Rendere più sicuro il mio ambiente"],
   th: ["แผนความปลอดภัยของฉัน", "สัญญาณเตือน", "ผู้คนและสถานที่ที่ช่วยให้ฉันคิดเรื่องอื่น", "คนที่ฉันขอความช่วยเหลือได้", "ผู้เชี่ยวชาญและบริการ", "ทำให้สิ่งรอบตัวปลอดภัยขึ้น"],
+  // vi and id (decision 273): the web's own words, after UX's glossary rulings (7 Dec); the app's V2/V3 matches them.
+  vi: ["Kế hoạch an toàn của mình", "Dấu hiệu cảnh báo", "Những người và nơi giúp mình tạm quên đi mọi chuyện", "Những người mình có thể nhờ giúp đỡ", "Chuyên gia và dịch vụ", "Làm cho môi trường xung quanh mình an toàn hơn"],
+  id: ["Rencana keselamatanku", "Tanda-tanda peringatan", "Orang dan tempat yang mengalihkan pikiranku", "Orang yang bisa kumintai bantuan", "Tenaga profesional dan layanan", "Membuat lingkunganku lebih aman"],
 };
 
 // Words that name a means: never on screen in the plan (the Reviewer's read, section 6).
@@ -70,6 +73,8 @@ const MEANS: Record<(typeof LANGUAGES)[number], string[]> = {
   it: ["pillola", "farmac", "arma", "coltello", "corda", "altezza", "ponte", "veleno"],
   // Not "ยา" alone: Thai has no spaces, and it's inside "ยาก" (hard).
   th: ["ยาเม็ด", "อาวุธ", "ปืน", "มีด", "เชือก", "สะพาน"],
+  vi: ["thuốc", "vũ khí", "súng", "con dao", "dây thừng", "độ cao", "cây cầu", "chất độc"],
+  id: ["obat", "senjata", "pistol", "pisau", "tali", "ketinggian", "jembatan", "racun"],
 };
 
 describe("safety plan words, in every language", () => {
@@ -100,7 +105,7 @@ describe("safety plan words, in every language", () => {
 
   it("no word names a means, and no diagnosis word, anywhere in the plan", () => {
     for (const l of LANGUAGES) {
-      const words = [...MEANS[l], ...(yourWeek.diagnosisWords as Record<string, string[]>)[l]];
+      const words = [...MEANS[l], ...diagnosisWords(l)];
       for (const [k, v] of Object.entries(messages(l).safetyPlan)) {
         const text = v.toLocaleLowerCase(l);
         for (const w of words) expect(text.includes(w), `${l} ${k}: "${w}"`).toBe(false);

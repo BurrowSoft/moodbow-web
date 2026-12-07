@@ -7,7 +7,7 @@ import { isPendingMet } from "../legalContent";
 import { BODY_SCAN_SECONDS, bodyScanAt, GROUNDING, GROUNDING_EXERCISES, isGroundingExercise, nameItMoods } from "./grounding";
 
 // Grounding (1.3; specs/1.3-grounding-and-good-things.md with its Rulings, content/toolbox.json).
-const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th"] as const;
+const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"] as const;
 type Messages = { app: { tabMe: string }; me: { meGetHelpNow: string }; today: Record<string, string>; toolbox: Record<string, string> };
 const messages = (l: string) => JSON.parse(readFileSync(`src/messages/${l}.json`, "utf8")) as Messages;
 const KEYS = ["groundingSenses", "groundingBodyScan", "groundingNameIt", "senses5", "senses4", "senses3", "senses2", "senses1", "groundingNext", "groundingBack", "groundingEnd", "bodyScanIntro", "bodyScan1", "bodyScan2", "bodyScan3", "bodyScan4", "bodyScan5", "bodyScan6", "pause", "resume", "nameItQuestion", "nameItSmaller", "nameItThanks"];

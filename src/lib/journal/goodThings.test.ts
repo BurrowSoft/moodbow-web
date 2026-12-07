@@ -7,7 +7,7 @@ import { isPendingMet } from "../legalContent";
 import { goodThingsBody, goodThingsLines } from "./goodThings";
 
 // Three good things (1.3; specs/1.3-grounding-and-good-things.md with its Rulings).
-const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th"] as const;
+const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"] as const;
 type Messages = { app: { tabMe: string }; entry: Record<string, string>; toolbox: Record<string, string> };
 const messages = (l: string) => JSON.parse(readFileSync(`src/messages/${l}.json`, "utf8")) as Messages;
 const H = "Three good things";

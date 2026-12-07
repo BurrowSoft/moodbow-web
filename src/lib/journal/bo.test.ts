@@ -73,7 +73,7 @@ describe("boPictureField: the contract's 1 MB, decoded (bo.md, app b67431e)", ()
 // with the flag forced on, never live. Every language is held to it, not only English.
 describe("Bo's placeholders, in every language", () => {
   const met = (id: string) => (conditions as Record<string, { met?: boolean } | undefined>)[id]?.met === true;
-  it.each(["en", "fr", "es", "pt-br", "de", "it", "th"])("%s: none left while its flag could be on", (l) => {
+  it.each(["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"])("%s: none left while its flag could be on", (l) => {
     const bo = (JSON.parse(readFileSync(`src/messages/${l}.json`, "utf8")) as { bo: Record<string, string> }).bo;
     const held = Object.entries(bo).filter(([, v]) => v.includes("[Placeholder")).map(([k]) => k);
     if (met("bo-live")) expect(held.filter((k) => !k.startsWith("picture"))).toEqual([]);
