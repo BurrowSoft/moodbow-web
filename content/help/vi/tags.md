@@ -13,6 +13,6 @@ topic: Your journal
 
 **Xóa:** xóa check-in của một ngày sẽ xóa thẻ của ngày đó. Xóa tài khoản sẽ xóa thẻ cùng mọi thứ khác.
 
-{pending:plus|app_plus}**Khuôn mẫu:** với Moodbow Plus, **Thêm khuôn mẫu** trong mục **Thống kê** có thể cho thấy tâm trạng của bạn thế nào vào những ngày có các thẻ bạn dùng nhiều nhất.{/pending}
+{pending:plus|app_plus}**Xu hướng:** với Moodbow Plus, **Thêm xu hướng** trong mục **Thống kê** có thể cho thấy tâm trạng của bạn thế nào vào những ngày có các thẻ bạn dùng nhiều nhất.{/pending}
 
 Nếu điều bạn viết trong một thẻ cho thấy bạn có thể cần hỗ trợ, Moodbow sẽ đưa ra sự hỗ trợ, giống như khi bạn viết bài.{/pending}

@@ -6,7 +6,7 @@ topic: Your journal
 {pending:your_week_live}Trên **Hôm nay**, **Tuần của bạn** nhìn lại tuần trọn vẹn gần nhất của bạn, từ thứ Hai đến Chủ nhật. Thẻ được tính từ các check-in của bạn theo quy tắc cố định, không dùng AI, và không bao giờ đọc điều bạn viết. Thẻ hiện ra khi bạn đã check-in có tâm trạng vào ít nhất 4 ngày trong tuần đó.
 
 Thẻ nói một hoặc hai điều ngắn:
-- **Một mẫu hình,** khi có mẫu hình nổi bật: “Vào những ngày bạn ngủ nhiều hơn, tâm trạng của bạn tốt hơn.”, “Vào những ngày vận động nhiều hơn, tâm trạng của bạn tốt hơn.” hoặc “Vào những ngày ít căng thẳng hơn, tâm trạng của bạn tốt hơn.” Bên dưới là: “Điều này có thể cho thấy những điều thường đi cùng nhau, chứ không phải điều gì gây ra điều gì.”
+- **Một xu hướng,** khi có xu hướng nổi bật: “Vào những ngày bạn ngủ nhiều hơn, tâm trạng của bạn tốt hơn.”, “Vào những ngày vận động nhiều hơn, tâm trạng của bạn tốt hơn.” hoặc “Vào những ngày ít căng thẳng hơn, tâm trạng của bạn tốt hơn.” Bên dưới là: “Điều này có thể cho thấy những điều thường đi cùng nhau, chứ không phải điều gì gây ra điều gì.”
 - **Tuần của bạn trông thế nào:** “Tuần của bạn khá ổn định.”, “Tuần của bạn có nhiều ngày vui hơn ngày buồn.” hoặc “Tuần của bạn có cả ngày vui lẫn ngày buồn.”
 - **Một khoảnh khắc trong tuần đó,** nếu bạn đã gắn sao, kèm ngày. Chạm vào để mở bài viết.
 

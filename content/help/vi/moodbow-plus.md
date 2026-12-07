@@ -7,13 +7,13 @@ topic: Privacy & account
 
 **Miễn phí:** check-in và nhật ký không giới hạn, Dòng thời gian, lịch và tìm kiếm, phần hỗ trợ{pending:safety_plan_live} và kế hoạch an toàn của bạn{/pending}, Điều giúp mình dễ chịu hơn cùng các bài tập (5-4-3-2-1, Quét cơ thể, Gọi tên cảm xúc), bản tóm tắt cho buổi hẹn khám, xuất, nhập và xóa.
 
-**Plus thêm:** Thống kê (tuần, tháng, 3 tháng, năm và toàn bộ), các mẫu hình và Điều nâng đỡ mình, Nhìn lại năm, thư gửi mình của tương lai, thêm giao diện màu (và biểu tượng ứng dụng trong ứng dụng), bản PDF nhật ký được thiết kế và thư viện gợi ý để viết. Các gợi ý Ngày khó khăn trong thư viện gợi ý miễn phí cho mọi người.{pending:plus} Trên web, Plus còn thêm nhiều cách thở hơn trong mục **Điều giúp mình dễ chịu hơn**, và thêm lời nhắc.{/pending}
+**Plus thêm:** Thống kê (tuần, tháng, 3 tháng, năm và toàn bộ), các xu hướng và Điều nâng đỡ mình, Nhìn lại năm, thư gửi mình của tương lai, thêm giao diện màu (và biểu tượng ứng dụng trong ứng dụng), bản PDF nhật ký được thiết kế và thư viện gợi ý để viết. Các gợi ý Ngày khó khăn trong thư viện gợi ý miễn phí cho mọi người.{pending:plus} Trên web, Plus còn thêm nhiều cách thở hơn trong mục **Điều giúp mình dễ chịu hơn**, và thêm lời nhắc.{/pending}
 
 {pending:ai_plans_live}**Lời phản hồi từ AI:** 7 mỗi tuần với gói miễn phí, 21 với Plus, và với Plus bạn có thể chọn câu trả lời sâu hơn (Claude Sonnet 5.5). **Tuần của bạn**, bản báo cáo AI hằng tuần, đi kèm Plus và không tính vào 21 lượt.
 
-{/pending}**Thêm khuôn mẫu** có thể bao gồm các thẻ riêng của bạn, khi bạn dùng chúng.
+{/pending}**Thêm xu hướng** có thể bao gồm các thẻ riêng của bạn, khi bạn dùng chúng.
 
-{pending:lifts_live}**Điều nâng đỡ mình** so sánh tâm trạng của bạn vào những ngày có một thẻ với những ngày không có, khi thẻ đó đã được dùng ít nhất 5 ngày. Tính năng này cho thấy mẫu hình, không phải nguyên nhân, và không bao giờ hiển thị một số thẻ, chẳng hạn những thẻ về rượu bia hoặc bỏ bữa.{/pending}
+{pending:lifts_live}**Điều nâng đỡ mình** so sánh tâm trạng của bạn vào những ngày có một thẻ với những ngày không có, khi thẻ đó đã được dùng ít nhất 5 ngày. Tính năng này cho thấy xu hướng, không phải nguyên nhân, và không bao giờ hiển thị một số thẻ, chẳng hạn những thẻ về rượu bia hoặc bỏ bữa.{/pending}
 
 **Tuần miễn phí:** Plus có thể bắt đầu với 7 ngày miễn phí, mỗi người một lần, khi tuần miễn phí được đưa ra cho bạn. Bạn tự bắt đầu, từ **Tôi → Moodbow Plus**, sau khi thấy giá hằng năm. Nếu bạn đăng ký qua Google Play hoặc App Store, cửa hàng sẽ quyết định ai được tuần miễn phí. Sau tuần miễn phí, Plus trở thành gói đăng ký hằng năm và gia hạn mỗi năm cho đến khi bạn hủy. Trong tuần miễn phí, Tôi hiển thị số ngày còn lại.
 
