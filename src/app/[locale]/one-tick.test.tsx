@@ -194,7 +194,7 @@ describe("the one-tick strings", () => {
     it: "e397095a214292c1adf7b84bb6fbc7fb5f5697bcb902fdaac83e5c622506d097",
     th: "24fa697e4db376f077964b83b655e9e595426f85c2230c56e1791025d4804762",
     // vi and id (decision 273): the AI translations, in the Reviewer's back-translation check with the rest.
-    vi: "aee9bd807b98e7b3e55daa2bf403f350ae946048c80b4af57ddd50e08aec8557",
+    vi: "f5cb817f9878fa3bbff5b3c2342dee4f6a12aeeb42d8403a851ebe30b7b4aa27",
     id: "9b928e68d4a6f47172fb5107f3f4523581f7e9cd997820f9efa49da209e3a9c8",
     // th-draft carries the English sentence until the native read.
     "th-draft": "cf186d582fd60b05fc6221f200f2c3d369a6f83dd37f9ef06efb06994dfefc9a",

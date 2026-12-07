@@ -9,12 +9,12 @@ topic: AI
 Bo là một AI, không phải con người hay nhà trị liệu. Bo không ở đó để chẩn đoán bất cứ điều gì hay đưa ra lời khuyên y tế, và Bo không thể gọi cho ai thay bạn. Bo có thể sai. Không ai ở Moodbow đọc cuộc trò chuyện của bạn. Nếu bạn báo cáo một câu trả lời, chúng tôi sẽ đọc câu trả lời đó và mọi ghi chú bạn thêm vào. Moodbow dành cho người từ 18 tuổi trở lên, và Bo cũng vậy.
 
 **Nếu bạn cần ai đó ngay bây giờ**
-Chạm “Bạn muốn nói chuyện với ai đó?”. Nút này luôn có trên màn hình của Bo, và hiển thị các đường dây hỗ trợ và số khẩn cấp ở những nơi chúng tôi có. Nếu bạn đang gặp nguy hiểm ngay lúc này, hãy gọi số khẩn cấp tại nơi bạn ở.
+Chạm “Bạn muốn nói chuyện với ai đó?”. Nút này luôn có trên màn hình của Bo, và hiển thị các đường dây trợ giúp và số khẩn cấp ở những nơi chúng tôi có. Nếu bạn đang gặp nguy hiểm ngay lúc này, hãy gọi số khẩn cấp tại nơi bạn ở.
 
 **Cuộc trò chuyện của bạn được xử lý thế nào**
 - Tin nhắn của bạn được gửi đến Anthropic, công ty có AI viết câu trả lời của Bo, kèm một mã định danh do chúng tôi tạo cho bạn, không phải tên hay email của bạn. Anthropic thường xóa chúng trong vòng 30 ngày và có thể giữ lâu hơn nếu hệ thống an toàn của họ gắn cờ chúng. Các hệ thống đó có thể báo cáo nội dung bất hợp pháp cho cơ quan chức năng.
 - Cuộc trò chuyện được lưu trong tài khoản để bạn có thể quay lại, cho đến khi bạn xóa cuộc trò chuyện hoặc xóa tài khoản.
-- Bo kiểm tra tin nhắn của bạn và câu trả lời của chính Bo để tìm dấu hiệu khủng hoảng, trên thiết bị của bạn và trên máy chủ của chúng tôi, để có thể chỉ cho bạn nơi được giúp đỡ. Chúng mình không lưu lại các lần kiểm tra đó, và không ai ở Moodbow được thông báo.
+- Bo kiểm tra tin nhắn của bạn và câu trả lời của chính Bo để tìm dấu hiệu khủng hoảng, trên thiết bị của bạn và trên máy chủ của chúng tôi, để có thể chỉ cho bạn nơi được giúp đỡ. Chúng tôi không lưu lại các lần kiểm tra đó, và không ai ở Moodbow được thông báo.
 - Cuộc trò chuyện của bạn không được dùng để huấn luyện các mô hình AI.
 
 **Nhật ký của bạn**
@@ -27,4 +27,4 @@ Trong Tôi, ở mục “Cuộc trò chuyện của bạn với Bo”, bạn có
 Có giới hạn tin nhắn mỗi ngày. Tài khoản có email được nhiều hơn. Nếu Bo hiện không khả dụng hoặc bạn đã đạt giới hạn, phần còn lại của Moodbow vẫn hoạt động bình thường, và sự hỗ trợ vẫn ở đó.
 
 **Báo cáo một câu trả lời**
-Nếu một câu trả lời có vẻ sai hoặc có hại, hãy chạm “Báo cáo câu trả lời này”. Không ai đọc báo cáo ngay lập tức, vì vậy nếu bạn cần ai đó ngay bây giờ, hãy dùng “Bạn muốn nói chuyện với ai đó?”. Chúng mình xóa báo cáo sau 90 ngày, trừ khi cần giữ một báo cáo lâu hơn để xử lý nội dung bất hợp pháp.{/pending}
+Nếu một câu trả lời có vẻ sai hoặc có hại, hãy chạm “Báo cáo câu trả lời này”. Không ai đọc báo cáo ngay lập tức, vì vậy nếu bạn cần ai đó ngay bây giờ, hãy dùng “Bạn muốn nói chuyện với ai đó?”. Chúng tôi xóa báo cáo sau 90 ngày, trừ khi cần giữ một báo cáo lâu hơn để xử lý nội dung bất hợp pháp.{/pending}

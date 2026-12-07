@@ -1,11 +1,11 @@
 ---
 title: Kế hoạch an toàn của mình
-summary: Kế hoạch của riêng bạn cho những lúc khó khăn, được viết vào một ngày bình tâm hơn.
+summary: Kế hoạch của riêng bạn cho những lúc khó khăn, được viết vào lúc bạn thấy bình tâm hơn.
 topic: Help
 ---
 {pending:app_safety_plan|safety_plan_live}Nếu bạn đang gặp nguy hiểm ngay lúc này, hãy gọi số khẩn cấp tại nơi bạn ở.
 
-Trong **Tôi → Kế hoạch an toàn của mình**, hãy ghi lại những gì có thể giúp bạn vượt qua lúc khó khăn, để nó luôn ở đó khi bạn cần. Hãy điền vào một ngày bình tâm hơn. Mọi phần đều là tùy chọn.
+Trong **Tôi → Kế hoạch an toàn của mình**, hãy ghi lại những gì có thể giúp bạn vượt qua lúc khó khăn, để nó luôn ở đó khi bạn cần. Hãy điền vào lúc bạn thấy bình tâm hơn. Mọi phần đều là tùy chọn.
 
 Kế hoạch có sáu phần:
 1. **Dấu hiệu cảnh báo:** điều gì cho bạn biết một giai đoạn khó khăn có thể đang bắt đầu.

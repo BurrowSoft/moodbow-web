@@ -8,7 +8,7 @@ topic: Help
 Di **Saya → Rencana keselamatanku**, tuliskan apa yang bisa membantumu melewati masa sulit, agar rencana itu ada saat kamu membutuhkannya. Isilah pada hari yang lebih tenang. Setiap bagian bersifat opsional.
 
 Rencana ini punya enam bagian:
-1. **Tanda peringatan:** apa yang memberitahumu bahwa masa sulit mungkin sedang dimulai.
+1. **Tanda-tanda peringatan:** apa yang memberitahumu bahwa masa sulit mungkin sedang dimulai.
 2. **Hal yang membantuku:** daftar yang sama dengan **Saya → Hal yang membantuku**, jadi perubahan di satu tempat tampil di keduanya.
 3. **Orang dan tempat yang mengalihkan pikiranku**
 4. **Orang yang bisa kumintai bantuan:** ketuk **Tambah orang**, lalu **Nama** dan, jika mau, **Nomor telepon (opsional)**. Jika ada nomornya, **Telepon** membuka aplikasi telepon di ponselmu.

@@ -3,7 +3,7 @@ title: Quyền riêng tư và dữ liệu của bạn
 summary: Ai có thể đọc nhật ký của bạn, và cách tải nhật ký xuống.
 topic: Privacy & account
 ---
-Nhật ký của bạn là riêng tư trong tài khoản của bạn. Chúng mình không bán dữ liệu của bạn và không hiển thị quảng cáo.
+Nhật ký của bạn là riêng tư trong tài khoản của bạn. Chúng tôi không bán dữ liệu của bạn và không hiển thị quảng cáo.
 
 **Tải xuống mọi thứ:** vào **Tôi → Xuất dữ liệu của mình**. Bạn nhận được một tệp chứa mọi thứ bạn đã viết và ghi lại. {pending:app_export_csv}Bạn cũng có thể chọn **Bảng tính (.csv)** để nhận các ngày của mình dưới dạng bảng tính, mở được bằng Excel hoặc Google Sheets{pending:import_live}, và Moodbow có thể nhập lại trên web{/pending}.{/pending}
 

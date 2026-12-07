@@ -9,7 +9,7 @@ topic: AI
 Bo adalah AI, bukan manusia atau terapis. Bo tidak ada untuk mendiagnosis apa pun atau memberi nasihat medis, dan Bo tidak bisa menelepon siapa pun untukmu. Bo bisa salah. Tidak ada seorang pun di Moodbow yang membaca percakapanmu. Jika kamu melaporkan sebuah balasan, kami membaca balasan itu dan pesan tambahan yang kamu tulis. Moodbow untuk orang berusia 18 tahun ke atas, begitu juga Bo.
 
 **Jika kamu butuh seseorang sekarang**
-Ketuk "Ingin bicara dengan seseorang?". Tombol ini selalu ada di layar Bo, dan menampilkan saluran bantuan dan nomor darurat jika kami memilikinya. Jika kamu dalam bahaya saat ini, hubungi nomor darurat setempat.
+Ketuk "Ingin bicara dengan seseorang?". Tombol ini selalu ada di layar Bo, dan menampilkan layanan bantuan dan nomor darurat jika kami memilikinya. Jika kamu dalam bahaya saat ini, hubungi nomor darurat setempat.
 
 **Bagaimana percakapanmu ditangani**
 - Pesanmu dikirim ke Anthropic, perusahaan yang AI-nya menulis balasan Bo, dengan ID yang kami buat untukmu, bukan nama atau emailmu. Anthropic biasanya menghapusnya dalam 30 hari dan mungkin menyimpannya lebih lama jika sistem keamanannya menandainya. Sistem itu mungkin melaporkan materi ilegal kepada pihak berwenang.
