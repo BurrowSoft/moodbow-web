@@ -736,7 +736,7 @@
     "firstLine": "Bagaimana harimu?",
     "journalSwitch": "Izinkan Bo membaca check-in dan catatan terbaruku",
     "clearAction": "Hapus percakapan",
-    "meRow": "Percakapanmu dengan Bo",
+    "meRow": "Percakapan­mu dengan Bo",
     "meRowEmpty": "Belum ada percakapan",
     "regionOff": "Bo tersedia di negara tertentu.",
     "regionUnknown": "Bo sedang tidak tersedia.",
@@ -864,7 +864,7 @@
     "appointmentNotEnough": "{name}: belum cukup hari"
   },
   "safetyPlan": {
-    "title": "Rencana keselamatanku",
+    "title": "Rencana keselama­tan­ku",
     "intro": "Isi ini di hari yang lebih tenang, agar sudah ada saat kamu membutuhkannya. Setiap bagian opsional. Hanya kamu yang bisa melihatnya.",
     "warningSigns": "Tanda-tanda peringatan",
     "warningSignsPrompt": "Apa yang memberi tahumu bahwa masa sulit mungkin akan dimulai? Pikiran, perasaan, situasi.",
@@ -1072,7 +1072,7 @@
     "todayCardTrial": "Coba gratis 7 hari. Lalu {price} per tahun.",
     "close": "Tutup",
     "offerLabel": "Penawaran spesial Natal",
-    "offerBannerTitle": "Tahun pertamamu seharga {offer}",
+    "offerBannerTitle": "Tahun pertama­mu seharga {offer}",
     "offerBannerBody": "Wawasan lebih dalam untuk tahun depan: grafik tahunan, pola, Yang membuatku lebih baik, surat untuk diriku nanti, dan lainnya.",
     "offerSee": "Lihat penawaran",
     "offerSmall": "Spesial Natal, sampai 31 Desember. Lalu {price} per tahun. Batalkan kapan saja di Saya → Moodbow Plus.",
