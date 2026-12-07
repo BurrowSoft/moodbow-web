@@ -496,7 +496,9 @@
     "exportRoutineStarted": "started {date}",
     "exportRoutineInAppointment": "in my appointment summary",
     "exportRoutineTicked": "Ticked: {dates}",
-    "exportRoutineNoTicks": "Not ticked yet"
+    "exportRoutineNoTicks": "Not ticked yet",
+    "exportSuggestions": "My suggestions",
+    "exportSuggestionReply": "Reply from the Moodbow team ({date})"
   },
   "help": {
     "helpTitle": "Help & FAQ",

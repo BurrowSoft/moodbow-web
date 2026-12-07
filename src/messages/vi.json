@@ -496,7 +496,9 @@
     "exportRoutineStarted": "bắt đầu {date}",
     "exportRoutineInAppointment": "trong bản tóm tắt cho buổi hẹn khám",
     "exportRoutineTicked": "Đã đánh dấu: {dates}",
-    "exportRoutineNoTicks": "Chưa đánh dấu"
+    "exportRoutineNoTicks": "Chưa đánh dấu",
+    "exportSuggestions": "Đề xuất của mình",
+    "exportSuggestionReply": "Câu trả lời từ đội ngũ Moodbow ({date})"
   },
   "help": {
     "helpTitle": "Trợ giúp & Câu hỏi thường gặp",

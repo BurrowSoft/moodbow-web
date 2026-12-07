@@ -3993,5 +3993,15 @@
     "key": "onboarding.oneTickLegalContinue",
     "en": "By continuing, you confirm you're 18 or older and agree to the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>.",
     "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "export.exportSuggestions",
+    "en": "My suggestions",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "export.exportSuggestionReply",
+    "en": "Reply from the Moodbow team ({date})",
+    "reason": "UX draft (native read pending)"
   }
 ]

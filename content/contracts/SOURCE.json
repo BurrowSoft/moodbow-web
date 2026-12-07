@@ -2,11 +2,7 @@
   "repo": "BurrowSoft/moodbow-app",
   "path": "supabase/contracts",
   "commit": "0b0a4c72da75022c161d92a25779709787e1a20f",
-  "held": {
-    "export-text.md": "59438be932d92f72d9b160f78e4d775d08fe0239",
-    "export_fixture.json": "59438be932d92f72d9b160f78e4d775d08fe0239",
-    "export_fixture.txt": "59438be932d92f72d9b160f78e4d775d08fe0239"
-  },
+  "held": {},
   "sha256": {
     "ai-plan.json": "960667ccb339bd8c258b077cd62a509222a4fd5ce95cfa35b100a3d9f6412ea2",
     "appointment.json": "6a6f28ce4cda2f2e6c493567a15669b7b73490a01626e2f74be7f4e20ebf464d",
@@ -16,9 +12,9 @@
     "crisis-keywords.json": "f8a6b1e912d89c2c242b639b9e48fa1f352842558125c81b33ca38deba076da0",
     "errors.md": "745e881de4ae8accc939f79bc8df4054c20d89822da5e5c1674eaa9d511dbd3d",
     "export-csv.json": "d5204b4148864908c7075befa99660cd9560c081ceacea02c959da65c7e856f4",
-    "export-text.md": "5ec91d60218b637b78352011d0e821ce2889d1ad16f8b9337db4125329a1a53d",
-    "export_fixture.json": "873de96381f274cc6e60215b985fa0612f888e5374904456948ac1429d2a7a00",
-    "export_fixture.txt": "1904e43a342865e8a9137fdc388365cc322650767290e0d4b35777213ece80ea",
+    "export-text.md": "e612c96f1016d0afa4c2013fd0bcbedb90ccafa68f1e5ca9d68efd02bd8925a8",
+    "export_fixture.json": "9a6ae763b182bd47e48ad7c0d6c1d7631807b8086577518e6f8b15f1fdbd60c1",
+    "export_fixture.txt": "b274dffcdaae1109042f7a4bd45ddea842dd970edf2120e2b2de3c952550d67e",
     "get-help-label.json": "b9e82a25653c3cbfc3744b651554c71380a3cc755add91102e585a3681936d9c",
     "late-note.json": "9b729bbf02ac84010539fd89f1c9eac4a6a50274b19f95407fe9d2cf7f68ef2b",
     "letters.json": "ecbf403aca14aebf148ad0837b96b499405708b06340cf99134155e0920436cb",
