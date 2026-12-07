@@ -94,6 +94,8 @@ describe("uppercase labels at large text", () => {
     expect(id.bo.meRow).toBe(`Percakapan${shy}mu dengan Bo`);
     expect(id.safetyPlan.title).toBe(`Rencana keselama${shy}tan${shy}ku`);
     expect(id.plus.offerBannerTitle).toBe(`Tahun pertama${shy}mu seharga {offer}`);
+    // Things that help (the Web Tester: "membantuku" 249 px on Me's 246 px line).
+    expect(id.toolbox.meRow).toBe(`Hal yang membantu${shy}ku`);
   });
 });
 

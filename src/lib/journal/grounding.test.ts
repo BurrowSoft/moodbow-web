@@ -94,7 +94,7 @@ describe("Help → Things that help me: grounding", () => {
     it(`${l}: shown by either side, never by neither; every name in bold is the screen's own`, () => {
       const m = messages(l);
       const t = m.toolbox;
-      const names = [t.groundingSenses, t.groundingBodyScan, t.groundingNameIt, t.groundingNext, t.groundingBack, t.pause, t.stop, m.me.meGetHelpNow, `${m.app.tabMe} → ${t.meRow}`];
+      const names = [t.groundingSenses, t.groundingBodyScan, t.groundingNameIt, t.groundingNext, t.groundingBack, t.pause, t.stop, m.me.meGetHelpNow, `${m.app.tabMe} → ${t.meRow.replace(/­/g, "")}`]; // a soft hyphen (id) only says where it may break
       for (const [app, web] of [[true, false], [false, true]] as const) {
         const shown = render(l, app, web);
         for (const name of names) expect(shown, `${l} ${app ? "app" : "web"}: ${name}`).toContain(`<strong>${name}</strong>`);
