@@ -291,6 +291,10 @@
     "met": true,
     "what": "Help only (decision 212 pattern, UX 2026-11-12): Letters to future me (1.2 §3) are in the app build people have, with the opening-day notification, so its Help article shows. Not letters-live (the web's own switch)."
   },
+  "app-suggest": {
+    "met": false,
+    "what": "Privacy policy only (specs/legal/privacy-suggest-1.4.5.md, approved 8 Dec via UX): Suggest an idea (Moodbow Plus, Me) is in the app build people have, i.e. the 1.4.5 app with SUGGEST_ENABLED has reached its first user. Shows the policy's §1 paragraph, §3 Resend clause and §4 bullet. Flipped by a one-line PR on that day, which also moves the policy's Last updated date (en and es) to it."
+  },
   "appointment-live": {
     "met": true,
     "what": "1.2: For my appointment (specs/1.2-features.md §4, content/contracts/appointment.json): a printable summary of check-ins and starred entries, made in the browser, nothing stored or sent. Needs the Reviewer's read, the tester rows and Vitor's look."
