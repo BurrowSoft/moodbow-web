@@ -5,7 +5,7 @@ topic: Your journal
 ---
 {pending:app_letters|letters_live}Khi bạn viết một lá thư gửi mình của tương lai, hãy chọn lời nhắc trong **Nhắc nhở**:
 - **Vào đúng ngày:** bật sẵn từ đầu, lúc 9:00. Bạn có thể đổi giờ hoặc tắt.
-- **Thêm lời nhắc:** tối đa 3 lời báo trước ngày đó, **1 ngày**, **1 tuần**, **2 tuần** hoặc **Trước 1 tháng**, mỗi lời báo có giờ và công tắc riêng. Chạm vào nhãn của một lời báo để đổi thời gian báo trước. Những ngày rơi vào hôm nay hoặc trước hôm nay sẽ không được đưa ra.
+- **Thêm nhắc nhở:** tối đa 3 lời báo trước ngày đó, **1 ngày**, **1 tuần**, **2 tuần** hoặc **Trước 1 tháng**, mỗi lời báo có giờ và công tắc riêng. Chạm vào nhãn của một lời báo để đổi thời gian báo trước. Những ngày rơi vào hôm nay hoặc trước hôm nay sẽ không được đưa ra.
 
 Lời nhắc đến từ ứng dụng Moodbow trên điện thoại, kể cả với thư bạn viết trên trang web, vì trang web tự nó không gửi gì. Lời nhắc chỉ cho biết một lá thư từ bạn sắp được mở, không bao giờ nói bạn đã viết gì, và cần bật thông báo cho Moodbow trên điện thoại.
 

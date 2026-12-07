@@ -17,7 +17,7 @@ topic: Privacy & account
 
 **Minggu gratis:** Plus bisa dimulai dengan 7 hari gratis, sekali per orang, saat minggu gratis ditawarkan kepadamu. Kamu sendiri yang memulainya, dari **Saya → Moodbow Plus**, setelah melihat harga tahunannya. Jika kamu berlangganan di Google Play atau App Store, tokolah yang menentukan siapa yang mendapat minggu gratis. Setelah minggu gratis, Plus menjadi langganan tahunan dan diperpanjang setiap tahun sampai kamu membatalkannya. Selama minggu gratis, Saya menampilkan berapa hari yang tersisa.
 
-**Batalkan:** kamu bisa membatalkan kapan saja, dan Plus tetap kamu miliki sampai akhir masa yang sudah kamu bayar. Jika kamu membatalkan selama minggu gratis, kamu tidak akan ditagih.
+**Batal:** kamu bisa membatalkan kapan saja, dan Plus tetap kamu miliki sampai akhir masa yang sudah kamu bayar. Jika kamu membatalkan selama minggu gratis, kamu tidak akan ditagih.
 {pending:plus}- Dibeli di web: **Saya → Moodbow Plus → Kelola Plus**.{/pending}
 - Jika kamu punya Plus melalui Google Play atau App Store, batalkan di sana, di bagian langgananmu. Menghapus aplikasi tidak membatalkannya.
 

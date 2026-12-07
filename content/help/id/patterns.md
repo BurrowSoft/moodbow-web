@@ -9,7 +9,7 @@ topic: Your journal
 - saat kamu bergerak, dan saat tidak;
 - dengan stres rendah (1–2), dan dengan stres tinggi (4–5).
 
-Fitur ini selalu melihat 3 bulan terakhir, apa pun rentang yang sedang kamu lihat. Perbandingan muncul setelah kamu punya setidaknya 14 check-in dalam waktu itu, dengan setidaknya 5 hari di tiap sisi, agar segelintir hari tidak memberi gambaran yang keliru. Sampai saat itu kamu akan melihat: "Pola muncul di sini setelah kamu punya lebih banyak check-in dengan tidur, gerak, atau stres."
+Fitur ini selalu melihat 3 bulan terakhir, apa pun rentang yang sedang kamu lihat. Perbandingan muncul setelah kamu punya setidaknya 14 check-in dalam waktu itu, dengan setidaknya 5 hari di tiap sisi, agar segelintir hari tidak memberi gambaran yang keliru. Sampai saat itu kamu akan melihat: "Pola akan muncul di sini setelah kamu punya lebih banyak check-in dengan tidur, gerak, atau stres."
 
 Saat kedua rata-rata berdekatan (selisihnya kurang dari setengah poin), Moodbow mengatakan suasana hatimu **kurang lebih sama** dan menampilkan kedua angkanya.
 

@@ -3,7 +3,7 @@ title: Mengobrol dengan Bo
 summary: Apa itu Bo, bagaimana percakapanmu ditangani, dan cara berhenti.
 topic: AI
 ---
-{pending:bo_live}Bo adalah AI Moodbow. Kamu bisa mengobrol dengannya tentang harimu atau apa pun yang sedang kamu pikirkan. Ketuk "Ngobrol dengan Bo" di Hari ini, Linimasa, Wawasan, atau Saya. Bo tersedia di negara tertentu.
+{pending:bo_live}Bo adalah AI Moodbow. Kamu bisa mengobrol dengannya tentang harimu atau apa pun yang sedang kamu pikirkan. Ketuk "Bicara dengan Bo" di Hari ini, Linimasa, Wawasan, atau Saya. Bo tersedia di negara tertentu.
 
 **Apa Bo itu, dan apa yang bukan**
 Bo adalah AI, bukan manusia atau terapis. Bo tidak ada untuk mendiagnosis apa pun atau memberi nasihat medis, dan Bo tidak bisa menelepon siapa pun untukmu. Bo bisa salah. Tidak ada seorang pun di Moodbow yang membaca percakapanmu. Jika kamu melaporkan sebuah balasan, kami membaca balasan itu dan pesan tambahan yang kamu tulis. Moodbow untuk orang berusia 18 tahun ke atas, begitu juga Bo.
@@ -21,7 +21,7 @@ Ketuk "Ingin bicara dengan seseorang?". Tombol ini selalu ada di layar Bo, dan m
 Bo tidak membaca jurnalmu kecuali kamu menyalakan "Izinkan Bo membaca check-in dan catatan terbaruku" di Saya. Jika kamu menyalakannya, check-in dan catatanmu dari 7 hari terakhir dikirim ke Anthropic bersama setiap pesan. Kamu bisa mematikannya kapan saja.
 
 **Bersihkan, ekspor, atau berhenti**
-Di Saya, di bagian "Percakapanmu dengan Bo", kamu bisa mengekspornya, membersihkannya, atau mematikan "Gunakan Bo". Membersihkan percakapan berarti menghapusnya dari Moodbow dan tidak bisa dibatalkan; apa yang sudah diterima Anthropic mengikuti waktu penghapusannya sendiri, seperti di atas. Mematikan "Gunakan Bo" menghentikan pesan baru dan mematikan sakelar jurnal; percakapanmu tetap ada sampai kamu membersihkannya.
+Di Saya, di bagian "Percakapanmu dengan Bo", kamu bisa mengekspornya, membersihkannya, atau mematikan "Pakai Bo". Membersihkan percakapan berarti menghapusnya dari Moodbow dan tidak bisa dibatalkan; apa yang sudah diterima Anthropic mengikuti waktu penghapusannya sendiri, seperti di atas. Mematikan "Pakai Bo" menghentikan pesan baru dan mematikan sakelar jurnal; percakapanmu tetap ada sampai kamu membersihkannya.
 
 **Batas**
 Ada batas pesan harian. Akun dengan email mendapat lebih banyak. Jika Bo sedang tidak tersedia atau kamu sudah mencapai batas, bagian lain Moodbow tetap berfungsi seperti biasa, dan bantuan tetap ada.

@@ -11,9 +11,9 @@ topic: Privacy & account
 
 {pending:ai_plans_live}**Lời phản hồi từ AI:** 7 mỗi tuần với gói miễn phí, 21 với Plus, và với Plus bạn có thể chọn câu trả lời sâu hơn (Claude Sonnet 5.5). **Tuần của bạn**, bản báo cáo AI hằng tuần, đi kèm Plus và không tính vào 21 lượt.
 
-{/pending}**Thêm khuôn mẫu** có thể bao gồm các nhãn riêng của bạn, khi bạn dùng chúng.
+{/pending}**Thêm khuôn mẫu** có thể bao gồm các thẻ riêng của bạn, khi bạn dùng chúng.
 
-{pending:lifts_live}**Điều nâng đỡ mình** so sánh tâm trạng của bạn vào những ngày có một nhãn với những ngày không có, khi nhãn đó đã được dùng ít nhất 5 ngày. Tính năng này cho thấy mẫu hình, không phải nguyên nhân, và không bao giờ hiển thị một số nhãn, chẳng hạn những nhãn về rượu bia hoặc bỏ bữa.{/pending}
+{pending:lifts_live}**Điều nâng đỡ mình** so sánh tâm trạng của bạn vào những ngày có một thẻ với những ngày không có, khi thẻ đó đã được dùng ít nhất 5 ngày. Tính năng này cho thấy mẫu hình, không phải nguyên nhân, và không bao giờ hiển thị một số thẻ, chẳng hạn những thẻ về rượu bia hoặc bỏ bữa.{/pending}
 
 **Tuần miễn phí:** Plus có thể bắt đầu với 7 ngày miễn phí, mỗi người một lần, khi tuần miễn phí được đưa ra cho bạn. Bạn tự bắt đầu, từ **Tôi → Moodbow Plus**, sau khi thấy giá hằng năm. Nếu bạn đăng ký qua Google Play hoặc App Store, cửa hàng sẽ quyết định ai được tuần miễn phí. Sau tuần miễn phí, Plus trở thành gói đăng ký hằng năm và gia hạn mỗi năm cho đến khi bạn hủy. Trong tuần miễn phí, Tôi hiển thị số ngày còn lại.
 

@@ -5,7 +5,7 @@ topic: Your journal
 ---
 Chạm **Viết về ngày của bạn** để bắt đầu một bài viết. Viết nhiều hay ít tùy bạn (tối đa 20.000 ký tự), và đổi ngày nếu bài viết nói về một ngày trước đó.
 
-{pending:app_writing_prompts}Khi một bài viết mới còn trống, Moodbow có thể gợi ý một câu hỏi nhẹ nhàng để bắt đầu; chạm **Câu khác** để đổi câu hỏi, hoặc cứ bắt đầu viết.{/pending}
+{pending:app_writing_prompts}Khi một bài viết mới còn trống, Moodbow có thể gợi ý một câu hỏi nhẹ nhàng để bắt đầu; chạm **Gợi ý khác** để đổi câu hỏi, hoặc cứ bắt đầu viết.{/pending}
 
 {pending:app_voice}**Nói thay vì gõ** (trong ứng dụng, trên điện thoại hỗ trợ): chạm vào micrô trong khung viết và nói; điện thoại chuyển lời bạn thành văn bản ngay trên điện thoại. Giọng nói của bạn không bao giờ rời khỏi điện thoại; chỉ văn bản bạn giữ lại mới được lưu, như mọi bài viết khác. Nếu điện thoại không làm được việc này, micrô sẽ không xuất hiện.{/pending}
 

@@ -10,6 +10,6 @@ topic: Your journal
 
 Nếu bạn đổi check-in sau đó trong ngày, gợi ý sẽ theo tâm trạng mới. Khi không có check-in, bạn nhận gợi ý thường ngày.
 
-Gợi ý chỉ là một đề xuất: nó không được thêm vào bài viết, và bạn có thể cứ bắt đầu viết. Mỗi ngày bạn nhận một gợi ý theo tâm trạng, và **Câu khác** sẽ chuyển sang các gợi ý thường ngày.{pending:plus|app_plus} Với Moodbow Plus, **Câu khác** mang đến thêm gợi ý cho cùng tâm trạng từ thư viện gợi ý, tiếp tục từ chỗ bạn dừng trên thiết bị này.{/pending}
+Gợi ý chỉ là một đề xuất: nó không được thêm vào bài viết, và bạn có thể cứ bắt đầu viết. Mỗi ngày bạn nhận một gợi ý theo tâm trạng, và **Gợi ý khác** sẽ chuyển sang các gợi ý thường ngày.{pending:plus|app_plus} Với Moodbow Plus, **Gợi ý khác** mang đến thêm gợi ý cho cùng tâm trạng từ thư viện gợi ý, tiếp tục từ chỗ bạn dừng trên thiết bị này.{/pending}
 
-Nếu điều bạn đã viết hoặc gắn nhãn trong ngày cho thấy bạn có thể cần hỗ trợ, Moodbow sẽ không hiện gợi ý nào trong ngày đó.{/pending}
+Nếu điều bạn đã viết hoặc gắn thẻ trong ngày cho thấy bạn có thể cần hỗ trợ, Moodbow sẽ không hiện gợi ý nào trong ngày đó.{/pending}

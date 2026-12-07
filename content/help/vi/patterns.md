@@ -9,7 +9,7 @@ topic: Your journal
 - khi bạn vận động, và khi không;
 - căng thẳng thấp (1–2), và căng thẳng cao (4–5).
 
-Phần này luôn xét 3 tháng gần nhất, bất kể bạn đang xem khoảng thời gian nào. Một so sánh xuất hiện khi bạn có ít nhất 14 check-in trong thời gian đó, với ít nhất 5 ngày ở mỗi bên, để vài ngày lẻ không vẽ nên bức tranh sai. Cho đến lúc đó, bạn sẽ thấy: “Mẫu hình sẽ hiện ở đây khi bạn có thêm check-in có giấc ngủ, vận động hoặc căng thẳng.”
+Phần này luôn xét 3 tháng gần nhất, bất kể bạn đang xem khoảng thời gian nào. Một so sánh xuất hiện khi bạn có ít nhất 14 check-in trong thời gian đó, với ít nhất 5 ngày ở mỗi bên, để vài ngày lẻ không vẽ nên bức tranh sai. Cho đến lúc đó, bạn sẽ thấy: “Khuôn mẫu sẽ hiện ở đây khi bạn có thêm các lần check-in có giấc ngủ, vận động hoặc căng thẳng.”
 
 Khi hai mức trung bình gần nhau (chênh nhau chưa đến nửa điểm), Moodbow nói tâm trạng của bạn **gần như nhau** và hiển thị cả hai con số.
 
