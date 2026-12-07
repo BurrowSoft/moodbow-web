@@ -219,7 +219,7 @@ describe("PlusInMe: a pending cancel (cancel_at)", () => {
   it("every locale's won't-renew lines have {date} exactly once", async () => {
     const { IntlMessageFormat } = await import("intl-messageformat");
     const TOKEN = "@@date@@";
-    for (const locale of ["en", "fr", "es", "pt-br", "de", "it", "th"]) {
+    for (const locale of ["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"]) {
       const plus = ((await import(`@/messages/${locale}.json`)) as { default: { plus: Record<string, string> } }).default.plus;
       for (const key of ["trialEndsWontRenew", "endsWontRenew"]) {
         const text = new IntlMessageFormat(plus[key], locale).format({ date: TOKEN }) as string;

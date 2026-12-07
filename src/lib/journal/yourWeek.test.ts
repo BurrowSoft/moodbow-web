@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import contract from "../../../content/contracts/your-week.json";
 import en from "@/messages/en.json";
 import type { InsightRow } from "./insights";
+import { diagnosisWords } from "./pendingContractWords";
 import { PATTERN_RULES } from "./patterns";
 import { YOUR_WEEK_RULES, yourWeek, type YourWeekMoment } from "./yourWeek";
 
@@ -42,11 +43,12 @@ describe("Your week: no diagnosis words", () => {
   it("the contract's English", () => {
     for (const [key, line] of Object.entries(contract.copy)) for (const word of lists.en) expect(line.toLowerCase(), key).not.toContain(word);
   });
-  it.each(Object.keys(lists))("%s", (locale) => {
+  // vi and id: the pending lists until the contract has their rows (decision 273).
+  it.each([...new Set([...Object.keys(lists), "vi", "id"])])("%s", (locale) => {
     const messages = JSON.parse(readFileSync(join(process.cwd(), "src", "messages", `${locale}.json`), "utf8")) as { insights: Record<string, string> };
     const lines = Object.entries(messages.insights).filter(([key]) => key.startsWith("yourWeek"));
     expect(lines.length, "the strings are there to check").toBe(Object.keys(contract.copy).length);
-    for (const [key, line] of lines) for (const word of lists[locale]) expect(line.toLowerCase(), key).not.toContain(word);
+    for (const [key, line] of lines) for (const word of diagnosisWords(locale)) expect(line.toLowerCase(), key).not.toContain(word);
   });
 });
 

@@ -1,0 +1,30 @@
+---
+title: Trò chuyện với Bo
+summary: Bo là gì, cuộc trò chuyện của bạn được xử lý thế nào, và cách dừng lại.
+topic: AI
+---
+{pending:bo_live}Bo là AI của Moodbow. Bạn có thể trò chuyện với Bo về ngày của bạn hoặc bất cứ điều gì bạn đang nghĩ. Chạm “Trò chuyện với Bo” trên Hôm nay, Dòng thời gian, Thống kê hoặc Tôi. Bo có ở một số quốc gia nhất định.
+
+**Bo là gì, và không phải là gì**
+Bo là một AI, không phải con người hay nhà trị liệu. Bo không ở đó để chẩn đoán bất cứ điều gì hay đưa ra lời khuyên y tế, và Bo không thể gọi cho ai thay bạn. Bo có thể sai. Không ai ở Moodbow đọc cuộc trò chuyện của bạn. Nếu bạn báo cáo một câu trả lời, chúng tôi sẽ đọc câu trả lời đó và mọi ghi chú bạn thêm vào. Moodbow dành cho người từ 18 tuổi trở lên, và Bo cũng vậy.
+
+**Nếu bạn cần ai đó ngay bây giờ**
+Chạm “Bạn muốn nói chuyện với ai đó?”. Nút này luôn có trên màn hình của Bo, và hiển thị các đường dây trợ giúp và số khẩn cấp ở những nơi chúng tôi có. Nếu bạn đang gặp nguy hiểm ngay lúc này, hãy gọi số khẩn cấp tại nơi bạn ở.
+
+**Cuộc trò chuyện của bạn được xử lý thế nào**
+- Tin nhắn của bạn được gửi đến Anthropic, công ty có AI viết câu trả lời của Bo, kèm một mã định danh do chúng tôi tạo cho bạn, không phải tên hay email của bạn. Anthropic thường xóa chúng trong vòng 30 ngày và có thể giữ lâu hơn nếu hệ thống an toàn của họ gắn cờ chúng. Các hệ thống đó có thể báo cáo nội dung bất hợp pháp cho cơ quan chức năng.
+- Cuộc trò chuyện được lưu trong tài khoản để bạn có thể quay lại, cho đến khi bạn xóa cuộc trò chuyện hoặc xóa tài khoản.
+- Bo kiểm tra tin nhắn của bạn và câu trả lời của chính Bo để tìm dấu hiệu khủng hoảng, trên thiết bị của bạn và trên máy chủ của chúng tôi, để có thể chỉ cho bạn nơi được giúp đỡ. Chúng tôi không lưu lại các lần kiểm tra đó, và không ai ở Moodbow được thông báo.
+- Cuộc trò chuyện của bạn không được dùng để huấn luyện các mô hình AI.
+
+**Nhật ký của bạn**
+Bo không đọc nhật ký của bạn trừ khi bạn bật “Cho Bo đọc các check-in và bài viết gần đây của mình” trong Tôi. Nếu bạn bật, các check-in và bài viết của bạn trong 7 ngày qua sẽ được gửi đến Anthropic cùng mỗi tin nhắn. Bạn có thể tắt bất cứ lúc nào.
+
+**Xóa, xuất hoặc dừng**
+Trong Tôi, ở mục “Cuộc trò chuyện của bạn với Bo”, bạn có thể xuất cuộc trò chuyện, xóa cuộc trò chuyện, hoặc tắt “Dùng Bo”. Xóa sẽ xóa cuộc trò chuyện khỏi Moodbow và không thể hoàn tác; những gì Anthropic đã nhận sẽ theo thời hạn xóa của riêng họ, nêu ở trên. Tắt “Dùng Bo” sẽ dừng tin nhắn mới và tắt công tắc nhật ký; cuộc trò chuyện vẫn còn cho đến khi bạn xóa.
+
+**Giới hạn**
+Có giới hạn tin nhắn mỗi ngày. Tài khoản có email được nhiều hơn. Nếu Bo hiện không khả dụng hoặc bạn đã đạt giới hạn, phần còn lại của Moodbow vẫn hoạt động bình thường, và sự hỗ trợ vẫn ở đó.
+
+**Báo cáo một câu trả lời**
+Nếu một câu trả lời có vẻ sai hoặc có hại, hãy chạm “Báo cáo câu trả lời này”. Không ai đọc báo cáo ngay lập tức, vì vậy nếu bạn cần ai đó ngay bây giờ, hãy dùng “Bạn muốn nói chuyện với ai đó?”. Chúng tôi xóa báo cáo sau 90 ngày, trừ khi cần giữ một báo cáo lâu hơn để xử lý nội dung bất hợp pháp.{/pending}

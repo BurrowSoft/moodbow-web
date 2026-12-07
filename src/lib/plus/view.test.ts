@@ -52,7 +52,7 @@ describe("plusView: what a page shows about Plus", () => {
 });
 
 describe("plusPriceLabel: US$59.99 in the language's own format, never a bare $", () => {
-  it.each(["en", "fr", "es", "pt-br", "de", "it", "th"])("%s", (locale) => {
+  it.each(["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"])("%s", (locale) => {
     const label = plusPriceLabel(locale);
     expect(label).toMatch(/59[.,]99/);
     expect(label).toMatch(/US|USD/);

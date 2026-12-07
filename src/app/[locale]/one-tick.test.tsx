@@ -10,6 +10,8 @@ import ptBr from "@/messages/pt-br.json";
 import de from "@/messages/de.json";
 import itMessages from "@/messages/it.json";
 import th from "@/messages/th.json";
+import viMessages from "@/messages/vi.json";
+import idMessages from "@/messages/id.json";
 import thDraft from "@/messages/th-draft.json";
 
 // 1.4.4 A1 (decision 269): Create account and Consent with the one-tick consent
@@ -175,7 +177,7 @@ describe("Consent, one tick", () => {
 });
 
 // The strings, in every language.
-const ALL = { en, fr, es, "pt-br": ptBr, de, it: itMessages, th };
+const ALL = { en, fr, es, "pt-br": ptBr, de, it: itMessages, th, vi: viMessages, id: idMessages };
 const tags = (s: string) => [...s.matchAll(/<(\w+)>(.*?)<\/\1>/g)].map((m) => [m[1], m[2]]);
 
 describe("the one-tick strings", () => {
@@ -191,6 +193,9 @@ describe("the one-tick strings", () => {
     de: "882915b5247b52f6819d25b053e611f6195776b6aefbf72666763ea03a37d2b5",
     it: "e397095a214292c1adf7b84bb6fbc7fb5f5697bcb902fdaac83e5c622506d097",
     th: "24fa697e4db376f077964b83b655e9e595426f85c2230c56e1791025d4804762",
+    // vi and id (decision 273): the AI translations, in the Reviewer's back-translation check with the rest.
+    vi: "f5cb817f9878fa3bbff5b3c2342dee4f6a12aeeb42d8403a851ebe30b7b4aa27",
+    id: "9b928e68d4a6f47172fb5107f3f4523581f7e9cd997820f9efa49da209e3a9c8",
     // th-draft carries the English sentence until the native read.
     "th-draft": "cf186d582fd60b05fc6221f200f2c3d369a6f83dd37f9ef06efb06994dfefc9a",
   };

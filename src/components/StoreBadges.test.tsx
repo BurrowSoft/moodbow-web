@@ -91,7 +91,14 @@ describe("StoreBadges", () => {
   });
 
   it("art for every language the site has, the brands' own files byte for byte", () => {
-    expect([...BADGE_LOCALES].sort()).toEqual([...ALL_LOCALES].sort());
+    // vi and id have no art of their own yet (UX, 7 Dec): they show the English badges, with English labels.
+    expect([...BADGE_LOCALES, "vi", "id"].sort()).toEqual([...ALL_LOCALES].sort());
+    for (const l of ["vi", "id"] as const) {
+      expect(appStoreBadge(l)).toBe(appStoreBadge("en"));
+      expect(googlePlayBadge(l)).toBe(googlePlayBadge("en"));
+      const own = (JSON.parse(readFileSync(`src/messages/${l}.json`, "utf8")) as { home: Record<string, string> }).home;
+      expect([own.storeBadgeAppStore, own.storeBadgePlay], l).toEqual(["Download on the App Store", "Get it on Google Play"]);
+    }
     for (const locale of BADGE_LOCALES) {
       for (const src of [appStoreBadge(locale), googlePlayBadge(locale)]) {
         const name = src.split("/").pop()!;

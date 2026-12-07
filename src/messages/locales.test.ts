@@ -9,6 +9,8 @@ import es from "./es.json";
 import fr from "./fr.json";
 import it_ from "./it.json";
 import ptBr from "./pt-br.json";
+import vi from "./vi.json";
+import id from "./id.json";
 
 // The draft languages (localization plan; Thai has th.test): every key of
 // en.json, with the same placeholders, so a draft can't drift from English.
@@ -36,7 +38,8 @@ const args = (msg: string) => {
   return [...names].sort();
 };
 const E = flatten(en);
-const DRAFTS = { fr, es, "pt-br": ptBr, de, it: it_ } as const;
+const GLOSSARY_HELP_LABEL: Record<string, string> = { vi: "Bạn muốn nói chuyện với ai đó?", id: "Ingin bicara dengan seseorang?" };
+const DRAFTS = { fr, es, "pt-br": ptBr, de, it: it_, vi, id } as const;
 
 // `one` also covers 0 in French and Portuguese: a literal 1 goes under =1.
 describe("counts where 0 isn't 1", () => {
@@ -81,9 +84,13 @@ describe.each(Object.entries(DRAFTS))("%s.json", (locale, messages) => {
   });
   // The reflect function names this button in crisis replies. French has a
   // no-break space before "?": the comparison normalises whitespace.
+  // vi and id (decision 273) aren't in the contract until the app's V2/V3 adds them: until then each is pinned to
+  // the shared glossary's words (store/listing-1.4.6-th-vi-id.md), which that contract row must then match.
   it("the help button's label is the contract's", () => {
     const space = (s: string) => s.replace(/\s+/gu, " ");
-    expect(space(M["me.meGetHelpNow"])).toBe(space((label.labels as Record<string, string>)[dataLocale(locale)]));
+    const contract = (label.labels as Record<string, string>)[dataLocale(locale)] ?? GLOSSARY_HELP_LABEL[locale];
+    expect(contract, locale).toBeTruthy();
+    expect(space(M["me.meGetHelpNow"])).toBe(space(contract));
   });
 });
 

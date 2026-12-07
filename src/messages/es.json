@@ -24,7 +24,9 @@
       "es": "Español",
       "pt-br": "Português",
       "de": "Deutsch",
-      "it": "Italiano"
+      "it": "Italiano",
+      "vi": "Tiếng Việt",
+      "id": "Bahasa Indonesia"
     },
     "languageNameInSentence": "español",
     "savedLanguageSetTo": "Tu diario está en {language}.",

@@ -39,10 +39,14 @@ export const GOOGLE_SIZE = {
   margin: { height: 60, padX: 0, padY: 0, className: "" },
   tight: { height: 52, padX: 10, padY: 4, className: "px-[10px] py-[4px]" },
 } as const;
-export const googleSize = (locale: Locale) => (GOOGLE_ART[locale as (typeof BADGE_LOCALES)[number]]?.left === 0 ? GOOGLE_SIZE.tight : GOOGLE_SIZE.margin);
+// A language without the brands' own art yet (vi, id: decision 273, UX 7 Dec) shows the English badges; its
+// home.storeBadge* labels are the English words too, so the link's name still contains what it shows.
+export const badgeLocale = (locale: Locale): (typeof BADGE_LOCALES)[number] =>
+  (BADGE_LOCALES as readonly Locale[]).includes(locale) ? (locale as (typeof BADGE_LOCALES)[number]) : "en";
+export const googleSize = (locale: Locale) => (GOOGLE_ART[badgeLocale(locale)].left === 0 ? GOOGLE_SIZE.tight : GOOGLE_SIZE.margin);
 
-export const appStoreBadge = (locale: Locale) => `/badges/app-store-${locale}.svg`;
-export const googlePlayBadge = (locale: Locale) => `/badges/google-play-${locale}.png`;
+export const appStoreBadge = (locale: Locale) => `/badges/app-store-${badgeLocale(locale)}.svg`;
+export const googlePlayBadge = (locale: Locale) => `/badges/google-play-${badgeLocale(locale)}.png`;
 
 // labels: each badge's own printed words in the page's language (home.storeBadge*),
 // so the link's name contains what it shows (WCAG 2.5.3, the Web Tester + UX).
@@ -66,7 +70,7 @@ export function StoreBadges({ stores, locale, labels, testId }: { stores: LiveSt
       {stores.appStore && APP_STORE_URL && (
         <a href={APP_STORE_URL} data-testid={`${testId}-store-appstore`} data-count="cta_store_appstore" className="inline-flex shrink-0 p-[10px]">
           {/* eslint-disable-next-line @next/next/no-img-element -- the brand's art as it is, no resizing pipeline */}
-          <img src={appStoreBadge(locale)} alt={labels.appStore} width={APPLE_WIDTH[locale] ?? 120} height={APPLE_HEIGHT} className="block h-[40px] w-auto" />
+          <img src={appStoreBadge(locale)} alt={labels.appStore} width={APPLE_WIDTH[badgeLocale(locale)] ?? 120} height={APPLE_HEIGHT} className="block h-[40px] w-auto" />
         </a>
       )}
     </div>

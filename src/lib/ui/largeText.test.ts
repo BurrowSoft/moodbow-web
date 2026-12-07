@@ -9,7 +9,7 @@ import { BO_HEADING, DAY_ADD_ENTRY, LABEL_TRACKING, LARGE_TEXT_CAP, LOCKED_ROW_L
 
 // UX, 20 Nov (option A, after the Web Tester's fr/pt-BR sweep at 320 px / 300 %). The layout itself is checked in a
 // real browser (e2e/large-text.spec.ts); these pin the pieces it relies on.
-const LOCALES = ["en", "fr", "es", "pt-br", "de", "it", "th"];
+const LOCALES = ["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"];
 const css = readFileSync("src/app/globals.css", "utf8").replace(/\s+/g, " ");
 
 describe("decision 231's cap where words were cut", () => {
@@ -129,6 +129,6 @@ describe("Help's topics in each language (UX, 20 Nov: \"Basics\" and \"Help\" we
 describe("/account-deletion is a help page (UX, 20 Nov)", () => {
   it("each live language shows its own words; it and th show the English until they go live", () => {
     for (const locale of ["en", "fr", "es", "pt-br", "de"]) expect(accountDeletionTextLocale(locale)).toBe(locale);
-    for (const locale of ["it", "th"]) expect(accountDeletionTextLocale(locale)).toBe("en");
+    for (const locale of ["it", "th", "vi", "id"]) expect(accountDeletionTextLocale(locale)).toBe("en");
   });
 });

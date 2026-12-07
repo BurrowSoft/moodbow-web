@@ -111,7 +111,7 @@ describe("readable export: the 1.2 sections and Plus", () => {
   });
 
   it("every language has the nine new keys", () => {
-    for (const locale of ["en", "fr", "es", "pt-br", "de", "it", "th"]) {
+    for (const locale of ["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"]) {
       const m = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src", "messages", `${locale}.json`), "utf8"));
       for (const key of ["exportThingsThatHelp", "exportSafetyPlan", "exportPlanWarningSigns", "exportPlanDistractions", "exportPlanPeople", "exportPlanProfessionals", "exportPlanSurroundings", "exportLetters", "exportLetterLocked"]) {
         expect(typeof m.export[key], `${locale}: ${key}`).toBe("string");
