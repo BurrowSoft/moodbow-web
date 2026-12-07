@@ -77,7 +77,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <body className="flex min-h-dvh flex-col font-sans">
         {/* The padding only while focused: beside sr-only it overrode sr-only's padding 0, so the hidden link was a
             33 px box that could reach past a 320 px page (#391, de at 200 %). Focused, it looks as before. Its width
-            keeps the left margin on the right too (16 px each side; it touched x=320 at 320 px / 200 %, the Web
+            keeps left-4's margin on the right too, at any text size (it touched x=320 at 320 px / 200 %, the Web
             Tester, #450): a longer label wraps instead. */}
         <a
           href="#main"
