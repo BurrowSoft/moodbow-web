@@ -12,6 +12,7 @@ const ARROWS = /[←-⇿]/g;
 // Chromium names a face by its file: "Prompt Medium" is Prompt's 500. Its family is the first word.
 const family = (face: string) => face.split(" ")[0];
 const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
+// Text nodes only: CSS-generated content (::before, ::after, ::marker) isn't a DOM text node and isn't checked here.
 
 type Node_ = { nodeId: number; nodeType: number; nodeName: string; nodeValue: string; children?: Node_[] };
 
@@ -51,8 +52,11 @@ test("Vietnamese pages are drawn in Prompt alone; English pages in Poppins alone
     expect(vietnamese, `${path}: text with Vietnamese letters`).toBeGreaterThan(0);
     expect(off, path).toEqual([]);
   }
+  // The vi pages above set the locale cookie, and with it "/" would show Vietnamese: the English pages start fresh.
+  await page.context().clearCookies();
   for (const path of ["/", "/welcome", "/sign-in"]) {
     await page.goto(path);
+    await expect(page.locator("html"), path).toHaveAttribute("lang", "en");
     await page.evaluate(() => document.fonts.ready);
     const { off, drawn } = await offFace(page, "Poppins");
     expect(drawn, path).toBeGreaterThan(0);
