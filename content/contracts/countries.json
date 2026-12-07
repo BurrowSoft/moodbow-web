@@ -1,11 +1,11 @@
 {
   "format": "moodbow-countries",
-  "version": "2026-11-05",
+  "version": "2026-12-07",
   "names_note": "helpline.names: the helpline's name per UI language; as read after the verb in \"Call {name} ({number})\" (with its article where the language needs one); \"en\" always, others when known; clients fall back to \"en\" (UX, 1.1 F).",
   "default": {
     "directory_url": "https://findahelpline.com"
   },
-  "hours_note": "helpline.hours: only for a line that is not open around the clock, per UI language like names (\"en\" always); 24/7 lines omit it. helpline.dial may hold * and # for short codes (Chile *4141); in a tel: link # is sent as %23 (2026-11-05). \"helpline\": null = emergency only (no verified national line: the card shows the directory and the emergency number; CO). A helpline name never holds its own number: the call button adds it.",
+  "hours_note": "helpline.hours: only for a line that is not open around the clock, per UI language like names (\"en\" always); 24/7 lines omit it. helpline.dial may hold * and # for short codes (Chile *4141); in a tel: link # is sent as %23 (2026-11-05). \"helpline\": null = emergency only (no verified national line: the card shows the directory and the emergency number; CO). A helpline name never holds its own number: the call button adds it (a brand that contains it, Healing119, is a name, not the number). emergency.note: optional, one line under the emergency number, per UI language like names (\"en\" always); ID only (112 does not reach every area yet; UX 2026-12-07).",
   "countries": [
     {
       "code": "AR",
@@ -112,6 +112,14 @@
       "source": "https://www.samaritans.org"
     },
     {
+      "code": "ID",
+      "helpline": { "names": { "en": "the Ministry of Health's Healing119 line, extension 8", "id": "layanan Healing119 Kementerian Kesehatan, ekstensi 8", "fr": "la ligne Healing119 du ministère de la Santé, poste 8", "es": "la línea Healing119 del Ministerio de Salud, extensión 8", "pt": "a linha Healing119 do Ministério da Saúde, ramal 8", "de": "Healing119-Hotline des Gesundheitsministeriums, Durchwahl 8", "it": "la linea Healing119 del Ministero della Salute, interno 8", "vi": "đường dây Healing119 của Bộ Y tế Indonesia, máy lẻ 8" }, "display": "119", "dial": "119", "sms": false },
+      "emergency": { "display": "112", "dial": "112", "note": { "en": "112 doesn't reach every area of Indonesia yet. If it doesn't connect, call 119.", "id": "112 belum menjangkau semua wilayah Indonesia. Jika tidak tersambung, hubungi 119." } },
+      "status": "verified",
+      "checked_on": "2026-12-07",
+      "source": "https://healing119.id/"
+    },
+    {
       "code": "IE",
       "helpline": { "names": { "en": "Samaritans" }, "display": "116 123", "dial": "116123", "sms": false },
       "emergency": { "display": "112", "dial": "112" },
@@ -172,8 +180,8 @@
       "helpline": { "names": { "en": "the Department of Mental Health hotline", "th": "สายด่วนสุขภาพจิต กรมสุขภาพจิต", "fr": "la ligne du Département de la santé mentale", "es": "la línea del Departamento de Salud Mental", "pt": "a linha do Departamento de Saúde Mental", "de": "Hotline der Abteilung für psychische Gesundheit" }, "display": "1323", "dial": "1323", "sms": false },
       "emergency": { "display": "1669", "dial": "1669" },
       "status": "verified",
-      "checked_on": "2026-10-19",
-      "source": "https://www.thailand.go.th"
+      "checked_on": "2026-12-07",
+      "source": "https://thailand.go.th/event-detail/--3---24-"
     },
     {
       "code": "US",
@@ -182,6 +190,14 @@
       "status": "verified",
       "checked_on": "2026-10-19",
       "source": "https://988lifeline.org"
+    },
+    {
+      "code": "VN",
+      "helpline": null,
+      "emergency": { "display": "115", "dial": "115" },
+      "status": "verified",
+      "checked_on": "2026-12-07",
+      "source": "https://findahelpline.com/countries/vn"
     }
   ]
 }

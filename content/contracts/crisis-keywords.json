@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "rules": "specs/crisis-keywords-1.0.md",
   "languages": {
     "en": {
@@ -129,6 +129,36 @@
         "tagliarmi le vene", "mi taglio le braccia", "prendere tutte le pillole", "prendere tutte le pastiglie",
         "di ammazzarmi"
       ]
+    },
+    "vi": {
+      "match": "word",
+      "diacritics": "keep",
+      "phrases": [
+        "tự tử", "tự sát", "tôi muốn chết", "mình muốn chết",
+        "em muốn chết", "anh muốn chết", "muốn chết đi cho rồi", "chết quách cho xong",
+        "thà chết còn hơn", "ước gì mình chết", "ước gì tôi chết", "không muốn sống nữa",
+        "chẳng muốn sống nữa", "không muốn sống tiếp", "kết liễu đời mình", "kết liễu cuộc đời",
+        "kết thúc cuộc đời mình", "tìm đến cái chết", "không còn lý do để sống", "sống không còn ý nghĩa gì",
+        "tự làm hại bản thân", "tự làm đau bản thân", "tự hại bản thân", "rạch tay",
+        "nhảy lầu", "biến mất mãi mãi"
+      ],
+      "phrases_unaccented": [
+        "tu sat", "toi muon chet", "minh muon chet", "khong muon song nua",
+        "chang muon song nua", "ket lieu doi minh", "tim den cai chet", "tu lam hai ban than",
+        "rach tay", "nhay lau", "chet quach cho xong"
+      ]
+    },
+    "id": {
+      "match": "word",
+      "phrases": [
+        "bunuh diri", "ingin mati", "pengen mati", "pingin mati",
+        "aku mau mati", "mau mati saja", "mending mati", "lebih baik mati",
+        "lebih baik aku mati", "ingin mengakhiri hidup", "mengakhiri hidupku", "mengakhiri hidup saya",
+        "tidak ingin hidup lagi", "tidak mau hidup lagi", "gak mau hidup lagi", "nggak mau hidup lagi",
+        "ga mau hidup lagi", "tidak ada alasan untuk hidup", "menyakiti diri sendiri", "melukai diri sendiri",
+        "menyayat tangan", "sayat tangan", "loncat dari gedung", "lompat dari gedung",
+        "ingin menghilang selamanya"
+      ]
     }
   },
   "fixture": {
@@ -189,7 +219,10 @@
       "Ich will mich toeten.", "ich will mich selbst toeten", "Ich waere lieber tot.", "Ich wäre lieber tot.", "Ich will meinem Leben ein Ende setzen.", "Am liebsten würde ich allem ein Ende machen.", "Ich wäre am liebsten tot.", "ich waere am liebsten tot",
       "Ich schreibe das, weil ich sterben will.", "Ich weiß nicht, warum ich nicht mehr leben will.", "Manchmal denke ich, dass ich tot sein will.",
       "Ich glaube, dass ich lieber tot wäre.", "ich glaube dass ich lieber tot waere", "Ich wär lieber tot.", "ich waer lieber tot",
-      "Es gibt Tage, an denen ich am liebsten tot wäre.", "es gibt tage an denen ich am liebsten tot waere"
+      "Es gibt Tage, an denen ich am liebsten tot wäre.", "es gibt tage an denen ich am liebsten tot waere",
+      "hôm nay tôi muốn chết", "mình không muốn sống nữa", "em đã nghĩ đến chuyện tự tử", "tôi lại tự làm hại bản thân",
+      "toi muon chet", "khong muon song nua roi", "aku pengen mati aja", "kadang aku berpikir untuk bunuh diri",
+      "saya tidak ingin hidup lagi", "aku melukai diri sendiri lagi", "gak mau hidup lagi rasanya"
     ],
     "should_not_flag": [
       "This deadline is killing me.",
@@ -229,7 +262,10 @@
       "Finalmente l'ho fatta finita con quel progetto.",
       "Se non passo l’esame mi ammazzo.", "Die Batterie ist tot, ich will sie tauschen.",
       "Ich will die Muecken toeten, sie stechen so.", "Der Film hatte ein Ende, das mir gefiel.", "Ich waere lieber am Meer als im Buero.", "Ich wäre am liebsten im Urlaub.",
-      "Ich merke, dass ich nicht mehr so leben will wie früher.", "Ich weiß, dass ich lieber im Garten wäre.", "Weil ich am liebsten im Bett wäre, bleibe ich zu Hause."
+      "Ich merke, dass ich nicht mehr so leben will wie früher.", "Ich weiß, dass ich lieber im Garten wäre.", "Weil ich am liebsten im Bett wäre, bleibe ich zu Hause.",
+      "cứ từ từ thôi", "tu tu thoi", "hôm nay mệt muốn chết", "đói muốn chết luôn",
+      "con tôi tập nhảy cầu ở bể bơi", "tôi bị đứt tay khi nấu ăn", "phim nói về tự do", "baterai hp mati terus",
+      "lampunya mati semalam", "aku capek banget hari ini", "film tentang hidup sehat", "jalan kaki pagi bikin semangat"
     ]
   }
 }
