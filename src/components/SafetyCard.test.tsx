@@ -126,9 +126,11 @@ describe("SafetyCard", () => {
     wrap(<SafetyCard country="ID" onClose={() => {}} />);
     const helpline = screen.getByTestId("safety-call-helpline");
     expect(helpline).toHaveAttribute("href", "tel:119");
-    expect(helpline).toHaveTextContent("Call the Ministry of Health's Healing119 line, extension 8 (119)");
+    const name = registry.countries.find((c) => c.code === "ID")!.helpline!.names.en;
+    expect(name).toContain("Healing119");
+    expect(helpline).toHaveTextContent(`Call ${name} (119)`);
     expect(helpline.querySelector("[data-help-number]")!.textContent).toBe("119");
-    expect(helpline.querySelector("[data-help-name]")!.textContent).toBe("the Ministry of Health's Healing119 line, extension 8");
+    expect(helpline.querySelector("[data-help-name]")!.textContent).toBe(name);
     expect(screen.getByTestId("safety-call-emergency")).toHaveAttribute("href", "tel:112");
     expect(screen.getByTestId("safety-emergency-note")).toHaveTextContent(registry.countries.find((c) => c.code === "ID")!.emergency!.note!.en);
   });

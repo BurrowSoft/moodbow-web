@@ -113,7 +113,7 @@
     },
     {
       "code": "ID",
-      "helpline": { "names": { "en": "the Ministry of Health's Healing119 line, extension 8", "id": "layanan Healing119 Kementerian Kesehatan, ekstensi 8", "fr": "la ligne Healing119 du ministère de la Santé, poste 8", "es": "la línea Healing119 del Ministerio de Salud, extensión 8", "pt": "a linha Healing119 do Ministério da Saúde, ramal 8", "de": "Healing119-Hotline des Gesundheitsministeriums, Durchwahl 8", "it": "la linea Healing119 del Ministero della Salute, interno 8", "vi": "đường dây Healing119 của Bộ Y tế Indonesia, máy lẻ 8" }, "display": "119", "dial": "119", "sms": false },
+      "helpline": { "names": { "en": "the Healing119 health line, ext. 8", "id": "layanan Healing119 Kemenkes, ekstensi 8", "fr": "la ligne de santé Healing119, poste 8", "es": "la línea de salud Healing119, ext. 8", "pt": "a linha de saúde Healing119, ramal 8", "de": "Gesundheits-Hotline Healing119, Durchwahl 8", "it": "la linea sanitaria Healing119, interno 8", "vi": "đường dây sức khỏe Healing119 của Indonesia, máy lẻ 8" }, "display": "119", "dial": "119", "sms": false },
       "emergency": { "display": "112", "dial": "112", "note": { "en": "112 doesn't reach every area of Indonesia yet. If it doesn't connect, call 119.", "id": "112 belum menjangkau semua wilayah Indonesia. Jika tidak tersambung, hubungi 119." } },
       "status": "verified",
       "checked_on": "2026-12-07",
