@@ -4,6 +4,8 @@ import { expect, test, type Page } from "@playwright/test";
 // alone, never a system font mid-word; every other page stays Poppins. What the browser actually drew with,
 // asked of Chromium (CSS.getPlatformFontsForNode), for every element whose own text is on the page.
 const VI_ONLY = /[ăâđêôơưĂÂĐÊÔƠƯẠ-ỹ]/;
+// Chromium names a face by its file: "Prompt Medium" is Prompt's 500. Its family is the first word.
+const family = (face: string) => face.split(" ")[0];
 const PLAIN = /^[\p{L}\p{M}\p{N}\s.,:;!?'"’‘“”()\-–—&/%+@…]*$/u;
 
 async function facesOf(page: Page, onlyVietnamese: boolean) {
@@ -34,13 +36,13 @@ test("Vietnamese pages are drawn in Prompt alone; English pages in Poppins alone
     await page.evaluate(() => document.fonts.ready);
     const { faces, checked } = await facesOf(page, true);
     expect(checked, `${path}: elements with Vietnamese letters`).toBeGreaterThan(0);
-    expect(faces, path).toEqual(["Prompt"]);
+    expect([...new Set(faces.map(family))], path).toEqual(["Prompt"]);
   }
   for (const path of ["/", "/welcome", "/sign-in"]) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     const { faces, checked } = await facesOf(page, false);
     expect(checked, path).toBeGreaterThan(0);
-    expect(faces, path).toEqual(["Poppins"]);
+    expect([...new Set(faces.map(family))], path).toEqual(["Poppins"]);
   }
 });
