@@ -28,8 +28,8 @@ type Props = {
 };
 
 // The one-tick consent (1.4.4 A1, decision 269), shared by Create account and Consent:
-// - the notice: who runs Moodbow (each language's operator sentence from consentNotice, word for word: the
-//   controller's identity at the point of consent, EDPB 05/2020), then what's kept and why;
+// - the notice: who runs Moodbow (each language's operator sentence, oneTickOperator: the controller's identity
+//   at the point of consent, EDPB 05/2020; pinned byte for byte in one-tick.test), then what's kept and why;
 // - ONE unticked box, the health-data consent (GDPR art. 9 explicit consent);
 // - the button (the form's, always enabled): without the tick it shows the error line under the box, moves
 //   focus to the box and sends nothing. The server checks the tick again;

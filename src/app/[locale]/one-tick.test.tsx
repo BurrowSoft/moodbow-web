@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
+import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import en from "@/messages/en.json";
 import fr from "@/messages/fr.json";
@@ -9,8 +10,9 @@ import ptBr from "@/messages/pt-br.json";
 import de from "@/messages/de.json";
 import itMessages from "@/messages/it.json";
 import th from "@/messages/th.json";
+import thDraft from "@/messages/th-draft.json";
 
-// 1.4.4 A1 (decision 269), behind one-tick-live: Create account and Consent with the one-tick consent
+// 1.4.4 A1 (decision 269): Create account and Consent with the one-tick consent
 // (OneTickConsent). The action's answer is set directly, as in auth-forms.test.tsx; the actions are
 // tested in onboarding.test.ts.
 let state: Record<string, unknown> = { status: "idle" };
@@ -177,8 +179,28 @@ const ALL = { en, fr, es, "pt-br": ptBr, de, it: itMessages, th };
 const tags = (s: string) => [...s.matchAll(/<(\w+)>(.*?)<\/\1>/g)].map((m) => [m[1], m[2]]);
 
 describe("the one-tick strings", () => {
-  // The operator sentence was taken word for word from each language's old three-box notice (the 14 Nov call;
-  // EDPB 05/2020); that key went with the cleanup after the flip, so oneTickOperator is the source now.
+  // The operator sentence is the controller's identity at the point of consent (the 14 Nov call; EDPB 05/2020).
+  // It was taken word for word from each language's old three-box notice; that key went with the cleanup after
+  // the flip, so each language's exact bytes are pinned here (sha256 of the UTF-8): any edit fails until the
+  // new sentence is reviewed and its pin changed with it.
+  const OPERATOR_SHA256: Record<string, string> = {
+    en: "cf186d582fd60b05fc6221f200f2c3d369a6f83dd37f9ef06efb06994dfefc9a",
+    fr: "d7dc08af0cb18de9842341efbbc2863ed677a20ea874fe19bbaeaff4e6c977a7",
+    es: "bcba8260dd98910568b6004531c7e6f2c9a6c3683c7b41343d5eae88427c75af",
+    "pt-br": "1e243c75114b186f73689dbe6e40a8e21a11bd0e7cfa60221c7619f17533cc6d",
+    de: "882915b5247b52f6819d25b053e611f6195776b6aefbf72666763ea03a37d2b5",
+    it: "e397095a214292c1adf7b84bb6fbc7fb5f5697bcb902fdaac83e5c622506d097",
+    th: "24fa697e4db376f077964b83b655e9e595426f85c2230c56e1791025d4804762",
+    // th-draft carries the English sentence until the native read.
+    "th-draft": "cf186d582fd60b05fc6221f200f2c3d369a6f83dd37f9ef06efb06994dfefc9a",
+  };
+  const sha256 = (s: string) => createHash("sha256").update(s, "utf8").digest("hex");
+  it("the operator sentence is pinned, byte for byte, in every language and th-draft", () => {
+    const draft = (thDraft as { key: string; en: string }[]).find((e) => e.key === "onboarding.oneTickOperator");
+    const actual = { ...Object.fromEntries(Object.entries(ALL).map(([locale, m]) => [locale, sha256(m.onboarding.oneTickOperator)])), "th-draft": draft ? sha256(draft.en) : "missing" };
+    expect(actual).toEqual(OPERATOR_SHA256);
+  });
+
   it("the notice keeps the operator: BurrowSoft named once, in the operator sentence", () => {
     for (const [locale, m] of Object.entries(ALL)) {
       const { oneTickOperator, oneTickNotice } = m.onboarding;
