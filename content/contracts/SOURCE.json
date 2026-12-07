@@ -1,8 +1,12 @@
 {
   "repo": "BurrowSoft/moodbow-app",
   "path": "supabase/contracts",
-  "commit": "59438be932d92f72d9b160f78e4d775d08fe0239",
-  "held": {},
+  "commit": "0b0a4c72da75022c161d92a25779709787e1a20f",
+  "held": {
+    "export-text.md": "59438be932d92f72d9b160f78e4d775d08fe0239",
+    "export_fixture.json": "59438be932d92f72d9b160f78e4d775d08fe0239",
+    "export_fixture.txt": "59438be932d92f72d9b160f78e4d775d08fe0239"
+  },
   "sha256": {
     "ai-plan.json": "960667ccb339bd8c258b077cd62a509222a4fd5ce95cfa35b100a3d9f6412ea2",
     "appointment.json": "6a6f28ce4cda2f2e6c493567a15669b7b73490a01626e2f74be7f4e20ebf464d",
@@ -29,7 +33,7 @@
     "reminders.json": "a201edc30f859e96215416013aa9dd73caf72e810df8ecc0863c7b001b9185f9",
     "report.md": "44572e6a331897af5903b01c7fa7e8110afb0c335ac31c6bedf62a8b88bf76a9",
     "safety-plan.json": "a7bd324eed22f8db794a37d591aa1efd97a8d84f9caf22d7788ecd0ad8e85c5a",
-    "search-fold.json": "7cd4154f2c307579acb236e4f565189b056c0d991be534420c3c83a84cdfec44",
+    "search-fold.json": "0f9aa153ecb2b0d0ce18e574437a82f868320f57e1b8610e2b94df45ee966536",
     "share-cards.json": "f8155ccae9a5815140ef262bf6428879795735f5675ab0e7f6a535c0bd6066be",
     "showed-up.json": "e2c29ac5c265f46d705d595269ef84cccb792b8d47ec8adaeb990378c3c4db8b",
     "toolbox.json": "97a9bb4ce81ba19d1ae83099b96469b7d0ef6cb73f2706c4b36627518b3b30ba",

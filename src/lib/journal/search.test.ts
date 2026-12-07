@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import contract from "../../../content/contracts/search-fold.json";
 import { searchTerm, snippet } from "./search";
-import { findFolded } from "./searchFold";
+import { findFolded, foldForSearch } from "./searchFold";
 
 describe("searchTerm", () => {
   it("trimmed, at least 2 characters", () => {
@@ -70,4 +70,19 @@ describe("the contract's search-fold cases", () => {
       expect(snippet(c.body, c.q)?.match).toBe(c.bold);
     });
   }
+});
+
+// Vietnamese (app #356): every precomposed letter in U+1EA0–U+1EF9 (both cases; the table has the lower-case ones and
+// the fold lower-cases first) folds to its base letter, as do ơ, ư and đ, which have no NFD form with a base.
+describe("Vietnamese letters fold to their base letter", () => {
+  const fold = (ch: string) => foldForSearch(ch).text;
+  it("U+1EA0–U+1EF9, each to its NFD base", () => {
+    for (let cp = 0x1ea0; cp <= 0x1ef9; cp++) {
+      const ch = String.fromCodePoint(cp);
+      expect(fold(ch), `U+${cp.toString(16).toUpperCase()}`).toBe(ch.normalize("NFD")[0].toLowerCase());
+    }
+  });
+  it("ơ, ư and đ, in both cases", () => {
+    expect(["ơ", "Ơ", "ư", "Ư", "đ", "Đ"].map(fold)).toEqual(["o", "o", "u", "u", "d", "d"]);
+  });
 });
