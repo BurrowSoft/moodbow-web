@@ -90,9 +90,9 @@ describe("uppercase labels at large text", () => {
     const id = JSON.parse(readFileSync("src/messages/id.json", "utf8")) as Msgs;
     const shy = String.fromCharCode(0xad);
     // At the possessive suffix (UX, 7 Dec). "keselamatan-" (262 px) is wider than the plan's 246 px line, so it also
-    // breaks at a syllable: "keselamat-" (214 px). Without them Chromium and WebKit cut the word anywhere.
+    // breaks at the syllable before: "keselama-" (200 px; ke·se·la·ma·tan·ku). Without them Chromium and WebKit cut the word anywhere.
     expect(id.bo.meRow).toBe(`Percakapan${shy}mu dengan Bo`);
-    expect(id.safetyPlan.title).toBe(`Rencana keselamat${shy}an${shy}ku`);
+    expect(id.safetyPlan.title).toBe(`Rencana keselama${shy}tan${shy}ku`);
     expect(id.plus.offerBannerTitle).toBe(`Tahun pertama${shy}mu seharga {offer}`);
   });
 });

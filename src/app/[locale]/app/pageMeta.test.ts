@@ -52,6 +52,6 @@ describe("insightsMetadata", () => {
 describe("titledMetadata", () => {
   it("drops a heading's soft hyphens: the tab reads the whole word", async () => {
     const shy = String.fromCharCode(0xad);
-    expect((await titledMetadata(`Rencana keselamat${shy}an${shy}ku`, "id")).title).toBe("Rencana keselamatanku · Moodbow");
+    expect((await titledMetadata(`Rencana keselama${shy}tan${shy}ku`, "id")).title).toBe("Rencana keselamatanku · Moodbow");
   });
 });
