@@ -20,10 +20,10 @@ export const FILES = ["ai-plan.json", "appointment.json", "bo.md", "colour-map.j
 
 // Files held at another app commit than the one synced, with why. Each is listed in SOURCE.json's
 // "held". Drop an entry once the app's master carries that file's version.
-// None held since the 20 Nov re-sync at app master 2a2c5812: every file is app master's, plus-entitlement.json v2
-// (042's cancel_at) included, and the 1.4 drafts the web carried (Routine's appointment, export and patterns rules,
-// the late-night note) are the app's own now.
-export const HELD = {};
+// 7 Dec, the vi search fold sync (app 0b0a4c72): the text export stays at the last pin (59438be9) until the web
+// renders the app's "My suggestions" section (export-text.md, 048); that PR syncs them and empties this again.
+const EXPORT_PIN = "59438be932d92f72d9b160f78e4d775d08fe0239";
+export const HELD = { "export-text.md": EXPORT_PIN, "export_fixture.json": EXPORT_PIN, "export_fixture.txt": EXPORT_PIN };
 
 const gh = (path, accept) => execFileSync("gh", ["api", ...(accept ? ["-H", `Accept: ${accept}`] : []), path], { stdio: ["ignore", "pipe", "inherit"] });
 
