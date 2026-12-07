@@ -49,6 +49,20 @@
       "Così così",
       "Bene",
       "Benissimo"
+    ],
+    "vi": [
+      "Rất tệ",
+      "Tệ",
+      "Tạm ổn",
+      "Tốt",
+      "Rất tốt"
+    ],
+    "id": [
+      "Sangat buruk",
+      "Buruk",
+      "Biasa saja",
+      "Baik",
+      "Sangat baik"
     ]
   },
   "cases": [

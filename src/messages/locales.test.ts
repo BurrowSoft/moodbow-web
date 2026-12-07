@@ -38,7 +38,6 @@ const args = (msg: string) => {
   return [...names].sort();
 };
 const E = flatten(en);
-const GLOSSARY_HELP_LABEL: Record<string, string> = { vi: "Bạn muốn nói chuyện với ai đó?", id: "Ingin bicara dengan seseorang?" };
 const DRAFTS = { fr, es, "pt-br": ptBr, de, it: it_, vi, id } as const;
 
 // `one` also covers 0 in French and Portuguese: a literal 1 goes under =1.
@@ -83,12 +82,11 @@ describe.each(Object.entries(DRAFTS))("%s.json", (locale, messages) => {
     for (const l of ALL_LOCALES) expect(M[`common.languageNames.${l}`], l).toBeTruthy();
   });
   // The reflect function names this button in crisis replies. French has a
-  // no-break space before "?": the comparison normalises whitespace.
-  // vi and id (decision 273) aren't in the contract until the app's V2/V3 adds them: until then each is pinned to
-  // the shared glossary's words (store/listing-1.4.6-th-vi-id.md), which that contract row must then match.
+  // no-break space before "?": the comparison normalises whitespace. Every
+  // locale has its row, vi and id included (app #357).
   it("the help button's label is the contract's", () => {
     const space = (s: string) => s.replace(/\s+/gu, " ");
-    const contract = (label.labels as Record<string, string>)[dataLocale(locale)] ?? GLOSSARY_HELP_LABEL[locale];
+    const contract = (label.labels as Record<string, string>)[dataLocale(locale)];
     expect(contract, locale).toBeTruthy();
     expect(space(M["me.meGetHelpNow"])).toBe(space(contract));
   });
