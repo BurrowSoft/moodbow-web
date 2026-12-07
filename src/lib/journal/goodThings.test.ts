@@ -59,7 +59,7 @@ describe("Help → Things that help me: Three good things", () => {
   for (const l of LANGUAGES) {
     it(`${l}: bold names are the screen's own; the reminder sentence only with the app`, () => {
       const m = messages(l);
-      const names = [m.entry.goodThingsTitle, m.entry.goodThings1, m.entry.goodThings2, m.entry.goodThings3, m.entry.writeButton, m.entry.entrySave, `${m.app.tabMe} → ${m.toolbox.meRow}`];
+      const names = [m.entry.goodThingsTitle, m.entry.goodThings1, m.entry.goodThings2, m.entry.goodThings3, m.entry.writeButton, m.entry.entrySave, `${m.app.tabMe} → ${m.toolbox.meRow.replace(/­/g, "")}`]; // a soft hyphen (id) only says where it may break
       const app = render(l, true, false);
       const web = render(l, false, true);
       for (const name of names) {
