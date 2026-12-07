@@ -385,7 +385,7 @@
     "cancel": "Batal",
     "exportReadable": "Salinan yang bisa dibaca (.txt)",
     "exportData": "File data (.json)",
-    "exportCsv": "Spreadsheet (.csv)",
+    "exportCsv": "Lembar kerja (.csv)",
     "exportZip": "File data beserta gambarmu (.zip)",
     "exportZipFailed": "Gambarmu belum bisa dimasukkan ke zip saat ini. File lainnya sudah siap; coba Ekspor lagi untuk gambarnya.",
     "meReminder": "Pengingat harian",

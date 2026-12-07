@@ -21,6 +21,6 @@ Khi kế hoạch đã có nội dung, **Kế hoạch an toàn của mình** cũn
 
 **Ai có thể xem:** chỉ mình bạn. AI của Moodbow không bao giờ đọc kế hoạch của bạn. Kế hoạch có trong dữ liệu khi bạn xuất, và bị xóa cùng tài khoản.{pending:app_safety_plan}
 
-Trong ứng dụng, kế hoạch của bạn cũng mở được khi không có kết nối, như lần tải gần nhất. Khi **Khóa ứng dụng** đang bật, kế hoạch nằm sau khóa. Để mở kế hoạch mà không cần mở khóa, hãy bật **Hiện kế hoạch an toàn mà không cần mở khóa** trong **Tôi → Khóa ứng dụng**: bạn cần xác nhận bằng mã PIN, vân tay hoặc khuôn mặt trước. Sau đó màn hình khóa sẽ hiển thị **Kế hoạch an toàn của mình**, để đọc và để **Gọi**. Bất kỳ ai cầm điện thoại của bạn đều có thể đọc được, nên tính năng này tắt trừ khi bạn bật lên.{/pending}
+Trong ứng dụng, kế hoạch của bạn cũng mở được khi không có kết nối, như lần tải gần nhất. Khi **Khóa ứng dụng** đang bật, kế hoạch nằm sau khóa. Để mở kế hoạch mà không cần mở khóa, hãy bật **Hiện kế hoạch an toàn của mình mà không cần mở khóa** trong **Tôi → Khóa ứng dụng**: bạn cần xác nhận bằng mã PIN, vân tay hoặc khuôn mặt trước. Sau đó màn hình khóa sẽ hiển thị **Kế hoạch an toàn của mình**, để đọc và để **Gọi**. Bất kỳ ai cầm điện thoại của bạn đều có thể đọc được, nên tính năng này tắt trừ khi bạn bật lên.{/pending}
 
 Nếu mọi thứ trở nên quá sức, hãy gọi cho ai đó hoặc chạm **Bạn muốn nói chuyện với ai đó?**{/pending}
