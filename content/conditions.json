@@ -244,7 +244,7 @@
     "what": "Vietnamese is offered on the web (decision 273, 7 Dec: AI translation with the AI back-translation safety check, no native read): the Reviewer's safety check of the UI, Help, consent, safety card and crisis words is done and its must-fixes applied, the vi crisis words are in the contract and synced, and the Web Tester's rows are green, with UX's go. Until then /vi is a draft on test builds only."
   },
   "id-offered-live": {
-    "met": false,
+    "met": true,
     "what": "Indonesian is offered on the web (decision 273, 7 Dec: AI translation with the AI back-translation safety check, no native read): the Reviewer's safety check of the UI, Help, consent, safety card and crisis words is done and its must-fixes applied, the id crisis words are in the contract and synced, and the Web Tester's rows are green, with UX's go. Until then /id is a draft on test builds only."
   },
   "your-week-live": {
