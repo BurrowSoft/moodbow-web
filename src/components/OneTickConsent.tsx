@@ -27,7 +27,7 @@ type Props = {
   children: ReactNode;
 };
 
-// The one-tick consent (1.4.4 A1, decision 269), shared by Create account and Consent, behind one-tick-live:
+// The one-tick consent (1.4.4 A1, decision 269), shared by Create account and Consent:
 // - the notice: who runs Moodbow (each language's operator sentence from consentNotice, word for word: the
 //   controller's identity at the point of consent, EDPB 05/2020), then what's kept and why;
 // - ONE unticked box, the health-data consent (GDPR art. 9 explicit consent);

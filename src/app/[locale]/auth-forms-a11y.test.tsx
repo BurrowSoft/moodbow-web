@@ -26,12 +26,11 @@ describe("sign-up errors point at their field", () => {
     ["emailInvalid", "email"],
     ["emailTaken", "email"],
     ["passwordShort", "password"],
-    ["ageRequired", "age"],
   ] as const) {
     it(`${error} → ${field}`, () => {
-      state = { status: "error", error, email: "a@b.co", age: false };
+      state = { status: "error", error, email: "a@b.co" };
       wrap(<SignUpForm />);
-      const target = field === "age" ? screen.getByTestId("consent-age") : document.getElementById(field)!;
+      const target = document.getElementById(field)!;
       expect(target).toHaveAttribute("aria-invalid", "true");
       expect(target.getAttribute("aria-describedby")).toContain("signup-error");
       for (const other of ["email", "password"].filter((f) => f !== field)) expect(document.getElementById(other)).not.toHaveAttribute("aria-invalid");

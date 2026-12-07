@@ -103,7 +103,7 @@ async function expectTickChecked(button: string) {
 
 describe("Create account, one tick", () => {
   it("the notice, one unticked box, Create account always enabled, the 'create' line under it; no summary", () => {
-    wrap(<SignUpForm oneTick />);
+    wrap(<SignUpForm />);
     expectOneTick("signup-submit", o.oneTickLegalCreate);
     expect(screen.getByTestId("signup-submit")).toHaveTextContent(o.signupSubmit);
     expect(screen.queryByTestId("consent-legal-english")).toBeNull();
@@ -111,13 +111,13 @@ describe("Create account, one tick", () => {
   });
 
   it("Create account without the tick: the error under the box, focus on it, nothing sent", async () => {
-    wrap(<SignUpForm oneTick />);
+    wrap(<SignUpForm />);
     await expectTickChecked("signup-submit");
   });
 
   it("the server's answer to a missing tick (no JS yet): the same line under the box and focus on it, not the old error", () => {
     state = { status: "error", error: "consentRequired", email: "a@b.co" };
-    wrap(<SignUpForm oneTick />);
+    wrap(<SignUpForm />);
     expect(screen.getByTestId("one-tick-error")).toHaveTextContent(o.oneTickError);
     expect(screen.queryByTestId("signup-error")).toBeNull();
     expect(screen.getByTestId("consent-health")).toHaveFocus();
@@ -126,53 +126,46 @@ describe("Create account, one tick", () => {
 
   it("the other errors stay where they were (signup-error), with no tick error", () => {
     state = { status: "error", error: "emailTaken", email: "a@b.co" };
-    wrap(<SignUpForm oneTick />);
+    wrap(<SignUpForm />);
     expect(screen.getByTestId("signup-error")).toHaveTextContent(o.errEmailTaken);
     expect(screen.queryByTestId("one-tick-error")).toBeNull();
     expect(screen.getByTestId("consent-health")).not.toHaveFocus();
   });
 
   it("the English-only line and the consumer health data link, where they apply", () => {
-    wrap(<SignUpForm oneTick legalInEnglish healthLink />);
+    wrap(<SignUpForm legalInEnglish healthLink />);
     expect(screen.getByTestId("consent-legal-english")).toHaveTextContent(o.consentLegalEnglish);
     expect(screen.getByTestId("consent-read-health")).toHaveAttribute("href", "/consumer-health-data");
   });
 
   it("while it's sending: Create account is disabled", () => {
     pending = true;
-    wrap(<SignUpForm oneTick />);
-    expect(screen.getByTestId("signup-submit")).toBeDisabled();
-  });
-
-  it("off: the three boxes and the summary, as before", () => {
     wrap(<SignUpForm />);
-    for (const id of ["consent-privacy", "consent-health", "consent-age", "signup-summary"]) expect(screen.getByTestId(id)).toBeInTheDocument();
-    expect(screen.queryByTestId("one-tick-legal")).toBeNull();
-    expect(screen.getByTestId("consent-notice")).toHaveTextContent(o.consentNotice);
+    expect(screen.getByTestId("signup-submit")).toBeDisabled();
   });
 });
 
 describe("Consent, one tick", () => {
   it("the notice, one unticked box, Continue always enabled, the 'continue' line; never the 18+ box", () => {
-    wrap(<ConsentForm askAge showBack={false} oneTick />);
+    wrap(<ConsentForm showBack={false} />);
     expectOneTick("consent-continue", o.oneTickLegalContinue);
     expect(screen.getByTestId("consent-continue")).toHaveTextContent(o.consentContinue);
   });
 
   it("Continue without the tick: the error under the box, focus on it, nothing sent", async () => {
-    wrap(<ConsentForm askAge={false} showBack={false} oneTick />);
+    wrap(<ConsentForm showBack={false} />);
     await expectTickChecked("consent-continue");
   });
 
   it("the server's answers: a missing tick under the box with focus; a failure is the generic error, Continue still there", () => {
     state = { status: "error", error: "required" };
-    const view = wrap(<ConsentForm askAge={false} showBack={false} oneTick />);
+    const view = wrap(<ConsentForm showBack={false} />);
     expect(screen.getByTestId("one-tick-error")).toHaveTextContent(o.oneTickError);
     expect(screen.getByTestId("consent-health")).toHaveFocus();
     expect(screen.queryByTestId("consent-error")).toBeNull();
     view.unmount();
     state = { status: "error", error: "generic" };
-    wrap(<ConsentForm askAge={false} showBack={false} oneTick />);
+    wrap(<ConsentForm showBack={false} />);
     expect(screen.getByTestId("consent-error")).toHaveTextContent(en.auth.errGeneric);
     expect(screen.queryByTestId("one-tick-error")).toBeNull();
     expect(screen.getByTestId("consent-continue")).toBeEnabled();
@@ -184,22 +177,22 @@ const ALL = { en, fr, es, "pt-br": ptBr, de, it: itMessages, th };
 const tags = (s: string) => [...s.matchAll(/<(\w+)>(.*?)<\/\1>/g)].map((m) => [m[1], m[2]]);
 
 describe("the one-tick strings", () => {
-  it("the notice keeps the operator: each language's operator sentence from consentNotice, word for word (the 14 Nov call; EDPB 05/2020)", () => {
+  // The operator sentence was taken word for word from each language's old three-box notice (the 14 Nov call;
+  // EDPB 05/2020); that key went with the cleanup after the flip, so oneTickOperator is the source now.
+  it("the notice keeps the operator: BurrowSoft named once, in the operator sentence", () => {
     for (const [locale, m] of Object.entries(ALL)) {
-      const { consentNotice, oneTickOperator, oneTickNotice } = m.onboarding;
-      expect(consentNotice.startsWith(`${oneTickOperator} `), locale).toBe(true);
+      const { oneTickOperator, oneTickNotice } = m.onboarding;
       expect(oneTickOperator, locale).toContain("BurrowSoft");
       // The rest is the new text, without a second "by BurrowSoft".
       expect(oneTickNotice, locale).not.toContain("BurrowSoft");
     }
   });
 
-  it("both legal lines link the Terms, then the Privacy Policy, by the names today's box uses", () => {
+  it("both legal lines link the Terms, then the Privacy Policy", () => {
     for (const [locale, m] of Object.entries(ALL)) {
       const create = tags(m.onboarding.oneTickLegalCreate);
       expect(create.map(([tag]) => tag), locale).toEqual(["terms", "privacy"]);
       expect(tags(m.onboarding.oneTickLegalContinue), locale).toEqual(create);
-      for (const [, name] of create) expect(m.onboarding.consentPrivacy, `${locale}: ${name}`).toContain(name.replace(/^l'/, ""));
       expect(m.onboarding.oneTickLegalCreate, locale).toContain("18");
       expect(m.onboarding.oneTickLegalContinue, locale).toContain("18");
     }
