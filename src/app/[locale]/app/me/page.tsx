@@ -115,7 +115,11 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
   }
 
   return (
-    <section className="space-y-8">
+    // overflow-wrap inherits: any word in Me too long for its line may break rather than push the page sideways.
+    // WebKit never hyphenates, so at 320 px with 200 % text Indonesian's long titles (Percakapanmu, keselamatanku)
+    // overflowed by 26 px (the Web Tester, V9; UX: a mid-word break is accepted at that size). It only acts on a
+    // word that can't fit, so normal sizes are unchanged.
+    <section data-testid="me-sections" className="space-y-8 [overflow-wrap:anywhere]">
       {/* No visible title (Vitor, 14 Nov): help comes first; screen readers still hear "Me". */}
       <h1 className="sr-only">{t("tabMe")}</h1>
       {/* Get help now (M8): at the top, on its own, AI or not; not repeated
