@@ -85,6 +85,16 @@ describe("uppercase labels at large text", () => {
     expect(plus.offerSmall.startsWith(`Weihnachts${shy}angebot `)).toBe(true);
     expect(plus.offerBannerBody).toContain(`Jahres${shy}diagramme`);
   });
+  it("the Indonesian words wider than their line at 320 px / 200 % carry soft hyphens, each first part fitting it", () => {
+    type Msgs = Record<string, Record<string, string>>;
+    const id = JSON.parse(readFileSync("src/messages/id.json", "utf8")) as Msgs;
+    const shy = String.fromCharCode(0xad);
+    // At the possessive suffix (UX, 7 Dec). "keselamatan-" (262 px) is wider than the plan's 246 px line, so it also
+    // breaks at a syllable: "keselamat-" (214 px). Without them Chromium and WebKit cut the word anywhere.
+    expect(id.bo.meRow).toBe(`Percakapan${shy}mu dengan Bo`);
+    expect(id.safetyPlan.title).toBe(`Rencana keselamat${shy}an${shy}ku`);
+    expect(id.plus.offerBannerTitle).toBe(`Tahun pertama${shy}mu seharga {offer}`);
+  });
 });
 
 // Every class string with rounded-full (a pill or a round button) spaces its sides in px: rem spacing grew 3x at
