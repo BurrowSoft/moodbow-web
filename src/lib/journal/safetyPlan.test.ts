@@ -85,7 +85,8 @@ describe("safety plan words, in every language", () => {
   it("the headings are the table's, exactly; section 2 is the toolbox's own name", () => {
     for (const l of LANGUAGES) {
       const p = messages(l).safetyPlan;
-      expect([p.title, p.warningSigns, p.distractions, p.people, p.professionals, p.surroundings], l).toEqual(HEADINGS[l]);
+      // The title's soft hyphens (id, largeText.test) only say where a long word may break; the words are the table's.
+      expect([p.title.replace(/­/g, ""), p.warningSigns, p.distractions, p.people, p.professionals, p.surroundings], l).toEqual(HEADINGS[l]);
       expect(messages(l).safety.safetyPlanButton, `${l} card button`).toBe(HEADINGS[l][0]);
     }
   });
