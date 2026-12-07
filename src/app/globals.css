@@ -130,6 +130,13 @@ html {
   background: var(--bg);
 }
 
+/* Vietnamese (UX, 7 Dec): Poppins has none of the stacked letters (ệ, ữ, ấ…), so a vi page is all Prompt,
+   one face, rather than a system font mid-word. Over body's font-sans (this selector is more specific);
+   everything inherits from body. The share card follows (ShareMonth). */
+html:lang(vi) body {
+  font-family: var(--font-prompt), ui-sans-serif, system-ui, sans-serif;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
