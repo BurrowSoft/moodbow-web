@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -19,7 +19,7 @@ afterEach(cleanup);
 const renderIt = () =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <ConsentForm askAge={false} showBack={false} />
+      <ConsentForm showBack={false} />
     </NextIntlClientProvider>,
   );
 
@@ -30,7 +30,7 @@ describe("ConsentForm: the legal pages are in English", () => {
     view.unmount();
     render(
       <NextIntlClientProvider locale="fr" messages={fr}>
-        <ConsentForm askAge={false} showBack={false} legalInEnglish />
+        <ConsentForm showBack={false} legalInEnglish />
       </NextIntlClientProvider>,
     );
     expect(screen.getByTestId("consent-legal-english")).toHaveTextContent(fr.onboarding.consentLegalEnglish);
@@ -38,30 +38,18 @@ describe("ConsentForm: the legal pages are in English", () => {
 });
 
 describe("ConsentForm: no AI box (UX, 23 Nov, the AI go-live: AI consent only in Me → AI, as the app)", () => {
-  it("never shown; the two required boxes are enough for Continue", () => {
+  it("never shown; one box, the health data one", () => {
     renderIt();
     expect(screen.queryByTestId("consent-ai")).toBeNull();
     expect(screen.queryByText(messages.ai.consentAiBody)).toBeNull();
-    fireEvent.click(screen.getByTestId("consent-privacy"));
-    fireEvent.click(screen.getByTestId("consent-health"));
-    expect(screen.getByTestId("consent-continue")).toBeEnabled();
+    expect(screen.getAllByRole("checkbox")).toEqual([screen.getByTestId("consent-health")]);
   });
 });
 
-// Web Tester batch E: the two links were 20 px tall. min-h-11 is 44 px; the measured height is checked in Chromium.
-describe("ConsentForm: the legal links are 44 px tap areas", () => {
-  it("Read the Terms and Read the Privacy Policy", () => {
+describe("ConsentForm: the box", () => {
+  it("is 24 px, as Create account's (#350; UX, 19 Nov)", () => {
     renderIt();
-    for (const id of ["consent-read-terms", "consent-read-privacy"]) {
-      expect(screen.getByTestId(id).className.split(" ")).toEqual(expect.arrayContaining(["inline-flex", "min-h-11", "items-center"]));
-    }
-  });
-});
-
-describe("ConsentForm: the boxes", () => {
-  it("are 24 px, as Create account's (#350; UX, 19 Nov)", () => {
-    renderIt();
-    for (const id of ["consent-privacy", "consent-health"]) {
+    for (const id of ["consent-health"]) {
       const box = screen.getByTestId(id);
       expect(box.className, id).toContain("h-[24px]");
       expect(box.className, id).toContain("w-[24px]");

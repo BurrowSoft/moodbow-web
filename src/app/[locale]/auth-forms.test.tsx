@@ -166,39 +166,31 @@ describe("ForgotPasswordForm", () => {
 });
 
 describe("SignUpForm", () => {
-  it("idle: the summary, the fields, the browser's time zone, three unticked boxes, the link to sign in; no error", () => {
+  it("idle: the fields, the browser's time zone, one unticked box, the link to sign in; no error", () => {
     wrap(<SignUpForm />);
     expect(hidden("intent")).toBe("signup");
     expect(hidden("time_zone")).toBe(Intl.DateTimeFormat().resolvedOptions().timeZone);
-    expect(screen.getByTestId("signup-summary")).toHaveTextContent(messages.onboarding.welcome1Body);
-    for (const id of ["consent-privacy", "consent-health", "consent-age"]) expect(screen.getByTestId(id)).not.toBeChecked();
+    expect(screen.getAllByRole("checkbox")).toEqual([screen.getByTestId("consent-health")]);
+    expect(screen.getByTestId("consent-health")).not.toBeChecked();
     expect(screen.queryByTestId("consent-ai")).toBeNull();
     expect(screen.queryByTestId("consent-read-health")).toBeNull();
     expect(screen.queryByTestId("signup-error")).toBeNull();
     expect(screen.getByTestId("signup-to-signin")).toHaveAttribute("href", "/sign-in");
   });
 
-  it("Create account waits for all three required boxes (1.3 §6); no AI box (AI consent is only in Me → AI)", () => {
+  it("Create account is always enabled (the one tick, 1.4.4 A1); no AI box (AI consent is only in Me → AI)", () => {
     wrap(<SignUpForm healthLink />);
     expect(screen.queryByTestId("consent-ai")).toBeNull();
-    const submit = screen.getByTestId("signup-submit");
-    expect(submit).toBeDisabled();
-    fireEvent.click(screen.getByTestId("consent-privacy"));
-    fireEvent.click(screen.getByTestId("consent-health"));
-    expect(submit).toBeDisabled();
-    fireEvent.click(screen.getByTestId("consent-age"));
-    expect(submit).toBeEnabled();
+    expect(screen.getByTestId("signup-submit")).toBeEnabled();
     // Each with its link, opened in a new tab so what's typed stays.
     for (const [id, href] of [["consent-read-terms", "/terms"], ["consent-read-privacy", "/privacy"], ["consent-read-health", "/consumer-health-data"]]) {
       expect(screen.getByTestId(id)).toHaveAttribute("href", href);
       expect(screen.getByTestId(id)).toHaveAttribute("target", "_blank");
     }
-    // The summary lines come before the first box.
-    expect(screen.getByTestId("signup-summary").compareDocumentPosition(screen.getByTestId("consent-privacy")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("too many tries: the rate-limit message (the same as Send it again's), tied to no field (UX)", () => {
-    state = { status: "error", error: "rateLimited", email: "a@b.co", age: true };
+    state = { status: "error", error: "rateLimited", email: "a@b.co" };
     wrap(<SignUpForm />);
     expect(screen.getByTestId("signup-error")).toHaveTextContent(a.errRateLimited);
     expect(screen.getByLabelText(a.emailLabel)).toHaveValue("a@b.co");
@@ -206,7 +198,7 @@ describe("SignUpForm", () => {
   });
 
   it("an error keeps the email; a failure is the generic message (no field)", () => {
-    state = { status: "error", error: "generic", email: "a@b.co", age: true };
+    state = { status: "error", error: "generic", email: "a@b.co" };
     wrap(<SignUpForm />);
     expect(screen.getByTestId("signup-error")).toHaveTextContent(a.errGeneric);
     expect(screen.getByLabelText(a.emailLabel)).toHaveValue("a@b.co");

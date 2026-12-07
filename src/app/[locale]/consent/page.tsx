@@ -9,12 +9,10 @@ import { PageShell } from "@/components/PageShell";
 import { GetHelpNow } from "@/components/SafetyCard";
 import { SignedInMark } from "@/components/SignedInMark";
 import { pageGate } from "@/lib/conditions";
-import { getMe, hasCurrentConsent, hasCurrentConsents } from "@/lib/journal/me";
+import { getMe, hasCurrentConsents } from "@/lib/journal/me";
 import { pageMetadata } from "@/lib/metadata";
 import { isAuthOutage } from "@/lib/supabase/proxy";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { CONSENT_NOTICE_CLASS } from "@/lib/legalVersions";
-import { wholeNames } from "@/lib/wholeNames";
 import { offeredLocales } from "@/i18n/routing";
 import { savedLanguageRoute } from "@/lib/savedLanguage";
 import { languageGateCopy } from "@/lib/savedLanguageGate.server";
@@ -48,7 +46,6 @@ export default async function ConsentPage({ params }: PageProps<"/[locale]/conse
   const outage = !user && isAuthOutage(error);
   // A new account's boxes are on Create account now (1.3 §6).
   if (!user && !outage) redirect({ href: "/sign-up", locale });
-  let askAge = false;
   let country: string | null | undefined = null;
   // Their saved language first (row RT4), never a bare link (#401): the gate around the page.
   let move: { target: string; copy: SavedLanguageCopy } | null = null;
@@ -58,14 +55,11 @@ export default async function ConsentPage({ params }: PageProps<"/[locale]/conse
     if (me && hasCurrentConsents(me)) redirect({ href: "/app", locale });
     const language = savedLanguageRoute(me?.profile?.locale, locale, offeredLocales());
     if (language) move = { target: language, copy: await languageGateCopy(language, locale) };
-    askAge = !me || !hasCurrentConsent(me, "age_18");
     country = me?.profile?.country;
   }
 
   const t = await getTranslations("onboarding");
   const ta = await getTranslations("auth");
-  // One tick (1.4.4 A1): the form brings its own notice (OneTickConsent).
-  const oneTick = pageGate("one-tick-live") !== "hidden";
   const page = (
     <PageShell title={t("consentTitle")} capTitle>
       {user && <SignedInMark />}
@@ -81,14 +75,8 @@ export default async function ConsentPage({ params }: PageProps<"/[locale]/conse
           <GetHelpNow country={country} testId="consent-get-help" counted neutral />
         </div>
       </NextIntlClientProvider>
-      {/* Who keeps what, above the boxes and never collapsed, so nobody consents with it off screen
-          (decisions 224, 226). Small print: CONSENT_NOTICE_CLASS. */}
-      {!oneTick && (
-        <p data-testid="consent-notice" data-hyphenate className={CONSENT_NOTICE_CLASS}>
-          {wholeNames(t("consentNotice"))}
-        </p>
-      )}
-      <ConsentForm askAge={askAge} showBack={!user && !outage} legalInEnglish={legalLocale(locale, "privacy") !== locale || legalLocale(locale, "terms") !== locale} oneTick={oneTick} />
+      {/* The form brings its own notice, above the box (OneTickConsent). */}
+      <ConsentForm showBack={!user && !outage} legalInEnglish={legalLocale(locale, "privacy") !== locale || legalLocale(locale, "terms") !== locale} />
     </PageShell>
   );
   return move ? (
