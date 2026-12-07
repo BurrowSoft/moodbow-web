@@ -3993,5 +3993,25 @@
     "key": "onboarding.oneTickLegalContinue",
     "en": "By continuing, you confirm you're 18 or older and agree to the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>.",
     "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "today.firstOpenTitle",
+    "en": "How was your day?",
+    "reason": "UX draft (native read pending; the app's Thai, moodbow-app master firstOpenTitle/firstOpenSkip)"
+  },
+  {
+    "key": "today.firstOpenSkip",
+    "en": "Skip for now",
+    "reason": "UX draft (native read pending; the app's Thai, moodbow-app master firstOpenTitle/firstOpenSkip)"
+  },
+  {
+    "key": "today.firstOpenMoodMissing",
+    "en": "Pick how your day was, or tap “Skip for now”.",
+    "reason": "UX draft (native read pending; UX's 1.4.5 A2 strings, 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "today.firstOpenAddWords",
+    "en": "Add a few words",
+    "reason": "UX draft (native read pending; UX's 1.4.5 A2 strings, 4 Dec, for the Reviewer's check)"
   }
 ]
