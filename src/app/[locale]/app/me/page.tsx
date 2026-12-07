@@ -170,7 +170,8 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
       )}
       {pageGate("safety-plan-live") !== "hidden" && (
         <section aria-labelledby="me-safety-plan" className="rounded-3xl border border-border bg-surface p-[24px]">
-          <h2 id="me-safety-plan" className="text-lg font-medium text-text">
+          {/* id's long "keselamatanku" (Rencana keselamatanku) ran 1 px past 320 px at 200 % text (the Web Tester, #450): it may break. */}
+          <h2 id="me-safety-plan" className="min-w-0 text-lg font-medium text-text [overflow-wrap:anywhere]">
             <Link href="/app/me/safety-plan" data-testid="me-safety-plan" className={link}>
               {(await getTranslations("safetyPlan"))("title")}
             </Link>
