@@ -13,12 +13,14 @@ import registry from "../../../content/contracts/countries.json";
 type Number_ = { display: string; dial: string };
 export type Helplines = {
   helpline: (Number_ & { name: string; hours: string | null }) | null;
-  emergency: Number_ | null;
+  // note: a line the registry adds under the emergency number (ID), in the UI language where it has one,
+  // else English; null for most countries.
+  emergency: (Number_ & { note: string | null }) | null;
   directoryUrl: string;
 };
 
 type PerLanguage = { en: string } & Record<string, string | undefined>;
-type Country = { code: string; helpline?: { names: PerLanguage; hours?: PerLanguage; display: string; dial: string } | null; emergency?: Number_ };
+type Country = { code: string; helpline?: { names: PerLanguage; hours?: PerLanguage; display: string; dial: string } | null; emergency?: Number_ & { note?: PerLanguage } };
 
 // A tel: link's number: digits, a leading +, and * or # for a short code
 // (Chile's *4141). A # is sent as %23, or Android drops what follows (app #143).
@@ -40,7 +42,7 @@ export function helplinesFor(country: string | null | undefined, language = "en"
   const data = dataLocale(language);
   return {
     helpline: entry?.helpline ? { name: entry.helpline.names[data] ?? entry.helpline.names.en, hours: entry.helpline.hours ? (entry.helpline.hours[data] ?? entry.helpline.hours.en) : null, display: entry.helpline.display, dial: entry.helpline.dial } : null,
-    emergency: entry?.emergency ? { display: entry.emergency.display, dial: entry.emergency.dial } : null,
+    emergency: entry?.emergency ? { display: entry.emergency.display, dial: entry.emergency.dial, note: entry.emergency.note ? (entry.emergency.note[data] ?? entry.emergency.note.en) : null } : null,
     directoryUrl,
   };
 }

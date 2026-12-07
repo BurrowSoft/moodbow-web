@@ -73,13 +73,21 @@ export function SafetyCard({ country, onClose, neutral = false, where = null }: 
     // with Copy number under it.
     return isShortCode(line.dial) ? <ShortCodeLine link={call} name={line.name} display={line.display} dial={line.dial} testId={byHandId} dialByHand={t("planDialByHand")} copyLabel={t("planCopyNumber")} copiedLabel={t("planNumberCopied")} lineClass={small} /> : call;
   };
-  // Its own line; the visible text is the spoken name (WCAG 2.5.3).
-  const emergencyRow = (line: NonNullable<typeof lines.emergency>, id: string) => (
-    <p>
-      <a href={telHref(line.dial)} data-testid={id} className={`${link} ${helpLineSize(line.display)}`}>
-        <HelpNumberText text={t("safetyCallEmergency", { number: line.display })} number={line.display} />
-      </a>
-    </p>
+  // Its own line; the visible text is the spoken name (WCAG 2.5.3). The country's note, if it has one, under it
+  // (countries.json emergency.note; ID's 112), like the helpline's hours.
+  const emergencyRow = (line: NonNullable<typeof lines.emergency>, id: string, noteId: string) => (
+    <>
+      <p>
+        <a href={telHref(line.dial)} data-testid={id} className={`${link} ${helpLineSize(line.display)}`}>
+          <HelpNumberText text={t("safetyCallEmergency", { number: line.display })} number={line.display} />
+        </a>
+      </p>
+      {line.note && (
+        <p data-testid={noteId} className={small}>
+          {line.note}
+        </p>
+      )}
+    </>
   );
   return (
     <Dialog title={t("safetyTitle")} body={t(neutral ? "safetyBodyNeutral" : "safetyBody")} onCancel={onClose} testId="safety-card" initialFocus="title" capText defaultColours>
@@ -101,7 +109,7 @@ export function SafetyCard({ country, onClose, neutral = false, where = null }: 
           </p>
         )}
         <p className="text-text">{t("safetyEmergency")}</p>
-        {lines.emergency && emergencyRow(lines.emergency, "safety-call-emergency")}
+        {lines.emergency && emergencyRow(lines.emergency, "safety-call-emergency", "safety-emergency-note")}
         {/* Me's country's numbers, below where the person is (Bo, UX 2026-11-09). */}
         {also && mine && (also.helpline || also.emergency) && (
           <div data-testid="safety-also" className="space-y-[max(6px,calc(28px-1rem))] pt-[8px]">
@@ -109,7 +117,7 @@ export function SafetyCard({ country, onClose, neutral = false, where = null }: 
               {countryName(mine, locale)}
             </h3>
             {also.helpline && helplineRow(also.helpline, "safety-also-call-helpline", "safety-also-helpline-byhand")}
-            {also.emergency && emergencyRow(also.emergency, "safety-also-call-emergency")}
+            {also.emergency && emergencyRow(also.emergency, "safety-also-call-emergency", "safety-also-emergency-note")}
           </div>
         )}
         {/* Always, as a quiet link under the numbers (decision 135). */}

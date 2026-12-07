@@ -362,6 +362,12 @@ function Helpline({ country }: { country: string | null | undefined }) {
           <HelpNumberText text={ts("safetyCallEmergency", { number: lines.emergency!.display })} number={lines.emergency!.display} />
         </a>
       )}
+      {/* The country's line under its emergency number (ID's 112), where the plan shows that number (no helpline). */}
+      {!lines.helpline && lines.emergency?.note && (
+        <p data-testid="plan-emergency-note" className="text-sm text-muted">
+          {lines.emergency.note}
+        </p>
+      )}
     </div>
   );
 }

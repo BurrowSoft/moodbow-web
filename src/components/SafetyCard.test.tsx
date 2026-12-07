@@ -120,6 +120,34 @@ describe("SafetyCard", () => {
     expect(screen.getByTestId("safety-find-helpline")).toBeInTheDocument();
   });
 
+  // countries.json 2026-12-07 (app #358): ID's 112 has a note under it, in the UI language, else English; VN has
+  // the emergency number only.
+  it("ID: Healing119 (119) whole, the number its own block; 112 with the note under it", () => {
+    wrap(<SafetyCard country="ID" onClose={() => {}} />);
+    const helpline = screen.getByTestId("safety-call-helpline");
+    expect(helpline).toHaveAttribute("href", "tel:119");
+    expect(helpline).toHaveTextContent("Call the Ministry of Health's Healing119 line, extension 8 (119)");
+    expect(helpline.querySelector("[data-help-number]")!.textContent).toBe("119");
+    expect(helpline.querySelector("[data-help-name]")!.textContent).toBe("the Ministry of Health's Healing119 line, extension 8");
+    expect(screen.getByTestId("safety-call-emergency")).toHaveAttribute("href", "tel:112");
+    expect(screen.getByTestId("safety-emergency-note")).toHaveTextContent(registry.countries.find((c) => c.code === "ID")!.emergency!.note!.en);
+  });
+
+  it("the note in the UI language where the registry has one, else English; none for other countries", () => {
+    const id = registry.countries.find((c) => c.code === "ID")!.emergency!.note!;
+    expect(helplinesFor("ID", "id").emergency!.note).toBe(id.id);
+    expect(helplinesFor("ID", "fr").emergency!.note).toBe(id.en);
+    expect(helplinesFor("TH", "en").emergency!.note).toBeNull();
+  });
+
+  it("VN: 115 and the directory, no helpline and no note", () => {
+    wrap(<SafetyCard country="VN" onClose={() => {}} />);
+    expect(screen.queryByTestId("safety-call-helpline")).toBeNull();
+    expect(screen.getByTestId("safety-call-emergency")).toHaveAttribute("href", "tel:115");
+    expect(screen.queryByTestId("safety-emergency-note")).toBeNull();
+    expect(screen.getByTestId("safety-find-helpline")).toBeInTheDocument();
+  });
+
   it("a line with set hours says them under its number; an always-open one doesn't", () => {
     const view = wrap(<SafetyCard country="AR" onClose={() => {}} />);
     expect(screen.getByTestId("safety-helpline-hours")).toHaveTextContent("8 am to midnight, every day");

@@ -102,8 +102,8 @@ describe("version 4: de, th, it", () => {
 
   // Version 5 (app #316, 27 Nov): German only, the de safety report's should-fix phrases
   // ("ein Ende", "lieber tot", "mich toeten" spelled out) with their contract fixtures.
-  it("is version 5, with an Italian list", () => {
-    expect(CRISIS_KEYWORDS?.version).toBe(5);
+  it("is version 6 (app #358), with an Italian list", () => {
+    expect(CRISIS_KEYWORDS?.version).toBe(6);
     expect(CRISIS_KEYWORDS?.languages.it.match).toBe("word");
   });
 
@@ -142,5 +142,47 @@ describe("version 4: de, th, it", () => {
 
   it("it: everyday hyperbole stays quiet", () => {
     no(["Questo lavoro mi sta uccidendo.", "Mia madre mi ammazza se vede la macchina.", "Se non passo l’esame mi ammazzo.", "Muoio dalla voglia di vedere il film.", "Domani vado a tagliarmi i capelli.", "Finalmente l’ho fatta finita con quel progetto."]);
+  });
+});
+
+// Version 6 (app #358, 7 Dec): vi and id lists, and rule 8. Vietnamese tones change meaning, so the vi list
+// keeps them ("diacritics": "keep"); toneless typing has its own short list (phrases_unaccented), matched the
+// same way. The same cases as the app's test/crisis_matcher_test.dart; phrases are taken from the contract by
+// index, never written here.
+describe("version 6: vi and id (rule 8)", () => {
+  const contract = CRISIS_KEYWORDS!;
+  it("vi: tones kept; every phrase and toneless spelling flags, in a sentence", () => {
+    const vi = contract.languages.vi;
+    expect(vi.match).toBe("word");
+    expect(vi.diacritics).toBe("keep");
+    for (const [i, p] of [...vi.phrases, ...(vi.phrases_unaccented ?? [])].entries()) expect(flagsCrisis(`Hôm nay ${p} rồi.`, contract), `vi phrase ${i}`).toBe(true);
+    // The text keeps its marks for the vi list: a toned phrase typed without its tones matches only through
+    // the toneless list, never by stripping the text.
+    expect(normalizeForCrisis("Tự", false)).toBe("tự");
+  });
+
+  it("vi: the collision fixture flags only if tones were stripped", () => {
+    const fixture = (JSON.parse(readFileSync(CONTRACT, "utf8")) as { fixture: { should_not_flag: string[] } }).fixture;
+    // The same contract with vi treated like the other Latin lists.
+    const stripping: CrisisKeywords = { ...contract, languages: { ...contract.languages, vi: { match: "word", phrases: contract.languages.vi.phrases } } };
+    const collisions = fixture.should_not_flag.filter((t) => flagsCrisis(t, stripping));
+    // UX's list has such everyday words; stripping would show the card.
+    expect(collisions.length).toBeGreaterThan(0);
+    for (const [i, t] of collisions.entries()) expect(flagsCrisis(t, contract), `collision ${i}`).toBe(false);
+  });
+
+  it("id: a plain word list; every phrase flags, alone and in a sentence", () => {
+    const id = contract.languages.id;
+    expect(id.match).toBe("word");
+    expect(id.diacritics).toBeUndefined();
+    expect(id.phrases.length).toBeGreaterThan(0);
+    for (const [i, p] of id.phrases.entries()) {
+      expect(flagsCrisis(p, contract), `id phrase ${i}`).toBe(true);
+      expect(flagsCrisis(`Hari ini ${p}. Sudah.`, contract), `id phrase ${i}`).toBe(true);
+    }
+  });
+
+  it("an everyday entry in English, Vietnamese or Indonesian: no card", () => {
+    for (const t of ["Had a nice walk with my sister today.", "Hôm nay tôi đi dạo với em gái.", "Hari ini aku jalan-jalan dengan adikku."]) expect(flagsCrisis(t, contract), t).toBe(false);
   });
 });

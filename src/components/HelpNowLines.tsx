@@ -38,6 +38,7 @@ export async function HelpNowNumbers({ country }: { country: string | undefined 
           </a>
         </p>
       )}
+      {emergency?.note && <p data-testid="help-now-emergency-note">{emergency.note}</p>}
     </div>
   );
 }

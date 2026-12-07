@@ -6,7 +6,18 @@
 
 export type CrisisKeywords = {
   version: number;
-  languages: Record<string, { match: "word" | "substring"; phrases: string[]; stems?: string[] }>;
+  languages: Record<
+    string,
+    {
+      match: "word" | "substring";
+      phrases: string[];
+      stems?: string[];
+      // Rule 8 (contract v6): "keep" lists match whole words with the marks
+      // kept, phrases_unaccented in the same set.
+      diacritics?: "keep";
+      phrases_unaccented?: string[];
+    }
+  >;
 };
 
 const APOSTROPHES = /[’‘ʼ]/g;
@@ -29,14 +40,26 @@ export function normalizeForCrisis(text: string, stripMarks: boolean): string {
 // text, inside a word too (Suizidgedanken, Jugendsuizid), diacritics stripped.
 // Everything comes from the contract, so a new version's lists and stems only
 // need the sync. No keywords (the contract not synced yet) → never a match.
+// Rule 8 (contract v6): a "word" list with "diacritics": "keep" (Vietnamese)
+// matches whole words on the text with its marks kept, so a marked phrase
+// never matches its unmarked look-alike; its phrases_unaccented, the
+// unmarked spellings people type, are matched the same way.
 export function flagsCrisis(text: string, keywords: CrisisKeywords | null): boolean {
   if (!keywords || !text.trim()) return false;
   const words = ` ${normalizeForCrisis(text, true)} `;
   const raw = normalizeForCrisis(text, false);
+  const kept = ` ${raw} `;
   for (const list of Object.values(keywords.languages)) {
     for (const stem of list.stems ?? []) {
       const p = normalizeForCrisis(stem, true);
       if (p && words.includes(p)) return true;
+    }
+    if (list.match === "word" && list.diacritics === "keep") {
+      for (const phrase of [...list.phrases, ...(list.phrases_unaccented ?? [])]) {
+        const p = normalizeForCrisis(phrase, false);
+        if (p && kept.includes(` ${p} `)) return true;
+      }
+      continue;
     }
     for (const phrase of list.phrases) {
       if (list.match === "substring") {
