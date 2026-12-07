@@ -9,7 +9,7 @@ topic: AI
 
 **Setelah itu:** jika kamu punya kredit, Moodbow memakainya untuk refleksi tambahan. Jika tidak, refleksi berikutnya menunggu hari Senin. Catatanmu selalu tersimpan.
 
-**Refleksikan lagi** (di aplikasi): jika kamu mengubah catatan itu, check-in dari hari-hari sebelum catatan itu, atau pengaturan AI-mu (nada, fokus, bahasa, atau gaya balasan), kamu bisa meminta refleksi baru. Refleksi baru menggantikan yang lama dan memakai satu jatah refleksimu, atau kredit jika jatah mingguanmu sudah habis.
+**Refleksi lagi** (di aplikasi): jika kamu mengubah catatan itu, check-in dari hari-hari sebelum catatan itu, atau pengaturan AI-mu (nada, fokus, bahasa, atau gaya balasan), kamu bisa meminta refleksi baru. Refleksi baru menggantikan yang lama dan memakai satu jatah refleksimu, atau kredit jika jatah mingguanmu sudah habis.
 
 **Mendalam atau Cepat** (Plus, di aplikasi): di **Saya → AI → Balasan**, pilih **Mendalam** untuk balasan yang lebih dalam (Claude Sonnet 5.5) atau **Cepat** untuk balasan yang lebih singkat dan memakai lebih sedikit kredit (Claude Haiku 5.5). Paket gratis memakai Claude Haiku 5.5.
 
