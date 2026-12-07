@@ -17,7 +17,7 @@
 Render only `format: "moodbow-export"` with `format_version: 1`. For anything else, a renderer refuses: no partial text. The client then offers the JSON alone.
 
 ## Order and sections
-Render in the JSON's array order (the server already sorts it: check-ins by date, entries by date then created_at, things that help by position, routine items by position (each item's ticks ascending), the plan's people by section (people, then professionals) then position, letters by written_on then created_at, reflections and memories by created_at). Never re-sort.
+Render in the JSON's array order (the server already sorts it: check-ins by date, entries by date then created_at, things that help by position, routine items by position (each item's ticks ascending), the plan's people by section (people, then professionals) then position, letters by written_on then created_at, suggestions by created_at, reflections and memories by created_at). Never re-sort.
 
 1. The header (always).
 2. **Check-ins** (`check_ins`).
@@ -26,8 +26,9 @@ Render in the JSON's array order (the server already sorts it: check-ins by date
 5. **Routine** (`routine`, 1.4, migration 038).
 6. **My safety plan** (`safety_plan`, 1.2, migration 026).
 7. **Letters to future me** (`letters`, 1.2, migration 027).
-8. **AI reflections** (`ai_reflections`).
-9. **What Moodbow remembers** (`ai_memories`).
+8. **My suggestions** (`suggestions`, migration 048).
+9. **AI reflections** (`ai_reflections`).
+10. **What Moodbow remembers** (`ai_memories`).
 
 A section with no items is left out entirely, heading included. There's exactly one blank line between blocks (header → section, section → section), and none at the very end.
 
@@ -85,6 +86,16 @@ The heading `{exportLetters}`, then one block per letter, in the JSON's order, w
 ```
 The marker shows while `opened_at` is null. The export is the person's own copy, so a locked letter's text is in it, marked. The body follows the Encoding rules, as entries' do. `{date}` is ISO `YYYY-MM-DD`. Clients read `opens_on` from the data and never compute it: a month after 31 January is 28 or 29 February on the server.
 
+## My suggestions
+The heading `{exportSuggestions}`, then one block per suggestion, in the JSON's order, with a blank line between blocks:
+```
+{date of created_at}
+{body}
+[{exportSuggestionReply(date: date of replied_at)}
+{reply_body}]
+```
+The two reply lines show only when `reply_body` is a string. Each date is the instant's calendar date in the **profile's time zone** (`profile.time_zone`; UTC if it's missing or unknown), as the filenames are, and ISO `YYYY-MM-DD`: the day the person saw in the app. Both bodies follow the Encoding rules, as entries' do. `reply_with_care` (the server's crisis flag), `status`, `lang` and `seen_reply_at` stay in the JSON only (UX, 2026-11-30): nothing in the text says a suggestion was flagged.
+
 ## AI reflections
 The heading `{exportReflections}`, then one block per reflection, with a blank line between blocks:
 ```
@@ -122,6 +133,8 @@ The heading `{exportMemories}`, then one line per memory: `- {fact}`.
 | exportPlanSurroundings | Making my surroundings safer |
 | exportLetters | Letters to future me |
 | exportLetterLocked | (locked until {date}) |
+| exportSuggestions | My suggestions |
+| exportSuggestionReply | Reply from the Moodbow team ({date}) |
 | exportField | {label}: {value} |
 | exportMood | Mood |
 | exportMoodValue | {label} ({value}/5) |

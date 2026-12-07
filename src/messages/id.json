@@ -496,7 +496,9 @@
     "exportRoutineStarted": "dimulai {date}",
     "exportRoutineInAppointment": "di ringkasan janji temuku",
     "exportRoutineTicked": "Dicentang: {dates}",
-    "exportRoutineNoTicks": "Belum dicentang"
+    "exportRoutineNoTicks": "Belum dicentang",
+    "exportSuggestions": "Usulanku",
+    "exportSuggestionReply": "Balasan dari tim Moodbow ({date})"
   },
   "help": {
     "helpTitle": "Bantuan & FAQ",
