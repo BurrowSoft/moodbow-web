@@ -104,7 +104,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         {/* Decision 274: what it costs, at the button, only where you can start (the web journal or a store is live;
             never in the coming-soon state). Never next to a Plus price: this page shows none (page.test guards it). */}
         {(live || stores.play || stores.appStore) && (
-          <p className="mt-4 [font-size:min(0.8125rem,max(8.125vw,26px))] text-muted" data-testid="home-free">
+          <p className="mt-4 text-balance [font-size:min(0.8125rem,max(8.125vw,26px))] text-muted" data-testid="home-free">
             {t("freeNoAds")}
           </p>
         )}
