@@ -13,6 +13,10 @@ const DELETE_WORDS: Record<string, string[]> = {
   it: ["ELIMINA"],
   // Thai (UX, audit batch E, as the app; draft, native read pending): ลบ, "delete".
   th: ["ลบ"],
+  // Vietnamese and Indonesian (decision 273, UX 7 Dec): "delete", matching each language's me.deleteWord;
+  // the app's V2 uses the same words.
+  vi: ["XÓA"],
+  id: ["HAPUS"],
 };
 const fold = (s: string) => foldForSearch(s.trim()).text;
 // The words a language's text tells people to type, as written there (its own first, then DELETE): /account-deletion

@@ -130,6 +130,19 @@ html {
   background: var(--bg);
 }
 
+/* Vietnamese (UX, 7 Dec): Poppins has none of the stacked letters (ệ, ữ, ấ…), so a vi page is all Prompt,
+   one face, rather than a system font mid-word. Over body's font-sans (this selector is more specific);
+   everything inherits from body. The share card follows (ShareMonth). */
+html:lang(vi) body {
+  font-family: var(--font-prompt), ui-sans-serif, system-ui, sans-serif;
+}
+/* And Vietnamese inside another language's page (the Web Tester, V9): an element marked lang="vi", such as the
+   language switcher's "Tiếng Việt", is Prompt too, so it isn't Poppins with a fallback for its marks. The attribute,
+   not :lang(vi): :lang matches every descendant, and this unlayered rule would then override the font utilities. */
+[lang="vi"]:not(html) {
+  font-family: var(--font-prompt), ui-sans-serif, system-ui, sans-serif;
+}
+
 body {
   background: var(--bg);
   color: var(--text);

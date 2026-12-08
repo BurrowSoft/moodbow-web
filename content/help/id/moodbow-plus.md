@@ -1,0 +1,26 @@
+---
+title: Tentang Moodbow Plus
+summary: Apa yang gratis, apa yang ditambahkan Plus, minggu gratis, dan cara membatalkan.
+topic: Privacy & account
+---
+{pending:plus|app_plus}Jurnalmu gratis. Wawasan hadir bersama Plus. Bantuan dan datamu gratis untuk semua orang, selamanya.
+
+**Gratis:** check-in dan jurnalmu tanpa batas, Linimasa, kalender dan pencarian, bantuan{pending:safety_plan_live} dan rencana keselamatanmu{/pending}, Hal yang membantuku beserta latihannya (5-4-3-2-1, Pindai tubuh, Namai), ringkasan janji temu, ekspor, impor, dan hapus.
+
+**Plus menambahkan:** Wawasan (minggu, bulan, 3 bulan, tahun, dan sepanjang waktu), pola dan Yang membuatku lebih baik, Kilas balik tahunan, surat untuk diriku nanti, lebih banyak tema (dan ikon aplikasi di aplikasi), PDF jurnalmu dengan desain khusus, dan pustaka pemantik untuk menulis. Pemantik Hari berat di pustaka pemantik gratis untuk semua orang.{pending:plus} Di web, Plus juga menambahkan lebih banyak cara bernapas di menu **Hal yang membantuku**, dan lebih banyak pengingat.{/pending}
+
+{pending:ai_plans_live}**Refleksi AI:** 7 per minggu di paket gratis, 21 dengan Plus, dan dengan Plus kamu bisa memilih balasan yang lebih dalam (Claude Sonnet 5.5). **Mingguanmu**, laporan AI mingguan, hadir bersama Plus dan tidak dihitung dalam jatah 21.
+
+{/pending}**Pola lainnya** bisa mencakup tag milikmu sendiri, setelah kamu memakainya.
+
+{pending:lifts_live}**Yang membuatku lebih baik** membandingkan suasana hatimu pada hari-hari dengan sebuah tag dengan hari-hari tanpa tag itu, setelah tag itu dipakai setidaknya pada 5 hari. Fitur ini menunjukkan pola, bukan penyebab, dan tidak pernah menampilkan beberapa tag, seperti tag tentang alkohol atau melewatkan makan.{/pending}
+
+**Minggu gratis:** Plus bisa dimulai dengan 7 hari gratis, sekali per orang, saat minggu gratis ditawarkan kepadamu. Kamu sendiri yang memulainya, dari **Saya → Moodbow Plus**, setelah melihat harga tahunannya. Jika kamu berlangganan di Google Play atau App Store, tokolah yang menentukan siapa yang mendapat minggu gratis. Setelah minggu gratis, Plus menjadi langganan tahunan dan diperpanjang setiap tahun sampai kamu membatalkannya. Selama minggu gratis, Saya menampilkan berapa hari yang tersisa.
+
+**Batal:** kamu bisa membatalkan kapan saja, dan Plus tetap kamu miliki sampai akhir masa yang sudah kamu bayar. Jika kamu membatalkan selama minggu gratis, kamu tidak akan ditagih.
+{pending:plus}- Dibeli di web: **Saya → Moodbow Plus → Kelola Plus**.{/pending}
+- Jika kamu punya Plus melalui Google Play atau App Store, batalkan di sana, di bagian langgananmu. Menghapus aplikasi tidak membatalkannya.
+
+**Jika Plus berakhir:** semua yang kamu tulis tetap ada, dan setiap fitur gratis tetap berfungsi. Tampilan Plus terkunci lagi, dan temamu kembali ke bawaan. Tidak ada yang dihapus.
+
+**Menghapus akunmu** langsung membatalkan Plus yang dibeli di web. Jika kamu punya Plus melalui Google Play atau App Store, batalkan juga di sana: menghapus akunmu tidak menghentikan langganan di toko.{/pending}

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { dueLetter, forClient, isLetterMonths, LETTER_RULES, letterForToday, parseLetterRows, type LetterRow } from "./letters";
 
-const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th"] as const;
+const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"] as const;
 const strings = (l: string) => (JSON.parse(readFileSync(`src/messages/${l}.json`, "utf8")) as { letters: Record<string, string> }).letters;
 const row = (over: Partial<LetterRow>): LetterRow => ({ id: "a", body: "Dear me,", written_on: "2026-10-09", opens_on: "2026-11-09", card_from: null, opened_at: null, ...over });
 
@@ -77,6 +77,9 @@ const SEALED: Record<(typeof LANGUAGES)[number], string[]> = {
   de: ["versiegel", "sicher", "verschlüssel", "tresor"],
   it: ["sigillat", "sicur", "cifrat", "cassaforte"],
   th: ["ผนึก", "ปลอดภัย", "เข้ารหัส"],
+  vi: ["niêm phong", "bảo mật", "mã hóa", "an toàn", "két sắt"],
+  // Not "aman" alone: it is inside "selamanya" (forever).
+  id: ["segel", "keamanan", "enkripsi", "brankas"],
 };
 
 describe("letters words, in every language", () => {

@@ -38,6 +38,15 @@ describe("HelpNumberText: a call line as someone has to read and dial it", () =>
     expect(line("Call 112 (112)", "112", "Somewhere").querySelector("[data-help-name]")).toBeNull();
   });
 
+  it("the number's digits inside the name (ID: Healing119, 119): the number block is the number, the name whole", () => {
+    const name = "layanan Healing119 Kementerian Kesehatan, ekstensi 8";
+    const c = line(`Telepon ${name} (119)`, "119", name);
+    expect(c.querySelector("[data-help-name]")!.textContent).toBe(name);
+    expect(c.querySelector("[data-help-number]")!.textContent).toBe("119");
+    expect(c.querySelector("[data-help-number]")!.parentElement!.textContent).toBe("(119)");
+    expect(c.textContent).toBe(`Telepon ${name} (119)`);
+  });
+
   it("the compound boundary only: lowercase then a capital", () => {
     expect(compoundBreak("TelefonSeelsorge")).toBe(`Telefon${SOFT}Seelsorge`);
     expect(compoundBreak("SOS Amitié")).toBe("SOS Amitié");

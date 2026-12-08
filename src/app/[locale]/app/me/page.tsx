@@ -115,7 +115,12 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
   }
 
   return (
-    <section className="space-y-8">
+    // overflow-wrap inherits: any word in Me too long for its line may break rather than push the page sideways.
+    // WebKit never hyphenates, so at 320 px with 200 % text Indonesian's long titles (Percakapanmu, keselamatanku)
+    // overflowed by 26 px (the Web Tester, V9; UX: a mid-word break is accepted at that size). It only acts on a
+    // word that can't fit, so normal sizes are unchanged. Those titles now carry soft hyphens (id.json,
+    // largeText.test), so they break at "Percakapan-" / "keselama-" first; this stays for any other long word.
+    <section data-testid="me-sections" className="space-y-8 [overflow-wrap:anywhere]">
       {/* No visible title (Vitor, 14 Nov): help comes first; screen readers still hear "Me". */}
       <h1 className="sr-only">{t("tabMe")}</h1>
       {/* Get help now (M8): at the top, on its own, AI or not; not repeated
@@ -170,7 +175,8 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
       )}
       {pageGate("safety-plan-live") !== "hidden" && (
         <section aria-labelledby="me-safety-plan" className="rounded-3xl border border-border bg-surface p-[24px]">
-          <h2 id="me-safety-plan" className="text-lg font-medium text-text">
+          {/* id's long "keselamatanku" (Rencana keselamatanku) ran 1 px past 320 px at 200 % text (the Web Tester, #450): it may break. */}
+          <h2 id="me-safety-plan" className="min-w-0 text-lg font-medium text-text [overflow-wrap:anywhere]">
             <Link href="/app/me/safety-plan" data-testid="me-safety-plan" className={link}>
               {(await getTranslations("safetyPlan"))("title")}
             </Link>

@@ -7,7 +7,7 @@
   (src/lib/legalContent.test.ts).
 -->
 ## Moodbow Privacy Policy
-Last updated: 25 November 2026
+Last updated: 8 December 2026
 
 {pending:ai_live}**What changed{dated} on {notice_date}{/dated}:** Moodbow now offers optional AI features: reflections on your entries and a weekly report. They stay off unless you turn them on, with your separate, explicit AI consent (§2). If you do, the parts of your journal needed for a reflection or report are sent to our AI provider, Anthropic, in the USA (§3). You can withdraw your AI consent at any time in Me → AI (§5). Our Terms also gain a short section on these features. Nothing else about how we use your journal has changed.{/pending}
 
@@ -39,6 +39,7 @@ Moodbow is a private journal made by Vitor Carvalho, trading as BurrowSoft (297 
 **AI content (only if AI is on):** the reflections and reports the AI writes for you{pending:ai_memory}, and the short facts Moodbow remembers about you, which you can see, edit and delete in Me → What Moodbow remembers{/pending}.
 **AI usage:** for each AI request, the feature, the model, the number of tokens, the cost and the credits used. Not the text of your entries or of the AI's answer.
 {pending:plus|app_plus}**Moodbow Plus purchases:** if you subscribe to Moodbow Plus, Google Play, the App Store or Stripe handles the payment. Stripe receives your card details, your email address to send receipts and, where the card form asks for them, your billing country and postcode, to take the payment, and keeps its own records. We keep a customer and subscription reference, its status, when the current period {pending:plus_grace_live}starts and {/pending}ends and when a free trial started, never your card details.{/pending}
+{pending:app_suggest}**Ideas you send us:** if you use Suggest an idea in Me, we keep the text you send, the app's language at the time, when you sent it, and our reply. The Moodbow team reads them in order to answer you; they aren't part of your journal, and only you and the team can see them. When an idea arrives, we check its text for words that suggest someone may be in crisis, so we can reply with extra care; that mark is kept with the idea and included in your export. Your ideas and our replies are included when you export your data and deleted when you delete your account.{/pending}
 **Error reports:** if the app or website crashes or another error happens, a technical report (device type, app or browser version, the error) is sent to our error-tracking provider. We remove personal details and any text you've written before it's sent, and the provider doesn't store your IP address.
 
 **Cookies and storage on your device:** the website uses only the cookies it needs to work: one that keeps you signed in, one that remembers the language you chose, one that remembers list or calendar view, and, for a minute after you delete your account, one that tells your browser to clear its copies. It also keeps a few display choices in your browser, such as light or dark appearance and the cards you've already closed. None of them track you across sites or are used for advertising or analytics.
@@ -77,7 +78,7 @@ To show helplines near you when we don't know your country, we use the country y
 | Supabase (on Amazon Web Services) | Database, accounts, file storage | Ireland (EU) |
 | Anthropic | AI reflections and reports, only if AI is on | USA |
 | Vercel | Hosting the website and web journal{pending:web_analytics}; counting page views and button taps (no cookies){/pending} | USA and global edge network |
-| Resend | Sending account emails (confirmation, password reset) | USA (company); emails are sent from Japan |
+| Resend | Sending account emails (confirmation, password reset){pending:app_suggest}, and telling our team a new idea is waiting (the email holds only a link, never your text){/pending} | USA (company); emails are sent from Japan |
 | Sentry | Error and crash reports, with personal details removed | USA |
 {pending:plus|app_plus}| Google Play, Apple App Store | Payments for Moodbow Plus | Global |{/pending}
 {pending:plus|app_plus}| Stripe | Payments and receipts for Moodbow Plus | USA |{/pending}
@@ -95,6 +96,7 @@ We never sell your data, and we never share it with advertisers.
 ### 4. How long we keep it
 - Everything is kept until you delete it or delete your account, except as this policy says.
 - **Deleting your account** removes your journal, check-ins, AI content, settings, credits history and login from our live database immediately.
+{pending:app_suggest}- **Ideas you send us** and our replies are kept until you delete your account, and are then deleted with it.{/pending}
 {pending:plus|app_plus}- Payment records kept by Stripe, Google Play or the App Store follow their own rules; deleting your Moodbow account cancels a web subscription and removes our copy. A Google Play or App Store subscription has to be cancelled there; deleting your account doesn't stop it.{/pending}
 - Copies in our encrypted backups disappear automatically within {pending:backup_retention}8{/pending} days.
 - Error and crash reports are kept by our error-tracking provider for up to 90 days.

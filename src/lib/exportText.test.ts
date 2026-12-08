@@ -91,6 +91,26 @@ describe("readable export: the 1.2 sections and Plus", () => {
     expect(text).not.toContain("People I can ask for help");
   });
 
+  // My suggestions (048, export-text.md §8). Most people have none (and Suggest is off on prod): then the section is
+  // left out entirely, the same bytes as before 048. The fixture covers the full case.
+  it("my suggestions: none, an empty list or null → no section at all", () => {
+    const none = render({});
+    expect(render({ suggestions: [] })).toBe(none);
+    expect(render({ suggestions: null })).toBe(none);
+    expect(none).not.toContain("My suggestions");
+  });
+
+  it("my suggestions: dates are the profile zone's days (UTC if unknown); the reply lines only when reply_body is a string", () => {
+    const one = { body: "Dark mode", created_at: "2026-11-30T20:00:00Z", reply_body: null, replied_at: null };
+    expect(render({ profile: { time_zone: "Asia/Bangkok" }, suggestions: [one] })).toContain("My suggestions\n2026-12-01\nDark mode");
+    expect(render({ profile: { time_zone: "Not/AZone" }, suggestions: [one] })).toContain("My suggestions\n2026-11-30\nDark mode");
+    expect(render({ suggestions: [one] })).not.toContain("Reply from");
+    const replied = { ...one, reply_body: "Thanks, it's on the list", replied_at: "2026-12-02T01:00:00Z" };
+    expect(render({ profile: { time_zone: "Asia/Bangkok" }, suggestions: [replied, one] })).toContain(
+      "My suggestions\n2026-12-01\nDark mode\nReply from the Moodbow team (2026-12-02)\nThanks, it's on the list\n\n2026-12-01\nDark mode",
+    );
+  });
+
   it("a phone is shown whenever it's a string, as the app reads it", () => {
     expect(render({ safety_plan: { people: [{ section: "people", name: "Sam", phone: "" }] } })).toContain("- Sam · \n");
   });
@@ -111,7 +131,7 @@ describe("readable export: the 1.2 sections and Plus", () => {
   });
 
   it("every language has the nine new keys", () => {
-    for (const locale of ["en", "fr", "es", "pt-br", "de", "it", "th"]) {
+    for (const locale of ["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"]) {
       const m = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src", "messages", `${locale}.json`), "utf8"));
       for (const key of ["exportThingsThatHelp", "exportSafetyPlan", "exportPlanWarningSigns", "exportPlanDistractions", "exportPlanPeople", "exportPlanProfessionals", "exportPlanSurroundings", "exportLetters", "exportLetterLocked"]) {
         expect(typeof m.export[key], `${locale}: ${key}`).toBe("string");

@@ -19,7 +19,7 @@ describe("the Stripe client: built on first use", () => {
 
 describe("stripeLocale: Stripe's pages in the person's language", () => {
   it("every route locale has its Stripe locale", () => {
-    expect(ALL_LOCALES.map(stripeLocale)).toEqual(["en", "th", "fr", "es", "pt-BR", "de", "it"]);
+    expect(ALL_LOCALES.map(stripeLocale)).toEqual(["en", "th", "fr", "es", "pt-BR", "de", "it", "vi", "id"]);
   });
   it("anything else: the browser's (auto)", () => {
     expect(stripeLocale("xx")).toBe("auto");

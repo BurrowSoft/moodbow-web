@@ -1,12 +1,12 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 75ca122a399ad6dd6816736386222a879d934f7258a247ed9ec9724f855d6a24
+  en-sha256: dc1259a7e5bfe466b35b78a021f6b74e0cca0a44af3156ac4df83019a7fbff85
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
 ## Política de privacidad de Moodbow
-Última actualización: 25 de noviembre de 2026
+Última actualización: 8 de diciembre de 2026
 
 {pending:ai_live}**Qué ha cambiado{dated} el {notice_date}{/dated}:** Moodbow ahora ofrece funciones de IA opcionales: reflexiones sobre tus entradas y un informe semanal. Están desactivadas a menos que las actives, con tu consentimiento explícito y separado para la IA (§2). Si las activas, las partes de tu diario necesarias para una reflexión o un informe se envían a nuestro proveedor de IA, Anthropic, en Estados Unidos (§3). Puedes retirar tu consentimiento para la IA en cualquier momento en Yo → IA (§5). Nuestros Términos también incluyen una breve sección sobre estas funciones. No ha cambiado nada más en cómo usamos tu diario.{/pending}
 
@@ -38,6 +38,7 @@ Moodbow es un diario privado creado por Vitor Carvalho, que opera como BurrowSof
 **Contenido de IA (solo si la IA está activada):** las reflexiones y los informes que la IA escribe para ti{pending:ai_memory}, y los datos breves que Moodbow recuerda sobre ti, que puedes ver, editar y eliminar en Yo → Lo que Moodbow recuerda{/pending}.
 **Uso de la IA:** por cada solicitud a la IA, la función, el modelo, el número de tokens, el costo y los créditos usados. No el texto de tus entradas ni el de la respuesta de la IA.
 {pending:plus|app_plus}**Compras de Moodbow Plus:** si te suscribes a Moodbow Plus, Google Play, el App Store o Stripe se encargan del pago. Stripe recibe los datos de tu tarjeta, tu dirección de correo para enviarte los recibos y, cuando el formulario de la tarjeta los pide, tu país de facturación y tu código postal, para procesar el pago, y guarda sus propios registros. Nosotros guardamos una referencia de cliente y de suscripción, su estado, cuándo {pending:plus_grace_live}empieza y {/pending}termina el periodo actual y cuándo empezó una prueba gratuita, nunca los datos de tu tarjeta.{/pending}
+{pending:app_suggest}**Ideas que nos envías:** si usas Sugerir una idea en Yo, guardamos el texto que envías, el idioma de la app en ese momento, cuándo lo enviaste y nuestra respuesta. El equipo de Moodbow las lee para poder responderte; no forman parte de tu diario y solo tú y el equipo pueden verlas. Cuando llega una idea, revisamos su texto en busca de palabras que indiquen que alguien puede estar en crisis, para poder responder con especial cuidado; esa marca se guarda con la idea y se incluye en tu exportación. Tus ideas y nuestras respuestas se incluyen cuando exportas tus datos y se eliminan cuando eliminas tu cuenta.{/pending}
 **Informes de errores:** si la app o el sitio web fallan o se produce otro error, se envía un informe técnico (tipo de dispositivo, versión de la app o del navegador, el error) a nuestro proveedor de seguimiento de errores. Antes de que se envíe, quitamos los datos que te identifican y cualquier texto que hayas escrito, y el proveedor no guarda tu dirección IP.
 
 **Cookies y almacenamiento en tu dispositivo:** el sitio web usa solo las cookies que necesita para funcionar: una que mantiene tu sesión iniciada, otra que recuerda el idioma que elegiste, otra que recuerda la vista de lista o de calendario y, durante un minuto después de que eliminas tu cuenta, otra que le indica a tu navegador que borre sus copias. También guarda en tu navegador algunas preferencias de visualización, como el aspecto claro u oscuro y las tarjetas que ya cerraste. Ninguna de ellas te rastrea entre sitios ni se usa para publicidad o analítica.
@@ -76,7 +77,7 @@ Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos e
 | Supabase (en Amazon Web Services) | Base de datos, cuentas, almacenamiento de archivos | Irlanda (UE) |
 | Anthropic | Reflexiones e informes con IA, solo si la IA está activada | Estados Unidos |
 | Vercel | Alojamiento del sitio web y del diario web{pending:web_analytics}; recuento de vistas de página y toques de botones (sin cookies){/pending} | Estados Unidos y red global de servidores |
-| Resend | Envío de correos de la cuenta (confirmación, restablecimiento de contraseña) | Estados Unidos (empresa); los correos se envían desde Japón |
+| Resend | Envío de correos de la cuenta (confirmación, restablecimiento de contraseña){pending:app_suggest} y aviso a nuestro equipo de que hay una idea nueva esperando (el correo solo lleva un enlace, nunca tu texto){/pending} | Estados Unidos (empresa); los correos se envían desde Japón |
 | Sentry | Informes de errores y fallos, una vez quitados los datos que te identifican | Estados Unidos |
 {pending:plus|app_plus}| Google Play, Apple App Store | Pagos de Moodbow Plus | Global |{/pending}
 {pending:plus|app_plus}| Stripe | Pagos y recibos de Moodbow Plus | Estados Unidos |{/pending}
@@ -94,6 +95,7 @@ Nunca vendemos tus datos y nunca los compartimos con anunciantes.
 ### 4. Cuánto tiempo lo conservamos
 - Todo se conserva hasta que lo elimines o elimines tu cuenta, salvo que esta política indique otra cosa.
 - **Eliminar tu cuenta** quita de inmediato tu diario, tus registros, tu contenido de IA, tus ajustes, tu historial de créditos y tus datos de acceso de nuestra base de datos activa.
+{pending:app_suggest}- **Las ideas que nos envías** y nuestras respuestas se conservan hasta que elimines tu cuenta, y entonces se eliminan con ella.{/pending}
 {pending:plus|app_plus}- Los registros de pago que guardan Stripe, Google Play o el App Store siguen sus propias reglas; eliminar tu cuenta de Moodbow cancela una suscripción web y quita nuestra copia. Una suscripción de Google Play o del App Store hay que cancelarla allí; eliminar tu cuenta no la detiene.{/pending}
 - Los datos en nuestras copias de seguridad cifradas desaparecen automáticamente en un plazo de {pending:backup_retention}8{/pending} días.
 - Nuestro proveedor de seguimiento de errores conserva los informes de errores y fallos hasta 90 días.

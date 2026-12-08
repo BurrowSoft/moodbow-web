@@ -323,7 +323,7 @@ async function signIn(page: Page, email: string, password: string): Promise<void
 // The card's first link, whole on its first screen, above the fade, at 320x640 at 300 %. The cases that
 // don't fit, one by one (UX, #255), as the most px each may run under the fade. Colombia has no helpline,
 // so its first link is the emergency number, and the sentence above it already says to call one.
-const FIRST_LINK_OVER: Record<string, number> = { "CO /pt-br": 1 };
+const FIRST_LINK_OVER: Record<string, number> = { "CO /pt-br": 1, "VN /pt-br": 1 };
 const firstLinkOnScreen = (card: Element) => {
   const fade = card.querySelector("[data-testid=dialog-more]");
   const shown = Math.min(innerHeight, (fade ?? card).getBoundingClientRect()[fade ? "top" : "bottom"]);
@@ -1918,6 +1918,72 @@ test("large text: the shortcuts dialog at 200 % on a 320 px phone stacks its row
     }
   } finally {
     await cleanup(email);
+  }
+});
+
+// Me's overflow-wrap:anywhere (the Web Tester's V9, id in WebKit at 320 px / 200 %) may change nothing where nothing
+// overflowed (UX, 7 Dec): Me is laid out as shipped and again with overflow-wrap:normal, and every text's line breaks
+// must be the same. anywhere also lowers min-content widths, so a flex row could otherwise shrink a label and cut a
+// word even at the normal size (the Reviewer). en and de, at 320 px / 200 % and at 390 and 1280 px / 100 %.
+test("Me's long-word rule changes no line break in en or de, at 200 % on a phone or at the normal size", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
+  for (const locale of ["en", "de"] as const) {
+    const email = newEmail();
+    const password = newPassword();
+    const route = locale === "en" ? "" : `/${locale}`;
+    try {
+      await signedUpUnconfirmed(email, password, { locale });
+      await confirmEmail(email);
+      await page.goto(`${route}/sign-in`);
+      await page.locator("#email").fill(email);
+      await page.locator("#password").fill(password);
+      await page.locator("main form button[type=submit]").first().click();
+      await expect(page).toHaveURL(new RegExp(`${route}/app$`), { timeout: 20_000 });
+      const cdp = await page.context().newCDPSession(page);
+      for (const [width, standard] of [[320, 32], [390, 16], [1280, 16]] as const) {
+        await page.setViewportSize({ width, height: 800 });
+        await cdp.send("Page.setFontSizes", { fontSizes: { standard, fixed: Math.round(standard * 0.8125) } });
+        await page.goto(`${route}/app/me`);
+        const me = page.getByTestId("me-sections");
+        await expect(me).toBeVisible({ timeout: 15_000 });
+        await page.evaluate(() => document.fonts.ready);
+        expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), `${locale} ${width}: the text size`).toBe(`${standard}px`);
+        const report = await me.evaluate((root) => {
+          // Every text node's line breaks: the characters on either side of each one.
+          const breaks = () => {
+            const out: string[] = [];
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            const range = document.createRange();
+            for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+              const s = n.textContent ?? "";
+              if (!s.trim()) continue;
+              let last = NaN;
+              for (let i = 0; i < s.length; i++) {
+                range.setStart(n, i);
+                range.setEnd(n, i + 1);
+                const r = range.getClientRects()[0];
+                if (!r) continue;
+                if (!Number.isNaN(last) && r.top > last + 2) out.push(`"${s.trim().slice(0, 30)}": ${s[i - 1]}|${s[i]}`);
+                last = r.top;
+              }
+            }
+            return out;
+          };
+          const shipped = breaks();
+          const sideways = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+          (root as HTMLElement).style.overflowWrap = "normal";
+          const without = breaks();
+          (root as HTMLElement).style.overflowWrap = "";
+          return { shipped, without, sideways };
+        });
+        console.log(`Me ${locale} ${width} px at ${standard * 6.25} %: ${report.shipped.length} break(s), sideways ${report.sideways}`);
+        expect(report.sideways, `${locale} ${width} px: Me doesn't scroll sideways`).toBeLessThanOrEqual(0);
+        expect(report.shipped, `${locale} ${width} px at ${standard * 6.25} %: the same line breaks as without overflow-wrap:anywhere`).toEqual(report.without);
+      }
+      await cdp.detach();
+    } finally {
+      await cleanup(email);
+    }
   }
 });
 

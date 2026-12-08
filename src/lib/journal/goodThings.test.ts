@@ -7,7 +7,7 @@ import { isPendingMet } from "../legalContent";
 import { goodThingsBody, goodThingsLines } from "./goodThings";
 
 // Three good things (1.3; specs/1.3-grounding-and-good-things.md with its Rulings).
-const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th"] as const;
+const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"] as const;
 type Messages = { app: { tabMe: string }; entry: Record<string, string>; toolbox: Record<string, string> };
 const messages = (l: string) => JSON.parse(readFileSync(`src/messages/${l}.json`, "utf8")) as Messages;
 const H = "Three good things";
@@ -59,7 +59,7 @@ describe("Help → Things that help me: Three good things", () => {
   for (const l of LANGUAGES) {
     it(`${l}: bold names are the screen's own; the reminder sentence only with the app`, () => {
       const m = messages(l);
-      const names = [m.entry.goodThingsTitle, m.entry.goodThings1, m.entry.goodThings2, m.entry.goodThings3, m.entry.writeButton, m.entry.entrySave, `${m.app.tabMe} → ${m.toolbox.meRow}`];
+      const names = [m.entry.goodThingsTitle, m.entry.goodThings1, m.entry.goodThings2, m.entry.goodThings3, m.entry.writeButton, m.entry.entrySave, `${m.app.tabMe} → ${m.toolbox.meRow.replace(/­/g, "")}`]; // a soft hyphen (id) only says where it may break
       const app = render(l, true, false);
       const web = render(l, false, true);
       for (const name of names) {

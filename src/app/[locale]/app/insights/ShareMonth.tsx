@@ -171,7 +171,9 @@ export function ShareMonth({
     setFile(null);
     setEncodeFailed(false);
     (async () => {
-      const family = getComputedStyle(document.documentElement).getPropertyValue("--font-poppins").trim() || "sans-serif";
+      // The page's face: Prompt on a Vietnamese page (globals.css, html:lang(vi)), else Poppins.
+      const face = document.documentElement.lang === "vi" ? "--font-prompt" : "--font-poppins";
+      const family = getComputedStyle(document.documentElement).getPropertyValue(face).trim() || "sans-serif";
       await Promise.all([document.fonts?.load(`500 72px ${family}`), document.fonts?.load(`400 44px ${family}`)]).catch(() => undefined);
       const logo = new Image();
       logo.src = THEMES[theme].logo;

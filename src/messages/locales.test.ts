@@ -9,6 +9,8 @@ import es from "./es.json";
 import fr from "./fr.json";
 import it_ from "./it.json";
 import ptBr from "./pt-br.json";
+import vi from "./vi.json";
+import id from "./id.json";
 
 // The draft languages (localization plan; Thai has th.test): every key of
 // en.json, with the same placeholders, so a draft can't drift from English.
@@ -36,7 +38,7 @@ const args = (msg: string) => {
   return [...names].sort();
 };
 const E = flatten(en);
-const DRAFTS = { fr, es, "pt-br": ptBr, de, it: it_ } as const;
+const DRAFTS = { fr, es, "pt-br": ptBr, de, it: it_, vi, id } as const;
 
 // `one` also covers 0 in French and Portuguese: a literal 1 goes under =1.
 describe("counts where 0 isn't 1", () => {
@@ -80,10 +82,13 @@ describe.each(Object.entries(DRAFTS))("%s.json", (locale, messages) => {
     for (const l of ALL_LOCALES) expect(M[`common.languageNames.${l}`], l).toBeTruthy();
   });
   // The reflect function names this button in crisis replies. French has a
-  // no-break space before "?": the comparison normalises whitespace.
+  // no-break space before "?": the comparison normalises whitespace. Every
+  // locale has its row, vi and id included (app #357).
   it("the help button's label is the contract's", () => {
     const space = (s: string) => s.replace(/\s+/gu, " ");
-    expect(space(M["me.meGetHelpNow"])).toBe(space((label.labels as Record<string, string>)[dataLocale(locale)]));
+    const contract = (label.labels as Record<string, string>)[dataLocale(locale)];
+    expect(contract, locale).toBeTruthy();
+    expect(space(M["me.meGetHelpNow"])).toBe(space(contract));
   });
 });
 

@@ -25,7 +25,7 @@ export function languageAlternates(path: string): Record<string, string> {
 }
 
 // Open Graph locale codes for the languages we may ship.
-const OG_LOCALES: Record<Locale, string> = { en: "en_US", th: "th_TH", fr: "fr_FR", es: "es_ES", "pt-br": "pt_BR", de: "de_DE", it: "it_IT" };
+const OG_LOCALES: Record<Locale, string> = { en: "en_US", th: "th_TH", fr: "fr_FR", es: "es_ES", "pt-br": "pt_BR", de: "de_DE", it: "it_IT", vi: "vi_VN", id: "id_ID" };
 
 type PageMetaInput = {
   locale: Locale;
