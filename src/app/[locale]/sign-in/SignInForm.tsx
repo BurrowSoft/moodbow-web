@@ -1,13 +1,15 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AuthField, primaryButtonClass, textLinkClass } from "@/components/AuthField";
 import { signIn, type SignInState } from "./actions";
 
 const ERROR_KEYS = {
+  emailMissing: "errEmailMissing",
   emailInvalid: "errEmailInvalid",
+  passwordMissing: "errPasswordMissing",
   badCredentials: "errBadCredentials",
   rateLimited: "errRateLimited",
   generic: "errGeneric",
@@ -20,6 +22,14 @@ export function SignInForm() {
   const message =
     state.status === "error" ? t(ERROR_KEYS[state.error]) : state.status === "notConfirmed" ? t("errEmailNotConfirmed") : null;
   const lastEmail = state.status === "idle" ? undefined : state.email;
+  // The message is tied to the field it's about: an empty password to the password field, the rest to email.
+  const onPassword = state.status === "error" && state.error === "passwordMissing";
+  // On any error, focus goes to that field (1.4.4 A3, the Web Tester's W9): after a click on Sign in it
+  // would otherwise drop to the page, and the field is where the message is read from. Once per answer.
+  useEffect(() => {
+    if (state.status !== "error") return;
+    document.getElementById(state.error === "passwordMissing" ? "password" : "email")?.focus();
+  }, [state]);
 
   return (
     <div className="space-y-6">
@@ -31,9 +41,9 @@ export function SignInForm() {
           type="email"
           autoComplete="email"
           defaultValue={lastEmail}
-          errorId={message ? "signin-error" : undefined}
+          errorId={message && !onPassword ? "signin-error" : undefined}
         />
-        <AuthField id="password" label={t("passwordLabel")} type="password" autoComplete="current-password" />
+        <AuthField id="password" label={t("passwordLabel")} type="password" autoComplete="current-password" errorId={onPassword ? "signin-error" : undefined} />
         {message && (
           <p id="signin-error" role="alert" data-testid="signin-error" className="font-medium text-accent">
             {message}

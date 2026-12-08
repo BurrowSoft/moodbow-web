@@ -96,6 +96,13 @@
     { "body": "Dear me,\nYou did it.", "written_on": "2026-10-03", "opens_on": "2026-11-03", "opened_at": "2026-11-03T08:00:00+00:00", "created_at": "2026-10-03T10:00:00+00:00",
       "reminders": [{ "days_before": 0, "time": "09:00", "on": true }] }
   ],
+  "suggestions": [
+    { "body": "Could the calendar show my sleep too?", "lang": "en", "created_at": "2026-10-04T18:30:00.123456+00:00",
+      "status": "replied", "reply_body": "Thank you! It's on our list.", "replied_at": "2026-10-05T03:00:00+00:00",
+      "seen_reply_at": null, "reply_with_care": false },
+    { "body": "A darker theme\r\nfor nights.\n\n", "lang": "en", "created_at": "2026-10-06T01:00:00+00:00",
+      "status": "sent", "reply_body": null, "replied_at": null, "seen_reply_at": null, "reply_with_care": true }
+  ],
   "ai_reflections": [
     {
       "id": "r1", "entry_id": "e2", "body": "Time outside seems to lift your mood.",

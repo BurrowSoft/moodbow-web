@@ -26,6 +26,8 @@ const STRIPE_LOCALES: Record<(typeof ALL_LOCALES)[number], Stripe.Checkout.Sessi
   "pt-br": "pt-BR",
   de: "de",
   it: "it",
+  vi: "vi",
+  id: "id",
 };
 export function stripeLocale(locale: string): Stripe.Checkout.SessionCreateParams.Locale {
   return STRIPE_LOCALES[locale as keyof typeof STRIPE_LOCALES] ?? "auto";

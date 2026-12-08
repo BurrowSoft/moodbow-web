@@ -18,6 +18,8 @@ vi.mock("../actions", () => ({
   getEntry: (...args: unknown[]) => getEntry(...args),
 }));
 vi.mock("../reflectActions", () => ({ reflectOnEntry: vi.fn(), deleteReflection: vi.fn() }));
+// ReflectPanel reads the page again on some AI plan answers (useRouter().refresh).
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 const deletePicture = vi.fn(async (_id: string) => ({ status: "ok" as const }));
 vi.mock("./pictureActions", () => ({ deletePicture: (id: string) => deletePicture(id) }));
 vi.mock("@/lib/journal/pictureEncode", () => ({ encodeForUpload: vi.fn() }));

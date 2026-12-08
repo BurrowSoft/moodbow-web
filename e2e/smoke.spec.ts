@@ -44,6 +44,13 @@ test.describe("home", () => {
     const storeLine = page.getByTestId("home-stores");
     await expect(storeLine).toContainText(play && appStore ? "Get the app:" : play ? "Coming soon to the App Store" : appStore ? "Coming soon to Google Play" : "Coming soon to Google Play and the App Store");
     await expect(storeLine.getByRole("link")).toHaveCount(Number(play) + Number(appStore));
+    // Decision 274: under the buttons, above the store line, muted; and no price anywhere on the page.
+    const free = page.getByTestId("home-free");
+    await expect(free).toHaveText("Free to journal. No ads, ever.");
+    const [signIn, freeBox, stores] = await Promise.all([page.getByTestId("home-sign-in").boundingBox(), free.boundingBox(), storeLine.boundingBox()]);
+    expect(freeBox!.y).toBeGreaterThanOrEqual(signIn!.y + signIn!.height);
+    expect(freeBox!.y + freeBox!.height).toBeLessThanOrEqual(stores!.y);
+    expect(await page.locator("main").innerText()).not.toMatch(/[€$£¥฿₫₹]|US\$|R\$|\d+[.,]\d{2}\b|a year\b/);
   });
 
   test("200% zoom on a phone (a 160 px page): nothing scrolls sideways (Web Tester, #65)", async ({ page }) => {
@@ -319,7 +326,7 @@ test.describe("the live legal pages and account deletion (decision 164)", () => 
     await page.goto("/privacy");
     const article = page.locator('[data-content="article"]');
     await expect(article.getByRole("heading", { level: 2, name: "The short version" })).toBeVisible();
-    await expect(article.getByText("Last updated: 25 November 2026")).toBeVisible();
+    await expect(article.getByText("Last updated: 8 December 2026")).toBeVisible();
     // Every cookie the website sets, as the policy names them (the full-app audit, round 1, item 1).
     await expect(article).toContainText("one that keeps you signed in, one that remembers the language you chose, one that remembers list or calendar view, and, for a minute after you delete your account, one that tells your browser to clear its copies.");
     // The help card's country fallback, as the policy says it (decision 245, #269).
@@ -658,6 +665,17 @@ test.describe("web journal (signed out)", () => {
 
   test("sign-in validates the email, then fails closed", async ({ page }) => {
     await page.goto("/sign-in");
+    // 1.4.4 A3: empty fields are named, never a wrong-password line.
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByTestId("signin-error")).toHaveText("Enter your email");
+    await expect(page.getByLabel("Email")).toBeFocused();
+    await expect(page.getByLabel("Email")).toHaveAttribute("aria-invalid", "true");
+    await page.getByLabel("Email").fill("w0@example.invalid");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByTestId("signin-error")).toHaveText("Enter your password");
+    await expect(page.getByLabel("Password")).toBeFocused();
+    await expect(page.getByLabel("Password")).toHaveAttribute("aria-invalid", "true");
+    await expect(page.getByLabel("Email")).not.toHaveAttribute("aria-invalid");
     await page.getByLabel("Email").fill("not-an-email");
     await page.getByLabel("Password").fill("whatever-123");
     await page.getByRole("button", { name: "Sign in" }).click();
@@ -751,16 +769,17 @@ test.describe("onboarding (signed out)", () => {
     await expect(page.getByTestId("home-security")).toHaveCount(0);
   });
 
-  test("Create account: who keeps what is right above the boxes, in small print that still scales", async ({ page }) => {
+  test("Create account: who keeps what is right above the box, in small print that still scales", async ({ page }) => {
     await page.goto("/sign-up");
     const notice = page.getByTestId("consent-notice");
+    // The one tick's notice keeps the operator first (1.4.4 A1; the controller's identity at the point of consent).
     await expect(notice).toContainText("Moodbow is run by Vitor Carvalho");
     const n = (await notice.boundingBox())!;
-    const box = (await page.getByTestId("consent-privacy").boundingBox())!;
+    const box = (await page.getByTestId("consent-health").boundingBox())!;
     expect(n.y).toBeLessThan(box.y);
     // Names never hyphenate (UX, 19 Nov), whatever the hyphen rule around them says.
-    expect(await notice.locator(".whole-name").allTextContents()).toEqual(["Moodbow", "Vitor Carvalho", "BurrowSoft"]);
-    expect(await notice.locator(".whole-name").evaluateAll((els) => els.map((el) => getComputedStyle(el).hyphens))).toEqual(["manual", "manual", "manual"]);
+    expect(await notice.locator(".whole-name").allTextContents()).toEqual(["Moodbow", "Vitor Carvalho", "BurrowSoft", "Moodbow"]);
+    expect(await notice.locator(".whole-name").evaluateAll((els) => els.map((el) => getComputedStyle(el).hyphens))).toEqual(["manual", "manual", "manual", "manual"]);
     // Help first, as on Consent (UX, 19 Nov): before the form, the notice and the boxes.
     const help = (await page.getByTestId("signup-get-help").boundingBox())!;
     const email = (await page.getByLabel("Email").boundingBox())!;
@@ -781,7 +800,7 @@ test.describe("onboarding (signed out)", () => {
     await expect(page.getByTestId("safety-find-helpline")).toBeVisible();
     await page.getByTestId("safety-close").click();
     await expect(page.getByTestId("safety-card")).toHaveCount(0);
-    await expect(page.getByTestId("consent-privacy")).toBeVisible();
+    await expect(page.getByTestId("consent-health")).toBeVisible();
   });
 
   test("welcome: Next, Skip to slide 3, Get started → Create account", async ({ page }) => {
@@ -820,11 +839,12 @@ test.describe("onboarding (signed out)", () => {
     await expect(page.getByTestId("welcome-slide-3")).toBeVisible();
   });
 
-  // Round 3, batch E (S3, WCAG 2.5.8): each consent box and each Read link is a target of at
-  // least 24 × 24 px.
+  // Round 3, batch E (S3, WCAG 2.5.8): the consent box and a link on its own line are targets of at
+  // least 24 × 24 px. The one tick's Terms and Privacy Policy links are inside its sentence: 2.5.8's inline exception.
   test("Create account: every consent control is at least 24 × 24 px", async ({ page }) => {
     await page.goto("/sign-up");
-    const ids = ["consent-privacy", "consent-health", "consent-age", "consent-read-terms", "consent-read-privacy", "consent-read-health"];
+    for (const id of ["consent-read-terms", "consent-read-privacy"]) await expect(page.getByTestId("one-tick-legal").getByTestId(id)).toHaveCount(1);
+    const ids = ["consent-health", "consent-read-health"];
     let measured = 0;
     for (const id of ids) {
       const control = page.getByTestId(id);
@@ -834,33 +854,50 @@ test.describe("onboarding (signed out)", () => {
       expect(box.height, `${id} height`).toBeGreaterThanOrEqual(24);
       measured++;
     }
-    expect(measured).toBeGreaterThanOrEqual(5);
+    expect(measured).toBeGreaterThanOrEqual(1);
   });
 
-  test("Create account: the summary above three separate unticked boxes, each with its link; no AI box", async ({ page }) => {
+  // 1.4.4 A1 (decision 269), behind one-tick-live (on in this draft build): one unticked box, Create account always
+  // enabled, and the legal line under it for the Terms, the Privacy Policy and 18+. No summary (the notice carries
+  // the privacy promise) and no AI box.
+  test("Create account (one tick): one unticked box, the button always there, the line under it; without the tick, the error under the box", async ({ page }) => {
+    const posts: string[] = [];
+    page.on("request", (r) => {
+      if (r.method() === "POST") posts.push(r.url());
+    });
     await page.goto("/sign-up");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create your account");
-    const summary = page.getByTestId("signup-summary");
-    await expect(summary).toContainText("Log your mood, sleep and movement in seconds");
-    // The summary lines sit above the boxes; help is on the page, as on Consent.
-    const summaryBox = (await summary.boundingBox())!;
-    expect(summaryBox.y).toBeLessThan((await page.getByTestId("consent-privacy").boundingBox())!.y);
-    await expect(page.getByTestId("signup-get-help")).toBeVisible();
-    await expect(page.getByTestId("consent-read-terms")).toHaveAttribute("target", "_blank");
-    await expect(page.getByTestId("consent-read-privacy")).toHaveAttribute("target", "_blank");
-    const cont = page.getByTestId("signup-submit");
-    for (const id of ["consent-privacy", "consent-health", "consent-age"]) await expect(page.getByTestId(id)).not.toBeChecked();
-    await expect(cont).toBeDisabled();
-    await page.getByTestId("consent-privacy").check();
-    await expect(cont).toBeDisabled();
-    await page.getByTestId("consent-health").check();
-    await expect(cont).toBeDisabled();
-    await page.getByTestId("consent-age").check();
+    await expect(page.getByTestId("signup-summary")).toHaveCount(0);
     // No AI box, even with ai-live met (UX, 23 Nov, the AI go-live, as the app): the AI consent is
     // asked only in Me → AI, on its own sheet, where AI is actually available.
-    await expect(page.getByTestId("consent-ai")).toHaveCount(0);
+    for (const id of ["consent-privacy", "consent-age", "consent-ai"]) await expect(page.getByTestId(id)).toHaveCount(0);
     await expect(page.getByText("AI reflections and reports (optional)")).toHaveCount(0);
-    await expect(cont).toBeEnabled();
+    await expect(page.getByTestId("signup-get-help")).toBeVisible();
+    const box = page.getByTestId("consent-health");
+    await expect(box).not.toBeChecked();
+    await expect(page.getByLabel("Yes, Moodbow can store my journal, including mood and health notes.")).toHaveCount(1);
+    const submit = page.getByTestId("signup-submit");
+    await expect(submit).toBeEnabled();
+    const line = page.getByTestId("one-tick-legal");
+    await expect(line).toHaveText("By creating an account, you confirm you're 18 or older and agree to the Terms (opens in a new tab) and the Privacy Policy (opens in a new tab).");
+    for (const [id, path] of [["consent-read-terms", /\/terms$/], ["consent-read-privacy", /\/privacy$/]] as const) {
+      await expect(line.getByTestId(id)).toHaveAttribute("href", path);
+      await expect(line.getByTestId(id)).toHaveAttribute("target", "_blank");
+    }
+    // The line is under the button.
+    expect((await line.boundingBox())!.y).toBeGreaterThan((await submit.boundingBox())!.y);
+    // Without the tick: the error under the box, focus on the box, and nothing sent.
+    await page.getByLabel("Email").fill("w0@example.invalid");
+    await page.getByLabel("Password").fill("secret-123");
+    await submit.click();
+    const error = page.getByTestId("one-tick-error");
+    await expect(error).toHaveText("Tick the box to save your journal. Moodbow can't keep it without your yes.");
+    await expect(box).toBeFocused();
+    await expect(box).toHaveAttribute("aria-invalid", "true");
+    expect((await error.boundingBox())!.y).toBeGreaterThan((await box.boundingBox())!.y);
+    expect(posts).toEqual([]);
+    await box.check();
+    await expect(error).toHaveCount(0);
     await expect(page.getByRole("contentinfo").locator('a[href$="/consumer-health-data"]'), "sign-up has the health data link").toBeVisible();
   });
 
@@ -879,7 +916,7 @@ test.describe("onboarding (signed out)", () => {
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Private, and yours");
       await page.getByTestId("welcome-start").click();
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create your account");
-      // Create account is enabled without JS: the server checks every box.
+      // Create account is enabled without JS: the server checks the tick.
       await expect(page.getByTestId("signup-submit")).toBeEnabled();
 
       // A native POST: the server answers with the page (here: no Supabase,
@@ -889,16 +926,18 @@ test.describe("onboarding (signed out)", () => {
       const [response] = await Promise.all([page.waitForResponse((r) => r.request().method() === "POST"), page.getByTestId("signup-submit").click()]);
       expect(response.status()).toBeLessThan(500);
       await expect(page.getByTestId("signup-error")).toHaveText("Enter a valid email");
-      // A valid email and password, but no boxes: the server refuses (the browser didn't stop it).
+      // A valid email and password, but no tick: the server refuses (the browser didn't stop it), under the box.
       await page.getByLabel("Email").fill("w0@example.invalid");
       await page.getByLabel("Password").fill("secret-123");
       await page.getByTestId("signup-submit").click();
-      await expect(page.getByTestId("signup-error")).toHaveText("Please tick the boxes above to create your account.");
+      await expect(page.getByTestId("one-tick-error")).toHaveText("Tick the box to save your journal. Moodbow can't keep it without your yes.");
+      await expect(page.getByTestId("signup-error")).toHaveCount(0);
+      // Ticked: past the consent (the button agrees to the rest); with no Supabase here it fails closed.
       await page.getByLabel("Password").fill("secret-123");
-      await page.getByTestId("consent-privacy").check();
       await page.getByTestId("consent-health").check();
       await page.getByTestId("signup-submit").click();
-      await expect(page.getByTestId("signup-error")).toHaveText("Moodbow is for people 18 and older");
+      await expect(page.getByTestId("signup-error")).toHaveText("Something went wrong. Please try again.");
+      await expect(page.getByTestId("one-tick-error")).toHaveCount(0);
     });
 
     test("sign-in: a native POST, and the server answers (then fails closed)", async ({ page }) => {
@@ -925,9 +964,7 @@ test.describe("onboarding (signed out)", () => {
 
   test("sign-up validation, then fail closed without Supabase", async ({ page }) => {
     await page.goto("/sign-up");
-    await page.getByTestId("consent-privacy").check();
     await page.getByTestId("consent-health").check();
-    await page.getByTestId("consent-age").check();
     // Decision 216: live since anon-start-live (0.9.4).
     await expect(page.getByTestId("auth-started-in-app")).toHaveText("Started in the app? Back up your journal there first, then sign in here with that email.");
     await page.getByLabel("Email").fill("nope");

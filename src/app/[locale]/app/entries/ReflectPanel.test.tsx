@@ -3,6 +3,10 @@ import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import getHelpLabel from "../../../../../content/contracts/get-help-label.json";
 import messages from "@/messages/en.json";
+import aiPlan from "../../../../../content/contracts/ai-plan.json";
+import { parsePlanState } from "@/lib/journal/aiPlan";
+const refresh = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 vi.mock("@/i18n/navigation", () => ({
   Link: ({ href, prefetch, children, ...rest }: { href: string; prefetch?: boolean; children: React.ReactNode }) => (
     <a href={href} data-prefetch={String(prefetch)} {...rest}>
@@ -36,6 +40,7 @@ const settle = () => act(async () => {});
 beforeEach(() => {
   reflectOnEntry.mockReset();
   deleteReflection.mockReset().mockResolvedValue({ ok: true });
+  refresh.mockReset();
 });
 afterEach(() => {
   cleanup();
@@ -359,5 +364,109 @@ describe("ReflectPanel: the mockups' voice card (decision 161)", () => {
       </NextIntlClientProvider>,
     );
     expect(screen.getByTestId("reflect-answer").classList.contains("bg-accent")).toBe(true);
+  });
+});
+
+// AI plans (specs/ai-plans.md §4, ai-plan.json): the counts under Reflect, the out sheet, the quiet refresh.
+describe("ReflectPanel with AI plans", () => {
+  const state = (name: keyof typeof aiPlan.states) => parsePlanState(aiPlan.states[name])!;
+  const renderPlan = (plan: ReturnType<typeof state> | null, plusOn = true, initial: ReturnType<typeof reflection> | null = null) =>
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <ReflectPanel entryId={ENTRY} initial={initial} balance={0} plan={plan} plusOn={plusOn} />
+      </NextIntlClientProvider>,
+    );
+  const say = (key: string, v: Record<string, number>) => Object.entries(v).reduce((t, [k, n]) => t.replace(`{${k}}`, String(n)), (m as Record<string, string>)[key]!);
+
+  it("plans off: nothing of the plans", () => {
+    renderPlan(null);
+    expect(screen.queryByTestId("reflect-plan")).toBeNull();
+  });
+
+  it("the counts under Reflect; the credits line only above 0", () => {
+    renderPlan(state("basic"));
+    expect(screen.getByTestId("reflect-plan-left")).toHaveTextContent(say("planLeft", { left: 5, total: 7 }));
+    expect(screen.queryByTestId("reflect-plan-credits")).toBeNull();
+    cleanup();
+    renderPlan(state("pool_empty_with_credits"));
+    expect(screen.getByTestId("reflect-plan-left")).toHaveTextContent(say("planLeft", { left: 0, total: 7 }));
+    expect(screen.getByTestId("reflect-plan-credits")).toHaveTextContent(say("planCredits", { balance: 12 }));
+  });
+
+  it("under Reflect, credits only once none are left: reflections left and credits too shows just the count", () => {
+    renderPlan({ ...state("basic"), credits: { balance: 12 } });
+    expect(screen.getByTestId("reflect-plan-left")).toHaveTextContent(say("planLeft", { left: 5, total: 7 }));
+    expect(screen.queryByTestId("reflect-plan-credits")).toBeNull();
+  });
+
+  it("no counts while a reflection is shown (the line is the button's)", () => {
+    renderPlan(state("basic"), true, reflection());
+    expect(screen.queryByTestId("reflect-plan")).toBeNull();
+  });
+
+  it("a reply's plan updates the counts (seen again after deleting it)", async () => {
+    reflectOnEntry.mockResolvedValueOnce({ ...ok(), plan: parsePlanState(aiPlan.reflect_200_plan.example) });
+    renderPlan(state("basic"));
+    fireEvent.click(screen.getByTestId("reflect-button"));
+    await settle();
+    fireEvent.click(screen.getByTestId("reflect-delete"));
+    fireEvent.click(screen.getByTestId("reflect-delete-confirm"));
+    await settle();
+    expect(screen.getByTestId("reflect-plan-left")).toHaveTextContent(say("planLeft", { left: 4, total: 7 }));
+  });
+
+  it("pool_empty: the out sheet; Basic gets the Plus line to the table, OK closes it, no error", async () => {
+    reflectOnEntry.mockResolvedValueOnce({ status: "pool_empty" });
+    renderPlan(state("pool_empty_no_credits"));
+    fireEvent.click(screen.getByTestId("reflect-button"));
+    await settle();
+    const sheet = screen.getByTestId("reflect-plan-out");
+    expect(sheet).toHaveTextContent(m.planOutTitle);
+    expect(sheet).toHaveTextContent(m.planOutBody);
+    expect(screen.getByTestId("reflect-plan-plus")).toHaveAttribute("href", "/app/me/plus");
+    expect(screen.getByTestId("reflect-plan-plus")).toHaveTextContent(m.planPlusLine);
+    expect(screen.queryByTestId("reflect-error")).toBeNull();
+    fireEvent.click(screen.getByTestId("reflect-plan-out-ok"));
+    expect(screen.queryByTestId("reflect-plan-out")).toBeNull();
+    expect(screen.getByTestId("reflect-button")).toBeInTheDocument();
+  });
+
+  it("the out sheet has no Plus line for Plus, nor where the table doesn't exist", async () => {
+    for (const [plan, plusOn] of [[{ ...state("plus_thoughtful"), pool: { ...state("plus_thoughtful").pool, used: 21, left: 0 } }, true], [state("pool_empty_no_credits"), false]] as const) {
+      reflectOnEntry.mockResolvedValueOnce({ status: "pool_empty" });
+      renderPlan(plan, plusOn);
+      fireEvent.click(screen.getByTestId("reflect-button"));
+      await settle();
+      expect(screen.getByTestId("reflect-plan-out")).toBeInTheDocument();
+      expect(screen.queryByTestId("reflect-plan-plus")).toBeNull();
+      cleanup();
+    }
+  });
+
+  it("nothing_new: the page reads again, with no copy", async () => {
+    reflectOnEntry.mockResolvedValueOnce({ status: "nothing_new" });
+    renderPlan(state("basic"));
+    fireEvent.click(screen.getByTestId("reflect-button"));
+    await settle();
+    expect(refresh).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId("reflect-error")).toBeNull();
+    expect(screen.queryByTestId("reflect-plan-out")).toBeNull();
+  });
+
+  // Safety (the Reviewer): the page never decides from its own count. A crisis entry is free on the server and never
+  // counted, so with 0 left and no credits Reflect still asks the server, and only a server pool_empty opens the sheet.
+  it("0 left and no credits: Reflect stays on and asks the server; a crisis reply shows, no out sheet", async () => {
+    const crisisBody = `That sounds really hard. ${getHelpLabel.labels.en}`;
+    reflectOnEntry.mockResolvedValueOnce({ ...ok({ body: crisisBody }), plan: state("pool_empty_no_credits") });
+    renderPlan(state("pool_empty_no_credits"));
+    const button = screen.getByTestId("reflect-button");
+    expect(button).toHaveAttribute("aria-disabled", "false");
+    expect(screen.queryByTestId("reflect-plan-out")).toBeNull();
+    fireEvent.click(button);
+    await settle();
+    expect(reflectOnEntry).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId("reflect-body")).toHaveTextContent(crisisBody);
+    expect(screen.getByTestId("reflect-get-help")).toBeInTheDocument();
+    expect(screen.queryByTestId("reflect-plan-out")).toBeNull();
   });
 });

@@ -4,7 +4,8 @@ import { pageOrigin, sameOrigin } from "@/lib/http/sameOrigin";
 import { ENTITLEMENT_COLUMNS, hasPlus, parseEntitlement, TRIAL_DAYS, trialAvailable } from "@/lib/plus/entitlements";
 import { offerActive, offerEligible } from "@/lib/plus/offer";
 import { sellingPrice, STRIPE_APP } from "@/lib/plus/ours";
-import { plusDeal } from "@/lib/plus/prices";
+import { checkoutSubmitLine } from "@/lib/plus/checkoutLine";
+import { formatPrice, fromMinor, plusDeal } from "@/lib/plus/prices";
 import { getStripe, isLive, isRouteLocale, needsCardFix, retrieveSubscriptionOrNull, stripeConfigured, stripeLocale } from "@/lib/plus/stripe";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -93,7 +94,9 @@ export async function POST(req: Request): Promise<Response> {
   // since Stripe refuses a reused key with different ones.
   const WINDOW_MS = 10 * 60 * 1000;
   const windowStart = Math.floor(Date.now() / WINDOW_MS) * WINDOW_MS;
-  const key = `plus-checkout-${user.id}-${locale}-${deal.currency}-${offer ? "offer" : trial ? "trial" : "paid"}-${windowStart / WINDOW_MS}`;
+  // "checkout2": the session's parameters changed (custom_text, 8 Dec), and Stripe refuses a key it has seen
+  // with other parameters, so a tap in the window around a deploy would fail under the old prefix.
+  const key = `plus-checkout2-${user.id}-${locale}-${deal.currency}-${offer ? "offer" : trial ? "trial" : "paid"}-${windowStart / WINDOW_MS}`;
   const expiresAt = Math.floor(windowStart / 1000) + 70 * 60; // 60–70 min from now, inside Stripe's 30 min–24 h
 
   // At most one payable session per person: expire any other still open (an
@@ -108,6 +111,11 @@ export async function POST(req: Request): Promise<Response> {
     return no("check_failed", 503);
   }
 
+  // The billed amount above the Pay button, as the page showed it (checkoutLine.ts).
+  const fmt = (minor: number) => formatPrice(fromMinor(minor, deal.currency), deal.currency, locale);
+  const messages = (await import(`@/messages/${locale}.json`)).default;
+  const submitLine = checkoutSubmitLine(locale, messages, { year: fmt(deal.year), firstYear: offer && deal.firstYear !== null ? fmt(deal.firstYear) : null, trial });
+
   const back = `${pageOrigin(req)}${locale === "en" ? "" : `/${locale}`}/app/me/plus`;
   const create = (k: string) =>
     stripe.checkout.sessions.create(
@@ -119,6 +127,8 @@ export async function POST(req: Request): Promise<Response> {
         // The card is taken now so the trial can turn into the yearly charge;
         // without one at the end, the subscription cancels instead.
         payment_method_collection: "always",
+        // Stripe's summary leads with the free days; this says the yearly charge, in bold, right above Pay.
+        custom_text: { submit: { message: submitLine } },
         subscription_data: {
           // The webhook gets the Subscription, not the Session: its metadata
           // is how it finds the person, and app tells it's Moodbow's (the account
@@ -157,7 +167,17 @@ export async function POST(req: Request): Promise<Response> {
       if (current.status === "open" && current.url) return Response.json({ url: current.url });
     }
     return no("checkout_failed", 500);
-  } catch {
+  } catch (e) {
+    // A Stripe refusal (a parameter it won't take, such as custom_text) must show in the logs (UX, 8 Dec), but only
+    // its kind: the error's type, code and param, never its message, which can echo what was sent.
+    console.error("[checkout-stripe] create failed", stripeErrorShape(e));
     return no("checkout_failed", 500);
   }
+}
+
+// Only short identifier-like values (a param path such as custom_text[submit][message]); anything else is "?".
+const token = (v: unknown) => (typeof v === "string" && /^[\w.[\]-]{1,100}$/.test(v) ? v : v === undefined || v === null ? null : "?");
+function stripeErrorShape(e: unknown): { type: string | null; code: string | null; param: string | null } {
+  const o = (typeof e === "object" && e !== null ? e : {}) as Record<string, unknown>;
+  return { type: token(o.type), code: token(o.code), param: token(o.param) };
 }

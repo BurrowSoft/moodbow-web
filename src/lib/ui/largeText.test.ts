@@ -9,7 +9,7 @@ import { BO_HEADING, DAY_ADD_ENTRY, LABEL_TRACKING, LARGE_TEXT_CAP, LOCKED_ROW_L
 
 // UX, 20 Nov (option A, after the Web Tester's fr/pt-BR sweep at 320 px / 300 %). The layout itself is checked in a
 // real browser (e2e/large-text.spec.ts); these pin the pieces it relies on.
-const LOCALES = ["en", "fr", "es", "pt-br", "de", "it", "th"];
+const LOCALES = ["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"];
 const css = readFileSync("src/app/globals.css", "utf8").replace(/\s+/g, " ");
 
 describe("decision 231's cap where words were cut", () => {
@@ -53,7 +53,8 @@ describe("uppercase labels at large text", () => {
     expect(PLUS_CARD_OFFER_TAG).toBe("flex-[1_1_10em] hyphens-manual");
     expect(PLUS_CARD_PLUS_TAG).toBe("flex-1");
     const banner = readFileSync("src/app/[locale]/app/me/PlusInMe.tsx", "utf8");
-    expect(banner).toContain("${offer ? `${PLUS_CARD_OFFER_TAG} text-[#F3D27A]` : `${PLUS_CARD_PLUS_TAG} text-accent`}");
+    // The offer's tag at its smaller price-first size (priceFirst.ts: PLUS_CARD_OFFER_TAG_TEXT, the card's tag at 0.8125em).
+    expect(banner).toContain("offer ? `${PLUS_CARD_OFFER_TAG_TEXT} ${PLUS_CARD_OFFER_TAG} text-[#F3D27A]` : `${PLUS_CARD_TAG} ${PLUS_CARD_PLUS_TAG} text-accent`");
   });
   it("no uppercase, wide-tracked class string in src keeps its wide spacing at large text", () => {
     const files: string[] = [];
@@ -84,6 +85,20 @@ describe("uppercase labels at large text", () => {
     expect(plus.offerLabel).toBe(`Weihnachts${shy}angebot`);
     expect(plus.offerSmall.startsWith(`Weihnachts${shy}angebot `)).toBe(true);
     expect(plus.offerBannerBody).toContain(`Jahres${shy}diagramme`);
+  });
+  it("the Indonesian words wider than their line at 320 px / 200 % carry soft hyphens, each first part fitting it", () => {
+    type Msgs = Record<string, Record<string, string>>;
+    const id = JSON.parse(readFileSync("src/messages/id.json", "utf8")) as Msgs;
+    const shy = String.fromCharCode(0xad);
+    // At the possessive suffix (UX, 7 Dec). "keselamatan-" (262 px) is wider than the plan's 246 px line, so it also
+    // breaks at the syllable before: "keselama-" (200 px; ke·se·la·ma·tan·ku). Without them Chromium and WebKit cut the word anywhere.
+    expect(id.bo.meRow).toBe(`Percakapan${shy}mu dengan Bo`);
+    expect(id.safetyPlan.title).toBe(`Rencana keselama${shy}tan${shy}ku`);
+    // The Christmas card's old title ("Tahun pertama·mu seharga {offer}") gave way to its price line (price first,
+    // UX 8 Dec), the app's words, whose longest word ("pertama") fits the line whole.
+    expect(id.plus.offerPriceLine).toBe("{offer} untuk tahun pertama, lalu {price} per tahun");
+    // Things that help (the Web Tester: "membantuku" 249 px on Me's 246 px line).
+    expect(id.toolbox.meRow).toBe(`Hal yang membantu${shy}ku`);
   });
 });
 
@@ -129,6 +144,6 @@ describe("Help's topics in each language (UX, 20 Nov: \"Basics\" and \"Help\" we
 describe("/account-deletion is a help page (UX, 20 Nov)", () => {
   it("each live language shows its own words; it and th show the English until they go live", () => {
     for (const locale of ["en", "fr", "es", "pt-br", "de"]) expect(accountDeletionTextLocale(locale)).toBe(locale);
-    for (const locale of ["it", "th"]) expect(accountDeletionTextLocale(locale)).toBe("en");
+    for (const locale of ["it", "th", "vi", "id"]) expect(accountDeletionTextLocale(locale)).toBe("en");
   });
 });

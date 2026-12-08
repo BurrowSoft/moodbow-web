@@ -3,6 +3,7 @@
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
+import { readAiPlan } from "@/lib/journal/aiPlan";
 import { isUuid, REFLECT_SERVER_DEADLINE_MS } from "@/lib/journal/reflect";
 import { parseReportBody, reportOutcome, type ReportResult } from "@/lib/journal/report";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -13,7 +14,8 @@ const toSignIn = async () => redirect({ href: "/sign-in", locale: await getLocal
 // only, with the signed-in user's session (report.md: as reflect, the
 // browser never calls it). Only the tap's client_key is sent: the server
 // picks the week and reads the check-ins and entries itself, as that user.
-// No report text is logged here.
+// No report text is logged here. AI plans: "plans": 1 only while get_my_ai_plan() says they're on (read
+// here, as reflect's action); off or unreadable, today's request.
 export async function requestWeeklyReport(clientKey: string): Promise<ReportResult> {
   if (!isUuid(clientKey)) return { status: "error", message: "reportError" };
   const supabase = await createSupabaseServerClient();
@@ -24,7 +26,7 @@ export async function requestWeeklyReport(clientKey: string): Promise<ReportResu
   let answer: Awaited<ReturnType<typeof supabase.functions.invoke>>;
   try {
     answer = await supabase.functions.invoke("report", {
-      body: { client_key: clientKey },
+      body: (await readAiPlan(supabase)).enabled ? { client_key: clientKey, plans: 1 } : { client_key: clientKey },
       headers: { Authorization: `Bearer ${token}` },
       timeout: REFLECT_SERVER_DEADLINE_MS,
     });

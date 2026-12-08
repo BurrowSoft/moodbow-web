@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import registry from "../../../content/contracts/countries.json";
-import { countryOptions, isCountry, isTimeZoneName, ISO_COUNTRIES, timeZoneOptions } from "./countries";
+import { countryName, countryOptions, isCountry, isTimeZoneName, ISO_COUNTRIES, timeZoneOptions } from "./countries";
 
 describe("Me → Language & region lists", () => {
   it("all 249 ISO 3166-1 countries, unique, including every helpline-registry country", () => {
@@ -19,6 +19,22 @@ describe("Me → Language & region lists", () => {
     expect(options.find(([c]) => c === "TH")?.[1]).toBe("Thailand");
     const names = options.map(([, n]) => n);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));
+  });
+
+  // The app needed its own table for these (app #362); the web's names come from the browser (Intl.DisplayNames),
+  // which has them. This pins that they're in the UI language, not English, and sorted in it.
+  it("Vietnamese and Indonesian: names in the UI language, sorted in it", () => {
+    expect(countryName("VN", "vi")).toBe("Việt Nam");
+    expect(countryName("DE", "vi")).toBe("Đức");
+    expect(countryName("DE", "id")).toBe("Jerman");
+    expect(countryName("US", "id")).toBe("Amerika Serikat");
+    for (const locale of ["vi", "id"]) {
+      const options = countryOptions(locale);
+      expect(options).toHaveLength(249);
+      const names = options.map(([, name]) => name);
+      expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, locale)));
+      expect(new Map(options).get("DE"), locale).not.toBe("Germany");
+    }
   });
 
   it("time zones include UTC and the profile's own, even an unlisted one", () => {

@@ -6,9 +6,11 @@ import de from "@/messages/de.json";
 import en from "@/messages/en.json";
 import es from "@/messages/es.json";
 import fr from "@/messages/fr.json";
+import id from "@/messages/id.json";
 import it_ from "@/messages/it.json";
 import ptBr from "@/messages/pt-br.json";
 import th from "@/messages/th.json";
+import vi from "@/messages/vi.json";
 import { BOM, CSV_COLUMNS, csvCell, renderExportCsv } from "./exportCsv";
 import type { ExportDoc, Translate } from "./exportText";
 import { parseCsv } from "./import/csv";
@@ -153,7 +155,7 @@ describe("csvCell: RFC 4180 and formula injection", () => {
 // words).
 describe("export-csv.json (the contract the app's CSV export matches)", () => {
   // The contract's language codes: pt is the /pt-br route's.
-  const MESSAGES: Record<string, object> = { en, th, fr, es, pt: ptBr, de, it: it_ };
+  const MESSAGES: Record<string, object> = { en, th, fr, es, pt: ptBr, de, it: it_, vi, id };
 
   it("its mood words are this locale's mood labels, moods 1-5 in order", () => {
     for (const [locale, words] of Object.entries(csvContract.moodWords)) {

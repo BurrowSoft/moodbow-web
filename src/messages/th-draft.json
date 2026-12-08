@@ -1015,11 +1015,6 @@
     "reason": "UX draft (native read pending)"
   },
   {
-    "key": "onboarding.consentNotice",
-    "en": "Moodbow is run by Vitor Carvalho, trading as BurrowSoft, Thailand. We keep your journal, including sensitive data such as your mood and health, to run your account and show it back to you. We don't sell it or use it for ads. You can change or delete it in Me. The Privacy Policy has the details.",
-    "reason": "UX draft (native read pending)"
-  },
-  {
     "key": "common.securityNotice",
     "en": "There's an important security update about Moodbow.",
     "reason": "UX draft (native read pending)"
@@ -1105,18 +1100,8 @@
     "reason": "UX draft (native read pending)"
   },
   {
-    "key": "plus.tryFree",
-    "en": "Try 7 days free",
-    "reason": "UX draft (native read pending)"
-  },
-  {
     "key": "plus.seePlus",
     "en": "See Plus",
-    "reason": "UX draft (native read pending)"
-  },
-  {
-    "key": "plus.thenPrice",
-    "en": "Then {price} a year",
     "reason": "UX draft (native read pending)"
   },
   {
@@ -1227,11 +1212,6 @@
   {
     "key": "plus.renews",
     "en": "Renews automatically.",
-    "reason": "UX draft (native read pending)"
-  },
-  {
-    "key": "plus.startTrial",
-    "en": "Start my 7-day free trial",
     "reason": "UX draft (native read pending)"
   },
   {
@@ -1635,16 +1615,6 @@
     "reason": "UX draft (native read pending)"
   },
   {
-    "key": "plus.trialFree",
-    "en": "Try 7 days free",
-    "reason": "UX draft (native read pending)"
-  },
-  {
-    "key": "plus.renewsTrial",
-    "en": "Then {price} a year · renews automatically",
-    "reason": "UX draft (native read pending)"
-  },
-  {
     "key": "today.setupLaterBody",
     "en": "Your daily reminder is off. You can turn it on and choose a time whenever you like.",
     "reason": "UX draft (native read pending)"
@@ -1660,18 +1630,8 @@
     "reason": "UX draft (native read pending)"
   },
   {
-    "key": "onboarding.errConsentRequired",
-    "en": "Please tick the boxes above to create your account.",
-    "reason": "UX draft (native read pending)"
-  },
-  {
     "key": "plus.todayCardTitle",
     "en": "See your moods over time",
-    "reason": "UX draft (native read pending)"
-  },
-  {
-    "key": "plus.todayCardTrial",
-    "en": "Try 7 days free. Then {price} a year.",
     "reason": "UX draft (native read pending)"
   },
   {
@@ -1685,23 +1645,13 @@
     "reason": "UX draft (native read pending)"
   },
   {
-    "key": "plus.offerBannerTitle",
-    "en": "Your first year for {offer}",
-    "reason": "UX draft (native read pending)"
-  },
-  {
     "key": "plus.offerBannerBody",
     "en": "Deeper insights for the year ahead: yearly charts, patterns, What lifts me, letters to future me and more.",
     "reason": "UX draft (native read pending)"
   },
   {
-    "key": "plus.offerSee",
-    "en": "See the offer",
-    "reason": "UX draft (native read pending)"
-  },
-  {
     "key": "plus.offerSmall",
-    "en": "Christmas special, until 31 December. Then {price} a year. Cancel anytime in Me → Moodbow Plus.",
+    "en": "Christmas special, until 31 December. Cancel anytime in Me → Moodbow Plus.",
     "reason": "UX draft (native read pending)"
   },
   {
@@ -1710,23 +1660,8 @@
     "reason": "UX draft (native read pending)"
   },
   {
-    "key": "plus.offerFirstYear",
-    "en": "Your first year: {offer}",
-    "reason": "UX draft (native read pending)"
-  },
-  {
-    "key": "plus.offerButton",
-    "en": "Get my first year for {offer}",
-    "reason": "UX draft (native read pending)"
-  },
-  {
-    "key": "plus.offerThen",
-    "en": "Then {price} a year · renews automatically",
-    "reason": "UX draft (native read pending)"
-  },
-  {
     "key": "plus.offerCardSmall",
-    "en": "Until 31 December. Then {price} a year. Cancel anytime in Me → Moodbow Plus.",
+    "en": "Until 31 December. Cancel anytime in Me → Moodbow Plus.",
     "reason": "UX draft (native read pending)"
   },
   {
@@ -2582,11 +2517,6 @@
   {
     "key": "plus.rowAiPlus",
     "en": "More AI reflections and a weekly AI report",
-    "reason": "UX draft (native read pending)"
-  },
-  {
-    "key": "plus.footerTrial",
-    "en": "7 days free, then {price} a year",
     "reason": "UX draft (native read pending)"
   },
   {
@@ -3923,5 +3853,110 @@
     "key": "app.tabInsightsSpoken",
     "en": "AI and Insights",
     "reason": "UX draft (native read pending; the tab's accessible name, with และ for the ampersand, UX 27 Nov)"
+  },
+  {
+    "key": "ai.planLeft",
+    "en": "Reflections left this week: {left} of {total}",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "ai.planCredits",
+    "en": "Your credits: {balance}",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "ai.planOutTitle",
+    "en": "You've used this week's reflections",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "ai.planOutBody",
+    "en": "They refill on Monday. Your entry is saved.",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "ai.planPlusLine",
+    "en": "Plus gives you 21 a week.",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "ai.planOutOk",
+    "en": "OK",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "plus.rowAiWeek",
+    "en": "AI reflections each week",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "plus.rowAiDeeper",
+    "en": "Deeper AI replies (Claude Sonnet 5.5)",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "auth.errEmailMissing",
+    "en": "Enter your email",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "auth.errPasswordMissing",
+    "en": "Enter your password",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "onboarding.oneTickOperator",
+    "en": "Moodbow is run by Vitor Carvalho, trading as BurrowSoft, Thailand.",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "onboarding.oneTickNotice",
+    "en": "Moodbow keeps what you log, including your mood and health notes, so you can look back on it. It's never sold or used for ads, and you can delete it any time in Me.",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "onboarding.oneTickHealth",
+    "en": "Yes, Moodbow can store my journal, including mood and health notes.",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "onboarding.oneTickError",
+    "en": "Tick the box to save your journal. Moodbow can't keep it without your yes.",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "onboarding.oneTickLegalCreate",
+    "en": "By creating an account, you confirm you're 18 or older and agree to the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>.",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "onboarding.oneTickLegalContinue",
+    "en": "By continuing, you confirm you're 18 or older and agree to the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>.",
+    "reason": "UX draft (native read pending; Web Dev first draft 4 Dec, for the Reviewer's check)"
+  },
+  {
+    "key": "export.exportSuggestions",
+    "en": "My suggestions",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "export.exportSuggestionReply",
+    "en": "Reply from the Moodbow team ({date})",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "plus.trialIncluded",
+    "en": "Includes a 7-day free trial.",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "plus.offerPriceLine",
+    "en": "{offer} for your first year, then {price} a year",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "home.freeNoAds",
+    "en": "Free to journal. No ads, ever.",
+    "reason": "UX draft (native read pending)"
   }
 ]

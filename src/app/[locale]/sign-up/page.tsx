@@ -32,8 +32,8 @@ export default async function SignUpPage({ params }: PageProps<"/[locale]/sign-u
   const supabase = await createSupabaseServerClient();
   const user = supabase ? (await supabase.auth.getUser()).data.user : null;
   if (user) redirect({ href: "/app", locale });
-  // The consent boxes are on this form now (1.3 §6): separate, unticked, each with its link, and
-  // checked again by the action. /consent stays for signed-in accounts that owe a consent.
+  // The consent is on this form (1.4.4 A1): the one tick, checked again by the action. /consent stays for
+  // signed-in accounts that owe a consent.
 
   const t = await getTranslations("onboarding");
   const ta = await getTranslations("auth");
@@ -53,7 +53,10 @@ export default async function SignUpPage({ params }: PageProps<"/[locale]/sign-u
           <GetHelpNow country={null} testId="signup-get-help" counted neutral />
         </div>
       </NextIntlClientProvider>
-      <SignUpForm healthLink={conditionMet("consumer-health-data-approved")} legalInEnglish={legalLocale(locale, "privacy") !== locale || legalLocale(locale, "terms") !== locale} />
+      <SignUpForm
+        healthLink={conditionMet("consumer-health-data-approved")}
+        legalInEnglish={legalLocale(locale, "privacy") !== locale || legalLocale(locale, "terms") !== locale}
+      />
     </PageShell>
   );
 }

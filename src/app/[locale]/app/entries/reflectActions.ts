@@ -3,6 +3,7 @@
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
+import { parsePlanState, readAiPlan } from "@/lib/journal/aiPlan";
 import { isUuid, REFLECT_SERVER_DEADLINE_MS, reflectOutcome, type Reflection, type ReflectResult } from "@/lib/journal/reflect";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -13,6 +14,8 @@ const toSignIn = async () => redirect({ href: "/sign-in", locale: await getLocal
 // the browser never calls it). Only the entry id and the tap's client_key
 // are sent: the function reads the entry itself, as that user. No entry or
 // reply text is logged here.
+// AI plans (ai-plan.json): "plans": 1 is sent only while get_my_ai_plan() says the plans are on, read
+// here on the server at each tap (never a flag from the browser). Off, or unreadable: today's request.
 export async function reflectOnEntry(entryId: string, clientKey: string): Promise<ReflectResult> {
   if (!isUuid(entryId) || !isUuid(clientKey)) return { status: "error", message: "reflectError" };
   const supabase = await createSupabaseServerClient();
@@ -20,10 +23,11 @@ export async function reflectOnEntry(entryId: string, clientKey: string): Promis
   const { data: auth } = await supabase.auth.getSession();
   const token = auth.session?.access_token;
   if (!token) return toSignIn();
+  const plans = (await readAiPlan(supabase)).enabled;
   let answer: Awaited<ReturnType<typeof supabase.functions.invoke>>;
   try {
     answer = await supabase.functions.invoke("reflect", {
-      body: { entry_id: entryId, client_key: clientKey },
+      body: plans ? { entry_id: entryId, client_key: clientKey, plans: 1 } : { entry_id: entryId, client_key: clientKey },
       headers: { Authorization: `Bearer ${token}` },
       // A held call ends here as no answer (it may still finish: the same
       // key then replays it).
@@ -56,6 +60,7 @@ export async function reflectOnEntry(entryId: string, clientKey: string): Promis
     status: "ok",
     reflection: { id: reflection.id, body: reflection.body, tier: reflection.tier === "lite" ? "lite" : "full", created_at: reflection.created_at },
     balance: typeof balance === "number" ? balance : null,
+    plan: plans ? parsePlanState((data as { plan?: unknown }).plan) : null,
   };
 }
 

@@ -7,6 +7,7 @@ import { SessionEnded } from "@/components/SessionEnded";
 import { currentUser } from "@/lib/journal/currentUser";
 import { conditionMet, pageGate } from "@/lib/conditions";
 import { aiShown, FOCUS_AREAS, isTone } from "@/lib/journal/ai";
+import { PLAN_OFF, readAiPlan } from "@/lib/journal/aiPlan";
 import { getMe, hasCurrentConsent } from "@/lib/journal/me";
 import { SUPPORT_EMAIL } from "@/lib/site";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -82,11 +83,13 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
   // Share your week (1.4 G): the number of active links, in the same round, for the always-visible
   // line (UX, the coercion defence). A failed read shows the row without the line.
   const shareOn = pageGate("trusted-share-live") !== "hidden";
-  const [plusPage, reports, letterCount, activeShares] = await Promise.all([
+  // AI plans (ai-plan.json): Me → AI's counts, in the same round, only where AI is shown. Off or unreadable: today's section.
+  const [plusPage, reports, letterCount, activeShares, aiPlan] = await Promise.all([
     plusOn ? withTimeout(readPlusPage(supabase, user.id, me.profile?.country, locale), PLUS_ON_ME_MS).catch(() => null) : null,
     plusOn ? supabase.from("ai_reports").select("id", { count: "exact", head: true }).eq("kind", "weekly") : null,
     lettersOn && plusOn ? supabase.from("letters").select("id", { count: "exact", head: true }) : null,
     shareOn ? supabase.from("share_links").select("id", { count: "exact", head: true }).is("revoked_at", null).gt("expires_at", new Date().toISOString()) : null,
+    aiShown(me) ? readAiPlan(supabase) : PLAN_OFF,
   ]);
   const activeShareCount = activeShareLine(activeShares);
   const plus = plusPage?.view ?? null;
@@ -112,7 +115,12 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
   }
 
   return (
-    <section className="space-y-8">
+    // overflow-wrap inherits: any word in Me too long for its line may break rather than push the page sideways.
+    // WebKit never hyphenates, so at 320 px with 200 % text Indonesian's long titles (Percakapanmu, keselamatanku)
+    // overflowed by 26 px (the Web Tester, V9; UX: a mid-word break is accepted at that size). It only acts on a
+    // word that can't fit, so normal sizes are unchanged. Those titles now carry soft hyphens (id.json,
+    // largeText.test), so they break at "Percakapan-" / "keselama-" first; this stays for any other long word.
+    <section data-testid="me-sections" className="space-y-8 [overflow-wrap:anywhere]">
       {/* No visible title (Vitor, 14 Nov): help comes first; screen readers still hear "Me". */}
       <h1 className="sr-only">{t("tabMe")}</h1>
       {/* Get help now (M8): at the top, on its own, AI or not; not repeated
@@ -133,6 +141,7 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
           }}
           consented={hasCurrentConsent(me, "ai")}
           credits={{ balance: me.credits?.balance ?? 0 }}
+          plan={aiPlan.enabled ? aiPlan : null}
         />
       )}
       {pastReports && (
@@ -166,7 +175,8 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
       )}
       {pageGate("safety-plan-live") !== "hidden" && (
         <section aria-labelledby="me-safety-plan" className="rounded-3xl border border-border bg-surface p-[24px]">
-          <h2 id="me-safety-plan" className="text-lg font-medium text-text">
+          {/* id's long "keselamatanku" (Rencana keselamatanku) ran 1 px past 320 px at 200 % text (the Web Tester, #450): it may break. */}
+          <h2 id="me-safety-plan" className="min-w-0 text-lg font-medium text-text [overflow-wrap:anywhere]">
             <Link href="/app/me/safety-plan" data-testid="me-safety-plan" className={link}>
               {(await getTranslations("safetyPlan"))("title")}
             </Link>

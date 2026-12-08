@@ -6,17 +6,17 @@ import { redirect } from "@/i18n/navigation";
 import { dataLocale } from "@/i18n/routing";
 import { isRateLimit, logAuthFailure } from "@/lib/authErrors";
 import { isValidEmail, normalizeEmail } from "@/lib/email";
-import { consentItem, withLanguage } from "@/lib/legalVersions";
-import { CONSENT_COOKIE, grantedAtConsent } from "@/lib/onboardingConsent";
+import { oneTickItems, withLanguage } from "@/lib/legalVersions";
+import { CONSENT_COOKIE } from "@/lib/onboardingConsent";
 import { PASSWORD_MIN_LENGTH } from "@/lib/password";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type SignUpState =
   | { status: "idle" }
-  // email/age echo what was typed: React resets the form after an action,
-  // and the fields come back from these values (the password is held by the
+  // email echoes what was typed: React resets the form after an action,
+  // and the field comes back from this value (the password is held by the
   // page and never echoed).
-  | { status: "error"; error: "emailInvalid" | "passwordShort" | "consentRequired" | "ageRequired" | "emailTaken" | "rateLimited" | "generic"; email?: string; age?: boolean }
+  | { status: "error"; error: "emailInvalid" | "passwordShort" | "consentRequired" | "emailTaken" | "rateLimited" | "generic"; email?: string }
   // notice: the outcome of the last action on the Check email step.
   | { status: "checkEmail"; email: string; notice?: "resent" | "notConfirmed" | "rateLimited" | "generic" };
 
@@ -39,18 +39,18 @@ export async function signUpFlow(prev: SignUpState, form: FormData): Promise<Sig
 async function signUp(form: FormData): Promise<SignUpState> {
   const locale = await getLocale();
   type SignUpError = Extract<SignUpState, { status: "error" }>["error"];
-  const fail = (error: SignUpError): SignUpState => ({ status: "error", error, email: String(form.get("email") ?? ""), age: form.get("age") === "on" });
+  const fail = (error: SignUpError): SignUpState => ({ status: "error", error, email: String(form.get("email") ?? "") });
   const email = normalizeEmail(form.get("email"));
   const password = String(form.get("password") ?? "");
   if (!isValidEmail(email)) return fail("emailInvalid");
   if ([...password].length < PASSWORD_MIN_LENGTH) return fail("passwordShort");
-  // The consents, on this form (1.3 §6): each its own box, never pre-ticked, checked here again
-  // whatever the browser sent. Per item with POLICY_VERSIONS, as Consent records them.
-  if (form.get("privacy") !== "on" || form.get("health") !== "on") return fail("consentRequired");
-  if (form.get("age") !== "on") return fail("ageRequired");
+  // The one tick (1.4.4 A1, decision 269): the health box is the only one, checked here again whatever the
+  // browser sent. Create account itself agrees to the Terms, the Privacy Policy and 18+ (the legal line
+  // under it), so all four are recorded, at the same versions, each with the screen's wording ("text").
+  if (form.get("health") !== "on") return fail("consentRequired");
   // Never the AI consent, whatever the form sent: it's asked only in Me → AI, on its own sheet,
   // where AI is actually available (UX, 23 Nov, the AI go-live, as the app).
-  const consents = grantedAtConsent();
+  const consents = oneTickItems();
   const store = await cookies();
 
   const supabase = await createSupabaseServerClient();
@@ -64,7 +64,7 @@ async function signUp(form: FormData): Promise<SignUpState> {
     password,
     // Read by the auth trigger (moodbow-app migration 001): profile + consents.
     // No country: the web doesn't know it (the registry default applies).
-    options: { data: { locale: dataLocale(locale), time_zone: TIME_ZONE.test(tz) ? tz : null, consents: withLanguage([...consents, consentItem("age_18")], dataLocale(locale)) } },
+    options: { data: { locale: dataLocale(locale), time_zone: TIME_ZONE.test(tz) ? tz : null, consents: withLanguage(consents, dataLocale(locale)) } },
   });
   if (error) {
     if (error.code === "user_already_exists" || error.code === "email_exists") return fail("emailTaken");

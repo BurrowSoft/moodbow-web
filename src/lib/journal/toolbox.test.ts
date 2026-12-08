@@ -1,10 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import contract from "../../../content/contracts/toolbox.json";
-import yourWeek from "../../../content/contracts/your-week.json";
+import { claimWords, diagnosisWords } from "./pendingContractWords";
 import { breathingAt, cycleSeconds, FREE_PATTERN, parseToolboxItems, patternById, patternSeconds, PATTERNS, TOOLBOX_RULES, toolboxCardShows, toolboxLength, toolboxProblem } from "./toolbox";
 
-const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th"] as const;
+const LANGUAGES = ["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"] as const;
 const strings = (l: string) => (JSON.parse(readFileSync(`src/messages/${l}.json`, "utf8")) as { toolbox: Record<string, string> }).toolbox;
 
 describe("toolbox rules (content/contracts/toolbox.json)", () => {
@@ -117,7 +116,7 @@ describe("toolbox words, in every language (the Reviewer's read)", () => {
 
   it("no claim about what breathing does, no treatment words, no diagnosis words", () => {
     for (const l of LANGUAGES) {
-      const words = [...contract.claimWords[l], ...(yourWeek.diagnosisWords as Record<string, string[]>)[l]];
+      const words = [...claimWords(l), ...diagnosisWords(l)];
       for (const [k, v] of Object.entries(strings(l))) {
         const text = v.toLocaleLowerCase(l);
         for (const w of words) expect(text.includes(w.toLocaleLowerCase(l)), `${l} ${k}: "${w}"`).toBe(false);

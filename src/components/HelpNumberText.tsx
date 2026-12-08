@@ -15,7 +15,10 @@ import { WHOLE_NAME_CLASS, WHOLE_NAMES } from "@/lib/wholeNames";
 //   at its compound boundary, with a hyphen ("Telefon- / Seelsorge": a soft hyphen there, the only one). An ordinary
 //   long word in a name hyphenates at large text (globals.css, [data-help-name]); the number and the verb never do.
 export function HelpNumberText({ text, number, name }: { text: string; number: string; name?: string }) {
-  const at = text.indexOf(number);
+  // The number itself, not the same digits inside the name (ID: "Healing119" and 119).
+  const named = name ? text.indexOf(name) : -1;
+  let at = text.indexOf(number);
+  if (named >= 0 && at >= named && at < named + name!.length) at = text.indexOf(number, named + name!.length);
   if (at < 0) return text;
   const open = text[at - 1] === "(" ? "(" : "";
   const close = text[at + number.length] === ")" ? ")" : "";

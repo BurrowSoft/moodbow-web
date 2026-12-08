@@ -20,9 +20,8 @@ export const FILES = ["ai-plan.json", "appointment.json", "bo.md", "colour-map.j
 
 // Files held at another app commit than the one synced, with why. Each is listed in SOURCE.json's
 // "held". Drop an entry once the app's master carries that file's version.
-// None held since the 20 Nov re-sync at app master 2a2c5812: every file is app master's, plus-entitlement.json v2
-// (042's cancel_at) included, and the 1.4 drafts the web carried (Routine's appointment, export and patterns rules,
-// the late-night note) are the app's own now.
+// None held since the 7 Dec sync at app master 0b0a4c72: the web renders "My suggestions" (export-text.md, 048), so
+// the text export and its fixtures are the app's again (#456 had held them at 59438be9).
 export const HELD = {};
 
 const gh = (path, accept) => execFileSync("gh", ["api", ...(accept ? ["-H", `Accept: ${accept}`] : []), path], { stdio: ["ignore", "pipe", "inherit"] });

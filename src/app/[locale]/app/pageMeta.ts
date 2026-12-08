@@ -23,7 +23,9 @@ export async function insightsMetadata(locale: string) {
 
 // A journal page with its own title ("New entry · Moodbow", a day's date):
 // the route announcer reads the title, so each page needs its own (a11y pass).
+// A heading's soft hyphens (U+00AD, where a long word may break at large text: id "Rencana keselama·tan·ku") are for
+// the page, not the tab or a bookmark: the title drops them.
 export async function titledMetadata(title: string, locale: string) {
   const meta = await getTranslations({ locale, namespace: "meta" });
-  return { title: meta("pageTitle", { title }), robots: { index: false, follow: false } };
+  return { title: meta("pageTitle", { title: title.replace(/­/g, "") }), robots: { index: false, follow: false } };
 }

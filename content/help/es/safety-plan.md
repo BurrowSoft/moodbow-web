@@ -5,7 +5,7 @@ topic: Help
 ---
 {pending:app_safety_plan|safety_plan_live}Si estás en peligro ahora mismo, llama al número de emergencias de tu zona.
 
-En **Yo → Mi plan de seguridad**, apunta lo que puede ayudarte a pasar un momento difícil, para tenerlo a mano cuando lo necesites. Rellénalo en un día más tranquilo. Cada parte es opcional.
+En **Yo → Mi plan de seguridad**, apunta lo que puede ayudarte a pasar un momento difícil, para tenerlo a mano cuando lo necesites. Complétalo en un día más tranquilo. Cada parte es opcional.
 
 Tiene seis partes:
 1. **Señales de alerta:** lo que te indica que quizá empieza un momento difícil.
@@ -17,7 +17,7 @@ Tiene seis partes:
 
 Toca **Guardar** debajo de una parte cuando hayas escrito en ella. Las partes 4 y 5 admiten hasta 10 personas cada una.
 
-En cuanto tu plan tenga algo, **Mi plan de seguridad** aparece también debajo de los números en **¿Quieres hablar con alguien?**{pending:your_week_live}, y a su lado en una **Tu semana** difícil{/pending}. Un plan vacío no muestra ningún botón.
+En cuanto tu plan tenga algo, **Mi plan de seguridad** aparece también debajo de los números en **¿Quieres hablar con alguien?**{pending:your_week_live}, y a su lado en **Tu semana** cuando la semana ha sido difícil{/pending}. Un plan vacío no muestra ningún botón.
 
 **Quién puede verlo:** solo tú. La IA de Moodbow nunca lee tu plan. Se incluye cuando exportas tus datos y se elimina con tu cuenta.{pending:app_safety_plan}
 

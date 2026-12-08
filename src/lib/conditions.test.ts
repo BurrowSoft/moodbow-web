@@ -74,6 +74,12 @@ describe("conditions", () => {
     expect(conditionMet("app-open-link")).toBe(true);
     expect(conditionMet("anon-start-live")).toBe(true);
   });
+
+  // 1.4.4 A1 (decision 269): met once moodbow-app migration 050 (consents.text_version) was on prod (#447). Since
+  // the cleanup after the flip, the one tick is the only consent and nothing reads the gate: it stays met as the record.
+  it("the one tick stays met (a record: the three boxes are gone)", () => {
+    expect(conditionMet("one-tick-live")).toBe(true);
+  });
 });
 
 describe("pageGate (fails closed)", () => {

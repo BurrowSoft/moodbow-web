@@ -11,6 +11,7 @@ import { FESTIVE_CARD, Lights, Tree } from "../../PlusSheet";
 import { SAVE_WAIT_MS } from "@/lib/ui/withTimeout";
 import { countTap } from "@/lib/analyticsEvents";
 import { LABEL_TRACKING, OFFER_STRIP_LIGHTS } from "@/lib/ui/largeText";
+import { PRICE_LINE, SECONDARY_LINE } from "@/lib/ui/priceFirst";
 
 // Free rows, then what Plus adds: "your journal is free, Insights come with Plus" (Vitor, 14 Nov;
 // specs/1.3-offer-review-voice-taps.md §2). Decision 265 (as the app's #319): "No ads" leads, ticked
@@ -21,8 +22,15 @@ import { LABEL_TRACKING, OFFER_STRIP_LIGHTS } from "@/lib/ui/largeText";
 // Large text on a narrow screen: the page is a 13em column or narrower (the hyphen rule's query, globals.css).
 const narrowLargeText = () => typeof window !== "undefined" && window.matchMedia?.("(max-width: 13em)").matches === true;
 
+// AI plans (specs/ai-plans.md §5), only while the plans are on and AI is available (the page's aiPlans):
+// rowAiWeek, with a number in each column (each plan's weekly reflections), and rowAiDeeper (Plus).
+// Their place is the app's (#328, UX): after Insights, then Your week.
 const FREE_ROWS = ["rowNoAds", "rowJournal", "rowTimeline", "rowHelp", "rowAppointment", "rowData"] as const;
-const PLUS_ROWS = ["rowInsights", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes"] as const;
+const PLUS_ROWS = ["rowInsights", "rowAiWeek", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes"] as const;
+
+// Rows that show a value in each column instead of a tick (Free, Plus).
+const VALUES: Partial<Record<(typeof FREE_ROWS)[number] | (typeof PLUS_ROWS)[number], [string, string]>> = { rowAiWeek: ["7", "21"] };
+const PLAN_ROWS: readonly string[] = ["rowAiWeek", "rowAiDeeper"];
 
 function Tick({ label, plus }: { label: string; plus?: boolean }) {
   return (
@@ -50,8 +58,8 @@ function Lock({ label }: { label: string }) {
 // UX, 26 Nov: a claim never goes live before the feature). Without it, the same row without the plan (its test id
 // unchanged).
 // yourWeek: whether the Your week row shows (decision 265): weekly-report-live met and aiShown(me), from the page.
-// Left out, no AI row.
-export function PlusScreen({ view, price, offer = null, started, safetyPlan = false, yourWeek = false }: { view: PlusView; price: string; offer?: PlusOfferPrices | null; started: boolean; safetyPlan?: boolean; yourWeek?: boolean }) {
+// Left out, no AI row. aiPlans: the AI plans' two rows (above). Left out, neither.
+export function PlusScreen({ view, price, offer = null, started, safetyPlan = false, yourWeek = false, aiPlans = false }: { view: PlusView; price: string; offer?: PlusOfferPrices | null; started: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean }) {
   const t = useTranslations("plus");
   const tt = useTranslations("today");
   const locale = useLocale();
@@ -103,8 +111,9 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
     setBusy(false);
   };
 
-  const rows = FREE_ROWS.map((k) => ({ k, free: true }));
-  const plusRows = PLUS_ROWS.filter((k) => k !== "rowYourWeek" || yourWeek).map((k) => ({ k, free: false }));
+  const shown = (k: string) => (PLAN_ROWS.includes(k) ? aiPlans : true);
+  const rows = FREE_ROWS.filter(shown).map((k) => ({ k, free: true }));
+  const plusRows = PLUS_ROWS.filter((k) => (k !== "rowYourWeek" || yourWeek) && shown(k)).map((k) => ({ k, free: false }));
 
   // Large text (UX, 12 Nov, the Web Tester's long-language pass): when the whole footer would take
   // more than 40 % of the screen's height, the table was left a slit. Then the page scrolls as a
@@ -236,30 +245,30 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
       </>
     ) : offer ? (
       <>
-        {/* The Christmas strip carries the offer's name (no kicker above the title). */}
-        <div data-testid={id("offer-strip")} className={`flex items-center gap-[12px] rounded-2xl px-[12px] py-[8px] text-left ${FESTIVE_CARD}`}>
-          <Tree />
-          <span className="min-w-0 flex-1">
-            <span className="block font-medium text-[#F3D27A]">{t("offerLabel")}</span>
-            <span className="block text-[0.875em]">{t("offerStripBody")}</span>
-          </span>
-          {/* Decoration: out of the way at large text, so the offer's name has the room (largeText.ts). */}
-          <span className={OFFER_STRIP_LIGHTS}>
-            <Lights />
-          </span>
-        </div>
-        {/* Dropped on small screens and at large text: the button already says it (Vitor). */}
+        {/* Price first (priceFirst.ts): the billed amounts lead, the largest and boldest pricing text, at every size;
+            the Christmas strip, the offer's name, comes under them, and the button names neither. */}
+        <p data-testid={id("price")} className={`${PRICE_LINE} ${large ? "leading-tight" : ""}`}>
+          {t("offerPriceLine", { offer: offer.firstYear, price: offer.price })}
+        </p>
+        {/* Decoration and the offer's name: dropped at large text, where the price line already says it all. */}
         {!large && (
-          <p data-testid={id("price")} className="font-medium">
-            {t("offerFirstYear", { offer: offer.firstYear })}
-          </p>
+          <div data-testid={id("offer-strip")} className={`flex items-center gap-[12px] rounded-2xl px-[12px] py-[8px] text-left ${FESTIVE_CARD}`}>
+            <Tree />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[0.875em] text-[#F3D27A]">{t("offerLabel")}</span>
+              <span className="block text-[0.875em]">{t("offerStripBody")}</span>
+            </span>
+            <span className={OFFER_STRIP_LIGHTS}>
+              <Lights />
+            </span>
+          </div>
         )}
         <button type="button" data-testid={id("start")} disabled={busy} onClick={() => void go("/api/checkout/stripe")} className={`${dialogButton(true)} ${large ? "leading-tight" : ""}`}>
-          {t("offerButton", { offer: offer.firstYear })}
+          {t("start")}
         </button>
-        {/* The renewal, at body size, right under the button (the ruling). */}
-        <p data-testid={id("renews")} className={large ? (top ? "leading-tight" : "leading-snug") : ""}>
-          {t("offerThen", { price: offer.price })}
+        {/* The renewal right under the button (the ruling), secondary: it no longer repeats the price. */}
+        <p data-testid={id("renews")} className={`${SECONDARY_LINE} ${large ? (top ? "leading-tight" : "leading-snug") : ""}`}>
+          {t("renews")}
         </p>
         {!large && (
           <p data-testid={id("cancel")} className="text-[0.875em] text-muted">
@@ -269,21 +278,25 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
       </>
     ) : (
       <>
-        {/* The words (UX, board 2): with the free week, "Try 7 days free" here and the price under
-            the button with the renewal; without it, the yearly price here. The same at every size. */}
-        <p data-testid={id("price")} className={`font-medium ${large ? "leading-tight" : ""}`}>
-          {view.trial ? t("trialFree") : t("priceYear", { price })}
+        {/* Price first (priceFirst.ts): the yearly price is the largest, boldest pricing text, with or without the
+            free week; the free week is a smaller line under it, and the button never names it. At large text the
+            lines sit closer (de: three lines at 32 px), so the content keeps room. The order (UX, the Web Tester's
+            board comparison): the price, the button, the renewal line under it, then where to cancel. */}
+        <p data-testid={id("price")} className={`${PRICE_LINE} ${large ? "leading-tight" : ""}`}>
+          {t("priceYear", { price })}
         </p>
-        {/* At large text its lines sit closer (de: three lines at 32 px), so the content keeps room.
-            The order (UX, the Web Tester's board comparison): the price, the button, the renewal
-            line under it, then where to cancel. */}
+        {view.trial && (
+          <p data-testid={id("trial")} className={`${SECONDARY_LINE} ${large ? "leading-tight" : ""}`}>
+            {t("trialIncluded")}
+          </p>
+        )}
         <button type="button" data-testid={id("start")} disabled={busy} onClick={() => void go("/api/checkout/stripe")} className={`${dialogButton(true)} ${large ? "leading-tight" : ""}`}>
-          {view.trial ? t("startTrial") : t("start")}
+          {t("start")}
         </button>
         {/* In em, so it follows the footer's cap at large text (the same size as before otherwise). */}
         {/* Under the title its lines sit a little closer still, so the three are in view on landing (#410's CI, de). */}
-        <p data-testid={id("renews")} className={`text-[0.875em] text-muted ${large ? (top ? "leading-tight" : "leading-snug") : ""}`}>
-          {view.trial ? t("renewsTrial", { price }) : t("renews")}
+        <p data-testid={id("renews")} className={`${SECONDARY_LINE} ${large ? (top ? "leading-tight" : "leading-snug") : ""}`}>
+          {t("renews")}
         </p>
         {/* Where to cancel (the Reviewer's ruling): here, or at the end of the content at large text,
             where the pinned part keeps only the price, the button and the renewal. */}
@@ -316,6 +329,17 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
         <p data-testid="plus-cancel" className="text-sm text-muted">
           {t("cancelWhere")}
         </p>
+      )}
+      {/* During the offer the screen names it and its end date in every layout (UX, 8 Dec). In the large layout the
+          footer keeps only the price-first block, so the strip's words come here, small and muted: under the same cap
+          as the price's block, so the price stays at least 1.3× them at every size (priceFirst.ts). */}
+      {!has && large && offer && (
+        <div className="[font-size:min(1rem,max(10vw,32px))]">
+          <p data-testid="plus-offer-note" className={SECONDARY_LINE}>
+            <span className="block">{t("offerLabel")}</span>
+            <span className="block">{t("offerStripBody")}</span>
+          </p>
+        </div>
       )}
       {!has && (
         <Link href="/app/me" data-testid="plus-not-now" className="inline-flex min-h-11 items-center justify-center text-sm font-medium text-accent underline underline-offset-4">
@@ -425,10 +449,10 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
                   {t(k === "rowHelp" && !safetyPlan ? "rowHelpNoPlan" : k)}
                 </th>
                 <td role="cell" data-label={t("colFree")} className="px-1 py-2">
-                  {free ? <Tick label={t("included")} /> : <Lock label={t("plusOnly")} />}
+                  {VALUES[k] ? <span className="block text-center font-medium tabular-nums">{VALUES[k][0]}</span> : free ? <Tick label={t("included")} /> : <Lock label={t("plusOnly")} />}
                 </td>
                 <td role="cell" data-label={t("colPlus")} data-plus-col="" className="px-1 py-2">
-                  <Tick label={t("included")} plus />
+                  {VALUES[k] ? <span className="block text-center font-medium tabular-nums text-accent">{VALUES[k][1]}</span> : <Tick label={t("included")} plus />}
                 </td>
               </tr>
             ))}

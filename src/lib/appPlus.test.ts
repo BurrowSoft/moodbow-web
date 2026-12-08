@@ -18,12 +18,12 @@ const text = (html: string) => html.replace(/<[^>]+>/g, "").split("&#39;").join(
 const legal = (locale: string, slug: string, met: (id: string) => boolean) => text(renderLegal(readFileSync(`content/legal/${locale}/${slug}.md`, "utf8"), met, null).html);
 
 // Help's web-only bullet in Moodbow Plus, per language: how it starts, and the Manage Plus it names (only there).
-const HELP_WEB = { en: "Bought on the web", es: "Comprado en la web", fr: "Acheté sur le web", de: "Im Web gekauft", it: "Acquistato sul web", "pt-br": "Comprado na web", th: "ซื้อบนเว็บ" };
+const HELP_WEB = { en: "Bought on the web", es: "Comprado en la web", fr: "Acheté sur le web", de: "Im Web gekauft", it: "Acquistato sul web", "pt-br": "Comprado na web", th: "ซื้อบนเว็บ", vi: "Mua trên web", id: "Dibeli di web" };
 // What the 1.4.0 app doesn't have (the Reviewer, #400, checked against moodbow-app 4eb6a58f): the extra daily reminder
 // times (reminders.md) and Plus's breathing patterns and extra reminders (Moodbow Plus's "On the web, Plus also adds").
-const REMINDERS_WEB = { en: "With Moodbow Plus, you c", es: "Con Moodbow Plus, puedes", fr: "Avec Moodbow Plus, vous", de: "Mit Moodbow Plus kannst", it: "Con Moodbow Plus puoi", "pt-br": "Com o Moodbow Plus, voc", th: "ด้วย Moodbow Plus" };
-const ALSO_ON_WEB = { en: " On the web, Plus also adds", es: " En la web, Plus también añade", fr: " Sur le web, Plus ajoute aussi", de: " Im Web gibt Plus außerdem", it: " Sul web, Plus aggiunge anche", "pt-br": " Na web, o Plus também acrescenta", th: " บนเว็บ Plus ยังเพิ่ม" };
-const MANAGE_PLUS = { en: "Manage Plus", es: "Gestionar Plus", fr: "Gérer Plus", de: "Plus verwalten", it: "Gestisci Plus", "pt-br": "Gerenciar o Plus", th: "จัดการ Plus" };
+const REMINDERS_WEB = { en: "With Moodbow Plus, you c", es: "Con Moodbow Plus, puedes", fr: "Avec Moodbow Plus, vous", de: "Mit Moodbow Plus kannst", it: "Con Moodbow Plus puoi", "pt-br": "Com o Moodbow Plus, voc", th: "ด้วย Moodbow Plus", vi: "Với Moodbow Plus, bạn có", id: "Dengan Moodbow Plus, kamu" };
+const ALSO_ON_WEB = { en: " On the web, Plus also adds", es: " En la web, Plus también añade", fr: " Sur le web, Plus ajoute aussi", de: " Im Web gibt Plus außerdem", it: " Sul web, Plus aggiunge anche", "pt-br": " Na web, o Plus também acrescenta", th: " บนเว็บ Plus ยังเพิ่ม", vi: " Trên web, Plus còn thêm", id: " Di web, Plus juga menambahkan" };
+const MANAGE_PLUS = { en: "Manage Plus", es: "Gestionar Plus", fr: "Gérer Plus", de: "Plus verwalten", it: "Gestisci Plus", "pt-br": "Gerenciar o Plus", th: "จัดการ Plus", vi: "Quản lý Plus", id: "Kelola Plus" };
 
 describe("Plus in the app before the web's (app_plus alone)", () => {
   it("today: the app's Plus (group 5) and the web's (group 1) are both met, and the offer", () => {
@@ -124,8 +124,8 @@ describe("Plus in the app before the web's (app_plus alone)", () => {
         }
       }
     }
-    // The Terms' two parts and privacy's reminder times in en and es; in 7 languages, Help's Manage Plus bullet, the extra
+    // The Terms' two parts and privacy's reminder times in en and es; in 9 languages, Help's Manage Plus bullet, the extra
     // reminder times and Moodbow Plus's "also on the web".
-    expect(webOnly).toBe(2 * 3 + 7 * 3);
+    expect(webOnly).toBe(2 * 3 + 9 * 3);
   });
 });

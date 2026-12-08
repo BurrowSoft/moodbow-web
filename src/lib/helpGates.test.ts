@@ -38,6 +38,14 @@ describe("helpGates.json (the proxy's list of published Help articles)", () => {
     expect(() => gateOf("{pending:a}A")).toThrow("unclosed");
   });
 
+  it("{pending:!x} is published while x isn't met (an article a flip retires)", () => {
+    const gate = gateOf("{pending:!x}OLD{/pending}");
+    expect(gate).toEqual([{ ids: ["!x"], then: true }]);
+    expect(gatePublished(gate, () => false)).toBe(true);
+    expect(gatePublished(gate, (id) => id === "x")).toBe(false);
+    expect(gatePublished(gateOf("{pending:y|!x}M{/pending}"), (id) => id === "x")).toBe(false);
+  });
+
   it("answers for the live conditions: a missing slug or one not out yet is unpublished", () => {
     expect(helpArticlePublished("en", "check-ins")).toBe(true);
     expect(helpArticlePublished("es", "get-help-now")).toBe(true);

@@ -4,6 +4,8 @@
 // same bytes, and both test that export_fixture.json gives
 // export_fixture.txt exactly.
 
+import { localDay } from "./journal/account";
+
 // A translator for the user's language: t("namespace.key", { … }).
 export type Translate = (key: string, values?: Record<string, string>) => string;
 
@@ -33,6 +35,11 @@ export type ExportDoc = {
     people?: { section: string; name: string; phone?: string | null }[];
   } | null;
   letters?: { body: string; written_on: string; opens_on: string; opened_at: string | null }[];
+  // Suggest an idea (the app's migration 048), in the server's order (created_at). Only these fields are rendered:
+  // reply_with_care, status, lang and seen_reply_at stay in the JSON (UX, 30 Nov).
+  suggestions?: { body: string; created_at: string; reply_body?: string | null; replied_at?: string | null }[];
+  // The profile's zone: the suggestions' dates are its calendar days, as the file names are.
+  profile?: { time_zone?: string | null } | null;
   ai_reflections?: ReflectionRow[];
   ai_memories?: MemoryRow[];
   // `plus` (030) and the rest of the account are JSON only (the contract): never rendered.
@@ -151,6 +158,22 @@ export function renderExportText(doc: ExportDoc, t: Translate): string {
     // Unopened: opened_at null or missing, as the app reads it.
     const items = letters.map((l) => `${!l.opened_at ? `${l.written_on} ${t("export.exportLetterLocked", { date: l.opens_on })}` : l.written_on}\n${cleanBody(l.body)}`);
     blocks.push(`${t("export.exportLetters")}\n${items.join("\n\n")}`);
+  }
+
+  // My suggestions (048; export-text.md §8): each one, and the team's reply under it when there is one. Dates are the
+  // calendar day in the profile's time zone (UTC if missing or unknown: localDay), as the file names are. Nothing
+  // in the text says a suggestion was flagged.
+  const suggestions = doc.suggestions ?? [];
+  if (suggestions.length > 0) {
+    const zone = typeof doc.profile?.time_zone === "string" ? doc.profile.time_zone : "UTC";
+    const items = suggestions.map((s) =>
+      [
+        localDay(s.created_at, zone),
+        cleanBody(s.body),
+        ...(typeof s.reply_body === "string" ? [t("export.exportSuggestionReply", { date: localDay(String(s.replied_at ?? ""), zone) }), cleanBody(s.reply_body)] : []),
+      ].join("\n"),
+    );
+    blocks.push(`${t("export.exportSuggestions")}\n${items.join("\n\n")}`);
   }
 
   const reflections = doc.ai_reflections ?? [];

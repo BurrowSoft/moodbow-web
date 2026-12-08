@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { withLanguage } from "@/lib/legalVersions";
 import { CONSENT_COOKIE, grantedAtConsent } from "@/lib/onboardingConsent";
 import { onboardingStep } from "@/lib/journal/me";
-import { POLICY_VERSIONS } from "@/lib/legalVersions";
+import { CONSENT_TEXT, oneTickItems, POLICY_VERSIONS } from "@/lib/legalVersions";
 
 // W0 part 2: the onboarding actions with mocked Supabase, cookies and
 // next-intl redirects.
@@ -72,6 +72,7 @@ beforeEach(() => {
   for (const fn of Object.values(auth)) fn.mockReset();
 });
 
+// Only the e2e staging fixtures use it now (the accounts they create need current consents).
 describe("grantedAtConsent", () => {
   it("the required three, never AI (asked only in Me → AI; UX, 23 Nov, the AI go-live)", () => {
     expect(grantedAtConsent().map((i) => i.kind)).toEqual(["privacy", "terms", "health_data"]);
@@ -105,73 +106,97 @@ describe("giveConsent: no AI consent here (UX, 23 Nov, the AI go-live: only in M
     signedIn();
     aiGate = "live";
     me({ age_18: { version: "1", granted: true } });
-    await redirected(giveConsent(idle, form({ privacy: "on", health: "on", ai: "on" })));
-    expect(rpc).toHaveBeenCalledWith("record_consents", { p_items: withLanguage(grantedAtConsent(), "en") });
+    await redirected(giveConsent(idle, form({ health: "on", ai: "on" })));
+    expect(rpc).toHaveBeenCalledWith("record_consents", { p_items: withLanguage(oneTickItems(), "en") });
     const items = rpc.mock.calls.find((c) => c[0] === "record_consents")![1].p_items;
     expect(items.map((i: { kind: string }) => i.kind)).not.toContain("ai");
   });
 });
 
 describe("giveConsent", () => {
-  it("both required boxes, checked again on the server", async () => {
+  it("the health box, checked again on the server (the old boxes don't stand in for it)", async () => {
     signedOut();
-    expect(await giveConsent(idle, form({ privacy: "on" }))).toMatchObject({ status: "error", error: "required" });
-    expect(await giveConsent(idle, form({ health: "on" }))).toMatchObject({ status: "error", error: "required" });
+    expect(await giveConsent(idle, form({}))).toMatchObject({ status: "error", error: "required" });
+    expect(await giveConsent(idle, form({ privacy: "on", age: "on" }))).toMatchObject({ status: "error", error: "required" });
     expect(jar.size).toBe(0);
   });
 
   it("signed out: straight to Create account, where the boxes are now (1.3 §6); no cookie, nothing recorded", async () => {
     signedOut();
     aiGate = "draft";
-    expect(await redirected(giveConsent(idle, form({ privacy: "on", health: "on", ai: "on" })))).toEqual({ redirect: "/sign-up" });
+    expect(await redirected(giveConsent(idle, form({ health: "on", ai: "on" })))).toEqual({ redirect: "/sign-up" });
     expect(jar.size).toBe(0);
     expect(rpc).not.toHaveBeenCalled();
   });
 
   it("Auth didn't answer: the generic error, never the new-account cookie + sign-up (reviewer #18 sweep)", async () => {
     auth.getUser.mockResolvedValue({ data: { user: null }, error: { name: "AuthRetryableFetchError", status: 0 } });
-    expect(await giveConsent(idle, form({ privacy: "on", health: "on" }))).toEqual({ status: "error", error: "generic" });
+    expect(await giveConsent(idle, form({ health: "on" }))).toEqual({ status: "error", error: "generic" });
     expect(jar.size).toBe(0);
     expect(rpc).not.toHaveBeenCalled();
   });
 
   it("works without Supabase config for the signed-out path", async () => {
     configured = false;
-    expect(await redirected(giveConsent(idle, form({ privacy: "on", health: "on" })))).toEqual({ redirect: "/sign-up" });
+    expect(await redirected(giveConsent(idle, form({ health: "on" })))).toEqual({ redirect: "/sign-up" });
+  });
+});
+
+// 1.4.4 A1 (decision 269): one box (health data), and the button agrees to the Terms, the Privacy Policy and 18+.
+// All four recorded at the unchanged versions (nobody is asked again), each with "text" (050).
+describe("the one tick", () => {
+  const oneTick = (kinds: string[]) => oneTickItems().filter((i) => kinds.includes(i.kind));
+  const all = withLanguage(oneTick(["privacy", "terms", "health_data", "age_18"]), "en");
+
+  it("the items: the four kinds at today's versions, each with the screen's wording, never AI", () => {
+    expect(CONSENT_TEXT).toBe("one-tick-2026-12");
+    expect(oneTickItems()).toEqual(
+      (["privacy", "terms", "health_data", "age_18"] as const).map((kind) => ({ kind, version: POLICY_VERSIONS[kind], granted: true, text: "one-tick-2026-12" })),
+    );
   });
 
-  it("signed in: record_consents (adds 18+ only when missing), then /app", async () => {
+  it(`Create account: only the health box is required; all four recorded with "text"`, async () => {
+    auth.signUp.mockResolvedValue({ data: { user: { identities: [{}] }, session: null }, error: null });
+    const valid = { email: "new@example.invalid", password: "secret-123", time_zone: "Asia/Bangkok", intent: "signup" };
+    expect(await signUpFlow(idle, form(valid))).toMatchObject({ status: "error", error: "consentRequired", email: "new@example.invalid" });
+    // The old boxes don't stand in for the tick.
+    expect(await signUpFlow(idle, form({ ...valid, privacy: "on", age: "on" }))).toMatchObject({ status: "error", error: "consentRequired" });
+    expect(auth.signUp).not.toHaveBeenCalled();
+    expect(await signUpFlow(idle, form({ ...valid, health: "on", ai: "on" }))).toEqual({ status: "checkEmail", email: "new@example.invalid" });
+    expect(auth.signUp.mock.calls[0][0].options.data.consents).toEqual(all);
+  });
+
+  it(`Consent, signed in: only the health box; all four with "text", 18+ too, as the app's screen`, async () => {
     signedIn();
     me({ age_18: { version: "1", granted: true } });
-    expect(await redirected(giveConsent(idle, form({ privacy: "on", health: "on" })))).toEqual({ redirect: "/app" });
-    expect(rpc).toHaveBeenCalledWith("record_consents", { p_items: withLanguage(grantedAtConsent(), "en") });
-
-    rpc.mockReset();
-    me({});
-    expect(await giveConsent(idle, form({ privacy: "on", health: "on" }))).toMatchObject({ status: "error", error: "age" });
-    expect(await redirected(giveConsent(idle, form({ privacy: "on", health: "on", age: "on" })))).toEqual({ redirect: "/app" });
-    const items = rpc.mock.calls.find((c) => c[0] === "record_consents")![1].p_items;
-    expect(items.map((i: { kind: string }) => i.kind)).toEqual(["privacy", "terms", "health_data", "age_18"]);
+    expect(await giveConsent(idle, form({ privacy: "on", age: "on" }))).toEqual({ status: "error", error: "required" });
+    expect(rpc).not.toHaveBeenCalled();
+    expect(await redirected(giveConsent(idle, form({ health: "on", ai: "on" })))).toEqual({ redirect: "/app" });
+    expect(rpc).toHaveBeenCalledWith("record_consents", { p_items: all });
+    expect(rpc.mock.calls.map((c) => c[0])).toEqual(["record_consents"]);
   });
+
+  it("Consent: a server error is the generic error (Continue stays, to try again)", async () => {
+    signedIn();
+    rpc.mockResolvedValue({ data: null, error: { message: "x" } });
+    expect(await giveConsent(idle, form({ health: "on" }))).toEqual({ status: "error", error: "generic" });
+  });
+
 });
 
 describe("signUpFlow", () => {
   const withConsent = () => jar.set(CONSENT_COOKIE, { value: "leftover" });
-  const valid = { email: " New@Example.invalid ", password: "secret-123", privacy: "on", health: "on", age: "on", time_zone: "Asia/Bangkok", intent: "signup" };
+  const valid = { email: " New@Example.invalid ", password: "secret-123", health: "on", time_zone: "Asia/Bangkok", intent: "signup" };
 
-  it("validates email, password length and 18+", async () => {
+  it("validates email and password length", async () => {
     withConsent();
     expect(await signUpFlow(idle, form({ ...valid, email: "x" }))).toMatchObject({ status: "error", error: "emailInvalid" });
     expect(await signUpFlow(idle, form({ ...valid, password: "1234567" }))).toMatchObject({ status: "error", error: "passwordShort" });
-    const { age: _age, ...noAge } = valid;
-    expect(await signUpFlow(idle, form(noAge))).toMatchObject({ status: "error", error: "ageRequired" });
     expect(auth.signUp).not.toHaveBeenCalled();
   });
 
-  it("the consent boxes, each checked on the server whatever the browser sent: no account without them", async () => {
-    const { privacy: _p, ...noPrivacy } = valid;
+  it("the health box, checked on the server whatever the browser sent: no account without it", async () => {
     const { health: _h, ...noHealth } = valid;
-    expect(await signUpFlow(idle, form(noPrivacy))).toMatchObject({ status: "error", error: "consentRequired" });
     expect(await signUpFlow(idle, form(noHealth))).toMatchObject({ status: "error", error: "consentRequired" });
     expect(auth.signUp).not.toHaveBeenCalled();
   });
@@ -186,7 +211,7 @@ describe("signUpFlow", () => {
     expect(auth.signUp).toHaveBeenCalledTimes(3);
   });
 
-  it("signs up with the consents (+ 18+), locale and time zone in metadata, then Check email", async () => {
+  it("signs up with the four consents, locale and time zone in metadata, then Check email", async () => {
     withConsent();
     auth.signUp.mockResolvedValue({ data: { user: { identities: [{}] }, session: null }, error: null });
     expect(await signUpFlow(idle, form(valid))).toEqual({ status: "checkEmail", email: "new@example.invalid" });
@@ -196,9 +221,9 @@ describe("signUpFlow", () => {
     expect(arg.options.data.time_zone).toBe("Asia/Bangkok");
     expect(arg.options.data.consents.map((c: { kind: string }) => c.kind)).toEqual(["privacy", "terms", "health_data", "age_18"]);
     expect(arg.options.data).not.toHaveProperty("country");
-    // Each with this build's version, as Consent records them (POLICY_VERSIONS), and the language
-    // they were given in (locale, stored by the app's 020 in consents.locale).
-    expect(arg.options.data.consents.slice(0, 3)).toEqual(withLanguage(grantedAtConsent(), "en"));
+    // Each with this build's version and the screen's wording, as Consent records them (oneTickItems), and the
+    // language they were given in (locale, stored by the app's 020 in consents.locale).
+    expect(arg.options.data.consents).toEqual(withLanguage(oneTickItems(), "en"));
     expect(arg.options.data.consents.every((c: { locale?: string }) => c.locale === "en")).toBe(true);
   });
 
@@ -244,24 +269,24 @@ describe("signUpFlow", () => {
 // Supabase or out of order.
 describe("signUpFlow: every other answer", () => {
   const withConsent = () => jar.set(CONSENT_COOKIE, { value: "leftover" });
-  const valid = { email: "new@example.invalid", password: "secret-123", privacy: "on", health: "on", age: "on", time_zone: "Asia/Bangkok", intent: "signup" };
+  const valid = { email: "new@example.invalid", password: "secret-123", health: "on", time_zone: "Asia/Bangkok", intent: "signup" };
   const check = { status: "checkEmail", email: "new@example.invalid" } as const;
 
-  it("Supabase's codes: email_exists → emailTaken, email_address_invalid → emailInvalid, anything else → generic (the email and 18+ kept)", async () => {
+  it("Supabase's codes: email_exists → emailTaken, email_address_invalid → emailInvalid, anything else → generic (the email kept)", async () => {
     withConsent();
     auth.signUp.mockResolvedValue({ data: {}, error: { code: "email_exists" } });
     expect(await signUpFlow(idle, form(valid))).toMatchObject({ status: "error", error: "emailTaken" });
     auth.signUp.mockResolvedValue({ data: {}, error: { code: "email_address_invalid" } });
     expect(await signUpFlow(idle, form(valid))).toMatchObject({ status: "error", error: "emailInvalid" });
     auth.signUp.mockResolvedValue({ data: {}, error: { code: "unexpected_failure", status: 500 } });
-    expect(await signUpFlow(idle, form(valid))).toEqual({ status: "error", error: "generic", email: "new@example.invalid", age: true });
+    expect(await signUpFlow(idle, form(valid))).toEqual({ status: "error", error: "generic", email: "new@example.invalid" });
   });
 
-  it("too many tries (429, or an over_* code): rateLimited, as Send it again says it (UX), the email and 18+ kept", async () => {
+  it("too many tries (429, or an over_* code): rateLimited, as Send it again says it (UX), the email kept", async () => {
     withConsent();
     for (const error of [{ code: "over_request_rate_limit", status: 429 }, { code: "over_email_send_rate_limit" }, { status: 429 }]) {
       auth.signUp.mockResolvedValue({ data: {}, error });
-      expect(await signUpFlow(idle, form(valid))).toEqual({ status: "error", error: "rateLimited", email: "new@example.invalid", age: true });
+      expect(await signUpFlow(idle, form(valid))).toEqual({ status: "error", error: "rateLimited", email: "new@example.invalid" });
     }
   });
 
@@ -346,10 +371,10 @@ describe("completeSetup", () => {
 });
 
 describe("errors keep what was typed (React resets the form after an action)", () => {
-  it("sign-up echoes the email and the 18+ choice, never the password", async () => {
+  it("sign-up echoes the email, never the password", async () => {
     jar.set(CONSENT_COOKIE, { value: "leftover" });
-    const state = await signUpFlow(idle, form({ intent: "signup", email: "a@b.co", password: "short", age: "on" }));
-    expect(state).toEqual({ status: "error", error: "passwordShort", email: "a@b.co", age: true });
+    const state = await signUpFlow(idle, form({ intent: "signup", email: "a@b.co", password: "short" }));
+    expect(state).toEqual({ status: "error", error: "passwordShort", email: "a@b.co" });
     expect(JSON.stringify(state)).not.toContain("short\"");
   });
 });

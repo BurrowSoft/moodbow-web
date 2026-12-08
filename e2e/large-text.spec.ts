@@ -7,8 +7,11 @@ import fr from "../src/messages/fr.json";
 import it from "../src/messages/it.json";
 import pt from "../src/messages/pt-br.json";
 import th from "../src/messages/th.json";
+import viMessages from "../src/messages/vi.json";
+import idMessages from "../src/messages/id.json";
 import { dialogButton } from "../src/lib/ui/dialogButton";
-import { BO_HEADING, DAY_ADD_ENTRY, INSIGHTS_TABLIST, insightsTab, LABEL_TRACKING, LOCKED_ROW_LABEL, ME_LOCKED_ROW, OFFER_STRIP_LIGHTS, PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_SMALL, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE, WEEK_DAY, WEEK_DAY_LABEL, WEEK_DAYS, WEEK_HEADING, WEEK_SUMMARY, YEAR_MONTH, YEAR_MONTH_LABEL, YEAR_STRIP, YEAR_STRIP_BOX } from "../src/lib/ui/largeText";
+import { PLUS_CARD_OFFER_SMALL, PLUS_CARD_OFFER_TAG_TEXT, PLUS_CARD_PRICE, PLUS_CARD_PRICE_TITLE, PLUS_CARD_TRIAL, PRICE_LINE, SECONDARY_LINE, TODAY_CARD_PRICE, TODAY_CARD_TRIAL } from "../src/lib/ui/priceFirst";
+import { BO_HEADING, CALENDAR_ARROW, CALENDAR_TITLE, CALENDAR_TITLE_ROW, DAY_ADD_ENTRY, INSIGHTS_TABLIST, insightsTab, LABEL_TRACKING, LOCKED_ROW_LABEL, ME_LOCKED_ROW, OFFER_STRIP_LIGHTS, PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE, WEEK_DAY, WEEK_DAY_LABEL, WEEK_DAYS, WEEK_HEADING, WEEK_SUMMARY, YEAR_MONTH, YEAR_MONTH_LABEL, YEAR_STRIP, YEAR_STRIP_BOX } from "../src/lib/ui/largeText";
 
 // The browser's own text setting on a 320 px phone, on the pages someone with large
 // text needs first. Sign in's button scrolled /sign-in sideways by up to 194 px (Web
@@ -151,7 +154,8 @@ test("large text: Create account's heading and consent boxes keep their words wh
       const split = await page.evaluate(() => {
         const out: string[] = [];
         // The summary list and "Started in the app?" too (UX, 19 Nov: "Stimmu / ng" at 300 %).
-        const roots = [document.querySelector("h1"), document.querySelector("[data-testid=consent-notice]"), ...document.querySelectorAll("form label span"), document.querySelector("form button[type=submit]"), ...document.querySelectorAll("[data-testid=signup-summary] li"), document.querySelector("[data-testid=auth-started-in-app]")];
+        // The one tick's legal line too (1.4.4 A1).
+        const roots = [document.querySelector("h1"), document.querySelector("[data-testid=consent-notice]"), ...document.querySelectorAll("form label span"), document.querySelector("form button[type=submit]"), ...document.querySelectorAll("[data-testid=signup-summary] li"), document.querySelector("[data-testid=auth-started-in-app]"), document.querySelector("[data-testid=one-tick-legal]")];
         for (const root of roots) {
           if (!root) continue;
           const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -566,6 +570,8 @@ test("large text at 300 %: a help number wider than the line wraps between its d
 // too. A soft hyphen (U+00AD) right before a break is a hyphen too.
 async function cutWords(page: Page, roots: string): Promise<string[]> {
   return page.evaluate((selector) => {
+    // Nothing to read is an error: an empty root list would pass as "no cut words".
+    if (document.querySelectorAll(selector).length === 0) throw new Error(`cutWords: nothing matches ${selector}`);
     const letters = (s: string) => s.replace(/[^\p{L}]/gu, "").length;
     const words: { node: Text; start: number; word: string }[] = [];
     for (const root of document.querySelectorAll(selector)) {
@@ -618,9 +624,20 @@ async function cutWords(page: Page, roots: string): Promise<string[]> {
   }, roots);
 }
 // Pages a session opens: the same classes on a public page in that language (the app's stylesheet, <html lang>).
+// The page's own render can land after load and replace the body, taking the probe with it (a flake on #472's CI: the
+// price wasn't there to measure). So: let the page settle first, then check the probe is still there two frames later,
+// and mount it once more if it isn't. A probe that won't stay is an error, never a quiet pass.
 async function mountIn(page: Page, language: string, width: number, html: string) {
   await page.goto(language);
-  await page.evaluate(([w, inner]) => (document.body.innerHTML = `<div id="probe" style="width:${w}px">${inner}</div>`), [String(width), html] as const);
+  await page.waitForLoadState("networkidle");
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await page.evaluate(([w, inner]) => (document.body.innerHTML = `<div id="probe" style="width:${w}px">${inner}</div>`), [String(width), html] as const);
+    const stayed = await page.evaluate(
+      () => new Promise<boolean>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(document.getElementById("probe") !== null)))),
+    );
+    if (stayed) return;
+  }
+  throw new Error(`mountIn: the probe didn't stay on ${language}`);
 }
 
 test("large text at 320 px / 300 %: no word in the fixed components is cut without a hyphen, in French and Portuguese", async ({ page, browserName }, testInfo) => {
@@ -657,7 +674,7 @@ test("large text at 320 px / 300 %: no word in the fixed components is cut witho
     expect.soft(labels.map((l) => l[3]), `${language} short forms hidden`).toEqual(Array(7).fill("none"));
     for (let i = 1; i < labels.length; i++) expect.soft(labels[i][0] as number, `${language} day ${i + 1} after day ${i}`).toBeGreaterThanOrEqual(labels[i - 1][1] as number);
     // Public pages, as they are.
-    for (const [path, roots] of [["/sign-up", "[data-testid=signup-summary]"], ["/help", "article h1 + div p, article section h2"], ["/support", "article"], ["/account-deletion", "article"]] as const) {
+    for (const [path, roots] of [["/sign-up", "[data-testid=consent-notice], [data-testid=one-tick-legal]"], ["/help", "article h1 + div p, article section h2"], ["/support", "article"], ["/account-deletion", "article"]] as const) {
       await page.goto(`${language}${path}`);
       // The rule is live under 13em: the 8-letter minimum holds, only Chromium's "after" part bends (the Reviewer).
       expect(await page.evaluate((sel) => getComputedStyle(document.querySelector(`${sel} p, ${sel} li`) ?? document.querySelector(sel)!).getPropertyValue("hyphenate-limit-chars"), roots.split(",")[0]), `${language}${path}: hyphenate-limit-chars`).toBe("8 3 3");
@@ -694,10 +711,15 @@ test("large text at 320 px / 300 %: the Plus card, the uppercase labels and the 
   const arcs = '<svg width="22" height="22" class="shrink-0" aria-hidden="true"></svg>';
   for (const [language, m] of [["/", en], ["/fr", fr], ["/es", es], ["/pt-br", pt], ["/de", de], ["/it", it]] as const) {
     const p = m.plus;
+    // As PlusInMe.tsx's PlusBanner since price first (UX, 8 Dec; priceFirst.ts): the offer's price line as its title,
+    // above its tag; otherwise the tag, the title, the words, the price and the free week.
+    const tagRow = (offer: boolean) => `<div class="${PLUS_CARD_TAG_ROW}">${offer ? lights : arcs}<span class="${offer ? `${PLUS_CARD_OFFER_TAG_TEXT} ${PLUS_CARD_OFFER_TAG}` : `${PLUS_CARD_TAG} ${PLUS_CARD_PLUS_TAG}`}">${offer ? p.offerLabel : p.label}</span></div>`;
     const card = (offer: boolean) =>
-      `<section class="${PLUS_CARD} ${offer ? "bg-[#1E5B45] text-white" : "bg-pill"}"><div class="${PLUS_CARD_TAG_ROW}">${offer ? lights : arcs}<span class="${PLUS_CARD_TAG} ${offer ? PLUS_CARD_OFFER_TAG : PLUS_CARD_PLUS_TAG}">${offer ? p.offerLabel : p.label}</span></div>` +
-      `<h2 class="${PLUS_CARD_TITLE}">${offer ? p.offerBannerTitle.replace("{offer}", "12,99 €") : p.bannerTitle}</h2><p>${offer ? p.offerBannerBody : p.bannerBody}</p>` +
-      `<a href="#" class="${dialogButton(true)} w-full">${offer ? p.offerSee : p.tryFree}</a><p class="${PLUS_CARD_SMALL}">${(offer ? p.offerSmall : p.thenPrice).replace("{price}", "29,99 €")}</p></section>`;
+      `<section class="${PLUS_CARD} ${offer ? "bg-[#1E5B45] text-white" : "bg-pill"}">` +
+      (offer
+        ? `<h2 class="${PLUS_CARD_PRICE_TITLE}">${p.offerPriceLine.replace("{offer}", "12,99 €").replace("{price}", "29,99 €")}</h2>${tagRow(true)}<p>${p.offerBannerBody}</p>`
+        : `${tagRow(false)}<h2 class="${PLUS_CARD_TITLE}">${p.bannerTitle}</h2><p>${p.bannerBody}</p><div><p class="${PLUS_CARD_PRICE}">${p.priceYear.replace("{price}", "29,99 €")}</p><p class="${PLUS_CARD_TRIAL}">${p.trialIncluded}</p></div>`) +
+      `<a href="#" class="${dialogButton(true)} w-full">${p.seePlus}</a>${offer ? `<p class="${PLUS_CARD_OFFER_SMALL}">${p.offerSmall}</p>` : ""}</section>`;
     const month = new Intl.DateTimeFormat(language === "/" ? "en" : language.slice(1), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 8, 1)));
     const mounted: [string, number, string][] = [
       ["Me's Christmas card", 296, card(true)],
@@ -732,9 +754,10 @@ test("large text at 320 px / 300 %: the Plus card, the uppercase labels and the 
     const s = document.querySelector("#probe span")!, svg = document.querySelector("#probe svg")!, cs = getComputedStyle(s);
     return { size: cs.fontSize, spacing: cs.letterSpacing, beside: s.getBoundingClientRect().left > svg.getBoundingClientRect().right && s.getBoundingClientRect().top < svg.getBoundingClientRect().bottom };
   });
-  expect(tag).toEqual({ size: "14px", spacing: "0.35px", beside: true });
+  // The offer tag at its price-first size, 0.8125em (priceFirst.ts): 13 px, its wide spacing 0.025em.
+  expect(tag).toEqual({ size: "13px", spacing: "0.325px", beside: true });
   function card100() {
-    return `<section class="${PLUS_CARD} bg-[#1E5B45] text-white"><div class="${PLUS_CARD_TAG_ROW}">${lights}<span class="${PLUS_CARD_TAG} ${PLUS_CARD_OFFER_TAG}">${en.plus.offerLabel}</span></div></section>`;
+    return `<section class="${PLUS_CARD} bg-[#1E5B45] text-white"><div class="${PLUS_CARD_TAG_ROW}">${lights}<span class="${PLUS_CARD_OFFER_TAG_TEXT} ${PLUS_CARD_OFFER_TAG}">${en.plus.offerLabel}</span></div></section>`;
   }
 });
 
@@ -762,6 +785,8 @@ test("the Plus card's tag beside its icons only on two lines: every language, 32
   for (const [language, m] of [["/", en], ["/fr", fr], ["/es", es], ["/pt-br", pt], ["/de", de], ["/it", it], ["/th", th]] as const) {
     const cards = [card("me", lights, PLUS_CARD_OFFER_TAG, m.plus.offerLabel), card("today", tree + lights, PLUS_CARD_OFFER_TAG, m.plus.offerLabel), card("free", arcs, PLUS_CARD_PLUS_TAG, m.plus.label)].join("");
     await page.goto(language);
+    // The page settles before the probe goes in (see mountIn).
+    await page.waitForLoadState("networkidle");
     for (const width of [320, 360, 375, 390, 412, 430]) {
       await page.setViewportSize({ width, height: 800 });
       for (const percent of [100, 112.5, 125, 137.5, 150, 162.5, 175, 200, 250, 300]) {
@@ -838,6 +863,8 @@ test("Insights' Patterns | AI tabs: whole words, side by side or stacked, every 
   for (const [language, m] of [["/", en], ["/fr", fr], ["/es", es], ["/pt-br", pt], ["/de", de], ["/it", it], ["/th", th]] as const) {
     const tabs = `<div role="tablist" class="${INSIGHTS_TABLIST}"><a role="tab" href="#" data-tab class="${insightsTab(true)}">${m.insights.insightsSegPatterns}</a><a role="tab" href="#" data-tab class="${insightsTab(false)}">${m.insights.insightsSegAi}</a></div>`;
     await page.goto(language);
+    // The page settles before the probe goes in (see mountIn).
+    await page.waitForLoadState("networkidle");
     for (const width of [320, 360, 375, 390, 412, 430]) {
       await page.setViewportSize({ width, height: 800 });
       for (const percent of [100, 125, 150, 175, 200, 250, 300]) {
@@ -967,6 +994,8 @@ test("Your year's strip: every month whole on one line, one size, every language
     ["/th", ["th-TH"]],
   ] as const) {
     await page.goto(language);
+    // The page settles before the probe goes in (see mountIn).
+    await page.waitForLoadState("networkidle");
     for (const width of [320, 360, 375, 390, 412, 430]) {
       await page.setViewportSize({ width, height: 800 });
       for (const percent of [100, 112.5, 125, 137.5, 150, 175, 200, 250, 300]) {
@@ -1024,4 +1053,153 @@ test("/fr/account-deletion: the French page, no English notice", async ({ page }
   await expect(page.locator("article")).not.toHaveAttribute("lang", "en");
   // The address may end a line only after its "@".
   await expect(page.locator('article a[href^="mailto:"] wbr')).toHaveCount(1);
+});
+
+// The calendar's month title (MonthCalendar; the Web Tester's id "Desembe / r 2026" at 320 px / 200 %; UX 7 Dec,
+// option b), on a public page like the components above: the row at the width it has in the app (320 px less the
+// 12 px gutters; 390 px less 16; at 1280 px the 48rem column), all twelve months, as formatMonth writes them.
+const CALENDAR_TAGS = ["en-US", "en-GB", "fr", "es", "pt-BR", "pt-PT", "de", "it", "th", "vi", "id"];
+const monthTitles = (tag: string) =>
+  Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(tag, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m, 15, 12))));
+const ARROW_SVG = '<svg width="20" height="20" aria-hidden="true"></svg>';
+const calendarRows = (tag: string, row: string, title: string) =>
+  monthTitles(tag)
+    .map((t) => `<div data-cal-row class="${row}"><button type="button" class="${CALENDAR_ARROW}">${ARROW_SVG}</button><h2 lang="${tag}" class="${title}">${t}</h2><button type="button" class="${CALENDAR_ARROW}">${ARROW_SVG}</button></div>`)
+    .join("");
+// Each title's line count, in order.
+const titleLines = (page: Page, root: string) =>
+  page.evaluate((selector) =>
+    [...document.querySelectorAll(`${selector} h2`)].map((h) => {
+      const range = document.createRange();
+      range.selectNodeContents(h);
+      return new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size;
+    }), root);
+
+test("large text: the calendar's month title keeps every month whole on a 320 px phone, in every language, beside 44 px arrows", async ({ page, browserName }, testInfo) => {
+  test.skip(browserName !== "chromium" || testInfo.project.name !== "desktop", "Page.setFontSizes is Chromium's; once is enough");
+  test.setTimeout(180_000);
+  const cdp = await page.context().newCDPSession(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const percent of [200, 300]) {
+    await cdp.send("Page.setFontSizes", { fontSizes: { standard: (16 * percent) / 100, fixed: (13 * percent) / 100 } });
+    for (const tag of CALENDAR_TAGS) {
+      await mountIn(page, "/", 296, calendarRows(tag, CALENDAR_TITLE_ROW, CALENDAR_TITLE));
+      const where = `${tag} at ${percent} %`;
+      expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), where).toBe(`${(16 * percent) / 100}px`);
+      expect.soft(await cutWords(page, "#probe"), where).toEqual([]);
+      expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), where).toBe(0);
+      // The arrows stay 44 px touch targets, and the title sits between them, over neither.
+      const rows = await page.evaluate(() =>
+        [...document.querySelectorAll("[data-cal-row]")].map((row) => {
+          const [prev, title, next] = [...row.children].map((e) => e.getBoundingClientRect());
+          return { arrows: [prev.width, prev.height, next.width, next.height].map(Math.round), clear: prev.right <= title.left + 0.5 && title.right <= next.left + 0.5 };
+        }),
+      );
+      expect.soft(rows, where).toEqual(Array(12).fill({ arrows: [44, 44, 44, 44], clear: true }));
+    }
+  }
+});
+
+test("large text: the calendar's new title row breaks no line the old one didn't, in English and German", async ({ page, browserName }, testInfo) => {
+  test.skip(browserName !== "chromium" || testInfo.project.name !== "desktop", "Page.setFontSizes is Chromium's; once is enough");
+  const cdp = await page.context().newCDPSession(page);
+  // The row before (gap-2, text-lg) beside the row now, for the same months.
+  const OLD_ROW = "flex items-center justify-between gap-2";
+  const OLD_TITLE = "min-w-0 flex-1 text-center text-lg font-medium text-text [overflow-wrap:anywhere]";
+  for (const [width, inner, percent] of [[320, 296, 200], [390, 358, 200], [1280, 768, 100]] as const) {
+    await page.setViewportSize({ width, height: 640 });
+    await cdp.send("Page.setFontSizes", { fontSizes: { standard: (16 * percent) / 100, fixed: (13 * percent) / 100 } });
+    for (const tag of ["en-US", "de"]) {
+      await page.goto("/");
+      // The page settles before the probe goes in (see mountIn).
+      await page.waitForLoadState("networkidle");
+      await page.evaluate(
+        ([w, before, after]) => (document.body.innerHTML = `<div id="before" style="width:${w}px">${before}</div><div id="after" style="width:${w}px">${after}</div>`),
+        [String(inner), calendarRows(tag, OLD_ROW, OLD_TITLE), calendarRows(tag, CALENDAR_TITLE_ROW, CALENDAR_TITLE)] as const,
+      );
+      const where = `${tag} ${width} px at ${percent} %`;
+      const [before, after] = [await titleLines(page, "#before"), await titleLines(page, "#after")];
+      expect.soft(after.every((n, i) => n <= before[i]), `${where}: lines ${after} against ${before}`).toBe(true);
+      const [cutBefore, cutAfter] = [await cutWords(page, "#before"), await cutWords(page, "#after")];
+      expect.soft(cutAfter.filter((w) => !cutBefore.includes(w)), where).toEqual([]);
+    }
+  }
+});
+
+// Price first (UX, 8 Dec, as the app's #371 after App Review 3.1.2(c); priceFirst.ts). On every surface that shows what Plus
+// costs, the billed amount is the largest and boldest pricing text and comes first; the trial and offer lines are smaller,
+// lighter and under it; the button says See Plus or Start Plus. In every language, at 100 % and 200 % text on a 320 px phone
+// and at 100 % on a desktop column. The pages need a session, so the markup is built from the same classes on a public page.
+test("price first: the billed amount is the largest, boldest pricing text, above the trial and offer lines, in every language and size", async ({ page, browserName }, testInfo) => {
+  test.skip(browserName !== "chromium" || testInfo.project.name !== "desktop", "Page.setFontSizes is Chromium's; once is enough");
+  test.setTimeout(240_000);
+  const cdp = await page.context().newCDPSession(page);
+  const all = [["en", en], ["fr", fr], ["es", es], ["pt-br", pt], ["de", de], ["it", it], ["th", th], ["vi", viMessages], ["id", idMessages]] as const;
+  const lights = '<svg width="44" height="18" class="shrink-0" aria-hidden="true"></svg>';
+  for (const [size, width, viewport] of [[16, 296, 320], [32, 296, 320], [16, 448, 1280]] as const) {
+    await page.setViewportSize({ width: viewport, height: 800 });
+    await cdp.send("Page.setFontSizes", { fontSizes: { standard: size, fixed: Math.round(size * 0.8125) } });
+    for (const [language, m] of all) {
+      const p = m.plus;
+      const yearly = p.priceYear.replace("{price}", "29,99 €");
+      const offerLine = p.offerPriceLine.replace("{offer}", "12,99 €").replace("{price}", "29,99 €");
+      // [name, html]: each with data-role="price" (the billed amount), data-role="minor" (a trial, offer or renewal line) and
+      // data-role="button".
+      const mounted: [string, string][] = [
+        [
+          "Me's Plus card, with the free week",
+          `<section class="${PLUS_CARD} bg-pill"><h2 class="${PLUS_CARD_TITLE}">${p.bannerTitle}</h2><p>${p.bannerBody}</p><div><p data-role="price" class="${PLUS_CARD_PRICE}">${yearly}</p><p data-role="minor" class="${PLUS_CARD_TRIAL}">${p.trialIncluded}</p></div><a data-role="button" href="#" class="${dialogButton(true)} w-full">${p.seePlus}</a></section>`,
+        ],
+        [
+          "Me's Christmas card",
+          `<section class="${PLUS_CARD} bg-[#1E5B45] text-white"><h2 data-role="price" class="${PLUS_CARD_PRICE_TITLE}">${offerLine}</h2><div class="${PLUS_CARD_TAG_ROW}">${lights}<span data-role="minor" class="${PLUS_CARD_OFFER_TAG_TEXT} ${PLUS_CARD_OFFER_TAG}">${p.offerLabel}</span></div><p>${p.offerBannerBody}</p><a data-role="button" href="#" class="${dialogButton(true)} w-full">${p.seePlus}</a><p data-role="minor" class="${PLUS_CARD_OFFER_SMALL}">${p.offerSmall}</p></section>`,
+        ],
+        [
+          "Today's Plus card, with the free week",
+          `<section class="relative rounded-2xl bg-pill py-[12px] ps-[16px] pe-[52px]"><h2 class="font-medium text-text">${p.todayCardTitle}</h2><p data-role="price" class="${TODAY_CARD_PRICE}">${yearly}</p><p data-role="minor" class="${TODAY_CARD_TRIAL}">${p.trialIncluded}</p></section>`,
+        ],
+        [
+          "the Plus screen's footer, with the free week",
+          `<div class="flex flex-col gap-[4px] text-center [font-size:min(1rem,max(10vw,32px))]"><p data-role="price" class="${PRICE_LINE}">${yearly}</p><p data-role="minor" class="${SECONDARY_LINE}">${p.trialIncluded}</p><button data-role="button" class="${dialogButton(true)}">${p.start}</button><p data-role="minor" class="${SECONDARY_LINE}">${p.renews}</p></div>`,
+        ],
+        [
+          "the Plus screen's footer, the Christmas offer",
+          `<div class="flex flex-col gap-[4px] text-center [font-size:min(1rem,max(10vw,32px))]"><p data-role="price" class="${PRICE_LINE}">${offerLine}</p><div class="rounded-2xl px-[12px] py-[8px] text-left"><span data-role="minor" class="block text-[0.875em] text-[#F3D27A]">${p.offerLabel}</span><span data-role="minor" class="block text-[0.875em]">${p.offerStripBody}</span></div><button data-role="button" class="${dialogButton(true)}">${p.start}</button><p data-role="minor" class="${SECONDARY_LINE}">${p.renews}</p></div>`,
+        ],
+      ];
+      for (const [name, html] of mounted) {
+        await mountIn(page, "/", width, html);
+        const where = `${language} ${name} at ${size}px, ${width}px`;
+        const r = await page.evaluate(() => {
+          const one = (e: Element) => ({ size: parseFloat(getComputedStyle(e).fontSize), weight: Number(getComputedStyle(e).fontWeight), top: e.getBoundingClientRect().top });
+          return { price: one(document.querySelector('[data-role="price"]')!), minor: [...document.querySelectorAll('[data-role="minor"]')].map(one) };
+        });
+        expect.soft(r.minor.length, where).toBeGreaterThan(0);
+        for (const [i, minor] of r.minor.entries()) {
+          expect.soft(r.price.size / minor.size, `${where}: the price is at least 1.3× minor line ${i}`).toBeGreaterThanOrEqual(1.3);
+          expect.soft(r.price.weight, `${where}: the price is bolder than minor line ${i}`).toBeGreaterThan(minor.weight);
+          expect.soft(r.price.top, `${where}: the price is above minor line ${i}`).toBeLessThan(minor.top);
+        }
+        expect.soft(r.price.weight, `${where}: the price is bold`).toBeGreaterThanOrEqual(600);
+        // cutWords reads a word as the letters between spaces; Thai has none, so each of its line breaks would read as a
+        // cut. Thai is checked here for the price's size, weight and place only (its lines break between words).
+        if (language !== "th") expect.soft(await cutWords(page, "#probe"), where).toEqual([]);
+      }
+    }
+  }
+});
+
+// No button names the trial, "free" or the offer (rule 3): See Plus and Start Plus share no word with the free week's line
+// or the offer's name, in any language. (Not the strip's words: vi "Bắt đầu" is "start", its "năm đầu tiên" "the first
+// year".) Thai has no spaces, so its labels are checked for the Thai words themselves: free, trial, offer.
+test("price first: Plus's buttons never name the trial, free or the offer, in any language", async () => {
+  const words = (s: string) => s.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2 && !["plus", "moodbow"].includes(w));
+  for (const [language, m] of [["en", en], ["fr", fr], ["es", es], ["pt-br", pt], ["de", de], ["it", it], ["th", th], ["vi", viMessages], ["id", idMessages]] as const) {
+    const p = m.plus;
+    const banned = new Set([...words(p.trialIncluded), ...words(p.offerLabel), "free", "trial", "7"]);
+    for (const label of [p.seePlus, p.start]) expect(words(label).filter((w) => banned.has(w)), `${language} "${label}"`).toEqual([]);
+    if (language === "th") for (const label of [p.seePlus, p.start]) expect(label, `th "${label}"`).not.toMatch(/ฟรี|ทดลอง|ข้อเสนอ/);
+    expect(p.seePlus, language).not.toMatch(/\d/);
+    expect(p.start, language).not.toMatch(/\d/);
+  }
 });

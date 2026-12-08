@@ -17,7 +17,7 @@ vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: async () =
 vi.mock("@/lib/journal/me", () => ({ getMe: async () => me }));
 // aiShown's own rules (the switch and ai-live) are ai.test's; here, that the title asks it.
 vi.mock("@/lib/journal/ai", () => ({ aiShown: (m: { ai_available?: boolean }) => m.ai_available === true }));
-const { insightsMetadata } = await import("./pageMeta");
+const { insightsMetadata, titledMetadata } = await import("./pageMeta");
 
 beforeEach(() => {
   client = {};
@@ -46,5 +46,12 @@ describe("insightsMetadata", () => {
 
   it("never indexed", async () => {
     expect((await insightsMetadata("en")).robots).toEqual({ index: false, follow: false });
+  });
+});
+
+describe("titledMetadata", () => {
+  it("drops a heading's soft hyphens: the tab reads the whole word", async () => {
+    const shy = String.fromCharCode(0xad);
+    expect((await titledMetadata(`Rencana keselama${shy}tan${shy}ku`, "id")).title).toBe("Rencana keselamatanku · Moodbow");
   });
 });

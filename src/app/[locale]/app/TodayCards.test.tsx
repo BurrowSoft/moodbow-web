@@ -23,7 +23,11 @@ describe("TodayPlusCard (1.3 §6)", () => {
     wrap(<TodayPlusCard trial price="US$59.99" date="2026-12-10" />);
     expect(screen.getByTestId("today-plus-card")).toHaveTextContent(messages.plus.label);
     expect(screen.getByTestId("today-plus-try")).toHaveTextContent(messages.plus.todayCardTitle);
-    expect(screen.getByTestId("today-plus-card")).toHaveTextContent("Try 7 days free. Then US$59.99 a year.");
+    // Price first (UX, 8 Dec; priceFirst.ts): the yearly price, bold, then the free week on its own smaller line.
+    expect(screen.getByTestId("today-plus-price")).toHaveTextContent("US$59.99 a year");
+    expect(screen.getByTestId("today-plus-price").className).toContain("font-semibold");
+    expect(screen.getByTestId("today-plus-price").nextElementSibling).toBe(screen.getByTestId("today-plus-trial"));
+    expect(screen.getByTestId("today-plus-trial")).toHaveTextContent(messages.plus.trialIncluded);
     expect(screen.getByTestId("today-plus-card")).not.toHaveTextContent(messages.plus.bannerBody);
     expect(screen.getByTestId("today-plus-try")).toHaveAttribute("href", "/app/me/plus");
     fireEvent.click(screen.getByTestId("today-plus-card-close"));
@@ -52,13 +56,14 @@ describe("SetupLaterCard (1.3 §6)", () => {
 });
 
 describe("TodayPlusCard in December: the compact Christmas look (board 21b)", () => {
-  it("the gold tag, the first year, the short small print with where to cancel; no body", () => {
+  it("the price line first, the gold tag, the short small print with where to cancel; no body", () => {
     wrap(<TodayPlusCard trial price="€49.99" offer={{ firstYear: "€24.99", price: "€49.99" }} date="2026-12-10" />);
     const card = screen.getByTestId("today-plus-card");
     expect(card).toHaveAttribute("data-offer", "");
     expect(card).toHaveTextContent(messages.plus.offerLabel);
-    expect(card).toHaveTextContent("Your first year for €24.99");
-    expect(card).toHaveTextContent("Until 31 December. Then €49.99 a year. Cancel anytime in Me → Moodbow Plus.");
+    expect(screen.getByTestId("today-plus-card-price")).toHaveTextContent("€24.99 for your first year, then €49.99 a year");
+    expect(screen.getByTestId("today-plus-try")).toHaveTextContent(messages.plus.seePlus);
+    expect(card).toHaveTextContent("Until 31 December. Cancel anytime in Me → Moodbow Plus.");
     expect(card).not.toHaveTextContent(messages.plus.offerBannerBody);
   });
 });

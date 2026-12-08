@@ -29,6 +29,8 @@ const SHA256: Record<string, string> = {
   "app-store-it.svg": "ec8e9566058da3382fc0c8b8a8532a342e3587be801fee42e110f8fd707cee0b",
   "app-store-pt-br.svg": "0e9291a9c654e479762b75b51dd94a150af6fab76390a79cb2218cdc8f6cc893",
   "app-store-th.svg": "bd27f5219c96a0810445aeded8de847ad2bc73000d0f5b2f3b116451fff2f2e7",
+  "app-store-vi.svg": "2389eefe10dfd8fbe777ef22814458620e88d23a25696159272aca23c70ebbc3",
+  "app-store-id.svg": "0f5069399be948e78b0d3087c9399fea9db4634182ac9dbf9fb88cf49c9c5d42",
   "google-play-de.png": "6760aac0db8d24da21f4fd803a06c6ef26c8849e0bd623420973a5666fd3a4c4",
   "google-play-en.png": "f72611e2df8e88204009fd896d05d5e8e83c77009c63943bbffa169559934849",
   "google-play-es.png": "de3f8a494fd6d672e53a700d081e5a2fe37bb480d6848610a1e6c8beb5ba4724",
@@ -36,6 +38,8 @@ const SHA256: Record<string, string> = {
   "google-play-it.png": "d2b0cbfe2924e82a023c7760a872c5a388c7335c76df907f3ea35cd5423ff94d",
   "google-play-pt-br.png": "e1ad5e03f636d94b05448c1f156e39b012b9e1d772b730d9e27d066695531a6b",
   "google-play-th.png": "343da9651d3c9fbfc7fb3a0ff82de9d0c1dd6535b31879cfabd1d35cd182dafd",
+  "google-play-vi.png": "a7732bfcdbf65145d30cd5edc50ebcb7e5d57ab04a16fc25a32d7dd802ac8db0",
+  "google-play-id.png": "ba1ecee1a911f961527348a7dabd3a12a7cf2c2802c9898ba41fc77608c570dd",
 };
 
 describe("StoreBadges", () => {
@@ -91,7 +95,12 @@ describe("StoreBadges", () => {
   });
 
   it("art for every language the site has, the brands' own files byte for byte", () => {
+    // Every language, offered or still a draft, has its own art (vi and id added 7 Dec, UX): none falls back to English.
     expect([...BADGE_LOCALES].sort()).toEqual([...ALL_LOCALES].sort());
+    for (const locale of ALL_LOCALES) {
+      expect(appStoreBadge(locale), locale).toBe(`/badges/app-store-${locale}.svg`);
+      expect(googlePlayBadge(locale), locale).toBe(`/badges/google-play-${locale}.png`);
+    }
     for (const locale of BADGE_LOCALES) {
       for (const src of [appStoreBadge(locale), googlePlayBadge(locale)]) {
         const name = src.split("/").pop()!;
@@ -113,6 +122,9 @@ describe("badge names in each language (home.storeBadge*)", () => {
     de: ["Laden im App Store", "Jetzt bei Google Play"],
     it: ["Scarica su App Store", "Disponibile su Google Play"],
     th: ["ดาวน์โหลดได้ที่ App Store", "ดาวน์โหลดที่ Google Play"],
+    // Google's art prints its first words in capitals ("TẢI TRÊN", "DAPATKAN DI"), as fr's "DISPONIBLE SUR".
+    vi: ["Tải về trên App Store", "Tải trên Google Play"],
+    id: ["Download di App Store", "Dapatkan di Google Play"],
   };
   it.each(Object.entries(printed))("%s", async (locale, [apple, play]) => {
     const messages = (await import(`@/messages/${locale}.json`)).default as { home: Record<string, string> };

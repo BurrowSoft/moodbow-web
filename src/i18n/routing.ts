@@ -6,7 +6,7 @@ import { conditionMet, pageGate, type BuildEnv } from "@/lib/conditions";
 // OFFER_GATE + src/messages/<locale>.json with every key (i18n/locales.test.ts
 // checks parity) + content/help/<locale>; English stays at /, the others get a
 // /<locale> prefix.
-export const ALL_LOCALES = ["en", "th", "fr", "es", "pt-br", "de", "it"] as const;
+export const ALL_LOCALES = ["en", "th", "fr", "es", "pt-br", "de", "it", "vi", "id"] as const;
 export type Locale = (typeof ALL_LOCALES)[number];
 
 // The condition that offers each language. Until it's met, a language is a
@@ -19,6 +19,9 @@ export const OFFER_GATE = {
   "pt-br": "pt-br-offered-live",
   de: "de-offered-live",
   it: "it-offered-live",
+  // Decision 273 (7 Dec): AI-translated with the AI back-translation safety check, no native read.
+  vi: "vi-offered-live",
+  id: "id-offered-live",
 } as const;
 export type OfferGate = (typeof OFFER_GATE)[keyof typeof OFFER_GATE];
 const others = ALL_LOCALES.filter((l): l is Exclude<Locale, "en"> => l !== "en");
