@@ -10,8 +10,8 @@ import th from "../src/messages/th.json";
 import viMessages from "../src/messages/vi.json";
 import idMessages from "../src/messages/id.json";
 import { dialogButton } from "../src/lib/ui/dialogButton";
-import { PLUS_CARD_PRICE, PLUS_CARD_PRICE_TITLE, PLUS_CARD_TRIAL, PRICE_LINE, SECONDARY_LINE, TODAY_CARD_PRICE, TODAY_CARD_TRIAL } from "../src/lib/ui/priceFirst";
-import { BO_HEADING, CALENDAR_ARROW, CALENDAR_TITLE, CALENDAR_TITLE_ROW, DAY_ADD_ENTRY, INSIGHTS_TABLIST, insightsTab, LABEL_TRACKING, LOCKED_ROW_LABEL, ME_LOCKED_ROW, OFFER_STRIP_LIGHTS, PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_SMALL, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE, WEEK_DAY, WEEK_DAY_LABEL, WEEK_DAYS, WEEK_HEADING, WEEK_SUMMARY, YEAR_MONTH, YEAR_MONTH_LABEL, YEAR_STRIP, YEAR_STRIP_BOX } from "../src/lib/ui/largeText";
+import { PLUS_CARD_OFFER_SMALL, PLUS_CARD_OFFER_TAG_TEXT, PLUS_CARD_PRICE, PLUS_CARD_PRICE_TITLE, PLUS_CARD_TRIAL, PRICE_LINE, SECONDARY_LINE, TODAY_CARD_PRICE, TODAY_CARD_TRIAL } from "../src/lib/ui/priceFirst";
+import { BO_HEADING, CALENDAR_ARROW, CALENDAR_TITLE, CALENDAR_TITLE_ROW, DAY_ADD_ENTRY, INSIGHTS_TABLIST, insightsTab, LABEL_TRACKING, LOCKED_ROW_LABEL, ME_LOCKED_ROW, OFFER_STRIP_LIGHTS, PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE, WEEK_DAY, WEEK_DAY_LABEL, WEEK_DAYS, WEEK_HEADING, WEEK_SUMMARY, YEAR_MONTH, YEAR_MONTH_LABEL, YEAR_STRIP, YEAR_STRIP_BOX } from "../src/lib/ui/largeText";
 
 // The browser's own text setting on a 320 px phone, on the pages someone with large
 // text needs first. Sign in's button scrolled /sign-in sideways by up to 194 px (Web
@@ -700,13 +700,13 @@ test("large text at 320 px / 300 %: the Plus card, the uppercase labels and the 
     const p = m.plus;
     // As PlusInMe.tsx's PlusBanner since price first (UX, 8 Dec; priceFirst.ts): the offer's price line as its title,
     // above its tag; otherwise the tag, the title, the words, the price and the free week.
-    const tagRow = (offer: boolean) => `<div class="${PLUS_CARD_TAG_ROW}">${offer ? lights : arcs}<span class="${PLUS_CARD_TAG} ${offer ? PLUS_CARD_OFFER_TAG : PLUS_CARD_PLUS_TAG}">${offer ? p.offerLabel : p.label}</span></div>`;
+    const tagRow = (offer: boolean) => `<div class="${PLUS_CARD_TAG_ROW}">${offer ? lights : arcs}<span class="${offer ? `${PLUS_CARD_OFFER_TAG_TEXT} ${PLUS_CARD_OFFER_TAG}` : `${PLUS_CARD_TAG} ${PLUS_CARD_PLUS_TAG}`}">${offer ? p.offerLabel : p.label}</span></div>`;
     const card = (offer: boolean) =>
       `<section class="${PLUS_CARD} ${offer ? "bg-[#1E5B45] text-white" : "bg-pill"}">` +
       (offer
         ? `<h2 class="${PLUS_CARD_PRICE_TITLE}">${p.offerPriceLine.replace("{offer}", "12,99 €").replace("{price}", "29,99 €")}</h2>${tagRow(true)}<p>${p.offerBannerBody}</p>`
         : `${tagRow(false)}<h2 class="${PLUS_CARD_TITLE}">${p.bannerTitle}</h2><p>${p.bannerBody}</p><div><p class="${PLUS_CARD_PRICE}">${p.priceYear.replace("{price}", "29,99 €")}</p><p class="${PLUS_CARD_TRIAL}">${p.trialIncluded}</p></div>`) +
-      `<a href="#" class="${dialogButton(true)} w-full">${p.seePlus}</a>${offer ? `<p class="${PLUS_CARD_SMALL}">${p.offerSmall}</p>` : ""}</section>`;
+      `<a href="#" class="${dialogButton(true)} w-full">${p.seePlus}</a>${offer ? `<p class="${PLUS_CARD_OFFER_SMALL}">${p.offerSmall}</p>` : ""}</section>`;
     const month = new Intl.DateTimeFormat(language === "/" ? "en" : language.slice(1), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 8, 1)));
     const mounted: [string, number, string][] = [
       ["Me's Christmas card", 296, card(true)],
@@ -741,9 +741,10 @@ test("large text at 320 px / 300 %: the Plus card, the uppercase labels and the 
     const s = document.querySelector("#probe span")!, svg = document.querySelector("#probe svg")!, cs = getComputedStyle(s);
     return { size: cs.fontSize, spacing: cs.letterSpacing, beside: s.getBoundingClientRect().left > svg.getBoundingClientRect().right && s.getBoundingClientRect().top < svg.getBoundingClientRect().bottom };
   });
-  expect(tag).toEqual({ size: "14px", spacing: "0.35px", beside: true });
+  // The offer tag at its price-first size, 0.8125em (priceFirst.ts): 13 px, its wide spacing 0.025em.
+  expect(tag).toEqual({ size: "13px", spacing: "0.325px", beside: true });
   function card100() {
-    return `<section class="${PLUS_CARD} bg-[#1E5B45] text-white"><div class="${PLUS_CARD_TAG_ROW}">${lights}<span class="${PLUS_CARD_TAG} ${PLUS_CARD_OFFER_TAG}">${en.plus.offerLabel}</span></div></section>`;
+    return `<section class="${PLUS_CARD} bg-[#1E5B45] text-white"><div class="${PLUS_CARD_TAG_ROW}">${lights}<span class="${PLUS_CARD_OFFER_TAG_TEXT} ${PLUS_CARD_OFFER_TAG}">${en.plus.offerLabel}</span></div></section>`;
   }
 });
 
@@ -1130,7 +1131,7 @@ test("price first: the billed amount is the largest, boldest pricing text, above
         ],
         [
           "Me's Christmas card",
-          `<section class="${PLUS_CARD} bg-[#1E5B45] text-white"><h2 data-role="price" class="${PLUS_CARD_PRICE_TITLE}">${offerLine}</h2><div class="${PLUS_CARD_TAG_ROW}">${lights}<span data-role="minor" class="${PLUS_CARD_TAG} ${PLUS_CARD_OFFER_TAG}">${p.offerLabel}</span></div><p>${p.offerBannerBody}</p><a data-role="button" href="#" class="${dialogButton(true)} w-full">${p.seePlus}</a><p data-role="minor" class="${PLUS_CARD_SMALL}">${p.offerSmall}</p></section>`,
+          `<section class="${PLUS_CARD} bg-[#1E5B45] text-white"><h2 data-role="price" class="${PLUS_CARD_PRICE_TITLE}">${offerLine}</h2><div class="${PLUS_CARD_TAG_ROW}">${lights}<span data-role="minor" class="${PLUS_CARD_OFFER_TAG_TEXT} ${PLUS_CARD_OFFER_TAG}">${p.offerLabel}</span></div><p>${p.offerBannerBody}</p><a data-role="button" href="#" class="${dialogButton(true)} w-full">${p.seePlus}</a><p data-role="minor" class="${PLUS_CARD_OFFER_SMALL}">${p.offerSmall}</p></section>`,
         ],
         [
           "Today's Plus card, with the free week",
@@ -1153,7 +1154,7 @@ test("price first: the billed amount is the largest, boldest pricing text, above
           return { price: one(document.querySelector('[data-role="price"]')!), minor: [...document.querySelectorAll('[data-role="minor"]')].map(one) };
         });
         for (const [i, minor] of r.minor.entries()) {
-          expect.soft(r.price.size, `${where}: the price is no smaller than minor line ${i}`).toBeGreaterThanOrEqual(minor.size);
+          expect.soft(r.price.size / minor.size, `${where}: the price is at least 1.3× minor line ${i}`).toBeGreaterThanOrEqual(1.3);
           expect.soft(r.price.weight, `${where}: the price is bolder than minor line ${i}`).toBeGreaterThan(minor.weight);
           expect.soft(r.price.top, `${where}: the price is above minor line ${i}`).toBeLessThan(minor.top);
         }

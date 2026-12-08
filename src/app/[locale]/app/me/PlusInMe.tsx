@@ -8,8 +8,8 @@ import type { PlusOfferPrices } from "@/lib/plus/page";
 import type { PlusView } from "@/lib/plus/view";
 import { FESTIVE_CARD, Lights, Tree } from "../PlusSheet";
 import { SAVE_WAIT_MS } from "@/lib/ui/withTimeout";
-import { PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_SMALL, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE } from "@/lib/ui/largeText";
-import { PLUS_CARD_PRICE, PLUS_CARD_PRICE_TITLE, PLUS_CARD_TRIAL } from "@/lib/ui/priceFirst";
+import { PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE } from "@/lib/ui/largeText";
+import { PLUS_CARD_OFFER_SMALL, PLUS_CARD_OFFER_TAG_TEXT, PLUS_CARD_PRICE, PLUS_CARD_PRICE_TITLE, PLUS_CARD_TRIAL } from "@/lib/ui/priceFirst";
 
 // Moodbow Plus in Me (decision 246, mockups 1 and 5), below Get help now
 // (help is always first). One of:
@@ -265,7 +265,7 @@ export function PlusBanner({ trial, price, offer = null, id, tryId, compact = fa
         ) : (
           <Arcs />
         )}
-        <span className={`${PLUS_CARD_TAG} ${offer ? `${PLUS_CARD_OFFER_TAG} text-[#F3D27A]` : `${PLUS_CARD_PLUS_TAG} text-accent`}`}>{offer ? t("offerLabel") : t("label")}</span>
+        <span className={offer ? `${PLUS_CARD_OFFER_TAG_TEXT} ${PLUS_CARD_OFFER_TAG} text-[#F3D27A]` : `${PLUS_CARD_TAG} ${PLUS_CARD_PLUS_TAG} text-accent`}>{offer ? t("offerLabel") : t("label")}</span>
       </div>
       {!offer && (
         <h2 id={id} className={PLUS_CARD_TITLE}>
@@ -288,7 +288,7 @@ export function PlusBanner({ trial, price, offer = null, id, tryId, compact = fa
       <Link href="/app/me/plus" data-testid={tryId} className={`${dialogButton(true)} w-full`}>
         {t("seePlus")}
       </Link>
-      {offer && <p className={`${PLUS_CARD_SMALL} text-white`}>{t(compact ? "offerCardSmall" : "offerSmall")}</p>}
+      {offer && <p className={`${PLUS_CARD_OFFER_SMALL} text-white`}>{t(compact ? "offerCardSmall" : "offerSmall")}</p>}
     </section>
   );
 }
