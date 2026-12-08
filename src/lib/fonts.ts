@@ -19,8 +19,9 @@ export const prompt = Prompt({
   weight: ["400", "500", "600"],
   variable: "--font-prompt",
   display: "swap",
-  // No Thai pages ship yet (English-only beta), so don't preload it; its
-  // unicode-range keeps it from downloading until Thai text appears.
+  // Not preloaded: each subset's unicode-range downloads it only where its letters appear. On any other
+  // language's page that is the footer switcher's endonyms: "ไทย" fetches the 500 thai subset, as "Tiếng Việt"
+  // fetches the vietnamese one (e2e/fonts.spec.ts pins that "ไทย" is the only Prompt text on an English page).
   preload: false,
 });
 

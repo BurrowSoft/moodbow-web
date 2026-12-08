@@ -295,17 +295,15 @@ test.describe("language: the offered ones, and Italian as a draft", () => {
     await expect(page.getByTestId("draft-banner")).toHaveCount(LEGAL ? 0 : 1);
   });
 
-  // A help page now (UX, 20 Nov), in each live language's words; Thai isn't live yet, so it stays the English page under
-  // the Thai line until it goes live (/fr/account-deletion is French: large-text.spec.ts).
-  test("/th/account-deletion: Thai not live yet: the English page under the Thai line", async ({ page }) => {
+  // A help page (UX, 20 Nov), in each offered language's words: Thai is offered (#477), so /th is the Thai page with
+  // no "in English" line, as /fr is (large-text.spec.ts).
+  test("/th/account-deletion: the Thai page, no English notice", async ({ page }) => {
     const res = await page.goto("/th/account-deletion");
     expect(res?.status()).toBe(200);
-    await expect(page.getByTestId("page-notice")).toHaveText("หน้านี้มีให้อ่านเป็นภาษาอังกฤษ");
-    await expect(page.locator("article")).toHaveAttribute("lang", "en");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Delete your Moodbow account");
-    await expect(page.getByTestId("backups-line")).toHaveText("Copies in our encrypted backups are removed automatically within 8 days.");
-    // Never the draft Thai translation of this page (th.json accountDeletion.title).
-    await expect(page.locator("main")).not.toContainText("ลบบัญชี Moodbow ของคุณ");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("ลบบัญชี Moodbow ของคุณ");
+    await expect(page.getByTestId("page-notice")).toHaveCount(0);
+    await expect(page.locator("article")).not.toHaveAttribute("lang", "en");
+    await expect(page.getByTestId("backups-line")).toHaveText("สำเนาในข้อมูลสำรองที่เข้ารหัสของเราจะถูกลบโดยอัตโนมัติภายใน 8 วัน");
   });
 });
 
@@ -483,10 +481,12 @@ test.describe("static files", () => {
     for (const legal of ["/privacy", "/terms"]) {
       expect(body.includes(`<loc>${CANONICAL}${legal}</loc>`), legal).toBe(LEGAL);
     }
-    for (const hidden of ["/email-confirmed", "/th"]) {
+    // Thai is offered (#477); Italian, the one language still a draft, is never listed.
+    expect(body).toContain(`<loc>${CANONICAL}/th</loc>`);
+    for (const hidden of ["/email-confirmed", "/it"]) {
       expect(body, hidden).not.toContain(`<loc>${CANONICAL}${hidden}</loc>`);
     }
-    expect(body).not.toContain(`${CANONICAL}/th/`);
+    expect(body).not.toContain(`${CANONICAL}/it/`);
   });
 });
 
