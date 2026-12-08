@@ -53,7 +53,8 @@ describe("uppercase labels at large text", () => {
     expect(PLUS_CARD_OFFER_TAG).toBe("flex-[1_1_10em] hyphens-manual");
     expect(PLUS_CARD_PLUS_TAG).toBe("flex-1");
     const banner = readFileSync("src/app/[locale]/app/me/PlusInMe.tsx", "utf8");
-    expect(banner).toContain("${offer ? `${PLUS_CARD_OFFER_TAG} text-[#F3D27A]` : `${PLUS_CARD_PLUS_TAG} text-accent`}");
+    // The offer's tag at its smaller price-first size (priceFirst.ts: PLUS_CARD_OFFER_TAG_TEXT, the card's tag at 0.8125em).
+    expect(banner).toContain("offer ? `${PLUS_CARD_OFFER_TAG_TEXT} ${PLUS_CARD_OFFER_TAG} text-[#F3D27A]` : `${PLUS_CARD_TAG} ${PLUS_CARD_PLUS_TAG} text-accent`");
   });
   it("no uppercase, wide-tracked class string in src keeps its wide spacing at large text", () => {
     const files: string[] = [];
