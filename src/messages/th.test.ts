@@ -67,4 +67,20 @@ describe("th.json", () => {
     expect(offeredLocales()).toContain("th");
     expect(routing.locales).toContain("th");
   });
+
+  // นัดหมาย is one word, but ICU (and so Chromium) may break it as นัด|หมาย: a 320 px title wrapped
+  // "สำหรับการนัด / หมายของฉัน" (Web Tester, UX). A word joiner (U+2060) holds it together in the on-screen
+  // titles and row labels only (UX): never in text that leaves the app (exports, shares, emails) or in
+  // intros. The app's same keys carry the same bytes (app_th.arb).
+  it("keeps นัดหมาย whole with a word joiner in exactly its titles and row labels", () => {
+    const WJ = String.fromCharCode(0x2060);
+    const joined = Object.keys(T).filter((key) => T[key].includes(WJ)).sort();
+    expect(joined).toEqual(["appointment.meRow", "plus.rowAppointment", "plus.rowOwn", "routine.inAppointment"]);
+    for (const key of joined) {
+      expect(T[key].split(WJ).length, key).toBe(2);
+      expect(T[key], key).toContain(`นัด${WJ}หมาย`);
+      expect(T[key].replace(WJ, ""), key).toContain("นัดหมาย");
+    }
+    for (const key of ["appointment.intro", "routine.intro", "export.exportRoutineInAppointment"]) expect(T[key], key).not.toContain(WJ);
+  });
 });
