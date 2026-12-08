@@ -1709,7 +1709,11 @@ test("large text: every help number on the list stays whole on a phone", { tag: 
         await page.goto(`${route}/app/me`);
         const button = await page.getByTestId("me-get-help").evaluate((el) => {
           const text = el.firstChild as Text;
-          const split = [...text.data.matchAll(/\S+/g)].filter((word) => {
+          // Thai has no spaces: Chromium breaks it between dictionary words (ICU), so its words are Intl.Segmenter's.
+          const words = document.documentElement.lang === "th"
+            ? [...new Intl.Segmenter("th", { granularity: "word" }).segment(text.data)].filter((s) => s.isWordLike).map((s) => Object.assign([s.segment], { index: s.index }))
+            : [...text.data.matchAll(/\S+/g)];
+          const split = words.filter((word) => {
             const range = document.createRange();
             range.setStart(text, word.index);
             range.setEnd(text, word.index + word[0].length);
@@ -3118,11 +3122,16 @@ test("large text, set in the browser: the appointment summary's title keeps its 
   const password = newPassword();
   const cdp = await page.context().newCDPSession(page);
   // A line may break after a hyphen ("rendez-" / "vous", as French does at any
-  // size), never inside a part.
+  // size), never inside a part. Thai has no spaces: Chromium breaks it between
+  // dictionary words (ICU), so its words are Intl.Segmenter's.
   const splitWords = (el: Element) => {
     if (!el.isConnected) return null;
     const text = el.firstChild!;
-    return [...(text.textContent ?? "").matchAll(/[^\s-]+-?/g)]
+    const data = text.textContent ?? "";
+    const words = document.documentElement.lang === "th"
+      ? [...new Intl.Segmenter("th", { granularity: "word" }).segment(data)].filter((s) => s.isWordLike).map((s) => Object.assign([s.segment], { index: s.index }))
+      : [...data.matchAll(/[^\s-]+-?/g)];
+    return words
       .filter((word) => {
         const range = document.createRange();
         range.setStart(text, word.index);
