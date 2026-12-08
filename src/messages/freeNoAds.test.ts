@@ -1,17 +1,24 @@
 import { describe, expect, it } from "vitest";
+import de from "./de.json";
 import en from "./en.json";
+import es from "./es.json";
+import fr from "./fr.json";
+import id from "./id.json";
+import it_ from "./it.json";
+import ptBr from "./pt-br.json";
+import th from "./th.json";
+import vi from "./vi.json";
 
 // Decision 274's line ships only when every language has its own (UX, 8 Dec): the copy comes through
-// the language gate with the 1.4.6 store listings, never machine-filled, and no language shows the
-// English. Until then the other files hold the English as a placeholder and this fails on purpose.
-const OTHERS = ["es", "fr", "de", "pt-br", "it", "th", "vi", "id"] as const;
+// the language gate (copy-274-free-no-ads.md), never machine-filled, and no language shows the English.
+// Static imports: a variable import of this folder is one Vite can't resolve safely.
+const OTHERS = { es, "pt-br": ptBr, fr, de, it: it_, th, vi, id } as const;
 
 describe("home.freeNoAds", () => {
   it("is the approved English", () => {
     expect(en.home.freeNoAds).toBe("Free to journal. No ads, ever.");
   });
-  it.each(OTHERS)("%s has its own text, not the English", async (l) => {
-    const m = (await import(`./${l}.json`)).default as { home: { freeNoAds: string } };
+  it.each(Object.entries(OTHERS))("%s has its own text, not the English", (_l, m) => {
     expect(m.home.freeNoAds.trim().length).toBeGreaterThan(0);
     expect(m.home.freeNoAds).not.toBe(en.home.freeNoAds);
   });
