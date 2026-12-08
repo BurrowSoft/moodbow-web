@@ -78,9 +78,8 @@ describe("th.json", () => {
     expect((drafts as { reason: string }[]).filter((d) => !d.reason.startsWith("UX draft"))).toEqual([]);
   });
 
-  it("isn't offered yet: English only until a native speaker has read it (thai-offered-live)", () => {
-    expect(offeredLocales()).not.toContain("th");
-    // This test build isn't a draft build either, so /th isn't served here.
-    expect(routing.locales).not.toContain("th");
+  it("is offered and served (thai-offered-live, with the native read: decision 275)", () => {
+    expect(offeredLocales()).toContain("th");
+    expect(routing.locales).toContain("th");
   });
 });

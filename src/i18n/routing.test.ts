@@ -39,8 +39,8 @@ describe("offeredLocales: what the switcher, Me, hreflang and the sitemap offer"
     expect(offeredLocales(met)).toEqual(ALL);
   });
 
-  it("in content/conditions.json: French, Spanish, Portuguese and German (20 Nov), Vietnamese and Indonesian (decision 273); Italian and Thai wait for their native review", () => {
-    expect(offeredLocales()).toEqual(["en", "fr", "es", "pt-br", "de", "vi", "id"]);
+  it("in content/conditions.json: French, Spanish, Portuguese and German (20 Nov), Vietnamese and Indonesian (decision 273), Thai with its native read (decision 275); Italian waits for its native review", () => {
+    expect(offeredLocales()).toEqual(["en", "th", "fr", "es", "pt-br", "de", "vi", "id"]);
   });
 });
 
