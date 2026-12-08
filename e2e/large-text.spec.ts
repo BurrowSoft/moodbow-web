@@ -8,7 +8,7 @@ import it from "../src/messages/it.json";
 import pt from "../src/messages/pt-br.json";
 import th from "../src/messages/th.json";
 import { dialogButton } from "../src/lib/ui/dialogButton";
-import { BO_HEADING, DAY_ADD_ENTRY, INSIGHTS_TABLIST, insightsTab, LABEL_TRACKING, LOCKED_ROW_LABEL, ME_LOCKED_ROW, OFFER_STRIP_LIGHTS, PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_SMALL, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE, WEEK_DAY, WEEK_DAY_LABEL, WEEK_DAYS, WEEK_HEADING, WEEK_SUMMARY, YEAR_MONTH, YEAR_MONTH_LABEL, YEAR_STRIP, YEAR_STRIP_BOX } from "../src/lib/ui/largeText";
+import { BO_HEADING, CALENDAR_ARROW, CALENDAR_TITLE, CALENDAR_TITLE_ROW, DAY_ADD_ENTRY, INSIGHTS_TABLIST, insightsTab, LABEL_TRACKING, LOCKED_ROW_LABEL, ME_LOCKED_ROW, OFFER_STRIP_LIGHTS, PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_SMALL, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE, WEEK_DAY, WEEK_DAY_LABEL, WEEK_DAYS, WEEK_HEADING, WEEK_SUMMARY, YEAR_MONTH, YEAR_MONTH_LABEL, YEAR_STRIP, YEAR_STRIP_BOX } from "../src/lib/ui/largeText";
 
 // The browser's own text setting on a 320 px phone, on the pages someone with large
 // text needs first. Sign in's button scrolled /sign-in sideways by up to 194 px (Web
@@ -1025,4 +1025,73 @@ test("/fr/account-deletion: the French page, no English notice", async ({ page }
   await expect(page.locator("article")).not.toHaveAttribute("lang", "en");
   // The address may end a line only after its "@".
   await expect(page.locator('article a[href^="mailto:"] wbr')).toHaveCount(1);
+});
+
+// The calendar's month title (MonthCalendar; the Web Tester's id "Desembe / r 2026" at 320 px / 200 %; UX 7 Dec,
+// option b), on a public page like the components above: the row at the width it has in the app (320 px less the
+// 12 px gutters; 390 px less 16; at 1280 px the 48rem column), all twelve months, as formatMonth writes them.
+const CALENDAR_TAGS = ["en-US", "en-GB", "fr", "es", "pt-BR", "pt-PT", "de", "it", "th", "vi", "id"];
+const monthTitles = (tag: string) =>
+  Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(tag, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m, 15, 12))));
+const ARROW_SVG = '<svg width="20" height="20" aria-hidden="true"></svg>';
+const calendarRows = (tag: string, row: string, title: string) =>
+  monthTitles(tag)
+    .map((t) => `<div data-cal-row class="${row}"><button type="button" class="${CALENDAR_ARROW}">${ARROW_SVG}</button><h2 lang="${tag}" class="${title}">${t}</h2><button type="button" class="${CALENDAR_ARROW}">${ARROW_SVG}</button></div>`)
+    .join("");
+// Each title's line count, in order.
+const titleLines = (page: Page, root: string) =>
+  page.evaluate((selector) =>
+    [...document.querySelectorAll(`${selector} h2`)].map((h) => {
+      const range = document.createRange();
+      range.selectNodeContents(h);
+      return new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size;
+    }), root);
+
+test("large text: the calendar's month title keeps every month whole on a 320 px phone, in every language, beside 44 px arrows", async ({ page, browserName }, testInfo) => {
+  test.skip(browserName !== "chromium" || testInfo.project.name !== "desktop", "Page.setFontSizes is Chromium's; once is enough");
+  test.setTimeout(180_000);
+  const cdp = await page.context().newCDPSession(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const percent of [200, 300]) {
+    await cdp.send("Page.setFontSizes", { fontSizes: { standard: (16 * percent) / 100, fixed: (13 * percent) / 100 } });
+    for (const tag of CALENDAR_TAGS) {
+      await mountIn(page, "/", 296, calendarRows(tag, CALENDAR_TITLE_ROW, CALENDAR_TITLE));
+      const where = `${tag} at ${percent} %`;
+      expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), where).toBe(`${(16 * percent) / 100}px`);
+      expect.soft(await cutWords(page, "#probe"), where).toEqual([]);
+      expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), where).toBe(0);
+      // The arrows stay 44 px touch targets, and the title sits between them, over neither.
+      const rows = await page.evaluate(() =>
+        [...document.querySelectorAll("[data-cal-row]")].map((row) => {
+          const [prev, title, next] = [...row.children].map((e) => e.getBoundingClientRect());
+          return { arrows: [prev.width, prev.height, next.width, next.height].map(Math.round), clear: prev.right <= title.left + 0.5 && title.right <= next.left + 0.5 };
+        }),
+      );
+      expect.soft(rows, where).toEqual(Array(12).fill({ arrows: [44, 44, 44, 44], clear: true }));
+    }
+  }
+});
+
+test("large text: the calendar's new title row breaks no line the old one didn't, in English and German", async ({ page, browserName }, testInfo) => {
+  test.skip(browserName !== "chromium" || testInfo.project.name !== "desktop", "Page.setFontSizes is Chromium's; once is enough");
+  const cdp = await page.context().newCDPSession(page);
+  // The row before (gap-2, text-lg) beside the row now, for the same months.
+  const OLD_ROW = "flex items-center justify-between gap-2";
+  const OLD_TITLE = "min-w-0 flex-1 text-center text-lg font-medium text-text [overflow-wrap:anywhere]";
+  for (const [width, inner, percent] of [[320, 296, 200], [390, 358, 200], [1280, 768, 100]] as const) {
+    await page.setViewportSize({ width, height: 640 });
+    await cdp.send("Page.setFontSizes", { fontSizes: { standard: (16 * percent) / 100, fixed: (13 * percent) / 100 } });
+    for (const tag of ["en-US", "de"]) {
+      await page.goto("/");
+      await page.evaluate(
+        ([w, before, after]) => (document.body.innerHTML = `<div id="before" style="width:${w}px">${before}</div><div id="after" style="width:${w}px">${after}</div>`),
+        [String(inner), calendarRows(tag, OLD_ROW, OLD_TITLE), calendarRows(tag, CALENDAR_TITLE_ROW, CALENDAR_TITLE)] as const,
+      );
+      const where = `${tag} ${width} px at ${percent} %`;
+      const [before, after] = [await titleLines(page, "#before"), await titleLines(page, "#after")];
+      expect.soft(after.every((n, i) => n <= before[i]), `${where}: lines ${after} against ${before}`).toBe(true);
+      const [cutBefore, cutAfter] = [await cutWords(page, "#before"), await cutWords(page, "#after")];
+      expect.soft(cutAfter.filter((w) => !cutBefore.includes(w)), where).toEqual([]);
+    }
+  }
 });
