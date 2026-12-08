@@ -1,5 +1,8 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import en from "@/messages/en.json";
+import es from "@/messages/es.json";
+import th from "@/messages/th.json";
 
 let gate = "draft";
 vi.mock("@/lib/conditions", async (actual) => ({ ...(await actual<typeof import("@/lib/conditions")>()), pageGate: () => gate }));
@@ -13,7 +16,7 @@ let country: string | null = "FR";
 type Deal = { currency: string; year: number; firstYear: number | null; coupon: string | null };
 let deal: Deal | null = { currency: "eur", year: 4999, firstYear: null, coupon: null };
 const dealCalls: [string | null, boolean][] = [];
-vi.mock("@/lib/plus/prices", () => ({ plusDeal: async (c: string | null, withOffer: boolean) => (dealCalls.push([c, withOffer]), deal) }));
+vi.mock("@/lib/plus/prices", async (actual) => ({ ...(await actual<typeof import("@/lib/plus/prices")>()), plusDeal: async (c: string | null, withOffer: boolean) => (dealCalls.push([c, withOffer]), deal) }));
 vi.mock("@/lib/supabase/server", () => ({
   createSupabaseServerClient: async () => ({
     auth: { getUser: async () => ({ data: { user }, error: null }) },
@@ -50,6 +53,7 @@ vi.mock("@/lib/plus/stripe", async (actual) => ({
   retrieveSubscriptionOrNull: (...a: unknown[]) => retrieveSub(...a),
 }));
 const { POST } = await import("./route");
+const { formatPrice } = await import("@/lib/plus/prices");
 
 const ORIGIN = "https://www.moodbow.com";
 const post = (body: object = { locale: "en" }, origin: string | null = ORIGIN) =>
@@ -92,6 +96,8 @@ describe("POST /api/checkout/stripe", () => {
     expect(p.locale).toBe("es");
     expect(p.success_url).toBe(`${ORIGIN}/es/app/me/plus?started=1`);
     expect(p.cancel_url).toBe(`${ORIGIN}/es/app/me/plus`);
+    // The yearly charge in bold right above Pay, in the page's language, as the page formats it (checkoutLine.ts).
+    expect(p.custom_text).toEqual({ submit: { message: `**${es.plus.priceYear.replace("{price}", formatPrice(49.99, "eur", "es"))}**. ${es.plus.trialIncluded} ${es.plus.renews}` } });
   });
 
   // Stripe Tax is off unless STRIPE_AUTOMATIC_TAX=1 (UX, 20 Nov): Stripe doesn't offer it to a Thailand-based business,
@@ -149,6 +155,9 @@ describe("POST /api/checkout/stripe", () => {
       expect(p.subscription_data).toEqual({ metadata: { user_id: "u1", app: "moodbow" } });
       expect(p.metadata).toMatchObject({ offer: "christmas", app: "moodbow" });
       expect(String(stripe.checkout.sessions.create.mock.calls[0][1]?.idempotencyKey)).toContain("-offer-");
+      // Both billed amounts above Pay; no free week named.
+      expect(p.custom_text).toEqual({ submit: { message: "**€24.99 for your first year, then €49.99 a year**. Renews automatically." } });
+      expect(en.plus.offerPriceLine).toBe("{offer} for your first year, then {price} a year");
     } finally {
       vi.useRealTimers();
     }
@@ -199,6 +208,16 @@ describe("POST /api/checkout/stripe", () => {
     // The open-session sweep is this customer's only (Reviewer, #270).
     expect(stripe.checkout.sessions.list).toHaveBeenCalledWith({ status: "open", limit: 100, customer: "cus_9" });
     expect(p.success_url).toBe(`${ORIGIN}/app/me/plus?started=1`);
+    // No free week in this checkout: the line doesn't name one.
+    expect(p.custom_text).toEqual({ submit: { message: "**€49.99 a year**. Renews automatically." } });
+  });
+
+  it("Thai: the line's parts joined with a space, no full stop (UX, 8 Dec)", async () => {
+    await post({ locale: "th" });
+    const message = (createParams().custom_text as { submit: { message: string } }).submit.message;
+    expect(message).toBe(`**${th.plus.priceYear.replace("{price}", formatPrice(49.99, "eur", "th"))}** ${th.plus.trialIncluded} ${th.plus.renews}`);
+    expect(message).not.toContain(".**");
+    expect(message).not.toContain("**.");
   });
 
   it("already has Plus (any store): 409, no checkout", async () => {
@@ -237,7 +256,7 @@ describe("POST /api/checkout/stripe", () => {
     const keys = stripe.checkout.sessions.create.mock.calls.map((c) => (c[1] as { idempotencyKey: string }).idempotencyKey);
     expect(keys[0]).toBe(keys[1]);
     // The charged currency is part of the key (one shared deal, #315).
-    expect(keys[0]).toMatch(/^plus-checkout-u1-en-[a-z]{3}-trial-\d+$/);
+    expect(keys[0]).toMatch(/^plus-checkout2-u1-en-[a-z]{3}-trial-\d+$/);
   });
 
   it("a key replaying an expired session: the next key in the sequence", async () => {
