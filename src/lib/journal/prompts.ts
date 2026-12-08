@@ -5,7 +5,7 @@ import { dataLocale } from "@/i18n/routing";
 // entry, from the shared list (content/contracts/prompts.json, the same on
 // the app). Today's is the date's day number since 1970-01-01 (the profile's
 // date) mod the list's length; "Another" steps to the next, wrapping round.
-export type Prompt = { id: string; en: string; th?: string; fr?: string; es?: string; pt?: string; de?: string; it?: string };
+export type Prompt = { id: string; en: string; th?: string; fr?: string; es?: string; pt?: string; de?: string; it?: string; vi?: string; in?: string };
 export const PROMPTS: Prompt[] = contract.prompts;
 
 export function daysSinceEpoch(isoDate: string): number {
@@ -19,5 +19,12 @@ export function promptFor(isoDate: string, step = 0): Prompt {
   return PROMPTS[i];
 }
 
-// Its text in the UI language (/pt-br reads the contract's pt), else English.
-export const promptText = (p: Prompt, language: string): string => (p[dataLocale(language) as keyof Prompt] ?? p.en);
+// The contract's text key for a UI language: /pt-br reads pt, and /id reads "in", as "id" is each
+// prompt's own id field (UX, 8 Dec; the app maps it the same way). The one place that maps it.
+export const promptTextKey = (language: string): Exclude<keyof Prompt, "id"> => {
+  const data = dataLocale(language);
+  return (data === "id" ? "in" : data) as Exclude<keyof Prompt, "id">;
+};
+
+// Its text in the UI language, else English.
+export const promptText = (p: Prompt, language: string): string => p[promptTextKey(language)] ?? p.en;

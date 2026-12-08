@@ -41,6 +41,15 @@ describe("the prompt library's contract", () => {
     expect(libraryText(p, "fr")).toBe(p.fr);
     expect(libraryText(p, "en")).toBe(p.en);
   });
+  it("/id never shows a prompt's id (lib-hard-days-1 and the rest): every group, every prompt", () => {
+    expect(LIBRARY.map((g) => g.id)).toContain("hard-days");
+    const all = LIBRARY.flatMap((g) => g.prompts);
+    expect(all).toHaveLength(30);
+    for (const p of all) {
+      expect(libraryText(p, "id"), p.id).not.toBe(p.id);
+      expect(libraryText(p, "id"), p.id).toBe(p.in ?? p.en);
+    }
+  });
 });
 
 describe("open groups and the place", () => {
