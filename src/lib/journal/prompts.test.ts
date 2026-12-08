@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import contract from "../../../content/contracts/prompts.json";
-import { daysSinceEpoch, PROMPTS, promptFor, promptText } from "./prompts";
+import { daysSinceEpoch, PROMPTS, promptFor, promptText, promptTextKey } from "./prompts";
 
 describe("writing prompts (contracts/prompts.json)", () => {
   it("30 prompts, unique ids, English for each", () => {
@@ -31,5 +31,16 @@ describe("writing prompts (contracts/prompts.json)", () => {
     expect(promptText({ id: "x", en: "Hello", fr: "Bonjour", pt: "Olá" }, "fr")).toBe("Bonjour");
     expect(promptText({ id: "x", en: "Hello", fr: "Bonjour", pt: "Olá" }, "pt-br")).toBe("Olá");
     expect(promptText({ id: "x", en: "Hello", fr: "Bonjour", pt: "Olá" }, "es")).toBe("Hello");
+  });
+
+  it("Indonesian reads the contract's \"in\", never the prompt's id field", () => {
+    expect(promptTextKey("id")).toBe("in");
+    expect(promptTextKey("vi")).toBe("vi");
+    expect(promptTextKey("pt-br")).toBe("pt");
+    // Until the contract has "in": English, not "prompt01".
+    expect(promptText({ id: "prompt01", en: "Hello" }, "id")).toBe("Hello");
+    expect(promptText({ id: "prompt01", en: "Hello", in: "Halo" }, "id")).toBe("Halo");
+    expect(promptText({ id: "prompt01", en: "Hello", vi: "Xin chào" }, "vi")).toBe("Xin chào");
+    for (const p of PROMPTS) expect(promptText(p, "id"), p.id).not.toBe(p.id);
   });
 });
