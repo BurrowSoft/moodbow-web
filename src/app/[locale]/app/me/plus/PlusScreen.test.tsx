@@ -306,11 +306,46 @@ describe("PlusScreen: the close X and the Christmas offer (1.3)", () => {
     expect(within(footer).getByTestId("plus-price")).toHaveTextContent("€24.99 for your first year, then €49.99 a year");
     expect(within(footer).getByTestId("plus-price").nextElementSibling).toBe(within(footer).getByTestId("plus-offer-strip"));
     expect(within(footer).getByTestId("plus-offer-strip")).toHaveTextContent(m.offerLabel);
+    // The offer's name and its end date (UX, 8 Dec: in every layout).
+    expect(within(footer).getByTestId("plus-offer-strip")).toHaveTextContent(m.offerStripBody);
+    expect(m.offerStripBody).toContain("31 December");
+    expect(screen.queryByTestId("plus-offer-note")).toBeNull();
     expect(within(footer).getByTestId("plus-start")).toHaveTextContent(m.start);
     expect(within(footer).getByTestId("plus-renews")).toHaveTextContent(m.renews);
     expect(within(footer).getByTestId("plus-start").nextElementSibling).toBe(within(footer).getByTestId("plus-renews"));
     expect(within(footer).getByTestId("plus-cancel")).toHaveTextContent(m.cancelWhere);
     expect(footer.textContent).not.toMatch(/7 days|free|%|half/i);
+  });
+  it("the offer at large text: the pinned footer is the price-first block only; the offer's name and end date close the content, small and muted", () => {
+    vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+    // 300 of 640: over 40 % (large), still pinned.
+    const heights: Record<string, number> = { "plus-footer": 300, "plus-scroll": 60 };
+    const rect = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+      return { height: heights[this.getAttribute("data-testid") ?? ""] ?? 0 } as DOMRect;
+    });
+    vi.stubGlobal("innerHeight", 640);
+    withOffer();
+    expect(screen.getByTestId("plus-screen")).toHaveAttribute("data-large");
+    const footer = screen.getByTestId("plus-footer");
+    expect(within(footer).getByTestId("plus-price")).toHaveTextContent("€24.99 for your first year, then €49.99 a year");
+    expect(screen.queryByTestId("plus-offer-strip")).toBeNull();
+    expect(footer.textContent).not.toContain(m.offerLabel);
+    const note = within(screen.getByTestId("plus-rest")).getByTestId("plus-offer-note");
+    expect(note).toHaveTextContent(m.offerLabel);
+    expect(note).toHaveTextContent(m.offerStripBody);
+    expect(note).toHaveTextContent("31 December");
+    expect(note.className).toContain("text-muted");
+    // Next to where to cancel, in the scrolling content.
+    expect(screen.getByTestId("plus-cancel").compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    rect.mockRestore();
+    vi.unstubAllGlobals();
+  });
+  it("every language's strip names the end date", async () => {
+    for (const l of ["en", "es", "fr", "de", "pt-br", "it", "th", "vi", "id"]) {
+      const p = (await import(`@/messages/${l}.json`)).default.plus;
+      expect(p.offerLabel, l).toBeTruthy();
+      expect(p.offerStripBody, l).toMatch(/31/);
+    }
   });
 });
 
