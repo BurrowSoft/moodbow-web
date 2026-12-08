@@ -1158,20 +1158,24 @@ test("price first: the billed amount is the largest, boldest pricing text, above
           expect.soft(r.price.top, `${where}: the price is above minor line ${i}`).toBeLessThan(minor.top);
         }
         expect.soft(r.price.weight, `${where}: the price is bold`).toBeGreaterThanOrEqual(600);
-        expect.soft(await cutWords(page, "#probe"), where).toEqual([]);
+        // cutWords reads a word as the letters between spaces; Thai has none, so each of its line breaks would read as a
+        // cut. Thai is checked here for the price's size, weight and place only (its lines break between words).
+        if (language !== "th") expect.soft(await cutWords(page, "#probe"), where).toEqual([]);
       }
     }
   }
 });
 
-// No button names the trial, "free" or the offer (rule 3): See Plus and Start Plus share no word with the free week's line,
-// the offer's name or its strip, in any language.
+// No button names the trial, "free" or the offer (rule 3): See Plus and Start Plus share no word with the free week's line
+// or the offer's name, in any language. (Not the strip's words: vi "Bắt đầu" is "start", its "năm đầu tiên" "the first
+// year".) Thai has no spaces, so its labels are checked for the Thai words themselves: free, trial, offer.
 test("price first: Plus's buttons never name the trial, free or the offer, in any language", async () => {
   const words = (s: string) => s.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2 && !["plus", "moodbow"].includes(w));
   for (const [language, m] of [["en", en], ["fr", fr], ["es", es], ["pt-br", pt], ["de", de], ["it", it], ["th", th], ["vi", viMessages], ["id", idMessages]] as const) {
     const p = m.plus;
-    const banned = new Set([...words(p.trialIncluded), ...words(p.offerLabel), ...words(p.offerStripBody), "free", "trial", "7"]);
+    const banned = new Set([...words(p.trialIncluded), ...words(p.offerLabel), "free", "trial", "7"]);
     for (const label of [p.seePlus, p.start]) expect(words(label).filter((w) => banned.has(w)), `${language} "${label}"`).toEqual([]);
+    if (language === "th") for (const label of [p.seePlus, p.start]) expect(label, `th "${label}"`).not.toMatch(/ฟรี|ทดลอง|ข้อเสนอ/);
     expect(p.seePlus, language).not.toMatch(/\d/);
     expect(p.start, language).not.toMatch(/\d/);
   }
