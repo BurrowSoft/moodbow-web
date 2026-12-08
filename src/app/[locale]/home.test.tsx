@@ -81,6 +81,39 @@ describe("Home page", () => {
     expect(screen.getByTestId("home-sign-in")).toHaveAttribute("href", "/sign-in");
   });
 
+  it("decision 274: Free to journal. No ads, ever., under the buttons, only where you can start", async () => {
+    // Coming soon (nothing live): no line.
+    met = [];
+    await renderHome();
+    expect(screen.queryByTestId("home-free")).toBeNull();
+    // The web journal live, or only a store: the line, after the buttons and before the store line.
+    for (const live of [["web-journal-live"], ["play-live"]]) {
+      cleanup();
+      met = live;
+      await renderHome();
+      const free = screen.getByTestId("home-free");
+      expect(free).toHaveTextContent("Free to journal. No ads, ever.");
+      expect(free.className).toContain("text-muted");
+      const before = screen.queryByTestId("home-sign-in") ?? screen.getByTestId("home-notify");
+      expect(before.compareDocumentPosition(free) & Node.DOCUMENT_POSITION_FOLLOWING, live.join()).toBeTruthy();
+      expect(free.compareDocumentPosition(screen.getByTestId("home-stores")) & Node.DOCUMENT_POSITION_FOLLOWING, live.join()).toBeTruthy();
+    }
+  });
+
+  it("never next to a Plus price: the page shows no price at all (store rule, decision 274)", async () => {
+    met = ["web-journal-live", "ai-live", "play-live", "appstore-live"];
+    await renderHome();
+    expect(screen.getByTestId("home-free")).toBeTruthy();
+    // The visible page, without the JSON-LD block (its price 0 is the app's, for search engines).
+    const shown = [...document.body.querySelectorAll("*:not(script)")].map((e) => [...e.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join("")).join(" ");
+    expect(shown).not.toMatch(/[€$£¥฿₫₹]|US\$|R\$|Rp\s?\d|\d+[.,]\d{2}\b/);
+    const plus = messages.plus as Record<string, string>;
+    for (const key of ["priceYear", "offerPriceLine", "trialIncluded", "renews"]) {
+      const fixed = plus[key].split(/\{\w+\}/).map((s) => s.trim()).filter((s) => s.length > 3);
+      for (const part of fixed) expect(shown, key).not.toContain(part);
+    }
+  });
+
   it("once AI is live: Write it. Moodbow writes back.", async () => {
     met = ["web-journal-live", "ai-live"];
     await renderHome();

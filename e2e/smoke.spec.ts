@@ -44,6 +44,13 @@ test.describe("home", () => {
     const storeLine = page.getByTestId("home-stores");
     await expect(storeLine).toContainText(play && appStore ? "Get the app:" : play ? "Coming soon to the App Store" : appStore ? "Coming soon to Google Play" : "Coming soon to Google Play and the App Store");
     await expect(storeLine.getByRole("link")).toHaveCount(Number(play) + Number(appStore));
+    // Decision 274: under the buttons, above the store line, muted; and no price anywhere on the page.
+    const free = page.getByTestId("home-free");
+    await expect(free).toHaveText("Free to journal. No ads, ever.");
+    const [signIn, freeBox, stores] = await Promise.all([page.getByTestId("home-sign-in").boundingBox(), free.boundingBox(), storeLine.boundingBox()]);
+    expect(freeBox!.y).toBeGreaterThanOrEqual(signIn!.y + signIn!.height);
+    expect(freeBox!.y + freeBox!.height).toBeLessThanOrEqual(stores!.y);
+    expect(await page.locator("main").innerText()).not.toMatch(/[€$£¥฿₫₹]|US\$|R\$|\d+[.,]\d{2}\b|a year\b/);
   });
 
   test("200% zoom on a phone (a 160 px page): nothing scrolls sideways (Web Tester, #65)", async ({ page }) => {
