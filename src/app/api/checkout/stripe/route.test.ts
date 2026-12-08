@@ -266,6 +266,34 @@ describe("POST /api/checkout/stripe", () => {
     expect((stripe.checkout.sessions.create.mock.calls[1][1] as { idempotencyKey: string }).idempotencyKey).toMatch(/-r1$/);
   });
 
+  it("Stripe refuses the session: checkout_failed, and the log says only the error's type, code and param", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      stripe.checkout.sessions.create.mockRejectedValueOnce(
+        Object.assign(new Error("Invalid custom_text for a@example.com u1"), { type: "StripeInvalidRequestError", code: "parameter_invalid_string", param: "custom_text[submit][message]", requestId: "req_1", raw: { message: "a@example.com" } }) as never,
+      );
+      const res = await post();
+      expect(res.status).toBe(500);
+      expect(await res.json()).toEqual({ code: "checkout_failed" });
+      expect(log).toHaveBeenCalledTimes(1);
+      expect(log).toHaveBeenCalledWith("[checkout-stripe] create failed", { type: "StripeInvalidRequestError", code: "parameter_invalid_string", param: "custom_text[submit][message]" });
+      // Nothing that could carry the person: no message, email, user id or request.
+      expect(JSON.stringify(log.mock.calls)).not.toMatch(/a@example\.com|u1|req_1|Invalid/);
+
+      // Anything that isn't a short identifier is withheld, and a plain failure logs nulls.
+      log.mockClear();
+      stripe.checkout.sessions.create.mockRejectedValueOnce({ type: "StripeInvalidRequestError", code: "a@example.com said hi", param: 42 } as never);
+      await post();
+      expect(log).toHaveBeenCalledWith("[checkout-stripe] create failed", { type: "StripeInvalidRequestError", code: "?", param: "?" });
+      log.mockClear();
+      stripe.checkout.sessions.create.mockRejectedValueOnce(new Error("network") as never);
+      await post();
+      expect(log).toHaveBeenCalledWith("[checkout-stripe] create failed", { type: null, code: null, param: null });
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it("fails closed: a row it can't read, or Stripe it can't ask, is never 'no subscription'", async () => {
     entitlement = { data: null, error: { message: "down" } };
     expect(await (await post()).json()).toEqual({ code: "check_failed" });
