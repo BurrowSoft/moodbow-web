@@ -94,6 +94,8 @@ describe("Home page", () => {
       const free = screen.getByTestId("home-free");
       expect(free).toHaveTextContent("Free to journal. No ads, ever.");
       expect(free.className).toContain("text-muted");
+      // Balanced lines: no last word alone (vi at 390 px / 200 %, the #472 row).
+      expect(free.className.split(/\s+/)).toContain("text-balance");
       const before = screen.queryByTestId("home-sign-in") ?? screen.getByTestId("home-notify");
       expect(before.compareDocumentPosition(free) & Node.DOCUMENT_POSITION_FOLLOWING, live.join()).toBeTruthy();
       expect(free.compareDocumentPosition(screen.getByTestId("home-stores")) & Node.DOCUMENT_POSITION_FOLLOWING, live.join()).toBeTruthy();
