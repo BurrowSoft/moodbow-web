@@ -2,7 +2,6 @@
 title: ธีม
 summary: เปลี่ยนสีของ Moodbow บนอุปกรณ์นี้
 topic: Settings
-th-draft: true
 ---
 {pending:plus|app_plus}รูปลักษณ์ของ Moodbow จะเป็นไปตามอุปกรณ์ของคุณ สว่างหรือมืด เว้นแต่คุณจะเลือกเองใน **ฉัน → รูปลักษณ์**
 
