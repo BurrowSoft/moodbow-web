@@ -8,7 +8,8 @@ import type { PlusOfferPrices } from "@/lib/plus/page";
 import type { PlusView } from "@/lib/plus/view";
 import { FESTIVE_CARD, Lights, Tree } from "../PlusSheet";
 import { SAVE_WAIT_MS } from "@/lib/ui/withTimeout";
-import { PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_SMALL, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE } from "@/lib/ui/largeText";
+import { PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE } from "@/lib/ui/largeText";
+import { PLUS_CARD_OFFER_SMALL, PLUS_CARD_OFFER_TAG_TEXT, PLUS_CARD_PRICE, PLUS_CARD_PRICE_TITLE, PLUS_CARD_TRIAL } from "@/lib/ui/priceFirst";
 
 // Moodbow Plus in Me (decision 246, mockups 1 and 5), below Get help now
 // (help is always first). One of:
@@ -247,6 +248,14 @@ export function PlusBanner({ trial, price, offer = null, id, tryId, compact = fa
           <path d="M6 6l12 12M18 6L6 18" />
         </svg>
       </button>
+      {/* Price first (priceFirst.ts). During the offer the card's title is its price line, above the offer's tag;
+          otherwise the yearly price, bold, under the card's words, and the free week smaller under it. The button
+          is See Plus either way. */}
+      {offer && (
+        <h2 id={id} data-testid={`${id}-price`} className={PLUS_CARD_PRICE_TITLE}>
+          {t("offerPriceLine", { offer: offer.firstYear, price: offer.price })}
+        </h2>
+      )}
       <div className={PLUS_CARD_TAG_ROW}>
         {offer ? (
           <>
@@ -256,18 +265,30 @@ export function PlusBanner({ trial, price, offer = null, id, tryId, compact = fa
         ) : (
           <Arcs />
         )}
-        <span className={`${PLUS_CARD_TAG} ${offer ? `${PLUS_CARD_OFFER_TAG} text-[#F3D27A]` : `${PLUS_CARD_PLUS_TAG} text-accent`}`}>{offer ? t("offerLabel") : t("label")}</span>
+        <span className={offer ? `${PLUS_CARD_OFFER_TAG_TEXT} ${PLUS_CARD_OFFER_TAG} text-[#F3D27A]` : `${PLUS_CARD_TAG} ${PLUS_CARD_PLUS_TAG} text-accent`}>{offer ? t("offerLabel") : t("label")}</span>
       </div>
-      <h2 id={id} className={PLUS_CARD_TITLE}>
-        {offer ? t("offerBannerTitle", { offer: offer.firstYear }) : t("bannerTitle")}
-      </h2>
+      {!offer && (
+        <h2 id={id} className={PLUS_CARD_TITLE}>
+          {t("bannerTitle")}
+        </h2>
+      )}
       {!(offer && compact) && <p>{offer ? t("offerBannerBody") : t("bannerBody")}</p>}
+      {!offer && (
+        <div>
+          <p data-testid={`${id}-price`} className={PLUS_CARD_PRICE}>
+            {t("priceYear", { price })}
+          </p>
+          {trial && (
+            <p data-testid={`${id}-trial`} className={PLUS_CARD_TRIAL}>
+              {t("trialIncluded")}
+            </p>
+          )}
+        </div>
+      )}
       <Link href="/app/me/plus" data-testid={tryId} className={`${dialogButton(true)} w-full`}>
-        {offer ? t("offerSee") : trial ? t("tryFree") : t("seePlus")}
+        {t("seePlus")}
       </Link>
-      <p className={`${PLUS_CARD_SMALL} ${offer ? "text-white" : "text-muted"}`}>
-        {offer ? t(compact ? "offerCardSmall" : "offerSmall", { price: offer.price }) : trial ? t("thenPrice", { price }) : t("priceYear", { price })}
-      </p>
+      {offer && <p className={`${PLUS_CARD_OFFER_SMALL} text-white`}>{t(compact ? "offerCardSmall" : "offerSmall")}</p>}
     </section>
   );
 }

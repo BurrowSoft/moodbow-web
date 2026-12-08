@@ -53,7 +53,8 @@ describe("uppercase labels at large text", () => {
     expect(PLUS_CARD_OFFER_TAG).toBe("flex-[1_1_10em] hyphens-manual");
     expect(PLUS_CARD_PLUS_TAG).toBe("flex-1");
     const banner = readFileSync("src/app/[locale]/app/me/PlusInMe.tsx", "utf8");
-    expect(banner).toContain("${offer ? `${PLUS_CARD_OFFER_TAG} text-[#F3D27A]` : `${PLUS_CARD_PLUS_TAG} text-accent`}");
+    // The offer's tag at its smaller price-first size (priceFirst.ts: PLUS_CARD_OFFER_TAG_TEXT, the card's tag at 0.8125em).
+    expect(banner).toContain("offer ? `${PLUS_CARD_OFFER_TAG_TEXT} ${PLUS_CARD_OFFER_TAG} text-[#F3D27A]` : `${PLUS_CARD_TAG} ${PLUS_CARD_PLUS_TAG} text-accent`");
   });
   it("no uppercase, wide-tracked class string in src keeps its wide spacing at large text", () => {
     const files: string[] = [];
@@ -93,7 +94,9 @@ describe("uppercase labels at large text", () => {
     // breaks at the syllable before: "keselama-" (200 px; ke·se·la·ma·tan·ku). Without them Chromium and WebKit cut the word anywhere.
     expect(id.bo.meRow).toBe(`Percakapan${shy}mu dengan Bo`);
     expect(id.safetyPlan.title).toBe(`Rencana keselama${shy}tan${shy}ku`);
-    expect(id.plus.offerBannerTitle).toBe(`Tahun pertama${shy}mu seharga {offer}`);
+    // The Christmas card's old title ("Tahun pertama·mu seharga {offer}") gave way to its price line (price first,
+    // UX 8 Dec), the app's words, whose longest word ("pertama") fits the line whole.
+    expect(id.plus.offerPriceLine).toBe("{offer} untuk tahun pertama, lalu {price} per tahun");
     // Things that help (the Web Tester: "membantuku" 249 px on Me's 246 px line).
     expect(id.toolbox.meRow).toBe(`Hal yang membantu${shy}ku`);
   });
