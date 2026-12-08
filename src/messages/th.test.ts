@@ -4,11 +4,9 @@ import { describe, expect, it } from "vitest";
 import { offeredLocales, routing } from "@/i18n/routing";
 import en from "./en.json";
 import th from "./th.json";
-import drafts from "./th-draft.json";
 
-// The Thai scaffold (1.1 F prep, scripts/th-scaffold.mjs): not offered yet
-// (a native read first, thai_reviewed), but kept in step with en.json so it
-// can't drift while English changes.
+// Thai (1.1 F; offered with 1.4.6, decision 275, after the 9 Dec review and the Reviewer's safety check; a
+// native read follows): kept in step with en.json so it can't drift while English changes.
 const flatten = (obj: unknown, prefix = ""): Record<string, string> => {
   const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(obj as Record<string, unknown>)) {
@@ -36,7 +34,6 @@ const args = (msg: string) => {
 };
 const E = flatten(en);
 const T = flatten(th);
-const draftKeys = new Set((drafts as { key: string }[]).map((d) => d.key));
 
 describe("th.json", () => {
   it("has exactly en.json's keys", () => {
@@ -64,18 +61,6 @@ describe("th.json", () => {
 
   it("every Thai string uses the same placeholders as English", () => {
     for (const key of Object.keys(E)) expect(args(T[key]), key).toEqual(args(E[key]));
-  });
-
-  it("th-draft lists the strings without a reviewed Thai: each a real key; anything not a UX draft is still English", () => {
-    // A UX draft may equal the English on purpose (the brand name "Moodbow").
-    for (const d of drafts as { key: string; reason: string }[]) {
-      expect(E[d.key], d.key).toBeDefined();
-      if (!d.reason.startsWith("UX draft")) expect(T[d.key], d.key).toBe(E[d.key]);
-    }
-  });
-
-  it("every string has its Thai: r1's or a UX draft (none left in English)", () => {
-    expect((drafts as { reason: string }[]).filter((d) => !d.reason.startsWith("UX draft"))).toEqual([]);
   });
 
   it("is offered and served (thai-offered-live, with the native read: decision 275)", () => {
