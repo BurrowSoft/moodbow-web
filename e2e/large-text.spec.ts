@@ -1153,6 +1153,7 @@ test("price first: the billed amount is the largest, boldest pricing text, above
           const one = (e: Element) => ({ size: parseFloat(getComputedStyle(e).fontSize), weight: Number(getComputedStyle(e).fontWeight), top: e.getBoundingClientRect().top });
           return { price: one(document.querySelector('[data-role="price"]')!), minor: [...document.querySelectorAll('[data-role="minor"]')].map(one) };
         });
+        expect.soft(r.minor.length, where).toBeGreaterThan(0);
         for (const [i, minor] of r.minor.entries()) {
           expect.soft(r.price.size / minor.size, `${where}: the price is at least 1.3× minor line ${i}`).toBeGreaterThanOrEqual(1.3);
           expect.soft(r.price.weight, `${where}: the price is bolder than minor line ${i}`).toBeGreaterThan(minor.weight);

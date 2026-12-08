@@ -330,6 +330,17 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
           {t("cancelWhere")}
         </p>
       )}
+      {/* During the offer the screen names it and its end date in every layout (UX, 8 Dec). In the large layout the
+          footer keeps only the price-first block, so the strip's words come here, small and muted: under the same cap
+          as the price's block, so the price stays at least 1.3× them at every size (priceFirst.ts). */}
+      {!has && large && offer && (
+        <div className="[font-size:min(1rem,max(10vw,32px))]">
+          <p data-testid="plus-offer-note" className={SECONDARY_LINE}>
+            <span className="block">{t("offerLabel")}</span>
+            <span className="block">{t("offerStripBody")}</span>
+          </p>
+        </div>
+      )}
       {!has && (
         <Link href="/app/me" data-testid="plus-not-now" className="inline-flex min-h-11 items-center justify-center text-sm font-medium text-accent underline underline-offset-4">
           {t("notNow")}
