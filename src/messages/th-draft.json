@@ -3953,5 +3953,10 @@
     "key": "plus.offerPriceLine",
     "en": "{offer} for your first year, then {price} a year",
     "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "home.freeNoAds",
+    "en": "Free to journal. No ads, ever.",
+    "reason": "UX draft (native read pending)"
   }
 ]
