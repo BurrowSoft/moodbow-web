@@ -7,7 +7,10 @@ import fr from "../src/messages/fr.json";
 import it from "../src/messages/it.json";
 import pt from "../src/messages/pt-br.json";
 import th from "../src/messages/th.json";
+import viMessages from "../src/messages/vi.json";
+import idMessages from "../src/messages/id.json";
 import { dialogButton } from "../src/lib/ui/dialogButton";
+import { PLUS_CARD_PRICE, PLUS_CARD_PRICE_TITLE, PLUS_CARD_TRIAL, PRICE_LINE, SECONDARY_LINE, TODAY_CARD_PRICE, TODAY_CARD_TRIAL } from "../src/lib/ui/priceFirst";
 import { BO_HEADING, CALENDAR_ARROW, CALENDAR_TITLE, CALENDAR_TITLE_ROW, DAY_ADD_ENTRY, INSIGHTS_TABLIST, insightsTab, LABEL_TRACKING, LOCKED_ROW_LABEL, ME_LOCKED_ROW, OFFER_STRIP_LIGHTS, PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_SMALL, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE, WEEK_DAY, WEEK_DAY_LABEL, WEEK_DAYS, WEEK_HEADING, WEEK_SUMMARY, YEAR_MONTH, YEAR_MONTH_LABEL, YEAR_STRIP, YEAR_STRIP_BOX } from "../src/lib/ui/largeText";
 
 // The browser's own text setting on a 320 px phone, on the pages someone with large
@@ -695,10 +698,15 @@ test("large text at 320 px / 300 %: the Plus card, the uppercase labels and the 
   const arcs = '<svg width="22" height="22" class="shrink-0" aria-hidden="true"></svg>';
   for (const [language, m] of [["/", en], ["/fr", fr], ["/es", es], ["/pt-br", pt], ["/de", de], ["/it", it]] as const) {
     const p = m.plus;
+    // As PlusInMe.tsx's PlusBanner since price first (UX, 8 Dec; priceFirst.ts): the offer's price line as its title,
+    // above its tag; otherwise the tag, the title, the words, the price and the free week.
+    const tagRow = (offer: boolean) => `<div class="${PLUS_CARD_TAG_ROW}">${offer ? lights : arcs}<span class="${PLUS_CARD_TAG} ${offer ? PLUS_CARD_OFFER_TAG : PLUS_CARD_PLUS_TAG}">${offer ? p.offerLabel : p.label}</span></div>`;
     const card = (offer: boolean) =>
-      `<section class="${PLUS_CARD} ${offer ? "bg-[#1E5B45] text-white" : "bg-pill"}"><div class="${PLUS_CARD_TAG_ROW}">${offer ? lights : arcs}<span class="${PLUS_CARD_TAG} ${offer ? PLUS_CARD_OFFER_TAG : PLUS_CARD_PLUS_TAG}">${offer ? p.offerLabel : p.label}</span></div>` +
-      `<h2 class="${PLUS_CARD_TITLE}">${offer ? p.offerBannerTitle.replace("{offer}", "12,99 €") : p.bannerTitle}</h2><p>${offer ? p.offerBannerBody : p.bannerBody}</p>` +
-      `<a href="#" class="${dialogButton(true)} w-full">${offer ? p.offerSee : p.tryFree}</a><p class="${PLUS_CARD_SMALL}">${(offer ? p.offerSmall : p.thenPrice).replace("{price}", "29,99 €")}</p></section>`;
+      `<section class="${PLUS_CARD} ${offer ? "bg-[#1E5B45] text-white" : "bg-pill"}">` +
+      (offer
+        ? `<h2 class="${PLUS_CARD_PRICE_TITLE}">${p.offerPriceLine.replace("{offer}", "12,99 €").replace("{price}", "29,99 €")}</h2>${tagRow(true)}<p>${p.offerBannerBody}</p>`
+        : `${tagRow(false)}<h2 class="${PLUS_CARD_TITLE}">${p.bannerTitle}</h2><p>${p.bannerBody}</p><div><p class="${PLUS_CARD_PRICE}">${p.priceYear.replace("{price}", "29,99 €")}</p><p class="${PLUS_CARD_TRIAL}">${p.trialIncluded}</p></div>`) +
+      `<a href="#" class="${dialogButton(true)} w-full">${p.seePlus}</a>${offer ? `<p class="${PLUS_CARD_SMALL}">${p.offerSmall}</p>` : ""}</section>`;
     const month = new Intl.DateTimeFormat(language === "/" ? "en" : language.slice(1), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 8, 1)));
     const mounted: [string, number, string][] = [
       ["Me's Christmas card", 296, card(true)],
@@ -1093,5 +1101,78 @@ test("large text: the calendar's new title row breaks no line the old one didn't
       const [cutBefore, cutAfter] = [await cutWords(page, "#before"), await cutWords(page, "#after")];
       expect.soft(cutAfter.filter((w) => !cutBefore.includes(w)), where).toEqual([]);
     }
+  }
+});
+
+// Price first (UX, 8 Dec, as the app's #371 after App Review 3.1.2(c); priceFirst.ts). On every surface that shows what Plus
+// costs, the billed amount is the largest and boldest pricing text and comes first; the trial and offer lines are smaller,
+// lighter and under it; the button says See Plus or Start Plus. In every language, at 100 % and 200 % text on a 320 px phone
+// and at 100 % on a desktop column. The pages need a session, so the markup is built from the same classes on a public page.
+test("price first: the billed amount is the largest, boldest pricing text, above the trial and offer lines, in every language and size", async ({ page, browserName }, testInfo) => {
+  test.skip(browserName !== "chromium" || testInfo.project.name !== "desktop", "Page.setFontSizes is Chromium's; once is enough");
+  test.setTimeout(240_000);
+  const cdp = await page.context().newCDPSession(page);
+  const all = [["en", en], ["fr", fr], ["es", es], ["pt-br", pt], ["de", de], ["it", it], ["th", th], ["vi", viMessages], ["id", idMessages]] as const;
+  const lights = '<svg width="44" height="18" class="shrink-0" aria-hidden="true"></svg>';
+  for (const [size, width, viewport] of [[16, 296, 320], [32, 296, 320], [16, 448, 1280]] as const) {
+    await page.setViewportSize({ width: viewport, height: 800 });
+    await cdp.send("Page.setFontSizes", { fontSizes: { standard: size, fixed: Math.round(size * 0.8125) } });
+    for (const [language, m] of all) {
+      const p = m.plus;
+      const yearly = p.priceYear.replace("{price}", "29,99 €");
+      const offerLine = p.offerPriceLine.replace("{offer}", "12,99 €").replace("{price}", "29,99 €");
+      // [name, html]: each with data-role="price" (the billed amount), data-role="minor" (a trial, offer or renewal line) and
+      // data-role="button".
+      const mounted: [string, string][] = [
+        [
+          "Me's Plus card, with the free week",
+          `<section class="${PLUS_CARD} bg-pill"><h2 class="${PLUS_CARD_TITLE}">${p.bannerTitle}</h2><p>${p.bannerBody}</p><div><p data-role="price" class="${PLUS_CARD_PRICE}">${yearly}</p><p data-role="minor" class="${PLUS_CARD_TRIAL}">${p.trialIncluded}</p></div><a data-role="button" href="#" class="${dialogButton(true)} w-full">${p.seePlus}</a></section>`,
+        ],
+        [
+          "Me's Christmas card",
+          `<section class="${PLUS_CARD} bg-[#1E5B45] text-white"><h2 data-role="price" class="${PLUS_CARD_PRICE_TITLE}">${offerLine}</h2><div class="${PLUS_CARD_TAG_ROW}">${lights}<span data-role="minor" class="${PLUS_CARD_TAG} ${PLUS_CARD_OFFER_TAG}">${p.offerLabel}</span></div><p>${p.offerBannerBody}</p><a data-role="button" href="#" class="${dialogButton(true)} w-full">${p.seePlus}</a><p data-role="minor" class="${PLUS_CARD_SMALL}">${p.offerSmall}</p></section>`,
+        ],
+        [
+          "Today's Plus card, with the free week",
+          `<section class="relative rounded-2xl bg-pill py-[12px] ps-[16px] pe-[52px]"><h2 class="font-medium text-text">${p.todayCardTitle}</h2><p data-role="price" class="${TODAY_CARD_PRICE}">${yearly}</p><p data-role="minor" class="${TODAY_CARD_TRIAL}">${p.trialIncluded}</p></section>`,
+        ],
+        [
+          "the Plus screen's footer, with the free week",
+          `<div class="flex flex-col gap-[4px] text-center [font-size:min(1rem,max(10vw,32px))]"><p data-role="price" class="${PRICE_LINE}">${yearly}</p><p data-role="minor" class="${SECONDARY_LINE}">${p.trialIncluded}</p><button data-role="button" class="${dialogButton(true)}">${p.start}</button><p data-role="minor" class="${SECONDARY_LINE}">${p.renews}</p></div>`,
+        ],
+        [
+          "the Plus screen's footer, the Christmas offer",
+          `<div class="flex flex-col gap-[4px] text-center [font-size:min(1rem,max(10vw,32px))]"><p data-role="price" class="${PRICE_LINE}">${offerLine}</p><div class="rounded-2xl px-[12px] py-[8px] text-left"><span data-role="minor" class="block text-[0.875em] text-[#F3D27A]">${p.offerLabel}</span><span data-role="minor" class="block text-[0.875em]">${p.offerStripBody}</span></div><button data-role="button" class="${dialogButton(true)}">${p.start}</button><p data-role="minor" class="${SECONDARY_LINE}">${p.renews}</p></div>`,
+        ],
+      ];
+      for (const [name, html] of mounted) {
+        await mountIn(page, "/", width, html);
+        const where = `${language} ${name} at ${size}px, ${width}px`;
+        const r = await page.evaluate(() => {
+          const one = (e: Element) => ({ size: parseFloat(getComputedStyle(e).fontSize), weight: Number(getComputedStyle(e).fontWeight), top: e.getBoundingClientRect().top });
+          return { price: one(document.querySelector('[data-role="price"]')!), minor: [...document.querySelectorAll('[data-role="minor"]')].map(one) };
+        });
+        for (const [i, minor] of r.minor.entries()) {
+          expect.soft(r.price.size, `${where}: the price is no smaller than minor line ${i}`).toBeGreaterThanOrEqual(minor.size);
+          expect.soft(r.price.weight, `${where}: the price is bolder than minor line ${i}`).toBeGreaterThan(minor.weight);
+          expect.soft(r.price.top, `${where}: the price is above minor line ${i}`).toBeLessThan(minor.top);
+        }
+        expect.soft(r.price.weight, `${where}: the price is bold`).toBeGreaterThanOrEqual(600);
+        expect.soft(await cutWords(page, "#probe"), where).toEqual([]);
+      }
+    }
+  }
+});
+
+// No button names the trial, "free" or the offer (rule 3): See Plus and Start Plus share no word with the free week's line,
+// the offer's name or its strip, in any language.
+test("price first: Plus's buttons never name the trial, free or the offer, in any language", async () => {
+  const words = (s: string) => s.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2 && !["plus", "moodbow"].includes(w));
+  for (const [language, m] of [["en", en], ["fr", fr], ["es", es], ["pt-br", pt], ["de", de], ["it", it], ["th", th], ["vi", viMessages], ["id", idMessages]] as const) {
+    const p = m.plus;
+    const banned = new Set([...words(p.trialIncluded), ...words(p.offerLabel), ...words(p.offerStripBody), "free", "trial", "7"]);
+    for (const label of [p.seePlus, p.start]) expect(words(label).filter((w) => banned.has(w)), `${language} "${label}"`).toEqual([]);
+    expect(p.seePlus, language).not.toMatch(/\d/);
+    expect(p.start, language).not.toMatch(/\d/);
   }
 });
