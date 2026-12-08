@@ -167,7 +167,17 @@ export async function POST(req: Request): Promise<Response> {
       if (current.status === "open" && current.url) return Response.json({ url: current.url });
     }
     return no("checkout_failed", 500);
-  } catch {
+  } catch (e) {
+    // A Stripe refusal (a parameter it won't take, such as custom_text) must show in the logs (UX, 8 Dec), but only
+    // its kind: the error's type, code and param, never its message, which can echo what was sent.
+    console.error("[checkout-stripe] create failed", stripeErrorShape(e));
     return no("checkout_failed", 500);
   }
+}
+
+// Only short identifier-like values (a param path such as custom_text[submit][message]); anything else is "?".
+const token = (v: unknown) => (typeof v === "string" && /^[\w.[\]-]{1,100}$/.test(v) ? v : v === undefined || v === null ? null : "?");
+function stripeErrorShape(e: unknown): { type: string | null; code: string | null; param: string | null } {
+  const o = (typeof e === "object" && e !== null ? e : {}) as Record<string, unknown>;
+  return { type: token(o.type), code: token(o.code), param: token(o.param) };
 }
