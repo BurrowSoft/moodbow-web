@@ -24,7 +24,7 @@ const APPROVED: Record<string, string> = {
   de: "Kostenlos Tagebuch schreiben. Niemals Werbung.",
   it: "Diario gratuito. Nessuna pubblicità, mai.",
   th: "จดบันทึกได้ฟรี ไม่มีโฆษณา ตลอดไป",
-  vi: "Viết nhật ký miễn phí. Không quảng cáo, mãi mãi.",
+  vi: "Viết nhật ký miễn\u00a0phí. Không quảng\u00a0cáo, mãi\u00a0mãi.",
   id: "Menulis jurnal gratis. Tanpa iklan, selamanya.",
 };
 
@@ -41,7 +41,7 @@ describe("home.freeNoAds", () => {
   });
   it("vi: each compound is held together by a no-break space, and only those three", () => {
     const v = vi.home.freeNoAds;
-    for (const compound of ["miễn phí", "quảng cáo", "mãi mãi"]) expect(v).toContain(compound);
-    expect([...v].filter((c) => c === " ")).toHaveLength(3);
+    for (const compound of ["miễn\u00a0phí", "quảng\u00a0cáo", "mãi\u00a0mãi"]) expect(v).toContain(compound);
+    expect([...v].filter((c) => c === "\u00a0")).toHaveLength(3);
   });
 });
