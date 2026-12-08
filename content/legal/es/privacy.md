@@ -1,7 +1,7 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: ba25607895ef5cc74d75dbea9157ca74f4dbca2644d0143592471f10d15088ce
+  en-sha256: dc1259a7e5bfe466b35b78a021f6b74e0cca0a44af3156ac4df83019a7fbff85
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
@@ -49,7 +49,7 @@ Moodbow es un diario privado creado por Vitor Carvalho, que opera como BurrowSof
 
 {pending:me_picture_live|app_me_picture}**Tu imagen en Yo:** {pending:me_picture_live}Si eliges una imagen para Yo en el sitio web, se guarda solo en este navegador, nunca se nos envía y se quita cuando cierras sesión, eliminas tu cuenta o la quitas. {/pending}{pending:app_me_picture}Si eliges una imagen para Yo en la app, se guarda en tu teléfono (y en la copia de seguridad de tu teléfono, si usas una), nunca se nos envía y se quita cuando cierras sesión, la quitas o borras los datos de la app. {/pending}La ubicación y otros datos ocultos se quitan de la imagen cuando la eliges.{/pending}
 
-**Registros técnicos:** como casi todos los servicios en línea, nuestros proveedores de alojamiento registran direcciones IP, la página solicitada e información del dispositivo o del navegador cuando te conectas, por seguridad y para solucionar problemas. Conservan estos registros técnicos durante un tiempo limitado (consulta el §4). También guardamos totales diarios de uso de la IA (cuántas reflexiones se hicieron ese día y cuánto nos costaron), sin ningún vínculo con ninguna persona, para mantener los costos bajo control.
+**Registros técnicos:** como casi todos los servicios en línea, nuestros proveedores de alojamiento registran direcciones IP, la página solicitada e información del dispositivo o del navegador cuando te conectas, por seguridad y para solucionar problemas. Conservan estos registros técnicos durante un tiempo limitado (consulta el §4). También guardamos totales diarios de uso de la IA (cuántas reflexiones se hicieron ese día y cuánto nos costaron), sin ningún vínculo con ninguna persona, para mantener los costos bajo control. También contamos, en totales diarios sin ningún vínculo con ninguna persona ni teléfono, cuántas instalaciones nuevas llegan a cada primer paso (abrir la app, el primer registro, la pantalla de consentimiento, la cuenta), por plataforma, versión de la app e idioma, para ver dónde se detiene la gente.
 
 **Correos que nos envías:** si escribes a support@moodbow.com, conservamos la conversación para poder responderte y la eliminamos cuando ya no sea necesaria.
 
@@ -57,7 +57,7 @@ No recopilamos tu nombre, tus contactos{pending:safety_plan_live|app_safety_plan
 
 Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos el país del que proviene tu conexión, solo en ese momento; no se guarda.
 
-{pending:web_analytics}**Recuento de uso (sitio web y diario web):** contamos en conjunto las vistas de página y los toques de botones, con una herramienta sin cookies de nuestro proveedor de alojamiento, Vercel, para ver qué partes de Moodbow se usan: qué página se abrió o qué botón se tocó, desde qué tipo de dispositivo y país, y cuál de nuestros enlaces de campaña te llevó ahí, si es el caso. No usa cookies ni ningún identificador duradero (Vercel distingue a los visitantes con un código que cambia cada día y no se guarda), nunca ve lo que escribes, cómo te sientes ni nada de lo que introduces, y no puede saber quién eres. Si tu navegador envía Global Privacy Control o Do Not Track, no se cuenta nada. La app para teléfonos no envía analítica.{/pending}
+{pending:web_analytics}**Recuento de uso (sitio web y diario web):** contamos en conjunto las vistas de página y los toques de botones, con una herramienta sin cookies de nuestro proveedor de alojamiento, Vercel, para ver qué partes de Moodbow se usan: qué página se abrió o qué botón se tocó, desde qué tipo de dispositivo y país, y cuál de nuestros enlaces de campaña te llevó ahí, si es el caso. No usa cookies ni ningún identificador duradero (Vercel distingue a los visitantes con un código que cambia cada día y no se guarda), nunca ve lo que escribes, cómo te sientes ni nada de lo que introduces, y no puede saber quién eres. Si tu navegador envía Global Privacy Control o Do Not Track, no se cuenta nada.{/pending}
 
 {pending:play_live}**Enlaces de campaña a Google Play:** si llegaste desde uno de nuestros enlaces de campaña y sigues nuestro enlace a Google Play, el enlace le indica a Google Play qué campaña fue, y Google lo ve junto con tu instalación. Nosotros solo vemos totales por campaña, nunca quién.{/pending}
 
