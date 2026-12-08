@@ -14,6 +14,20 @@ import vi from "./vi.json";
 // Static imports: a variable import of this folder is one Vite can't resolve safely.
 const OTHERS = { es, "pt-br": ptBr, fr, de, it: it_, th, vi, id } as const;
 
+// The approved strings, byte for byte (copy-274-free-no-ads.md; the app's welcomeNoAds is the same). vi keeps its three
+// compounds whole with U+00A0 (UX, 8 Dec, after the #474 row): balanced wrapping must never split "miễn phí",
+// "quảng cáo" or "mãi mãi".
+const APPROVED: Record<string, string> = {
+  es: "Tu diario, gratis. Sin anuncios, nunca.",
+  "pt-br": "Seu diário, grátis. Sem anúncios, nunca.",
+  fr: "Journal gratuit. Jamais de publicité.",
+  de: "Kostenlos Tagebuch schreiben. Niemals Werbung.",
+  it: "Diario gratuito. Nessuna pubblicità, mai.",
+  th: "จดบันทึกได้ฟรี ไม่มีโฆษณา ตลอดไป",
+  vi: "Viết nhật ký miễn phí. Không quảng cáo, mãi mãi.",
+  id: "Menulis jurnal gratis. Tanpa iklan, selamanya.",
+};
+
 describe("home.freeNoAds", () => {
   it("is the approved English", () => {
     expect(en.home.freeNoAds).toBe("Free to journal. No ads, ever.");
@@ -21,5 +35,13 @@ describe("home.freeNoAds", () => {
   it.each(Object.entries(OTHERS))("%s has its own text, not the English", (_l, m) => {
     expect(m.home.freeNoAds.trim().length).toBeGreaterThan(0);
     expect(m.home.freeNoAds).not.toBe(en.home.freeNoAds);
+  });
+  it.each(Object.entries(OTHERS))("%s is the approved string, byte for byte", (l, m) => {
+    expect(m.home.freeNoAds).toBe(APPROVED[l]);
+  });
+  it("vi: each compound is held together by a no-break space, and only those three", () => {
+    const v = vi.home.freeNoAds;
+    for (const compound of ["miễn phí", "quảng cáo", "mãi mãi"]) expect(v).toContain(compound);
+    expect([...v].filter((c) => c === " ")).toHaveLength(3);
   });
 });
