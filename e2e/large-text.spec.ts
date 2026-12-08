@@ -570,6 +570,8 @@ test("large text at 300 %: a help number wider than the line wraps between its d
 // too. A soft hyphen (U+00AD) right before a break is a hyphen too.
 async function cutWords(page: Page, roots: string): Promise<string[]> {
   return page.evaluate((selector) => {
+    // Nothing to read is an error: an empty root list would pass as "no cut words".
+    if (document.querySelectorAll(selector).length === 0) throw new Error(`cutWords: nothing matches ${selector}`);
     const letters = (s: string) => s.replace(/[^\p{L}]/gu, "").length;
     const words: { node: Text; start: number; word: string }[] = [];
     for (const root of document.querySelectorAll(selector)) {
@@ -622,9 +624,20 @@ async function cutWords(page: Page, roots: string): Promise<string[]> {
   }, roots);
 }
 // Pages a session opens: the same classes on a public page in that language (the app's stylesheet, <html lang>).
+// The page's own render can land after load and replace the body, taking the probe with it (a flake on #472's CI: the
+// price wasn't there to measure). So: let the page settle first, then check the probe is still there two frames later,
+// and mount it once more if it isn't. A probe that won't stay is an error, never a quiet pass.
 async function mountIn(page: Page, language: string, width: number, html: string) {
   await page.goto(language);
-  await page.evaluate(([w, inner]) => (document.body.innerHTML = `<div id="probe" style="width:${w}px">${inner}</div>`), [String(width), html] as const);
+  await page.waitForLoadState("networkidle");
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await page.evaluate(([w, inner]) => (document.body.innerHTML = `<div id="probe" style="width:${w}px">${inner}</div>`), [String(width), html] as const);
+    const stayed = await page.evaluate(
+      () => new Promise<boolean>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(document.getElementById("probe") !== null)))),
+    );
+    if (stayed) return;
+  }
+  throw new Error(`mountIn: the probe didn't stay on ${language}`);
 }
 
 test("large text at 320 px / 300 %: no word in the fixed components is cut without a hyphen, in French and Portuguese", async ({ page, browserName }, testInfo) => {
@@ -772,6 +785,8 @@ test("the Plus card's tag beside its icons only on two lines: every language, 32
   for (const [language, m] of [["/", en], ["/fr", fr], ["/es", es], ["/pt-br", pt], ["/de", de], ["/it", it], ["/th", th]] as const) {
     const cards = [card("me", lights, PLUS_CARD_OFFER_TAG, m.plus.offerLabel), card("today", tree + lights, PLUS_CARD_OFFER_TAG, m.plus.offerLabel), card("free", arcs, PLUS_CARD_PLUS_TAG, m.plus.label)].join("");
     await page.goto(language);
+    // The page settles before the probe goes in (see mountIn).
+    await page.waitForLoadState("networkidle");
     for (const width of [320, 360, 375, 390, 412, 430]) {
       await page.setViewportSize({ width, height: 800 });
       for (const percent of [100, 112.5, 125, 137.5, 150, 162.5, 175, 200, 250, 300]) {
@@ -848,6 +863,8 @@ test("Insights' Patterns | AI tabs: whole words, side by side or stacked, every 
   for (const [language, m] of [["/", en], ["/fr", fr], ["/es", es], ["/pt-br", pt], ["/de", de], ["/it", it], ["/th", th]] as const) {
     const tabs = `<div role="tablist" class="${INSIGHTS_TABLIST}"><a role="tab" href="#" data-tab class="${insightsTab(true)}">${m.insights.insightsSegPatterns}</a><a role="tab" href="#" data-tab class="${insightsTab(false)}">${m.insights.insightsSegAi}</a></div>`;
     await page.goto(language);
+    // The page settles before the probe goes in (see mountIn).
+    await page.waitForLoadState("networkidle");
     for (const width of [320, 360, 375, 390, 412, 430]) {
       await page.setViewportSize({ width, height: 800 });
       for (const percent of [100, 125, 150, 175, 200, 250, 300]) {
@@ -977,6 +994,8 @@ test("Your year's strip: every month whole on one line, one size, every language
     ["/th", ["th-TH"]],
   ] as const) {
     await page.goto(language);
+    // The page settles before the probe goes in (see mountIn).
+    await page.waitForLoadState("networkidle");
     for (const width of [320, 360, 375, 390, 412, 430]) {
       await page.setViewportSize({ width, height: 800 });
       for (const percent of [100, 112.5, 125, 137.5, 150, 175, 200, 250, 300]) {
@@ -1092,6 +1111,8 @@ test("large text: the calendar's new title row breaks no line the old one didn't
     await cdp.send("Page.setFontSizes", { fontSizes: { standard: (16 * percent) / 100, fixed: (13 * percent) / 100 } });
     for (const tag of ["en-US", "de"]) {
       await page.goto("/");
+      // The page settles before the probe goes in (see mountIn).
+      await page.waitForLoadState("networkidle");
       await page.evaluate(
         ([w, before, after]) => (document.body.innerHTML = `<div id="before" style="width:${w}px">${before}</div><div id="after" style="width:${w}px">${after}</div>`),
         [String(inner), calendarRows(tag, OLD_ROW, OLD_TITLE), calendarRows(tag, CALENDAR_TITLE_ROW, CALENDAR_TITLE)] as const,
