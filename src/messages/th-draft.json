@@ -1100,18 +1100,8 @@
     "reason": "UX draft (native read pending)"
   },
   {
-    "key": "plus.tryFree",
-    "en": "Try 7 days free",
-    "reason": "UX draft (native read pending)"
-  },
-  {
     "key": "plus.seePlus",
     "en": "See Plus",
-    "reason": "UX draft (native read pending)"
-  },
-  {
-    "key": "plus.thenPrice",
-    "en": "Then {price} a year",
     "reason": "UX draft (native read pending)"
   },
   {
@@ -1222,11 +1212,6 @@
   {
     "key": "plus.renews",
     "en": "Renews automatically.",
-    "reason": "UX draft (native read pending)"
-  },
-  {
-    "key": "plus.startTrial",
-    "en": "Start my 7-day free trial",
     "reason": "UX draft (native read pending)"
   },
   {
@@ -1630,16 +1615,6 @@
     "reason": "UX draft (native read pending)"
   },
   {
-    "key": "plus.trialFree",
-    "en": "Try 7 days free",
-    "reason": "UX draft (native read pending)"
-  },
-  {
-    "key": "plus.renewsTrial",
-    "en": "Then {price} a year · renews automatically",
-    "reason": "UX draft (native read pending)"
-  },
-  {
     "key": "today.setupLaterBody",
     "en": "Your daily reminder is off. You can turn it on and choose a time whenever you like.",
     "reason": "UX draft (native read pending)"
@@ -1660,11 +1635,6 @@
     "reason": "UX draft (native read pending)"
   },
   {
-    "key": "plus.todayCardTrial",
-    "en": "Try 7 days free. Then {price} a year.",
-    "reason": "UX draft (native read pending)"
-  },
-  {
     "key": "plus.close",
     "en": "Close",
     "reason": "UX draft (native read pending)"
@@ -1675,23 +1645,13 @@
     "reason": "UX draft (native read pending)"
   },
   {
-    "key": "plus.offerBannerTitle",
-    "en": "Your first year for {offer}",
-    "reason": "UX draft (native read pending)"
-  },
-  {
     "key": "plus.offerBannerBody",
     "en": "Deeper insights for the year ahead: yearly charts, patterns, What lifts me, letters to future me and more.",
     "reason": "UX draft (native read pending)"
   },
   {
-    "key": "plus.offerSee",
-    "en": "See the offer",
-    "reason": "UX draft (native read pending)"
-  },
-  {
     "key": "plus.offerSmall",
-    "en": "Christmas special, until 31 December. Then {price} a year. Cancel anytime in Me → Moodbow Plus.",
+    "en": "Christmas special, until 31 December. Cancel anytime in Me → Moodbow Plus.",
     "reason": "UX draft (native read pending)"
   },
   {
@@ -1700,23 +1660,8 @@
     "reason": "UX draft (native read pending)"
   },
   {
-    "key": "plus.offerFirstYear",
-    "en": "Your first year: {offer}",
-    "reason": "UX draft (native read pending)"
-  },
-  {
-    "key": "plus.offerButton",
-    "en": "Get my first year for {offer}",
-    "reason": "UX draft (native read pending)"
-  },
-  {
-    "key": "plus.offerThen",
-    "en": "Then {price} a year · renews automatically",
-    "reason": "UX draft (native read pending)"
-  },
-  {
     "key": "plus.offerCardSmall",
-    "en": "Until 31 December. Then {price} a year. Cancel anytime in Me → Moodbow Plus.",
+    "en": "Until 31 December. Cancel anytime in Me → Moodbow Plus.",
     "reason": "UX draft (native read pending)"
   },
   {
@@ -2572,11 +2517,6 @@
   {
     "key": "plus.rowAiPlus",
     "en": "More AI reflections and a weekly AI report",
-    "reason": "UX draft (native read pending)"
-  },
-  {
-    "key": "plus.footerTrial",
-    "en": "7 days free, then {price} a year",
     "reason": "UX draft (native read pending)"
   },
   {
@@ -4002,6 +3942,16 @@
   {
     "key": "export.exportSuggestionReply",
     "en": "Reply from the Moodbow team ({date})",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "plus.trialIncluded",
+    "en": "Includes a 7-day free trial.",
+    "reason": "UX draft (native read pending)"
+  },
+  {
+    "key": "plus.offerPriceLine",
+    "en": "{offer} for your first year, then {price} a year",
     "reason": "UX draft (native read pending)"
   }
 ]

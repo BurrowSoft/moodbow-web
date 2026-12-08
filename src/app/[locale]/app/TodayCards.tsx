@@ -9,6 +9,7 @@ import { markSetupLaterDone, readSetupLaterDone } from "@/lib/journal/setupLater
 import type { PlusOfferPrices } from "@/lib/plus/page";
 import { PlusBanner, useClosedToday } from "./me/PlusInMe";
 import { LABEL_TRACKING } from "@/lib/ui/largeText";
+import { TODAY_CARD_PRICE, TODAY_CARD_TRIAL } from "@/lib/ui/priceFirst";
 
 // Today's Plus card on first landing (1.3 §6): the same card as Me's, closed for the day on either.
 // The server decides whether it may show at all (free, Plus row read, nothing flagged or low saved
@@ -43,7 +44,15 @@ export function TodayPlusCard({ trial, price, offer = null, date }: { trial: boo
           {t("todayCardTitle")}
         </Link>
       </h2>
-      <p className="text-sm text-muted">{trial ? t("todayCardTrial", { price }) : t("priceYear", { price })}</p>
+      {/* Price first (priceFirst.ts): the yearly price in the card's main ink, the free week on its own smaller line. */}
+      <p data-testid="today-plus-price" className={TODAY_CARD_PRICE}>
+        {t("priceYear", { price })}
+      </p>
+      {trial && (
+        <p data-testid="today-plus-trial" className={TODAY_CARD_TRIAL}>
+          {t("trialIncluded")}
+        </p>
+      )}
     </section>
   );
 }

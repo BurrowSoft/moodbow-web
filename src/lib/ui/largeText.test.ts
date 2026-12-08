@@ -93,7 +93,9 @@ describe("uppercase labels at large text", () => {
     // breaks at the syllable before: "keselama-" (200 px; ke·se·la·ma·tan·ku). Without them Chromium and WebKit cut the word anywhere.
     expect(id.bo.meRow).toBe(`Percakapan${shy}mu dengan Bo`);
     expect(id.safetyPlan.title).toBe(`Rencana keselama${shy}tan${shy}ku`);
-    expect(id.plus.offerBannerTitle).toBe(`Tahun pertama${shy}mu seharga {offer}`);
+    // The Christmas card's old title ("Tahun pertama·mu seharga {offer}") gave way to its price line (price first,
+    // UX 8 Dec), the app's words, whose longest word ("pertama") fits the line whole.
+    expect(id.plus.offerPriceLine).toBe("{offer} untuk tahun pertama, lalu {price} per tahun");
     // Things that help (the Web Tester: "membantuku" 249 px on Me's 246 px line).
     expect(id.toolbox.meRow).toBe(`Hal yang membantu${shy}ku`);
   });

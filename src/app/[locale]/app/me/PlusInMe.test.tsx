@@ -29,19 +29,25 @@ afterEach(() => {
 });
 
 describe("PlusInMe: the banner", () => {
-  it("free: See the bigger picture, Try 7 days free to the Plus screen, then the price", () => {
+  it("free: See the bigger picture, the yearly price, the free week under it, then See Plus to the Plus screen", () => {
     show({ kind: "free", trial: true });
     const banner = screen.getByTestId("me-plus-banner");
     expect(banner).toHaveTextContent(m.bannerTitle);
+    // Price first (UX, 8 Dec; priceFirst.ts): the price, bold, above the free week; the button never names the trial.
+    expect(screen.getByTestId("me-plus-banner-price")).toHaveTextContent("US$59.99 a year");
+    expect(screen.getByTestId("me-plus-banner-price").className).toContain("font-semibold");
+    expect(screen.getByTestId("me-plus-banner-price").nextElementSibling).toBe(screen.getByTestId("me-plus-banner-trial"));
+    expect(screen.getByTestId("me-plus-banner-trial")).toHaveTextContent(m.trialIncluded);
     expect(screen.getByTestId("me-plus-try")).toHaveAttribute("href", "/app/me/plus");
-    expect(screen.getByTestId("me-plus-try")).toHaveTextContent(m.tryFree);
-    expect(banner).toHaveTextContent("Then US$59.99 a year");
+    expect(screen.getByTestId("me-plus-try")).toHaveTextContent(m.seePlus);
   });
 
-  it("the free week used: See Plus and the yearly price", () => {
+  it("the free week used: the yearly price, bold, no trial line, and See Plus", () => {
     show({ kind: "free", trial: false });
     expect(screen.getByTestId("me-plus-try")).toHaveTextContent(m.seePlus);
-    expect(screen.getByTestId("me-plus-banner")).toHaveTextContent("US$59.99 a year");
+    expect(screen.getByTestId("me-plus-banner-price")).toHaveTextContent("US$59.99 a year");
+    expect(screen.getByTestId("me-plus-banner-price").className).toContain("font-semibold");
+    expect(screen.queryByTestId("me-plus-banner-trial")).toBeNull();
   });
 
   it("closed: gone for the rest of that day only; back the next day", () => {
@@ -240,7 +246,7 @@ describe("PlusInMe: a pending cancel (cancel_at)", () => {
 });
 
 describe("PlusInMe: the Christmas offer's banner (1.3)", () => {
-  it("its label, the first year, See the offer, and the renewal in the small print", () => {
+  it("its price line as the title, above its label; See Plus; the small print without a price", () => {
     render(
       <NextIntlClientProvider locale="en" messages={messages}>
         <PlusInMe view={{ kind: "free", trial: true }} price="€49.99" offer={{ firstYear: "€24.99", price: "€49.99" }} />
@@ -249,9 +255,14 @@ describe("PlusInMe: the Christmas offer's banner (1.3)", () => {
     const banner = screen.getByTestId("me-plus-banner");
     expect(banner).toHaveAttribute("data-offer", "");
     expect(banner).toHaveTextContent(m.offerLabel);
-    expect(banner).toHaveTextContent("Your first year for €24.99");
-    expect(screen.getByTestId("me-plus-try")).toHaveTextContent(m.offerSee);
-    expect(banner).toHaveTextContent("Christmas special, until 31 December. Then €49.99 a year. Cancel anytime in Me → Moodbow Plus.");
+    // Price first (UX, 8 Dec; priceFirst.ts): both billed amounts in the title, the card's first text, bold.
+    const price = screen.getByTestId("me-plus-banner-price");
+    expect(price.tagName).toBe("H2");
+    expect(price).toHaveTextContent("€24.99 for your first year, then €49.99 a year");
+    expect(price.className).toContain("font-semibold");
+    expect(price.compareDocumentPosition(screen.getByText(m.offerLabel)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByTestId("me-plus-try")).toHaveTextContent(m.seePlus);
+    expect(banner).toHaveTextContent("Christmas special, until 31 December. Cancel anytime in Me → Moodbow Plus.");
     expect(banner.textContent).not.toMatch(/%|half|7 days/i);
   });
 });

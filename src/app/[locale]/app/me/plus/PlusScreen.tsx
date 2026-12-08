@@ -11,6 +11,7 @@ import { FESTIVE_CARD, Lights, Tree } from "../../PlusSheet";
 import { SAVE_WAIT_MS } from "@/lib/ui/withTimeout";
 import { countTap } from "@/lib/analyticsEvents";
 import { LABEL_TRACKING, OFFER_STRIP_LIGHTS } from "@/lib/ui/largeText";
+import { PRICE_LINE, SECONDARY_LINE } from "@/lib/ui/priceFirst";
 
 // Free rows, then what Plus adds: "your journal is free, Insights come with Plus" (Vitor, 14 Nov;
 // specs/1.3-offer-review-voice-taps.md §2). Decision 265 (as the app's #319): "No ads" leads, ticked
@@ -244,30 +245,30 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
       </>
     ) : offer ? (
       <>
-        {/* The Christmas strip carries the offer's name (no kicker above the title). */}
-        <div data-testid={id("offer-strip")} className={`flex items-center gap-[12px] rounded-2xl px-[12px] py-[8px] text-left ${FESTIVE_CARD}`}>
-          <Tree />
-          <span className="min-w-0 flex-1">
-            <span className="block font-medium text-[#F3D27A]">{t("offerLabel")}</span>
-            <span className="block text-[0.875em]">{t("offerStripBody")}</span>
-          </span>
-          {/* Decoration: out of the way at large text, so the offer's name has the room (largeText.ts). */}
-          <span className={OFFER_STRIP_LIGHTS}>
-            <Lights />
-          </span>
-        </div>
-        {/* Dropped on small screens and at large text: the button already says it (Vitor). */}
+        {/* Price first (priceFirst.ts): the billed amounts lead, the largest and boldest pricing text, at every size;
+            the Christmas strip, the offer's name, comes under them, and the button names neither. */}
+        <p data-testid={id("price")} className={`${PRICE_LINE} ${large ? "leading-tight" : ""}`}>
+          {t("offerPriceLine", { offer: offer.firstYear, price: offer.price })}
+        </p>
+        {/* Decoration and the offer's name: dropped at large text, where the price line already says it all. */}
         {!large && (
-          <p data-testid={id("price")} className="font-medium">
-            {t("offerFirstYear", { offer: offer.firstYear })}
-          </p>
+          <div data-testid={id("offer-strip")} className={`flex items-center gap-[12px] rounded-2xl px-[12px] py-[8px] text-left ${FESTIVE_CARD}`}>
+            <Tree />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[0.875em] text-[#F3D27A]">{t("offerLabel")}</span>
+              <span className="block text-[0.875em]">{t("offerStripBody")}</span>
+            </span>
+            <span className={OFFER_STRIP_LIGHTS}>
+              <Lights />
+            </span>
+          </div>
         )}
         <button type="button" data-testid={id("start")} disabled={busy} onClick={() => void go("/api/checkout/stripe")} className={`${dialogButton(true)} ${large ? "leading-tight" : ""}`}>
-          {t("offerButton", { offer: offer.firstYear })}
+          {t("start")}
         </button>
-        {/* The renewal, at body size, right under the button (the ruling). */}
-        <p data-testid={id("renews")} className={large ? (top ? "leading-tight" : "leading-snug") : ""}>
-          {t("offerThen", { price: offer.price })}
+        {/* The renewal right under the button (the ruling), secondary: it no longer repeats the price. */}
+        <p data-testid={id("renews")} className={`${SECONDARY_LINE} ${large ? (top ? "leading-tight" : "leading-snug") : ""}`}>
+          {t("renews")}
         </p>
         {!large && (
           <p data-testid={id("cancel")} className="text-[0.875em] text-muted">
@@ -277,21 +278,25 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
       </>
     ) : (
       <>
-        {/* The words (UX, board 2): with the free week, "Try 7 days free" here and the price under
-            the button with the renewal; without it, the yearly price here. The same at every size. */}
-        <p data-testid={id("price")} className={`font-medium ${large ? "leading-tight" : ""}`}>
-          {view.trial ? t("trialFree") : t("priceYear", { price })}
+        {/* Price first (priceFirst.ts): the yearly price is the largest, boldest pricing text, with or without the
+            free week; the free week is a smaller line under it, and the button never names it. At large text the
+            lines sit closer (de: three lines at 32 px), so the content keeps room. The order (UX, the Web Tester's
+            board comparison): the price, the button, the renewal line under it, then where to cancel. */}
+        <p data-testid={id("price")} className={`${PRICE_LINE} ${large ? "leading-tight" : ""}`}>
+          {t("priceYear", { price })}
         </p>
-        {/* At large text its lines sit closer (de: three lines at 32 px), so the content keeps room.
-            The order (UX, the Web Tester's board comparison): the price, the button, the renewal
-            line under it, then where to cancel. */}
+        {view.trial && (
+          <p data-testid={id("trial")} className={`${SECONDARY_LINE} ${large ? "leading-tight" : ""}`}>
+            {t("trialIncluded")}
+          </p>
+        )}
         <button type="button" data-testid={id("start")} disabled={busy} onClick={() => void go("/api/checkout/stripe")} className={`${dialogButton(true)} ${large ? "leading-tight" : ""}`}>
-          {view.trial ? t("startTrial") : t("start")}
+          {t("start")}
         </button>
         {/* In em, so it follows the footer's cap at large text (the same size as before otherwise). */}
         {/* Under the title its lines sit a little closer still, so the three are in view on landing (#410's CI, de). */}
-        <p data-testid={id("renews")} className={`text-[0.875em] text-muted ${large ? (top ? "leading-tight" : "leading-snug") : ""}`}>
-          {view.trial ? t("renewsTrial", { price }) : t("renews")}
+        <p data-testid={id("renews")} className={`${SECONDARY_LINE} ${large ? (top ? "leading-tight" : "leading-snug") : ""}`}>
+          {t("renews")}
         </p>
         {/* Where to cancel (the Reviewer's ruling): here, or at the end of the content at large text,
             where the pinned part keeps only the price, the button and the renewal. */}
