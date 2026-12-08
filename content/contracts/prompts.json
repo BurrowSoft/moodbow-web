@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Writing prompts (1.1 I, decision 183): local, no AI, the same on app and web. Today's prompt = prompts[dayNumber(date) mod N], where date is the profile-zone date (YYYY-MM-DD) and dayNumber its days since 1970-01-01; \"Another\" (promptAnother) moves to the next, wrapping. Shown only when the entry is empty, never on a day whose earlier entries the crisis matcher flags (every list, crisis-keywords rule 5). th is a draft until thai_reviewed; fr, es, pt (pt-BR), de and it are drafts from specs/i18n until each <lang>_reviewed. A client shows a language's text only when it is the UI language, else en. Generated from r1 + the drafts by tool/gen_prompts.cjs; edit r1 or the drafts, not this file.",
+  "note": "Writing prompts (1.1 I, decision 183): local, no AI, the same on app and web. Today's prompt = prompts[dayNumber(date) mod N], where date is the profile-zone date (YYYY-MM-DD) and dayNumber its days since 1970-01-01; \"Another\" (promptAnother) moves to the next, wrapping. Shown only when the entry is empty, never on a day whose earlier entries the crisis matcher flags (every list, crisis-keywords rule 5). th is a draft until thai_reviewed; fr, es, pt (pt-BR), de, it, vi and in are drafts from specs/i18n until each <lang>_reviewed. Indonesian is the key \"in\", not \"id\": \"id\" is the prompt's id, so a client looks up UI language id under \"in\". A client shows a language's text only when it is the UI language, else en. Generated from r1 + the drafts by tool/gen_prompts.cjs; edit r1 or the drafts, not this file.",
   "prompts": [
     {
       "id": "prompt01",
@@ -10,7 +10,9 @@
       "es": "¿Qué te gustaría recordar de hoy?",
       "pt": "O que você gostaria de lembrar sobre hoje?",
       "de": "Woran möchtest du dich von heute erinnern?",
-      "it": "Qual è una cosa di oggi che ti piacerebbe ricordare?"
+      "it": "Qual è una cosa di oggi che ti piacerebbe ricordare?",
+      "vi": "Điều gì về hôm nay mà bạn muốn ghi nhớ?",
+      "in": "Apa satu hal tentang hari ini yang ingin kamu ingat?"
     },
     {
       "id": "prompt02",
@@ -20,7 +22,9 @@
       "es": "¿Qué te costó más energía de lo que esperabas?",
       "pt": "O que exigiu mais energia do que você esperava?",
       "de": "Was hat dich mehr Kraft gekostet, als du gedacht hättest?",
-      "it": "Cosa ti ha chiesto più energia del previsto?"
+      "it": "Cosa ti ha chiesto più energia del previsto?",
+      "vi": "Điều gì tốn nhiều sức hơn bạn nghĩ?",
+      "in": "Apa yang menguras tenaga lebih dari yang kamu kira?"
     },
     {
       "id": "prompt03",
@@ -30,7 +34,9 @@
       "es": "¿Quién hizo que hoy fuera un poco mejor?",
       "pt": "Quem deixou o seu dia um pouco melhor?",
       "de": "Wer hat deinen Tag ein bisschen schöner gemacht?",
-      "it": "Chi ha reso la giornata un po' migliore?"
+      "it": "Chi ha reso la giornata un po' migliore?",
+      "vi": "Ai đã làm hôm nay tốt hơn một chút?",
+      "in": "Siapa yang membuat hari ini sedikit lebih baik?"
     },
     {
       "id": "prompt04",
@@ -40,7 +46,9 @@
       "es": "¿Qué esperas con ilusión?",
       "pt": "Que coisa boa você está esperando?",
       "de": "Worauf freust du dich?",
-      "it": "Cosa aspetti con piacere?"
+      "it": "Cosa aspetti con piacere?",
+      "vi": "Bạn đang mong chờ điều gì?",
+      "in": "Apa yang sedang kamu nantikan?"
     },
     {
       "id": "prompt05",
@@ -50,7 +58,9 @@
       "es": "¿Qué le dirías a alguien cercano que hubiera tenido tu día?",
       "pt": "O que você diria a uma pessoa querida que teve o seu dia?",
       "de": "Was würdest du einem lieben Menschen sagen, der deinen Tag gehabt hätte?",
-      "it": "Cosa diresti a una persona cara che avesse avuto la tua giornata?"
+      "it": "Cosa diresti a una persona cara che avesse avuto la tua giornata?",
+      "vi": "Nếu một người bạn có một ngày như bạn, bạn sẽ nói gì với họ?",
+      "in": "Apa yang akan kamu katakan pada teman yang menjalani hari seperti harimu?"
     },
     {
       "id": "prompt06",
@@ -60,7 +70,9 @@
       "es": "¿Qué te sorprendió hoy?",
       "pt": "O que surpreendeu você hoje?",
       "de": "Was hat dich heute überrascht?",
-      "it": "Cosa ti ha sorpreso oggi?"
+      "it": "Cosa ti ha sorpreso oggi?",
+      "vi": "Hôm nay điều gì làm bạn bất ngờ?",
+      "in": "Apa yang mengejutkanmu hari ini?"
     },
     {
       "id": "prompt07",
@@ -70,7 +82,9 @@
       "es": "¿Qué necesitabas hoy y no tuviste?",
       "pt": "Do que você precisou hoje e não teve?",
       "de": "Was hast du heute gebraucht und nicht bekommen?",
-      "it": "Di cosa avevi bisogno oggi che non hai avuto?"
+      "it": "Di cosa avevi bisogno oggi che non hai avuto?",
+      "vi": "Hôm nay bạn cần điều gì mà không có được?",
+      "in": "Apa yang kamu butuhkan hari ini tapi tidak kamu dapatkan?"
     },
     {
       "id": "prompt08",
@@ -80,7 +94,9 @@
       "es": "¿Qué cosa pequeña salió bien?",
       "pt": "Que coisa pequena deu certo?",
       "de": "Was Kleines ist heute gut gelaufen?",
-      "it": "Qual è una piccola cosa che è andata bene?"
+      "it": "Qual è una piccola cosa che è andata bene?",
+      "vi": "Có điều nhỏ nào đã diễn ra suôn sẻ?",
+      "in": "Apa hal kecil yang berjalan lancar?"
     },
     {
       "id": "prompt09",
@@ -90,7 +106,9 @@
       "es": "¿Dónde te sentiste más tú hoy?",
       "pt": "Em que momento de hoje você se sentiu mais você?",
       "de": "Wo hast du dich heute am meisten wie du selbst gefühlt?",
-      "it": "Quando, oggi, hai sentito di essere davvero te?"
+      "it": "Quando, oggi, hai sentito di essere davvero te?",
+      "vi": "Hôm nay ở đâu bạn thấy mình là chính mình nhất?",
+      "in": "Di mana kamu paling merasa menjadi dirimu sendiri hari ini?"
     },
     {
       "id": "prompt10",
@@ -100,7 +118,9 @@
       "es": "¿Qué tienes en mente que aún no has dicho en voz alta?",
       "pt": "O que está na sua cabeça e você ainda não disse em voz alta?",
       "de": "Was beschäftigt dich, das du noch nicht laut ausgesprochen hast?",
-      "it": "Cosa hai in mente che non hai ancora detto ad alta voce?"
+      "it": "Cosa hai in mente che non hai ancora detto ad alta voce?",
+      "vi": "Bạn đang nghĩ gì mà chưa nói thành lời?",
+      "in": "Apa yang ada di pikiranmu tapi belum kamu ucapkan?"
     },
     {
       "id": "prompt11",
@@ -110,7 +130,9 @@
       "es": "¿Qué te hizo reír, aunque fuera un poco?",
       "pt": "O que fez você rir, nem que fosse um pouco?",
       "de": "Was hat dich zum Lachen gebracht, und sei es nur ein bisschen?",
-      "it": "Cosa ti ha fatto ridere, anche solo un po'?"
+      "it": "Cosa ti ha fatto ridere, anche solo un po'?",
+      "vi": "Điều gì làm bạn bật cười, dù chỉ một chút?",
+      "in": "Apa yang membuatmu tertawa, walau sedikit?"
     },
     {
       "id": "prompt12",
@@ -120,7 +142,9 @@
       "es": "¿Qué haría que mañana fuera un poco más fácil?",
       "pt": "O que deixaria o dia de amanhã um pouco mais leve?",
       "de": "Was würde den morgigen Tag ein bisschen leichter machen?",
-      "it": "Cosa renderebbe domani un po' più facile?"
+      "it": "Cosa renderebbe domani un po' più facile?",
+      "vi": "Điều gì sẽ giúp ngày mai dễ dàng hơn một chút?",
+      "in": "Apa yang bisa membuat besok sedikit lebih mudah?"
     },
     {
       "id": "prompt13",
@@ -130,7 +154,9 @@
       "es": "¿Qué hiciste hoy solo para ti?",
       "pt": "O que você fez hoje só para você?",
       "de": "Was hast du heute nur für dich getan?",
-      "it": "Cosa hai fatto oggi solo per te?"
+      "it": "Cosa hai fatto oggi solo per te?",
+      "vi": "Hôm nay bạn đã làm gì chỉ cho riêng mình?",
+      "in": "Apa yang kamu lakukan hari ini hanya untuk dirimu sendiri?"
     },
     {
       "id": "prompt14",
@@ -140,7 +166,9 @@
       "es": "¿Qué ha estado ocupando espacio en tu cabeza últimamente?",
       "pt": "O que tem ocupado espaço na sua cabeça ultimamente?",
       "de": "Was geht dir in letzter Zeit viel durch den Kopf?",
-      "it": "Cosa ti occupa i pensieri ultimamente?"
+      "it": "Cosa ti occupa i pensieri ultimamente?",
+      "vi": "Dạo này điều gì cứ chiếm chỗ trong đầu bạn?",
+      "in": "Apa yang belakangan ini terus memenuhi pikiranmu?"
     },
     {
       "id": "prompt15",
@@ -150,7 +178,9 @@
       "es": "¿Qué sonido, olor o sabor te deja el día de hoy?",
       "pt": "Que som, cheiro ou sabor ficou do dia de hoje?",
       "de": "Welches Geräusch, welchen Duft oder Geschmack nimmst du aus dem heutigen Tag mit?",
-      "it": "Un suono, un profumo o un sapore di oggi?"
+      "it": "Un suono, un profumo o un sapore di oggi?",
+      "vi": "Một âm thanh, mùi hương hay hương vị nào bạn còn nhớ từ hôm nay?",
+      "in": "Suara, aroma, atau rasa apa yang kamu ingat dari hari ini?"
     },
     {
       "id": "prompt16",
@@ -160,7 +190,9 @@
       "es": "¿Qué te enorgullece esta semana?",
       "pt": "Do que você se orgulha nesta semana?",
       "de": "Worauf bist du diese Woche stolz?",
-      "it": "Cosa ti ha dato soddisfazione questa settimana?"
+      "it": "Cosa ti ha dato soddisfazione questa settimana?",
+      "vi": "Tuần này bạn tự hào về điều gì?",
+      "in": "Apa yang membuatmu bangga minggu ini?"
     },
     {
       "id": "prompt17",
@@ -170,7 +202,9 @@
       "es": "¿Qué te gustaría soltar?",
       "pt": "Do que você gostaria de se desapegar?",
       "de": "Was möchtest du loslassen?",
-      "it": "Di cosa ti piacerebbe liberarti?"
+      "it": "Di cosa ti piacerebbe liberarti?",
+      "vi": "Bạn muốn buông bỏ điều gì?",
+      "in": "Apa yang ingin kamu lepaskan?"
     },
     {
       "id": "prompt18",
@@ -180,7 +214,9 @@
       "es": "¿A quién extrañas ahora mismo?",
       "pt": "De quem você sente falta agora?",
       "de": "Wen vermisst du gerade?",
-      "it": "Chi ti manca in questo momento?"
+      "it": "Chi ti manca in questo momento?",
+      "vi": "Lúc này bạn đang nhớ ai?",
+      "in": "Siapa yang kamu rindukan saat ini?"
     },
     {
       "id": "prompt19",
@@ -190,7 +226,9 @@
       "es": "¿Qué necesitó tu cuerpo hoy?",
       "pt": "Do que o seu corpo precisou hoje?",
       "de": "Was hat dein Körper heute gebraucht?",
-      "it": "Di cosa aveva bisogno il tuo corpo oggi?"
+      "it": "Di cosa aveva bisogno il tuo corpo oggi?",
+      "vi": "Hôm nay cơ thể bạn cần gì?",
+      "in": "Apa yang dibutuhkan tubuhmu hari ini?"
     },
     {
       "id": "prompt20",
@@ -200,7 +238,9 @@
       "es": "¿Qué pregunta vuelve una y otra vez a tu cabeza?",
       "pt": "Que pergunta sempre volta à sua cabeça?",
       "de": "Zu welcher Frage kehrst du immer wieder zurück?",
-      "it": "Qual è una domanda a cui continui a tornare?"
+      "it": "Qual è una domanda a cui continui a tornare?",
+      "vi": "Câu hỏi nào bạn cứ nghĩ đi nghĩ lại?",
+      "in": "Pertanyaan apa yang terus kamu pikirkan?"
     },
     {
       "id": "prompt21",
@@ -210,7 +250,9 @@
       "es": "¿Qué salió distinto de lo que habías planeado?",
       "pt": "O que saiu diferente do que você planejou?",
       "de": "Was ist anders gelaufen als geplant?",
-      "it": "Cosa è andato diversamente da come avevi previsto?"
+      "it": "Cosa è andato diversamente da come avevi previsto?",
+      "vi": "Điều gì đã diễn ra khác với dự định của bạn?",
+      "in": "Apa yang berjalan berbeda dari rencanamu?"
     },
     {
       "id": "prompt22",
@@ -220,7 +262,9 @@
       "es": "¿Qué gesto amable tuvo alguien, o tuviste tú?",
       "pt": "Qual foi um gesto gentil, de alguém ou seu?",
       "de": "Was Freundliches hat heute jemand getan, oder du selbst?",
-      "it": "Qual è un gesto gentile che qualcuno ha fatto, o che hai fatto tu?"
+      "it": "Qual è un gesto gentile che qualcuno ha fatto, o che hai fatto tu?",
+      "vi": "Có việc tử tế nào mà ai đó đã làm, hoặc bạn đã làm?",
+      "in": "Apa satu kebaikan yang dilakukan seseorang, atau yang kamu lakukan?"
     },
     {
       "id": "prompt23",
@@ -230,7 +274,9 @@
       "es": "¿Qué te ayudó a descansar hoy?",
       "pt": "O que ajudou você a descansar hoje?",
       "de": "Was hat dir heute geholfen, zur Ruhe zu kommen?",
-      "it": "Cosa ti ha aiutato a riposare oggi?"
+      "it": "Cosa ti ha aiutato a riposare oggi?",
+      "vi": "Hôm nay điều gì giúp bạn nghỉ ngơi?",
+      "in": "Apa yang membantumu beristirahat hari ini?"
     },
     {
       "id": "prompt24",
@@ -240,7 +286,9 @@
       "es": "¿Qué pequeño cambio te gustaría probar?",
       "pt": "Que pequena mudança você gostaria de experimentar?",
       "de": "Welche kleine Veränderung möchtest du ausprobieren?",
-      "it": "Qual è un piccolo cambiamento che ti piacerebbe provare?"
+      "it": "Qual è un piccolo cambiamento che ti piacerebbe provare?",
+      "vi": "Bạn muốn thử một thay đổi nhỏ nào?",
+      "in": "Perubahan kecil apa yang ingin kamu coba?"
     },
     {
       "id": "prompt25",
@@ -250,7 +298,9 @@
       "es": "¿Qué aprendiste hoy, sobre lo que sea?",
       "pt": "O que você aprendeu hoje, sobre qualquer coisa?",
       "de": "Was hast du heute gelernt, ganz egal worüber?",
-      "it": "Cosa hai imparato oggi, su qualsiasi cosa?"
+      "it": "Cosa hai imparato oggi, su qualsiasi cosa?",
+      "vi": "Hôm nay bạn đã học được gì, về bất cứ điều gì?",
+      "in": "Apa yang kamu pelajari hari ini, tentang apa saja?"
     },
     {
       "id": "prompt26",
@@ -260,7 +310,9 @@
       "es": "¿Dónde fuiste más feliz hoy?",
       "pt": "Onde você esteve mais feliz hoje?",
       "de": "Wo warst du heute am glücklichsten?",
-      "it": "Dove hai provato più felicità oggi?"
+      "it": "Dove hai provato più felicità oggi?",
+      "vi": "Hôm nay bạn thấy vui nhất ở đâu?",
+      "in": "Di mana kamu merasa paling bahagia hari ini?"
     },
     {
       "id": "prompt27",
@@ -270,7 +322,9 @@
       "es": "¿De qué te gustaría tener más en tus días?",
       "pt": "Do que você gostaria de ter mais nos seus dias?",
       "de": "Wovon möchtest du mehr in deinen Tagen?",
-      "it": "Di cosa vorresti di più nelle tue giornate?"
+      "it": "Di cosa vorresti di più nelle tue giornate?",
+      "vi": "Bạn muốn ngày của mình có thêm điều gì?",
+      "in": "Apa yang ingin lebih banyak ada dalam hari-harimu?"
     },
     {
       "id": "prompt28",
@@ -280,7 +334,9 @@
       "es": "¿Qué llevas encima que podrías dejar a un lado?",
       "pt": "O que você está carregando e poderia deixar de lado?",
       "de": "Was trägst du mit dir herum, das du ablegen könntest?",
-      "it": "Cosa ti porti dietro che potresti lasciar andare?"
+      "it": "Cosa ti porti dietro che potresti lasciar andare?",
+      "vi": "Bạn đang mang nặng điều gì mà có thể đặt xuống?",
+      "in": "Apa yang sedang kamu pikul yang sebenarnya bisa kamu letakkan?"
     },
     {
       "id": "prompt29",
@@ -290,7 +346,9 @@
       "es": "¿Cómo te cuidaste hoy?",
       "pt": "Como você cuidou de si hoje?",
       "de": "Wie hast du heute für dich gesorgt?",
-      "it": "Come hai avuto cura di te oggi?"
+      "it": "Come hai avuto cura di te oggi?",
+      "vi": "Hôm nay bạn đã chăm sóc bản thân thế nào?",
+      "in": "Bagaimana kamu merawat dirimu hari ini?"
     },
     {
       "id": "prompt30",
@@ -300,7 +358,9 @@
       "es": "Si hoy tuviera un título, ¿cuál sería?",
       "pt": "Se o dia de hoje tivesse um título, qual seria?",
       "de": "Wenn der heutige Tag einen Titel hätte, wie würde er lauten?",
-      "it": "Se oggi avesse un titolo, quale sarebbe?"
+      "it": "Se oggi avesse un titolo, quale sarebbe?",
+      "vi": "Nếu hôm nay có một cái tên, đó sẽ là gì?",
+      "in": "Kalau hari ini punya judul, apa judulnya?"
     }
   ],
   "fixture": [

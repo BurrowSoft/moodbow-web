@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "The prompt library (Plus wave 2; UX, 12 Nov): local, no AI, the same on app and web. Groups in list order; each group's prompts in list order, resumed where the person left off (kept on the device, per group, by id). plus: in Plus only (Hard days is free for everyone). help: Get help now under the group's intro. The same client rules as prompts.json: shown only while the entry is empty, never on a day whose earlier entries the crisis matcher flags (every list, crisis-keywords rule 5), the UI language's text else en. en is approved; fr, es, pt (pt-BR), de, it and th are drafts until each <lang>_reviewed. Ids lib-<group>-<n> are stable. Generated from specs/plus-prompts-library.json by tool/gen_prompts_library.cjs; edit the source, not this file.",
+  "note": "The prompt library (Plus wave 2; UX, 12 Nov): local, no AI, the same on app and web. Groups in list order; each group's prompts in list order, resumed where the person left off (kept on the device, per group, by id). plus: in Plus only (Hard days is free for everyone). help: Get help now under the group's intro. The same client rules as prompts.json: shown only while the entry is empty, never on a day whose earlier entries the crisis matcher flags (every list, crisis-keywords rule 5), the UI language's text else en. en is approved; fr, es, pt (pt-BR), de, it, th, vi and in are drafts until each <lang>_reviewed. Indonesian is the key \"in\", not \"id\": \"id\" is the prompt's id, so a client looks up UI language id under \"in\". Ids lib-<group>-<n> are stable. Generated from specs/plus-prompts-library.json by tool/gen_prompts_library.cjs; edit the source, not this file.",
   "groups": [
     {
       "id": "noticing",
@@ -15,7 +15,9 @@
           "pt": "O que você notou hoje que normalmente passa despercebido?",
           "de": "Was ist dir heute aufgefallen, woran du sonst vorbeigehst?",
           "it": "Cosa hai notato oggi che di solito ti sfugge?",
-          "th": "วันนี้คุณสังเกตเห็นอะไรที่ปกติมักมองข้ามไป?"
+          "th": "วันนี้คุณสังเกตเห็นอะไรที่ปกติมักมองข้ามไป?",
+          "vi": "Hôm nay bạn để ý thấy điều gì mà thường ngày bạn hay bỏ qua?",
+          "in": "Apa yang kamu perhatikan hari ini yang biasanya kamu lewatkan?"
         },
         {
           "id": "lib-noticing-2",
@@ -25,7 +27,9 @@
           "pt": "Como está a luz onde você está agora?",
           "de": "Wie ist das Licht gerade dort, wo du bist?",
           "it": "Com'è la luce dove sei in questo momento?",
-          "th": "ตอนนี้แสงรอบตัวคุณเป็นอย่างไร?"
+          "th": "ตอนนี้แสงรอบตัวคุณเป็นอย่างไร?",
+          "vi": "Ánh sáng nơi bạn đang ở lúc này thế nào?",
+          "in": "Seperti apa cahaya di tempatmu sekarang?"
         },
         {
           "id": "lib-noticing-3",
@@ -35,7 +39,9 @@
           "pt": "Que som você consegue ouvir enquanto escreve?",
           "de": "Was hörst du gerade, während du das schreibst?",
           "it": "Cosa senti mentre scrivi queste righe?",
-          "th": "ขณะเขียนอยู่นี้ คุณได้ยินเสียงอะไรบ้าง?"
+          "th": "ขณะเขียนอยู่นี้ คุณได้ยินเสียงอะไรบ้าง?",
+          "vi": "Bạn nghe thấy một âm thanh nào khi đang viết những dòng này?",
+          "in": "Apa satu hal yang bisa kamu dengar saat menulis ini?"
         },
         {
           "id": "lib-noticing-4",
@@ -45,7 +51,9 @@
           "pt": "O que suas mãos fizeram hoje?",
           "de": "Was haben deine Hände heute gemacht?",
           "it": "Cosa hanno fatto le tue mani oggi?",
-          "th": "วันนี้มือของคุณได้ทำอะไรบ้าง?"
+          "th": "วันนี้มือของคุณได้ทำอะไรบ้าง?",
+          "vi": "Hôm nay đôi tay bạn đã làm gì?",
+          "in": "Apa yang dilakukan tanganmu hari ini?"
         },
         {
           "id": "lib-noticing-5",
@@ -55,7 +63,9 @@
           "pt": "Que momento de hoje você guardaria como uma foto?",
           "de": "Welchen Moment von heute würdest du als Foto behalten?",
           "it": "Quale momento di oggi terresti come una foto?",
-          "th": "ช่วงเวลาไหนของวันนี้ที่คุณอยากเก็บไว้เป็นภาพถ่าย?"
+          "th": "ช่วงเวลาไหนของวันนี้ที่คุณอยากเก็บไว้เป็นภาพถ่าย?",
+          "vi": "Khoảnh khắc nào hôm nay bạn muốn giữ lại như một bức ảnh?",
+          "in": "Momen mana hari ini yang ingin kamu simpan sebagai foto?"
         },
         {
           "id": "lib-noticing-6",
@@ -65,7 +75,9 @@
           "pt": "O que mudou ao seu redor nesta semana, mesmo que pouco?",
           "de": "Was hat sich diese Woche um dich herum verändert, auch nur ein bisschen?",
           "it": "Cosa è cambiato intorno a te questa settimana, anche di poco?",
-          "th": "สัปดาห์นี้มีอะไรรอบตัวคุณเปลี่ยนไปบ้าง แม้เพียงเล็กน้อย?"
+          "th": "สัปดาห์นี้มีอะไรรอบตัวคุณเปลี่ยนไปบ้าง แม้เพียงเล็กน้อย?",
+          "vi": "Tuần này điều gì quanh bạn đã thay đổi, dù chỉ một chút?",
+          "in": "Apa yang berubah di sekitarmu minggu ini, walau sedikit?"
         }
       ]
     },
@@ -82,7 +94,9 @@
           "pt": "Que coisa comum te deixou contente hoje?",
           "de": "Über welche ganz alltägliche Sache hast du dich heute gefreut?",
           "it": "Quale cosa di tutti i giorni ti ha fatto piacere oggi?",
-          "th": "วันนี้มีเรื่องธรรมดาอะไรที่ทำให้คุณดีใจ?"
+          "th": "วันนี้มีเรื่องธรรมดาอะไรที่ทำให้คุณดีใจ?",
+          "vi": "Hôm nay có điều bình thường nào khiến bạn thấy vui?",
+          "in": "Hal biasa apa yang membuatmu senang hari ini?"
         },
         {
           "id": "lib-gratitude-2",
@@ -92,7 +106,9 @@
           "pt": "Quem ou o que deixou uma parte difícil do dia mais leve?",
           "de": "Wer oder was hat einen schweren Teil des Tages leichter gemacht?",
           "it": "Chi o cosa ha reso più facile un momento difficile della giornata?",
-          "th": "ใครหรืออะไรที่ทำให้ช่วงที่ยากของวันนี้ง่ายขึ้น?"
+          "th": "ใครหรืออะไรที่ทำให้ช่วงที่ยากของวันนี้ง่ายขึ้น?",
+          "vi": "Ai hoặc điều gì đã giúp một lúc khó khăn trong ngày nhẹ nhàng hơn?",
+          "in": "Siapa atau apa yang membuat bagian sulit hari ini terasa lebih mudah?"
         },
         {
           "id": "lib-gratitude-3",
@@ -102,7 +118,9 @@
           "pt": "Que conforto você gostaria de agradecer, em voz alta ou não?",
           "de": "Für welchen Trost möchtest du danken, laut oder leise?",
           "it": "Quale conforto ti piacerebbe ringraziare, ad alta voce o no?",
-          "th": "มีสิ่งปลอบใจอะไรที่คุณอยากขอบคุณ จะพูดออกมาหรือไม่ก็ได้?"
+          "th": "มีสิ่งปลอบใจอะไรที่คุณอยากขอบคุณ จะพูดออกมาหรือไม่ก็ได้?",
+          "vi": "Có niềm an ủi nào bạn muốn cảm ơn, dù nói ra hay không?",
+          "in": "Penghiburan apa yang ingin kamu syukuri, diucapkan atau tidak?"
         },
         {
           "id": "lib-gratitude-4",
@@ -112,7 +130,9 @@
           "pt": "O que está dando certo, mesmo que um pouco, agora?",
           "de": "Was läuft gerade gut, auch nur ein bisschen?",
           "it": "Cosa sta andando, anche solo un po', in questo momento?",
-          "th": "ตอนนี้มีอะไรที่กำลังไปได้ดี แม้เพียงเล็กน้อย?"
+          "th": "ตอนนี้มีอะไรที่กำลังไปได้ดี แม้เพียงเล็กน้อย?",
+          "vi": "Lúc này điều gì đang ổn, dù chỉ một chút?",
+          "in": "Apa yang sedang berjalan baik saat ini, walau sedikit?"
         },
         {
           "id": "lib-gratitude-5",
@@ -122,7 +142,9 @@
           "pt": "O que alguém fez que você gostaria de lembrar?",
           "de": "Was hat jemand getan, woran du dich erinnern möchtest?",
           "it": "Cosa ha fatto qualcuno che ti piacerebbe ricordare?",
-          "th": "มีใครทำอะไรที่คุณอยากจำไว้บ้าง?"
+          "th": "มีใครทำอะไรที่คุณอยากจำไว้บ้าง?",
+          "vi": "Ai đó đã làm gì mà bạn muốn ghi nhớ?",
+          "in": "Apa yang dilakukan seseorang yang ingin kamu ingat?"
         },
         {
           "id": "lib-gratitude-6",
@@ -132,7 +154,9 @@
           "pt": "Que lugar te deixa feliz só por existir?",
           "de": "Über welchen Ort freust du dich, dass es ihn gibt?",
           "it": "Quale posto ti fa piacere che esista?",
-          "th": "มีสถานที่ไหนที่คุณดีใจที่มันมีอยู่?"
+          "th": "มีสถานที่ไหนที่คุณดีใจที่มันมีอยู่?",
+          "vi": "Có nơi nào bạn thấy vui vì nó tồn tại?",
+          "in": "Tempat apa yang membuatmu senang karena ia ada?"
         }
       ]
     },
@@ -149,7 +173,9 @@
           "pt": "Se hoje foi pesado, que palavra descreve o dia?",
           "de": "Wenn der Tag schwer war: Welches Wort passt dazu?",
           "it": "Se oggi è stata una giornata pesante, quale parola la descrive?",
-          "th": "ถ้าวันนี้หนักหนา คุณจะใช้คำไหนบรรยายมัน?"
+          "th": "ถ้าวันนี้หนักหนา คุณจะใช้คำไหนบรรยายมัน?",
+          "vi": "Nếu hôm nay nặng nề, bạn sẽ gọi nó bằng một từ nào?",
+          "in": "Kalau hari ini terasa berat, satu kata apa yang menggambarkannya?"
         },
         {
           "id": "lib-hard-days-2",
@@ -159,7 +185,9 @@
           "pt": "Que coisa pequena te ajudou a passar pela última hora?",
           "de": "Welche Kleinigkeit hat dir durch die letzte Stunde geholfen?",
           "it": "Quale piccola cosa ha reso più facile l'ultima ora?",
-          "th": "มีเรื่องเล็กๆ อะไรที่ช่วยให้คุณผ่านชั่วโมงที่ผ่านมาได้?"
+          "th": "มีเรื่องเล็กๆ อะไรที่ช่วยให้คุณผ่านชั่วโมงที่ผ่านมาได้?",
+          "vi": "Điều nhỏ nào đã giúp bạn đi qua một giờ vừa rồi?",
+          "in": "Apa satu hal kecil yang membantumu melewati satu jam terakhir?"
         },
         {
           "id": "lib-hard-days-3",
@@ -169,7 +197,9 @@
           "pt": "O que seria suficiente para o resto de hoje?",
           "de": "Was würde für den Rest des Tages reichen?",
           "it": "Cosa basterebbe per il resto della giornata?",
-          "th": "สำหรับเวลาที่เหลือของวันนี้ แค่ไหนถึงจะพอ?"
+          "th": "สำหรับเวลาที่เหลือของวันนี้ แค่ไหนถึงจะพอ?",
+          "vi": "Phần còn lại của hôm nay, điều gì là đủ với bạn?",
+          "in": "Apa yang akan cukup untukmu di sisa hari ini?"
         },
         {
           "id": "lib-hard-days-4",
@@ -179,7 +209,9 @@
           "pt": "Em quem ou em que você poderia se apoiar um pouco, mesmo que por um momento?",
           "de": "Auf wen oder was könntest du dich ein wenig stützen, auch nur kurz?",
           "it": "Su chi o su cosa potresti appoggiarti un po', anche solo per un momento?",
-          "th": "มีใครหรืออะไรที่คุณพอจะพึ่งพิงได้บ้าง แม้เพียงครู่เดียว?"
+          "th": "มีใครหรืออะไรที่คุณพอจะพึ่งพิงได้บ้าง แม้เพียงครู่เดียว?",
+          "vi": "Bạn có thể dựa vào ai hoặc điều gì một chút, dù chỉ trong chốc lát?",
+          "in": "Pada siapa atau apa kamu bisa sedikit bersandar, walau sebentar?"
         },
         {
           "id": "lib-hard-days-5",
@@ -189,7 +221,9 @@
           "pt": "O que você gostaria que alguém te dissesse agora?",
           "de": "Was würdest du dir wünschen, dass dir jemand jetzt sagt?",
           "it": "Cosa vorresti che qualcuno ti dicesse in questo momento?",
-          "th": "ตอนนี้คุณอยากให้ใครสักคนพูดอะไรกับคุณ?"
+          "th": "ตอนนี้คุณอยากให้ใครสักคนพูดอะไรกับคุณ?",
+          "vi": "Lúc này bạn mong ai đó sẽ nói gì với bạn?",
+          "in": "Apa yang kamu harap seseorang katakan padamu sekarang?"
         },
         {
           "id": "lib-hard-days-6",
@@ -199,7 +233,9 @@
           "pt": "Que coisa gentil você poderia fazer por você hoje à noite?",
           "de": "Was könntest du heute Abend Sanftes für dich tun?",
           "it": "Quale piccola gentilezza potresti farti stasera?",
-          "th": "คืนนี้คุณจะทำอะไรเบาๆ ดีๆ ให้ตัวเองได้บ้าง?"
+          "th": "คืนนี้คุณจะทำอะไรเบาๆ ดีๆ ให้ตัวเองได้บ้าง?",
+          "vi": "Tối nay bạn có thể làm một điều nhẹ nhàng nào cho bản thân?",
+          "in": "Apa satu hal lembut yang bisa kamu lakukan untuk dirimu malam ini?"
         }
       ]
     },
@@ -216,7 +252,9 @@
           "pt": "Em quem você pensou hoje?",
           "de": "An wen hast du heute gedacht?",
           "it": "A chi hai pensato oggi?",
-          "th": "วันนี้คุณคิดถึงใครบ้าง?"
+          "th": "วันนี้คุณคิดถึงใครบ้าง?",
+          "vi": "Hôm nay bạn nghĩ đến ai?",
+          "in": "Siapa yang ada di pikiranmu hari ini?"
         },
         {
           "id": "lib-relationships-2",
@@ -226,7 +264,9 @@
           "pt": "Que conversa você gostaria de ter, ou ter de novo?",
           "de": "Welches Gespräch würdest du gern führen, oder noch einmal führen?",
           "it": "Quale conversazione ti piacerebbe fare, o rifare?",
-          "th": "มีบทสนทนาไหนที่คุณอยากคุย หรืออยากคุยอีกครั้ง?"
+          "th": "มีบทสนทนาไหนที่คุณอยากคุย หรืออยากคุยอีกครั้ง?",
+          "vi": "Có cuộc trò chuyện nào bạn muốn có, hoặc muốn có lại?",
+          "in": "Percakapan apa yang ingin kamu lakukan, atau ulangi?"
         },
         {
           "id": "lib-relationships-3",
@@ -236,7 +276,9 @@
           "pt": "Com quem é fácil ser quem você é?",
           "de": "Bei wem fällt es dir leicht, du selbst zu sein?",
           "it": "Con chi ti viene facile essere come sei?",
-          "th": "อยู่กับใครแล้วคุณเป็นตัวของตัวเองได้ง่าย?"
+          "th": "อยู่กับใครแล้วคุณเป็นตัวของตัวเองได้ง่าย?",
+          "vi": "Ở bên ai bạn thấy dễ dàng là chính mình?",
+          "in": "Bersama siapa kamu mudah menjadi dirimu sendiri?"
         },
         {
           "id": "lib-relationships-4",
@@ -246,7 +288,9 @@
           "pt": "O que você admira em alguém próximo?",
           "de": "Was schätzt du an einem Menschen, der dir nahesteht?",
           "it": "Cosa apprezzi di una persona a te vicina?",
-          "th": "คุณชื่นชมอะไรในตัวคนใกล้ตัวบ้าง?"
+          "th": "คุณชื่นชมอะไรในตัวคนใกล้ตัวบ้าง?",
+          "vi": "Bạn trân trọng điều gì ở một người thân thiết?",
+          "in": "Apa yang kamu hargai dari seseorang yang dekat denganmu?"
         },
         {
           "id": "lib-relationships-5",
@@ -256,7 +300,9 @@
           "pt": "Tem alguém de quem você gostaria de ter notícias? O que você diria?",
           "de": "Gibt es jemanden, von dem du gern hören würdest? Was würdest du sagen?",
           "it": "C'è qualcuno di cui ti piacerebbe avere notizie? Cosa vorresti dire?",
-          "th": "มีใครที่คุณอยากได้ยินข่าวคราวบ้างไหม? คุณจะพูดอะไรกับเขา?"
+          "th": "มีใครที่คุณอยากได้ยินข่าวคราวบ้างไหม? คุณจะพูดอะไรกับเขา?",
+          "vi": "Có ai bạn muốn được nghe tin không? Bạn sẽ nói gì với họ?",
+          "in": "Adakah seseorang yang ingin kamu dengar kabarnya? Apa yang akan kamu katakan?"
         },
         {
           "id": "lib-relationships-6",
@@ -266,7 +312,9 @@
           "pt": "O que você deu a alguém hoje, mesmo que algo pequeno?",
           "de": "Was hast du heute jemandem gegeben, auch etwas Kleines?",
           "it": "Cosa hai dato oggi a qualcuno, anche una cosa piccola?",
-          "th": "วันนี้คุณให้อะไรกับใครบ้าง แม้จะเป็นสิ่งเล็กๆ?"
+          "th": "วันนี้คุณให้อะไรกับใครบ้าง แม้จะเป็นสิ่งเล็กๆ?",
+          "vi": "Hôm nay bạn đã trao cho ai điều gì, dù là điều nhỏ?",
+          "in": "Apa yang kamu berikan kepada seseorang hari ini, walau hal kecil?"
         }
       ]
     },
@@ -283,7 +331,9 @@
           "pt": "O que você gostaria que o próximo mês tivesse?",
           "de": "Was soll der nächste Monat für dich bereithalten?",
           "it": "Cosa ti piacerebbe che ci fosse nel prossimo mese?",
-          "th": "เดือนหน้าคุณอยากให้มีอะไรบ้าง?"
+          "th": "เดือนหน้าคุณอยากให้มีอะไรบ้าง?",
+          "vi": "Bạn muốn tháng tới có những gì?",
+          "in": "Apa yang ingin kamu hadirkan di bulan depan?"
         },
         {
           "id": "lib-ahead-2",
@@ -293,7 +343,9 @@
           "pt": "O que você tem curiosidade de experimentar?",
           "de": "Was würdest du gern einmal ausprobieren?",
           "it": "Cosa ti incuriosisce provare?",
-          "th": "มีอะไรที่คุณอยากลองทำดูบ้าง?"
+          "th": "มีอะไรที่คุณอยากลองทำดูบ้าง?",
+          "vi": "Có điều gì bạn tò mò muốn thử?",
+          "in": "Apa yang membuatmu penasaran untuk dicoba?"
         },
         {
           "id": "lib-ahead-3",
@@ -303,7 +355,9 @@
           "pt": "Como seria uma semana tranquila?",
           "de": "Wie sähe eine sanfte Woche aus?",
           "it": "Come sarebbe una settimana tranquilla?",
-          "th": "สัปดาห์ที่สบายๆ จะเป็นแบบไหน?"
+          "th": "สัปดาห์ที่สบายๆ จะเป็นแบบไหน?",
+          "vi": "Một tuần nhẹ nhàng sẽ trông như thế nào?",
+          "in": "Seperti apa minggu yang tenang bagimu?"
         },
         {
           "id": "lib-ahead-4",
@@ -313,7 +367,9 @@
           "pt": "Que plano, grande ou pequeno, você gostaria de fazer?",
           "de": "Welchen Plan, groß oder klein, würdest du gern schmieden?",
           "it": "Quale progetto, grande o piccolo, ti piacerebbe fare?",
-          "th": "มีแผนอะไร เล็กหรือใหญ่ก็ได้ ที่คุณอยากวางไว้?"
+          "th": "มีแผนอะไร เล็กหรือใหญ่ก็ได้ ที่คุณอยากวางไว้?",
+          "vi": "Bạn muốn lập một kế hoạch nào, lớn hay nhỏ?",
+          "in": "Rencana apa, besar atau kecil, yang ingin kamu buat?"
         },
         {
           "id": "lib-ahead-5",
@@ -323,7 +379,9 @@
           "pt": "O que você gostaria de lembrar da próxima vez que vier um dia como este?",
           "de": "Woran möchtest du dich erinnern, wenn wieder so ein Tag kommt?",
           "it": "Cosa vorresti ricordare la prossima volta che arriva una giornata così?",
-          "th": "ครั้งหน้าที่วันแบบนี้มาถึง คุณอยากจำอะไรไว้?"
+          "th": "ครั้งหน้าที่วันแบบนี้มาถึง คุณอยากจำอะไรไว้?",
+          "vi": "Lần sau khi có một ngày như thế này, bạn muốn nhớ điều gì?",
+          "in": "Apa yang ingin kamu ingat saat hari seperti ini datang lagi?"
         },
         {
           "id": "lib-ahead-6",
@@ -333,7 +391,9 @@
           "pt": "O que pode ficar para depois, para que hoje fique mais leve?",
           "de": "Was kann warten, damit der Tag heute leichter wird?",
           "it": "Cosa può aspettare, perché oggi sia più leggero?",
-          "th": "มีอะไรที่รอไว้ทีหลังได้ เพื่อให้วันนี้เบาลง?"
+          "th": "มีอะไรที่รอไว้ทีหลังได้ เพื่อให้วันนี้เบาลง?",
+          "vi": "Điều gì có thể để sau, để hôm nay nhẹ nhàng hơn?",
+          "in": "Apa yang bisa ditunda, supaya hari ini terasa lebih ringan?"
         }
       ]
     }
