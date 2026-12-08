@@ -270,7 +270,7 @@ describe("POST /api/checkout/stripe", () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     try {
       stripe.checkout.sessions.create.mockRejectedValueOnce(
-        Object.assign(new Error("Invalid custom_text for a@example.com u1"), { type: "StripeInvalidRequestError", code: "parameter_invalid_string", param: "custom_text[submit][message]", requestId: "req_1", raw: { message: "a@example.com" } }) as never,
+        Object.assign(new Error("Refused zzmsg custom_text for a@example.com u1"), { type: "StripeInvalidRequestError", code: "parameter_invalid_string", param: "custom_text[submit][message]", requestId: "req_1", raw: { message: "a@example.com" } }) as never,
       );
       const res = await post();
       expect(res.status).toBe(500);
@@ -278,7 +278,7 @@ describe("POST /api/checkout/stripe", () => {
       expect(log).toHaveBeenCalledTimes(1);
       expect(log).toHaveBeenCalledWith("[checkout-stripe] create failed", { type: "StripeInvalidRequestError", code: "parameter_invalid_string", param: "custom_text[submit][message]" });
       // Nothing that could carry the person: no message, email, user id or request.
-      expect(JSON.stringify(log.mock.calls)).not.toMatch(/a@example\.com|u1|req_1|Invalid/);
+      expect(JSON.stringify(log.mock.calls)).not.toMatch(/a@example\.com|\bu1\b|req_1|zzmsg|Refused/);
 
       // Anything that isn't a short identifier is withheld, and a plain failure logs nulls.
       log.mockClear();
