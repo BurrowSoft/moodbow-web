@@ -1,4 +1,6 @@
 // @vitest-environment node
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { IntlMessageFormat } from "intl-messageformat";
 import { describe, expect, it } from "vitest";
 import { offeredLocales, routing } from "@/i18n/routing";
@@ -85,5 +87,12 @@ describe("th.json", () => {
     expect(T["export.exportRoutineInAppointment"]).not.toContain(WJ);
     // Every นัดหมาย but the export's is joined.
     for (const key of Object.keys(T)) if (key !== "export.exportRoutineInAppointment") expect(T[key], key).not.toContain("นัดหมาย");
+    // And on every Thai Help page (UX: web only), so it never splits on screen anywhere.
+    const help = path.join(process.cwd(), "content/help/th");
+    for (const file of readdirSync(help).filter((f) => f.endsWith(".md"))) {
+      const text = readFileSync(path.join(help, file), "utf8");
+      expect(text, file).not.toContain("นัดหมาย");
+      expect(text.split(WJ).length - 1, file).toBe(text.split(`นัด${WJ}หมาย`).length - 1);
+    }
   });
 });
