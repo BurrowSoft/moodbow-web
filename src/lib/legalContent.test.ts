@@ -6,7 +6,7 @@ import { ALL_LOCALES, routing } from "@/i18n/routing";
 import messages from "@/messages/en.json";
 import thMessages from "@/messages/th.json";
 import { conditionMet, type ConditionId } from "./conditions";
-import { applyNoticeDate, applyPending, COMING_POLICY, comingPolicyMet, isPendingMet, legalDate, legalLocale, legalSource, needsNoticeDate, pendingIds, renderLegal, scrollableTables, todos, type LegalSlug } from "./legalContent";
+import { applyNoticeDate, applyPending, COMING_POLICY, comingPolicyMet, isPendingMet, legalDate, legalLocale, legalSource, needsNoticeDate, pendingIds, renderLegal, scrollableTables, SECTION_IDS, sectionIds, todos, type LegalSlug } from "./legalContent";
 import { BACKUP_RETENTION_DAYS } from "./site";
 
 const PAGES: { slug: LegalSlug; gate: ConditionId }[] = [
@@ -260,6 +260,37 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
     expect(plus).toContain("<strong>Refunds.</strong>");
     expect(plus).not.toContain("The Christmas offer");
     expect(offer).toContain("<strong>The Christmas offer.</strong>");
+  });
+});
+
+describe("section ids (anchors such as /privacy#processors)", () => {
+  const expected = ["summary", "collect", "legal-basis", "processors", "retention", "rights", "security", "age", "changes", "contact"];
+
+  it("the map holds exactly these ids, none twice", () => {
+    expect(Object.values(SECTION_IDS.privacy ?? {}).sort()).toEqual([...expected].sort());
+  });
+  const h2s = (html: string) => [...html.matchAll(/<h2([^>]*)>/g)].map((m) => /id="([^"]+)"/.exec(m[1])?.[1] ?? null);
+
+  for (const locale of ["en", "es"]) {
+    for (const [name, met] of [["nothing met", () => false], ["everything met", () => true]] as const) {
+      it(`${locale}, ${name}: every section has its id, in order, the same in every language`, () => {
+        const { html } = renderLegal(legalSource("privacy", locale), met, null);
+        expect(h2s(sectionIds(html, "privacy"))).toEqual(expected);
+      });
+    }
+  }
+
+  it("names the sections App Review is pointed at", () => {
+    const html = sectionIds(renderLegal(legalSource("privacy", "en"), () => false).html, "privacy");
+    expect(html).toContain('<h2 id="processors">3. Who processes your data for us</h2>');
+    expect(html).toContain('<h2 id="collect">1. What we collect</h2>');
+  });
+
+  it("is markup only, and leaves a page without ids alone", () => {
+    const { html } = renderLegal(legalSource("privacy", "en"), () => false);
+    expect(sectionIds(html, "privacy").replace(/<h2 id="[^"]+">/g, "<h2>")).toBe(html);
+    const terms = renderLegal(legalSource("terms", "en"), () => false).html;
+    expect(sectionIds(terms, "terms")).toBe(terms);
   });
 });
 

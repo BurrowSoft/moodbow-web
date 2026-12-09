@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { PageShell } from "@/components/PageShell";
 import { draftsAllowed, pageGate } from "@/lib/conditions";
-import { legalDate, legalLocale, legalSource, renderLegal, comingPolicyMet } from "@/lib/legalContent";
+import { legalDate, legalLocale, legalSource, renderLegal, comingPolicyMet, sectionIds } from "@/lib/legalContent";
 import { pageMetadata } from "@/lib/metadata";
 import { knownNotice, POLICY_NOTICE_CONDITION, policyNoticeDate } from "@/lib/journal/policyNotice";
 import { dateInSentence, dateLocale } from "@/lib/journal/today";
@@ -49,7 +49,7 @@ export default async function ComingPrivacyPage({ params }: PageProps<"/[locale]
           {t("nextCurrent")}
         </Link>
       </p>
-      <div className="legal-prose" dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="legal-prose" dangerouslySetInnerHTML={{ __html: sectionIds(html, "privacy") }} />
     </PageShell>
   );
 }
