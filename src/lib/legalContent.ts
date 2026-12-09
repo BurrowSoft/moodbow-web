@@ -161,6 +161,37 @@ export function renderLegal(source: string, met: (id: string) => boolean = isPen
   return { title, html: scrollableTables(supportAddressHtml(wholeNamesHtml(html))), hidden };
 }
 
+// Stable anchors for a legal page's sections (App Review is pointed at
+// /privacy#processors), the same in every language. Keyed by the section's
+// number ("3. Who processes…" → "3"), "" for the unnumbered summary at the
+// top, so wording changes never move an id. Markup only: the legal text is
+// unchanged. A section added or renumbered needs its line here
+// (legalContent.test.ts fails on a section without an id).
+export const SECTION_IDS: Partial<Record<LegalSlug, Readonly<Record<string, string>>>> = {
+  privacy: {
+    "": "summary",
+    "1": "collect",
+    "2": "legal-basis",
+    "3": "processors",
+    "4": "retention",
+    "5": "rights",
+    "6": "security",
+    "7": "age",
+    "8": "changes",
+    "9": "contact",
+  },
+};
+
+export function sectionIds(html: string, slug: LegalSlug): string {
+  const ids = SECTION_IDS[slug];
+  if (!ids) return html;
+  return html.replace(/<h2>([\s\S]*?)<\/h2>/g, (match, inner: string) => {
+    const number = /^(\d+)\./.exec(inner.replace(/<[^>]+>/g, "").trim())?.[1] ?? "";
+    const id = ids[number];
+    return id ? `<h2 id="${id}">${inner}</h2>` : match;
+  });
+}
+
 // A wide table scrolls sideways on a phone, so its scroller must be
 // reachable by keyboard (axe scrollable-region-focusable, Web Tester): each
 // table goes in a focusable region named by the section it's in (its h2's
