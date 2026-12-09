@@ -197,7 +197,7 @@
   },
   "security-notice-live": {
     "met": false,
-    "what": "The security notice is live in the app build people have, and on the web (specs/breach-procedure-draft.md). Then the privacy policy's §6 says how we'd tell people of a breach (decision 222)."
+    "what": "The security notice is live in the app build people have, and on the web (specs/breach-procedure-draft.md). Then the privacy policy's §7 says how we'd tell people ofa breach (decision 222)."
   },
   "legal-es-approved": {
     "met": true,
@@ -293,7 +293,7 @@
   },
   "app-suggest": {
     "met": true,
-    "what": "Privacy policy only (specs/legal/privacy-suggest-1.4.5.md, approved 7 Dec via UX): Suggest an idea (Me) is in the app build people have, i.e. the 1.4.5 app with SUGGEST_ENABLED has reached its first user. Shows the policy's §1 paragraph, §3 Resend clause and §4 bullet. Flipped by a one-line PR on that day, which also moves the policy's Last updated date (en and es) to it."
+    "what": "Privacy policy only (specs/legal/privacy-suggest-1.4.5.md, approved 7 Dec via UX): Suggest an idea (Me) is in the app build people have, i.e. the 1.4.5 app with SUGGEST_ENABLED has reached its first user. Shows the policy's §1 paragraph, §3 Resend clause and §5 bullet. Flipped by a one-line PR on that day, which also moves the policy's Last updated date (en and es) to it."
   },
   "appointment-live": {
     "met": true,
@@ -317,7 +317,7 @@
   },
   "policy-notice-live": {
     "met": true,
-    "what": "The one-time privacy-change notice (policy §8; gate G0 in plans/CHECKLIST-plus-launch.md): Today's card and /privacy/next (the policy as it will read once Plus is on, COMING_POLICY in src/lib/legalContent.ts). Shows only with this met AND app_config.policy_notice_id set on prod (moodbow-app 019; Vitor's one-row write). Vitor, 20 Nov: the notice goes out while Stripe is set up, with no fixed wait; an undated id gives \"Soon, you can subscribe…\", a dated one (\"2026-12-01-plus\") names the day. It must be on prod before plus is met."
+    "what": "The one-time privacy-change notice (policy §9; gate G0 in plans/CHECKLIST-plus-launch.md): Today's card and /privacy/next (the policy as it will read once Plus is on, COMING_POLICY in src/lib/legalContent.ts). Shows only with this met AND app_config.policy_notice_id set on prod (moodbow-app 019; Vitor's one-row write). Vitor, 20 Nov: the notice goes out while Stripe is set up, with no fixed wait; an undated id gives \"Soon, you can subscribe…\", a dated one (\"2026-12-01-plus\") names the day. It must be on prod before plus is met."
   },
   "offer-live": {
     "met": true,

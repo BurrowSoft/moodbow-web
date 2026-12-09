@@ -8,7 +8,7 @@
 ## Política de privacidad de Moodbow
 Última actualización: 8 de diciembre de 2026
 
-{pending:ai_live}**Qué ha cambiado{dated} el {notice_date}{/dated}:** Moodbow ahora ofrece funciones de IA opcionales: reflexiones sobre tus entradas y un informe semanal. Están desactivadas a menos que las actives, con tu consentimiento explícito y separado para la IA (§2). Si las activas, las partes de tu diario necesarias para una reflexión o un informe se envían a nuestro proveedor de IA, Anthropic, en Estados Unidos (§3). Puedes retirar tu consentimiento para la IA en cualquier momento en Yo → IA (§5). Nuestros Términos también incluyen una breve sección sobre estas funciones. No ha cambiado nada más en cómo usamos tu diario.{/pending}
+{pending:ai_live}**Qué ha cambiado{dated} el {notice_date}{/dated}:** Moodbow ahora ofrece funciones de IA opcionales: reflexiones sobre tus entradas y un informe semanal. Están desactivadas a menos que las actives, con tu consentimiento explícito y separado para la IA (§2). Si las activas, las partes de tu diario necesarias para una reflexión o un informe se envían a nuestro proveedor de IA, Anthropic, en Estados Unidos (§3). Puedes retirar tu consentimiento para la IA en cualquier momento en Yo → IA (§6). Nuestros Términos también incluyen una breve sección sobre estas funciones. No ha cambiado nada más en cómo usamos tu diario.{/pending}
 
 Moodbow es un diario privado creado por Vitor Carvalho, que opera como BurrowSoft (297 Moo 1, Baan Sanian, Mueang Nan, Nan 55000, Tailandia), «nosotros» en esta política. La escribimos para que se lea, no para que se pase por alto. Si algo no queda claro, escribe a support@moodbow.com.
 
@@ -49,7 +49,7 @@ Moodbow es un diario privado creado por Vitor Carvalho, que opera como BurrowSof
 
 {pending:me_picture_live|app_me_picture}**Tu imagen en Yo:** {pending:me_picture_live}Si eliges una imagen para Yo en el sitio web, se guarda solo en este navegador, nunca se nos envía y se quita cuando cierras sesión, eliminas tu cuenta o la quitas. {/pending}{pending:app_me_picture}Si eliges una imagen para Yo en la app, se guarda en tu teléfono (y en la copia de seguridad de tu teléfono, si usas una), nunca se nos envía y se quita cuando cierras sesión, la quitas o borras los datos de la app. {/pending}La ubicación y otros datos ocultos se quitan de la imagen cuando la eliges.{/pending}
 
-**Registros técnicos:** como casi todos los servicios en línea, nuestros proveedores de alojamiento registran direcciones IP, la página solicitada e información del dispositivo o del navegador cuando te conectas, por seguridad y para solucionar problemas. Conservan estos registros técnicos durante un tiempo limitado (consulta el §4). También guardamos totales diarios de uso de la IA (cuántas reflexiones se hicieron ese día y cuánto nos costaron), sin ningún vínculo con ninguna persona, para mantener los costos bajo control. También contamos, en totales diarios sin ningún vínculo con ninguna persona ni teléfono, cuántas instalaciones nuevas llegan a cada primer paso (abrir la app, el primer registro, la pantalla de consentimiento, la cuenta), por plataforma, versión de la app e idioma, para ver dónde se detiene la gente.
+**Registros técnicos:** como casi todos los servicios en línea, nuestros proveedores de alojamiento registran direcciones IP, la página solicitada e información del dispositivo o del navegador cuando te conectas, por seguridad y para solucionar problemas. Conservan estos registros técnicos durante un tiempo limitado (consulta el §5). También guardamos totales diarios de uso de la IA (cuántas reflexiones se hicieron ese día y cuánto nos costaron), sin ningún vínculo con ninguna persona, para mantener los costos bajo control. También contamos, en totales diarios sin ningún vínculo con ninguna persona ni teléfono, cuántas instalaciones nuevas llegan a cada primer paso (abrir la app, el primer registro, la pantalla de consentimiento, la cuenta), por plataforma, versión de la app e idioma, para ver dónde se detiene la gente.
 
 **Correos que nos envías:** si escribes a support@moodbow.com, conservamos la conversación para poder responderte y la eliminamos cuando ya no sea necesaria.
 
@@ -87,12 +87,21 @@ Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos e
 
 {pending:wear|plus|app_plus|purchases}Los servicios de Google Play se rigen por [la propia política de privacidad de Google](https://policies.google.com/privacy).{/pending}
 
-Cada proveedor puede usar tus datos solo para prestarnos su servicio. Anthropic no usa los datos enviados a través de su API para entrenar sus modelos, y los elimina tras un periodo breve (30 días como máximo) durante el que los conserva para vigilar la seguridad y los abusos.
+Cada proveedor puede usar tus datos solo para prestarnos su servicio. Anthropic no usa los datos enviados a través de su API para entrenar sus modelos, y normalmente los elimina en un plazo de 30 días; el contenido marcado por motivos de seguridad puede conservarse más tiempo.
 Cuando los datos salen de tu país (por ejemplo, de la UE a Estados Unidos), nos basamos en el acuerdo de tratamiento de datos de cada proveedor y en sus garantías para la transferencia de datos, como las Cláusulas Contractuales Tipo de la UE o el Marco de Privacidad de Datos UE–EE. UU.
 
 Nunca vendemos tus datos y nunca los compartimos con anunciantes.
 
-### 4. Cuánto tiempo lo conservamos
+### 4. Funciones de IA
+Las funciones de IA son opcionales y siguen desactivadas hasta que las activas en Yo → IA y aceptas en la pantalla que las explica. Si lo haces:
+- **Qué se envía:** para una reflexión, la entrada sobre la que preguntas, tus registros (ánimo, sueño, ejercicio, estrés) de los 7 días hasta esa entrada y tus ajustes de tono, enfoque e idioma. Para un informe semanal, las entradas de esa semana y tus registros de esa semana y la anterior, con los mismos ajustes. Los valores de sueño y ejercicio que vienen de Apple Salud o Health Connect nunca se envían. Tu nombre, tu correo y el ID de tu cuenta nunca se envían.
+- **Cuándo:** solo cuando pides una reflexión o un informe.
+- **Quién lo recibe:** nuestro proveedor de IA, Anthropic PBC (EE. UU.), que escribe la reflexión o el informe y nos lo devuelve.
+- **Cómo usamos el resultado:** lo guardamos en tu cuenta para que puedas volver a leerlo, y puedes borrarlo cuando quieras. En cada solicitud también registramos la función, el modelo, los tokens, el coste y los créditos usados (no el texto), para gestionar tus créditos y controlar los costes.
+- **Protección:** Anthropic trata estos datos según sus Términos Comerciales y su Anexo de Tratamiento de Datos con nosotros, solo para prestarnos su servicio, con una protección equivalente a la de esta política. No usa estos datos para entrenar sus modelos. Normalmente los elimina en un plazo de 30 días; el contenido marcado por motivos de seguridad puede conservarse más tiempo.
+- Puedes retirar tu consentimiento de IA en cualquier momento en Yo → IA.
+
+### 5. Cuánto tiempo lo conservamos
 - Todo se conserva hasta que lo elimines o elimines tu cuenta, salvo que esta política indique otra cosa.
 - **Eliminar tu cuenta** quita de inmediato tu diario, tus registros, tu contenido de IA, tus ajustes, tu historial de créditos y tus datos de acceso de nuestra base de datos activa.
 {pending:app_suggest}- **Las ideas que nos envías** y nuestras respuestas se conservan hasta que elimines tu cuenta, y entonces se eliminan con ella.{/pending}
@@ -102,7 +111,7 @@ Nunca vendemos tus datos y nunca los compartimos con anunciantes.
 - Los registros técnicos de nuestros proveedores (alojamiento, base de datos, entrega de correos) se conservan solo durante un periodo limitado que fija cada proveedor, y después se eliminan.
 - Cuando eliminas tu cuenta, las copias en los registros técnicos de esos proveedores también caducan según estos plazos de conservación.
 
-### 5. Tus derechos
+### 6. Tus derechos
 Vivas donde vivas, puedes:
 - **ver y descargar** todo: Yo → Exportar mis datos;
 - **corregirlo:** edita cualquier entrada, registro o ajuste;
@@ -115,16 +124,16 @@ Vivas donde vivas, puedes:
 
 También puedes presentar una queja ante una autoridad de protección de datos: en Tailandia, el Comité de Protección de Datos Personales (PDPC); en México, la Secretaría Anticorrupción y Buen Gobierno; en Argentina, la Agencia de Acceso a la Información Pública (AAIP); en Chile, la Agencia de Protección de Datos Personales, cuando haya comenzado a funcionar; en la UE o el Reino Unido, la autoridad de protección de datos de tu país; en otros lugares, la autoridad de tu país.
 
-### 6. Seguridad
+### 7. Seguridad
 Tus datos están cifrados en tránsito (HTTPS) y en reposo. Las reglas de la base de datos hacen que cada cuenta solo pueda leer sus propias filas, nunca las de otra. {pending:app_app_lock}Puedes añadir un bloqueo de la app (PIN o huella/rostro) en tu teléfono.{/pending} Ningún sistema es perfectamente seguro; si alguna vez una brecha de seguridad afecta a tus datos, te lo diremos a ti y a las autoridades como exige la ley{pending:security_notice_live}: por correo si tu cuenta tiene uno, y en la app y en moodbow.com en los demás casos{/pending}.
 
-### 7. Edad
+### 8. Edad
 Moodbow es para personas de 18 años o más. No recopilamos a sabiendas datos de nadie menor de esa edad. Si crees que un menor tiene una cuenta, escríbenos y la eliminaremos.
 
-### 8. Cambios
+### 9. Cambios
 Si cambiamos esta política de forma importante, actualizaremos la fecha de arriba y te lo diremos en la app antes de que el cambio se aplique.
 
-### 9. Contacto
+### 10. Contacto
 Vitor Carvalho, que opera como BurrowSoft, 297 Moo 1, Baan Sanian, Mueang Nan, Nan 55000, Tailandia · support@moodbow.com
 
 ---
