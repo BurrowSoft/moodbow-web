@@ -1,7 +1,7 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: dc1259a7e5bfe466b35b78a021f6b74e0cca0a44af3156ac4df83019a7fbff85
+  en-sha256: 1de9e193298af1fb2798e0d42ab5584850aad8a61d12f1b9e553ad5fc2514377
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
