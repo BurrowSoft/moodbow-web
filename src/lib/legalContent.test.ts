@@ -263,8 +263,6 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
   });
 });
 
-// #378: the What changed block names the day from the notice id, the same day Today's card and
-// /privacy/next give, or no day at all for an undated notice. Never a typed date that could drift.
 describe("section ids (anchors such as /privacy#processors)", () => {
   const expected = ["summary", "collect", "legal-basis", "processors", "retention", "rights", "security", "age", "changes", "contact"];
 
@@ -296,6 +294,8 @@ describe("section ids (anchors such as /privacy#processors)", () => {
   });
 });
 
+// #378: the What changed block names the day from the notice id, the same day Today's card and
+// /privacy/next give, or no day at all for an undated notice. Never a typed date that could drift.
 describe("the What changed block's date", () => {
   const source = legalSource("privacy", "en");
   // The AI notice (UX, 23 Nov): What changed is the AI one now, and shows with ai-live (Plus's went with it).
