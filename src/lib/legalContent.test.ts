@@ -264,7 +264,7 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
 });
 
 describe("section ids (anchors such as /privacy#processors)", () => {
-  const expected = ["summary", "collect", "legal-basis", "processors", "retention", "rights", "security", "age", "changes", "contact"];
+  const expected = ["summary", "collect", "legal-basis", "processors", "ai", "retention", "rights", "security", "age", "changes", "contact"];
 
   it("the map holds exactly these ids, none twice", () => {
     expect(Object.values(SECTION_IDS.privacy ?? {}).sort()).toEqual([...expected].sort());
@@ -284,6 +284,12 @@ describe("section ids (anchors such as /privacy#processors)", () => {
     const html = sectionIds(renderLegal(legalSource("privacy", "en"), () => false).html, "privacy");
     expect(html).toContain('<h2 id="processors">3. Who processes your data for us</h2>');
     expect(html).toContain('<h2 id="collect">1. What we collect</h2>');
+    expect(html).toContain('<h2 id="ai">4. AI features</h2>');
+    expect(html).toContain('<h2 id="contact">10. Contact</h2>');
+    const es = sectionIds(renderLegal(legalSource("privacy", "es"), () => false).html, "privacy");
+    expect(es).toContain('<h2 id="processors">3. Quién trata tus datos para nosotros</h2>');
+    expect(es).toContain('<h2 id="ai">4. Funciones de IA</h2>');
+    expect(es).toContain('<h2 id="contact">10. Contacto</h2>');
   });
 
   it("is markup only, and leaves a page without ids alone", () => {
