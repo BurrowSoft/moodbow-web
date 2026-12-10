@@ -2,7 +2,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { accountDeletionTextLocale } from "../accountDeletion";
+import { offeredLocales } from "@/i18n/routing";
+import { ACCOUNT_DELETION_LOCALES, accountDeletionTextLocale } from "../accountDeletion";
 import { TOPIC_MESSAGE_KEYS, TOPICS } from "../helpContent";
 import { dialogButton } from "./dialogButton";
 import { BO_HEADING, DAY_ADD_ENTRY, LABEL_TRACKING, LARGE_TEXT_CAP, LOCKED_ROW_LABEL, ME_LOCKED_ROW, NAMES_FIT, OFFER_STRIP_LIGHTS, PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_SMALL, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE, WEEK_SUMMARY } from "./largeText";
@@ -143,7 +144,10 @@ describe("Help's topics in each language (UX, 20 Nov: \"Basics\" and \"Help\" we
 
 describe("/account-deletion is a help page (UX, 20 Nov)", () => {
   it("each live language shows its own words; it and th show the English until they go live", () => {
-    for (const locale of ["en", "fr", "es", "pt-br", "de"]) expect(accountDeletionTextLocale(locale)).toBe(locale);
-    for (const locale of ["it", "th", "vi", "id"]) expect(accountDeletionTextLocale(locale)).toBe("en");
+    for (const locale of ["en", "fr", "es", "pt-br", "de", "vi", "id"]) expect(accountDeletionTextLocale(locale)).toBe(locale);
+    for (const locale of ["it", "th"]) expect(accountDeletionTextLocale(locale)).toBe("en");
+  });
+  it("its own words in exactly the offered languages, so a language flip can't miss the list", () => {
+    expect([...ACCOUNT_DELETION_LOCALES].sort()).toEqual([...offeredLocales()].sort());
   });
 });
