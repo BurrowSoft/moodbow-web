@@ -5,7 +5,8 @@ import { flagsCrisis } from "@/lib/safety/crisis";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { groupOpen, LIBRARY, LIBRARY_PLACE_KEY, libraryPrompt, libraryText, readPlace, savePlace } from "./promptLibrary";
 
-const LANGUAGES = ["en", "fr", "es", "pt", "de", "it", "th"] as const;
+// The contract's text keys: Indonesian is "in" ("id" is each prompt's id).
+const LANGUAGES = ["en", "fr", "es", "pt", "de", "it", "th", "vi", "in"] as const;
 
 // UX's rulings (12 Nov; specs/plus-prompts-draft.md), from the shared contract.
 describe("the prompt library's contract", () => {
@@ -22,7 +23,7 @@ describe("the prompt library's contract", () => {
       expect(g.help, g.id).toBe(g.id === "hard-days");
     }
   });
-  it("every prompt in all seven languages, none repeating a free prompt", () => {
+  it("every prompt in all nine languages, none repeating a free prompt", () => {
     const freeTexts = new Set(free.prompts.flatMap((p) => Object.entries(p).filter(([k]) => k !== "id").map(([, v]) => String(v).toLowerCase())));
     for (const p of LIBRARY.flatMap((g) => g.prompts)) {
       for (const language of LANGUAGES) {
@@ -34,6 +35,8 @@ describe("the prompt library's contract", () => {
   });
   it("no prompt, in any language, sets off the crisis matcher (rule 10)", () => {
     for (const p of LIBRARY.flatMap((g) => g.prompts)) for (const language of LANGUAGES) expect(flagsCrisis(String(p[language]), CRISIS_KEYWORDS), `${p.id} ${language}`).toBe(false);
+    // The free prompts too, now in vi and Indonesian as well.
+    for (const p of free.prompts) for (const language of LANGUAGES) expect(flagsCrisis(String(p[language]), CRISIS_KEYWORDS), `${p.id} ${language}`).toBe(false);
   });
   it("the UI language's text, /pt-br reading pt, else English", () => {
     const p = LIBRARY[0].prompts[0];

@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
+import library from "../../../content/contracts/prompts-library.json";
 import contract from "../../../content/contracts/prompts.json";
 import { daysSinceEpoch, PROMPTS, promptFor, promptText, promptTextKey } from "./prompts";
 
@@ -42,5 +43,23 @@ describe("writing prompts (contracts/prompts.json)", () => {
     expect(promptText({ id: "prompt01", en: "Hello", in: "Halo" }, "id")).toBe("Halo");
     expect(promptText({ id: "prompt01", en: "Hello", vi: "Xin chào" }, "vi")).toBe("Xin chào");
     for (const p of PROMPTS) expect(promptText(p, "id"), p.id).not.toBe(p.id);
+  });
+
+  // The app's contracts (#381): vi and Indonesian under "in". "id" is only ever the prompt's own id, never a
+  // text key, so /id can't show "prompt01" or "lib-noticing-1".
+  it("both contracts: every prompt has exactly id plus the nine text keys, and /vi and /id show their own", () => {
+    const keys = ["de", "en", "es", "fr", "id", "in", "it", "pt", "th", "vi"];
+    const all = [...contract.prompts, ...library.groups.flatMap((g) => g.prompts)];
+    expect(all).toHaveLength(60);
+    for (const p of all) {
+      expect(Object.keys(p).sort(), p.id).toEqual(keys);
+      expect(p.id, p.id).toMatch(/^(prompt\d\d|lib-[a-z-]+-\d)$/);
+      for (const [language, key] of [["vi", "vi"], ["id", "in"]] as const) {
+        const text = promptText(p, language);
+        expect(text.trim(), `${p.id} ${language}`).not.toBe("");
+        expect(text, `${p.id} ${language}`).toBe(p[key]);
+        expect(text, `${p.id} ${language}`).not.toBe(p.en);
+      }
+    }
   });
 });

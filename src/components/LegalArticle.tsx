@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PageShell } from "./PageShell";
 import { pageGate, type ConditionId } from "@/lib/conditions";
-import { isPendingMet, legalDate, legalLocale, legalSource, needsNoticeDate, renderLegal, type LegalSlug } from "@/lib/legalContent";
+import { isPendingMet, legalDate, legalLocale, legalSource, needsNoticeDate, renderLegal, sectionIds, type LegalSlug } from "@/lib/legalContent";
 import { knownNotice, policyNoticeDate } from "@/lib/journal/policyNotice";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -58,7 +58,7 @@ export async function LegalArticle({ slug, locale, gate }: Props) {
 
   return (
     <PageShell capTitle title={title} draft={state === "draft"} article after={panel} notice={english ? t("legalEnglishOnly") : undefined} lang={english ? textLocale : undefined}>
-      <div className="legal-prose" dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="legal-prose" dangerouslySetInnerHTML={{ __html: sectionIds(html, slug) }} />
     </PageShell>
   );
 }
