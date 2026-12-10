@@ -9,6 +9,8 @@ const VI_ONLY = /[ăâđêôơưĂÂĐÊÔƠƯẠ-ỹ]/;
 // face has, may come from another face, and only as many glyphs as the node has arrows. Any letter, digit or other
 // mark drawn by another face fails.
 const ARROWS = /[←-⇿]/g;
+// The Thai block (U+0E00–0E7F): the only letters a lang="th" node may draw in Prompt on another language's page.
+const THAI = /[฀-๿]/g;
 // Chromium names a face by its file: "Prompt Medium" is Prompt's 500. Its family is the first word.
 const family = (face: string) => face.split(" ")[0];
 const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
@@ -38,6 +40,7 @@ async function offFace(page: Page, want: string) {
   };
   walk(root, false, "");
   const off: string[] = [];
+  const thaiInPrompt = new Set<string>();
   let drawn = 0, vietnamese = 0, viItems = 0;
   for (const { node: t, lang } of texts) {
     const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId: t.nodeId });
@@ -46,12 +49,19 @@ async function offFace(page: Page, want: string) {
     if (VI_ONLY.test(t.nodeValue)) vietnamese++;
     const face = lang === "vi" ? "Prompt" : want;
     if (lang === "vi" && want !== "Prompt") viItems++;
-    const others = fonts.filter((f) => family(f.familyName) !== face);
+    // Thai inside another language's page (the switcher's "ไทย"): Poppins has no Thai, so --font-sans draws its
+    // letters in Prompt (fonts.ts), as "Tiếng Việt" is Prompt on every page. Only Thai letters may: any Latin
+    // in a lang="th" node stays Poppins. Each such node is listed, so the test pins which ones they are.
+    const thai = lang === "th" && want !== "Prompt" ? fonts.filter((f) => family(f.familyName) === "Prompt") : [];
+    if (thai.length) thaiInPrompt.add(t.nodeValue.trim());
+    const thaiGlyphs = thai.length ? (t.nodeValue.match(THAI) ?? []).length : 0;
+    if (thai.reduce((n, f) => n + f.glyphCount, 0) > thaiGlyphs) off.push(`"${t.nodeValue.trim().slice(0, 40)}": Prompt beyond its Thai letters`);
+    const others = fonts.filter((f) => family(f.familyName) !== face && !thai.includes(f));
     const glyphs = others.reduce((n, f) => n + f.glyphCount, 0);
     if (glyphs > (t.nodeValue.match(ARROWS) ?? []).length) off.push(`"${t.nodeValue.trim().slice(0, 40)}": ${others.map((f) => `${f.familyName} ${f.glyphCount}`).join(", ")}`);
   }
   await cdp.detach();
-  return { off, drawn, vietnamese, viItems };
+  return { off, drawn, vietnamese, viItems, thaiInPrompt: [...thaiInPrompt].sort() };
 }
 
 test("Vietnamese pages are drawn in Prompt alone; English pages in Poppins alone", async ({ page, browserName }, testInfo) => {
@@ -69,8 +79,10 @@ test("Vietnamese pages are drawn in Prompt alone; English pages in Poppins alone
     await page.goto(path);
     await expect(page.locator("html"), path).toHaveAttribute("lang", "en");
     await page.evaluate(() => document.fonts.ready);
-    const { off, drawn } = await offFace(page, "Poppins");
+    const { off, drawn, thaiInPrompt } = await offFace(page, "Poppins");
     expect(drawn, path).toBeGreaterThan(0);
     expect(off, path).toEqual([]);
+    // Thai is offered (#477): the switcher's endonym is the only text an English page draws in Prompt.
+    expect(thaiInPrompt, path).toEqual(["ไทย"]);
   }
 });

@@ -1,14 +1,14 @@
 // @vitest-environment node
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { IntlMessageFormat } from "intl-messageformat";
 import { describe, expect, it } from "vitest";
 import { offeredLocales, routing } from "@/i18n/routing";
 import en from "./en.json";
 import th from "./th.json";
-import drafts from "./th-draft.json";
 
-// The Thai scaffold (1.1 F prep, scripts/th-scaffold.mjs): not offered yet
-// (a native read first, thai_reviewed), but kept in step with en.json so it
-// can't drift while English changes.
+// Thai (1.1 F; offered with 1.4.6, decision 275, after the 9 Dec review and the Reviewer's safety check; a
+// native read follows): kept in step with en.json so it can't drift while English changes.
 const flatten = (obj: unknown, prefix = ""): Record<string, string> => {
   const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(obj as Record<string, unknown>)) {
@@ -36,7 +36,6 @@ const args = (msg: string) => {
 };
 const E = flatten(en);
 const T = flatten(th);
-const draftKeys = new Set((drafts as { key: string }[]).map((d) => d.key));
 
 describe("th.json", () => {
   it("has exactly en.json's keys", () => {
@@ -66,21 +65,34 @@ describe("th.json", () => {
     for (const key of Object.keys(E)) expect(args(T[key]), key).toEqual(args(E[key]));
   });
 
-  it("th-draft lists the strings without a reviewed Thai: each a real key; anything not a UX draft is still English", () => {
-    // A UX draft may equal the English on purpose (the brand name "Moodbow").
-    for (const d of drafts as { key: string; reason: string }[]) {
-      expect(E[d.key], d.key).toBeDefined();
-      if (!d.reason.startsWith("UX draft")) expect(T[d.key], d.key).toBe(E[d.key]);
+  it("is offered and served (thai-offered-live, with the native read: decision 275)", () => {
+    expect(offeredLocales()).toContain("th");
+    expect(routing.locales).toContain("th");
+  });
+
+  // นัดหมาย is one word, but ICU (and so Chromium) may break it as นัด|หมาย: a 320 px title wrapped
+  // "สำหรับการนัด / หมายของฉัน" (Web Tester, UX). A word joiner (U+2060) holds it together in every on-screen
+  // string with it: titles, row labels and intros (UX), never in text that leaves the app (exports, shares,
+  // emails). The app's same keys carry the same bytes (app_th.arb).
+  it("keeps นัดหมาย whole with a word joiner on screen, never in an export", () => {
+    const WJ = String.fromCharCode(0x2060);
+    const joined = Object.keys(T).filter((key) => T[key].includes(WJ)).sort();
+    expect(joined).toEqual(["appointment.intro", "appointment.meRow", "plus.rowAppointment", "plus.rowOwn", "routine.inAppointment", "routine.intro"]);
+    for (const key of joined) {
+      expect(T[key].split(WJ).length, key).toBe(2);
+      expect(T[key], key).toContain(`นัด${WJ}หมาย`);
+      expect(T[key].replace(WJ, ""), key).toContain("นัดหมาย");
     }
-  });
-
-  it("every string has its Thai: r1's or a UX draft (none left in English)", () => {
-    expect((drafts as { reason: string }[]).filter((d) => !d.reason.startsWith("UX draft"))).toEqual([]);
-  });
-
-  it("isn't offered yet: English only until a native speaker has read it (thai-offered-live)", () => {
-    expect(offeredLocales()).not.toContain("th");
-    // This test build isn't a draft build either, so /th isn't served here.
-    expect(routing.locales).not.toContain("th");
+    expect(T["export.exportRoutineInAppointment"]).toContain("นัดหมาย");
+    expect(T["export.exportRoutineInAppointment"]).not.toContain(WJ);
+    // Every นัดหมาย but the export's is joined.
+    for (const key of Object.keys(T)) if (key !== "export.exportRoutineInAppointment") expect(T[key], key).not.toContain("นัดหมาย");
+    // And on every Thai Help page (UX: web only), so it never splits on screen anywhere.
+    const help = path.join(process.cwd(), "content/help/th");
+    for (const file of readdirSync(help).filter((f) => f.endsWith(".md"))) {
+      const text = readFileSync(path.join(help, file), "utf8");
+      expect(text, file).not.toContain("นัดหมาย");
+      expect(text.split(WJ).length - 1, file).toBe(text.split(`นัด${WJ}หมาย`).length - 1);
+    }
   });
 });

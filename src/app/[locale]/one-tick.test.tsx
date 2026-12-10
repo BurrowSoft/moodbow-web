@@ -12,7 +12,6 @@ import itMessages from "@/messages/it.json";
 import th from "@/messages/th.json";
 import viMessages from "@/messages/vi.json";
 import idMessages from "@/messages/id.json";
-import thDraft from "@/messages/th-draft.json";
 
 // 1.4.4 A1 (decision 269): Create account and Consent with the one-tick consent
 // (OneTickConsent). The action's answer is set directly, as in auth-forms.test.tsx; the actions are
@@ -196,13 +195,10 @@ describe("the one-tick strings", () => {
     // vi and id (decision 273): the AI translations, in the Reviewer's back-translation check with the rest.
     vi: "f5cb817f9878fa3bbff5b3c2342dee4f6a12aeeb42d8403a851ebe30b7b4aa27",
     id: "9b928e68d4a6f47172fb5107f3f4523581f7e9cd997820f9efa49da209e3a9c8",
-    // th-draft carries the English sentence until the native read.
-    "th-draft": "cf186d582fd60b05fc6221f200f2c3d369a6f83dd37f9ef06efb06994dfefc9a",
   };
   const sha256 = (s: string) => createHash("sha256").update(s, "utf8").digest("hex");
-  it("the operator sentence is pinned, byte for byte, in every language and th-draft", () => {
-    const draft = (thDraft as { key: string; en: string }[]).find((e) => e.key === "onboarding.oneTickOperator");
-    const actual = { ...Object.fromEntries(Object.entries(ALL).map(([locale, m]) => [locale, sha256(m.onboarding.oneTickOperator)])), "th-draft": draft ? sha256(draft.en) : "missing" };
+  it("the operator sentence is pinned, byte for byte, in every language", () => {
+    const actual = Object.fromEntries(Object.entries(ALL).map(([locale, m]) => [locale, sha256(m.onboarding.oneTickOperator)]));
     expect(actual).toEqual(OPERATOR_SHA256);
   });
 

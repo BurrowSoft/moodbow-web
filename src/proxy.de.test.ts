@@ -28,10 +28,9 @@ const target = (res: Response) => {
 };
 
 describe("a German browser at / (de-offered-live)", () => {
-  it("German is offered here, and Italian and Thai aren't", () => {
+  it("German is offered here, and Italian isn't", () => {
     expect(offeredLocales()).toContain("de");
     expect(offeredLocales()).not.toContain("it");
-    expect(offeredLocales()).not.toContain("th");
   });
 
   for (const header of ["de", "de-DE", "de-AT", "de-CH", "de-AT,de;q=0.9", "nl, de-DE;q=0.8, en;q=0.5"]) {

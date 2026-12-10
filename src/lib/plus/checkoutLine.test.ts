@@ -42,4 +42,8 @@ describe("the line above Stripe Checkout's Pay button (custom_text.submit)", () 
     const line = checkoutSubmitLine("th", await load("th"), { year: "฿1,790", firstYear: null, trial: true });
     expect(line.replace("฿1,790", "")).not.toContain(".");
   });
+  it("Thai offer line: the native-read text (fixes-9dec N123), byte for byte", async () => {
+    const line = checkoutSubmitLine("th", await load("th"), { year: formatPrice(1790, "thb", "th"), firstYear: formatPrice(890, "thb", "th"), trial: true });
+    expect(line).toBe("**฿890 สำหรับปีแรก จากนั้น ฿1,790 ต่อปี** ต่ออายุอัตโนมัติ");
+  });
 });

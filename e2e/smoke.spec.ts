@@ -121,7 +121,7 @@ test.describe("home", () => {
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
     await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", CANONICAL);
     await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute("href", CANONICAL);
-    await expect(page.locator('link[rel="alternate"][hreflang="th"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="alternate"][hreflang="th"]')).toHaveCount(1);
     await page.goto("/support");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${CANONICAL}/support`);
   });
@@ -140,11 +140,10 @@ test.describe("home", () => {
   });
 });
 
-// French, Spanish, Portuguese, German, Vietnamese and Indonesian are offered. Thai, behind thai-offered-live,
-// is unmet: this CI build is a draft build (NEXT_PUBLIC_SHOW_DRAFTS=1), so /th
-// is served there to be read, but it isn't offered (Production: a 404, see the
-// unit tests).
-test.describe("language: the offered ones, and Thai as a draft (thai-offered-live)", () => {
+// French, Spanish, Portuguese, German, Thai, Vietnamese and Indonesian are offered (Thai: thai-offered-live,
+// with the native read). Italian, behind it-offered-live, is still a draft: served on this draft build
+// (NEXT_PUBLIC_SHOW_DRAFTS=1), never offered.
+test.describe("language: the offered ones, and Italian as a draft", () => {
   test("a French browser lands on French; the switcher lists what's offered, not the drafts", async ({ browser }) => {
     const context = await browser.newContext({ locale: "fr-FR" });
     const page = await context.newPage();
@@ -152,11 +151,11 @@ test.describe("language: the offered ones, and Thai as a draft (thai-offered-liv
     await expect(page).toHaveURL(/\/fr$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
     const switcher = page.locator('footer nav [lang]');
-    await expect(switcher).toHaveCount(7);
+    await expect(switcher).toHaveCount(8);
     await expect(page.locator('footer nav [lang="de"]')).toHaveCount(1);
     await expect(page.locator('footer nav [lang="vi"]')).toHaveCount(1);
     await expect(page.locator('footer nav [lang="id"]')).toHaveCount(1);
-    await expect(page.locator('footer nav [lang="th"]')).toHaveCount(0);
+    await expect(page.locator('footer nav [lang="th"]')).toHaveCount(1);
     await expect(page.locator('footer nav [lang="it"]')).toHaveCount(0);
     await context.close();
   });
@@ -164,39 +163,39 @@ test.describe("language: the offered ones, and Thai as a draft (thai-offered-liv
   // German (de-offered-live): a German browser lands on /de, as French does above. The browser sends its own
   // Accept-Language from its locale; exact header lists (q-values) are in src/proxy.de.test.ts.
   for (const locale of ["de", "de-AT", "de-CH"]) {
-    test(`a German browser (${locale}) lands on German; the switcher lists the offered seven`, async ({ browser }) => {
+    test(`a German browser (${locale}) lands on German; the switcher lists the offered eight`, async ({ browser }) => {
       const context = await browser.newContext({ locale });
       const page = await context.newPage();
       await page.goto("/");
       await expect(page).toHaveURL(/\/de$/);
       await expect(page.locator("html")).toHaveAttribute("lang", "de");
-      await expect(page.locator('footer nav [lang]')).toHaveCount(7);
+      await expect(page.locator('footer nav [lang]')).toHaveCount(8);
       await context.close();
     });
   }
 
-  // Vietnamese and Indonesian (decision 273): a browser in either lands on its route, with hreflang to it.
-  for (const [locale, route] of [["vi-VN", "vi"], ["id-ID", "id"]]) {
+  // Thai, Vietnamese and Indonesian (decisions 273 and 275): a browser in each lands on its route, with hreflang to it.
+  for (const [locale, route] of [["th-TH", "th"], ["vi-VN", "vi"], ["id-ID", "id"]]) {
     test(`a ${locale} browser lands on /${route}; it's in the switcher and the hreflang`, async ({ browser }) => {
       const context = await browser.newContext({ locale });
       const page = await context.newPage();
       await page.goto("/");
       await expect(page).toHaveURL(new RegExp(`/${route}$`));
       await expect(page.locator("html")).toHaveAttribute("lang", route);
-      await expect(page.locator('footer nav [lang]')).toHaveCount(7);
+      await expect(page.locator('footer nav [lang]')).toHaveCount(8);
       await expect(page.locator(`link[rel="alternate"][hreflang="${route}"]`)).toHaveCount(1);
       await context.close();
     });
   }
 
-  test("/th: the home page in Thai, not in the switcher, no hreflang to it", async ({ page }) => {
-    const res = await page.goto("/th");
+  test("/it: the home page in Italian, a draft: not in the switcher, no hreflang to it", async ({ page }) => {
+    const res = await page.goto("/it");
     expect(res?.status()).toBe(200);
-    await expect(page.locator("html")).toHaveAttribute("lang", "th");
-    await expect(page.locator('footer nav [lang="th"]')).toHaveCount(0);
+    await expect(page.locator("html")).toHaveAttribute("lang", "it");
+    await expect(page.locator('footer nav [lang="it"]')).toHaveCount(0);
     await page.goto("/");
-    await expect(page.locator('link[rel="alternate"][hreflang="th"]')).toHaveCount(0);
-    await expect(page.locator('link[rel="alternate"][hreflang="fr"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="alternate"][hreflang="it"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="alternate"][hreflang="th"]')).toHaveCount(1);
   });
 
   test("/help/backing-up: the steps keep their numbers (an ol in help or legal text)", async ({ page }) => {
@@ -296,17 +295,15 @@ test.describe("language: the offered ones, and Thai as a draft (thai-offered-liv
     await expect(page.getByTestId("draft-banner")).toHaveCount(LEGAL ? 0 : 1);
   });
 
-  // A help page now (UX, 20 Nov), in each live language's words; Thai isn't live yet, so it stays the English page under
-  // the Thai line until it goes live (/fr/account-deletion is French: large-text.spec.ts).
-  test("/th/account-deletion: Thai not live yet: the English page under the Thai line", async ({ page }) => {
+  // A help page (UX, 20 Nov), in each offered language's words: Thai is offered (#477), so /th is the Thai page with
+  // no "in English" line, as /fr is (large-text.spec.ts).
+  test("/th/account-deletion: the Thai page, no English notice", async ({ page }) => {
     const res = await page.goto("/th/account-deletion");
     expect(res?.status()).toBe(200);
-    await expect(page.getByTestId("page-notice")).toHaveText("หน้านี้มีให้อ่านเป็นภาษาอังกฤษ");
-    await expect(page.locator("article")).toHaveAttribute("lang", "en");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Delete your Moodbow account");
-    await expect(page.getByTestId("backups-line")).toHaveText("Copies in our encrypted backups are removed automatically within 8 days.");
-    // Never the draft Thai translation of this page (th.json accountDeletion.title).
-    await expect(page.locator("main")).not.toContainText("ลบบัญชี Moodbow ของคุณ");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("ลบบัญชี Moodbow ของคุณ");
+    await expect(page.getByTestId("page-notice")).toHaveCount(0);
+    await expect(page.locator("article")).not.toHaveAttribute("lang", "en");
+    await expect(page.getByTestId("backups-line")).toHaveText("สำเนาในข้อมูลสำรองที่เข้ารหัสของเราจะถูกลบโดยอัตโนมัติภายใน 8 วัน");
   });
 });
 
@@ -484,10 +481,12 @@ test.describe("static files", () => {
     for (const legal of ["/privacy", "/terms"]) {
       expect(body.includes(`<loc>${CANONICAL}${legal}</loc>`), legal).toBe(LEGAL);
     }
-    for (const hidden of ["/email-confirmed", "/th"]) {
+    // Thai is offered (#477); Italian, the one language still a draft, is never listed.
+    expect(body).toContain(`<loc>${CANONICAL}/th</loc>`);
+    for (const hidden of ["/email-confirmed", "/it"]) {
       expect(body, hidden).not.toContain(`<loc>${CANONICAL}${hidden}</loc>`);
     }
-    expect(body).not.toContain(`${CANONICAL}/th/`);
+    expect(body).not.toContain(`${CANONICAL}/it/`);
   });
 });
 

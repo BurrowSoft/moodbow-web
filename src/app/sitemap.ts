@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // The articles only once /help itself is listed (its gate is met).
   const articles = paths.includes("/help") ? helpIndex(routing.defaultLocale).flatMap((g) => g.articles.map((a) => `/help/${a.slug}`)) : [];
   return [...paths, ...articles].flatMap((path) =>
-    // Only offered languages: a draft /th is never listed.
+    // Only offered languages: a draft language (/it) is never listed.
     offeredLocales().map((locale) => ({
       url: absoluteUrl(locale, path),
       alternates: { languages: languageAlternates(path) },

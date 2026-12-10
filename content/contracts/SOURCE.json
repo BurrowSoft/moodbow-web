@@ -1,7 +1,7 @@
 {
   "repo": "BurrowSoft/moodbow-app",
   "path": "supabase/contracts",
-  "commit": "f87e48ac0722ae647fad9beb9e21480087dc87e2",
+  "commit": "7a01c9acb778518b856bd6db6e64800ef1e87f8a",
   "held": {},
   "sha256": {
     "ai-plan.json": "960667ccb339bd8c258b077cd62a509222a4fd5ce95cfa35b100a3d9f6412ea2",
@@ -24,7 +24,7 @@
     "patterns.json": "ba615a692aaf348a342a330f91a3f93c965aa8692750778188c5139ac8554b16",
     "plus-entitlement.json": "f4ba8b7956f68149117022408002e4a724a5d9ed96e1463e9bd6351fb49db03e",
     "prompts-library.json": "b8a620195a6c58126cf5c6fa5dceddb984ce0f69b59710e84f8cbe9fbc232da0",
-    "prompts.json": "6d2b71af1268db3a8a6396aea4bb770841b6cfc3de5e54efb598855aca9930a2",
+    "prompts.json": "004359b5e2697d1f6cd42dc60d4fdbe7cd84880503720afbe72fc74025a73204",
     "reflect.md": "c87535c1e81960f6fcc596138f788c911a460fd6f2f9e2320551fdd11ae61b0e",
     "reminders.json": "a201edc30f859e96215416013aa9dd73caf72e810df8ecc0863c7b001b9185f9",
     "report.md": "44572e6a331897af5903b01c7fa7e8110afb0c335ac31c6bedf62a8b88bf76a9",

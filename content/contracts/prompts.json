@@ -77,7 +77,7 @@
     {
       "id": "prompt07",
       "en": "What did you need today that you didn't get?",
-      "th": "วันนี้คุณต้องการอะไรที่ไม่ได้รับ?",
+      "th": "วันนี้มีอะไรที่คุณต้องการแต่ไม่ได้รับไหม?",
       "fr": "De quoi aviez-vous besoin aujourd'hui, sans l'avoir reçu ?",
       "es": "¿Qué necesitabas hoy y no tuviste?",
       "pt": "Do que você precisou hoje e não teve?",
@@ -257,7 +257,7 @@
     {
       "id": "prompt22",
       "en": "What's one kind thing someone did, or you did?",
-      "th": "มีเรื่องใจดีอะไรที่ใครสักคนทำ หรือคุณทำบ้าง?",
+      "th": "วันนี้มีใครทำอะไรดี ๆ ให้คุณ หรือคุณได้ทำอะไรดี ๆ ให้ใครบ้าง?",
       "fr": "Quel geste de gentillesse avez-vous reçu ou offert ?",
       "es": "¿Qué gesto amable tuvo alguien, o tuviste tú?",
       "pt": "Qual foi um gesto gentil, de alguém ou seu?",

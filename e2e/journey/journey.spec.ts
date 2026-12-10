@@ -1219,7 +1219,7 @@ test.describe("the tab bar in every language", () => {
       // column of letters, and it closes.
       await textAt(300);
       await page.setViewportSize({ width: 320, height: 640 });
-      for (const [route, saved] of [["", "en"], ["/fr", "fr"], ["/es", "es"], ["/pt-br", "pt"], ["/de", "de"], ["/vi", "vi"], ["/id", "id"]]) {
+      for (const [route, saved] of [["", "en"], ["/fr", "fr"], ["/es", "es"], ["/pt-br", "pt"], ["/de", "de"], ["/th", "th"], ["/vi", "vi"], ["/id", "id"]]) {
         await setProfileLocale(email, password, saved);
         await page.goto(`${route}/app/me`);
         await page.getByTestId("me-get-help").click();
@@ -1555,7 +1555,7 @@ test("large text, set in the browser: the check-in conflict dialog shows the who
     await seedCheckIns(email, password, today, [{ offset: 0, mood: 4 }]);
     await page.setViewportSize({ width: 320, height: 640 });
 
-    for (const [route, saved] of [["", "en"], ["/fr", "fr"], ["/es", "es"], ["/pt-br", "pt"], ["/de", "de"], ["/vi", "vi"], ["/id", "id"]]) {
+    for (const [route, saved] of [["", "en"], ["/fr", "fr"], ["/es", "es"], ["/pt-br", "pt"], ["/de", "de"], ["/th", "th"], ["/vi", "vi"], ["/id", "id"]]) {
       await setProfileLocale(email, password, saved);
       for (const percent of [100, 200, 300]) {
         await textAt(percent);
@@ -1624,7 +1624,7 @@ test("large text, set in the browser: the check-in conflict dialog shows the who
         return new Set([...range.getClientRects()].map((rect) => rect.top)).size > 1;
       }).map((word) => word[0]);
     };
-    for (const [route, saved] of [["", "en"], ["/fr", "fr"], ["/es", "es"], ["/pt-br", "pt"], ["/de", "de"], ["/vi", "vi"], ["/id", "id"]]) {
+    for (const [route, saved] of [["", "en"], ["/fr", "fr"], ["/es", "es"], ["/pt-br", "pt"], ["/de", "de"], ["/th", "th"], ["/vi", "vi"], ["/id", "id"]]) {
       await setProfileLocale(email, password, saved);
       for (const percent of [100, 300]) {
         const where = `${route || "/"} ${percent} %`;
@@ -1692,7 +1692,7 @@ test("large text, set in the browser: Set up stays inside a 320 px phone", async
 // Tagged: ci.yml runs it where the numbers or the card change, and daily.
 test("large text: every help number on the list stays whole on a phone", { tag: "@help-numbers" }, async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
-  // 7 languages since vi and id (3.5 min for 5 on CI).
+  // 8 languages since th, vi and id (4.0 min for 7 on CI).
   test.setTimeout(480_000);
   const email = newEmail();
   const cdp = await page.context().newCDPSession(page);
@@ -1704,12 +1704,16 @@ test("large text: every help number on the list stays whole on a phone", { tag: 
     // The help button on Me: its words whole, at the capped size, and on the first screen.
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 640 });
-      for (const [route, saved] of [["/en", "en"], ["/fr", "fr"], ["/es", "es"], ["/pt-br", "pt"], ["/de", "de"], ["/vi", "vi"], ["/id", "id"]]) {
+      for (const [route, saved] of [["/en", "en"], ["/fr", "fr"], ["/es", "es"], ["/pt-br", "pt"], ["/de", "de"], ["/th", "th"], ["/vi", "vi"], ["/id", "id"]]) {
         await saveProfile({ p_locale: saved });
         await page.goto(`${route}/app/me`);
         const button = await page.getByTestId("me-get-help").evaluate((el) => {
           const text = el.firstChild as Text;
-          const split = [...text.data.matchAll(/\S+/g)].filter((word) => {
+          // Thai has no spaces: Chromium breaks it between dictionary words (ICU), so its words are Intl.Segmenter's.
+          const words = document.documentElement.lang === "th"
+            ? [...new Intl.Segmenter("th", { granularity: "word" }).segment(text.data)].filter((s) => s.isWordLike).map((s) => Object.assign([s.segment], { index: s.index }))
+            : [...text.data.matchAll(/\S+/g)];
+          const split = words.filter((word) => {
             const range = document.createRange();
             range.setStart(text, word.index);
             range.setEnd(text, word.index + word[0].length);
@@ -1724,7 +1728,7 @@ test("large text: every help number on the list stays whole on a phone", { tag: 
       await saveProfile({ p_country: code });
       // /en, not /: from /pt-br the cookie sends / back there, and the saved-language page won't
       // move to the same language twice in a row, so it stays on its link (#179).
-      for (const [route, saved] of [["/en", "en"], ["/fr", "fr"], ["/es", "es"], ["/pt-br", "pt"], ["/de", "de"], ["/vi", "vi"], ["/id", "id"]]) {
+      for (const [route, saved] of [["/en", "en"], ["/fr", "fr"], ["/es", "es"], ["/pt-br", "pt"], ["/de", "de"], ["/th", "th"], ["/vi", "vi"], ["/id", "id"]]) {
         await saveProfile({ p_locale: saved });
         await page.goto(`${route}/app/me`);
         await page.getByTestId("me-get-help").click({ timeout: 15_000 });
@@ -3118,11 +3122,16 @@ test("large text, set in the browser: the appointment summary's title keeps its 
   const password = newPassword();
   const cdp = await page.context().newCDPSession(page);
   // A line may break after a hyphen ("rendez-" / "vous", as French does at any
-  // size), never inside a part.
+  // size), never inside a part. Thai has no spaces: Chromium breaks it between
+  // dictionary words (ICU), so its words are Intl.Segmenter's.
   const splitWords = (el: Element) => {
     if (!el.isConnected) return null;
     const text = el.firstChild!;
-    return [...(text.textContent ?? "").matchAll(/[^\s-]+-?/g)]
+    const data = text.textContent ?? "";
+    const words = document.documentElement.lang === "th"
+      ? [...new Intl.Segmenter("th", { granularity: "word" }).segment(data)].filter((s) => s.isWordLike).map((s) => Object.assign([s.segment], { index: s.index }))
+      : [...data.matchAll(/[^\s-]+-?/g)];
+    return words
       .filter((word) => {
         const range = document.createRange();
         range.setStart(text, word.index);
@@ -3142,7 +3151,7 @@ test("large text, set in the browser: the appointment summary's title keeps its 
     await expect(page).toHaveURL(/\/app$/, { timeout: 20_000 });
     await expect(page.getByTestId("checkin-card")).toBeVisible({ timeout: 15_000 });
     await page.setViewportSize({ width: 320, height: 640 });
-    for (const [route, saved] of [["", "en"], ["/fr", "fr"], ["/es", "es"], ["/pt-br", "pt"], ["/de", "de"], ["/vi", "vi"], ["/id", "id"]] as const) {
+    for (const [route, saved] of [["", "en"], ["/fr", "fr"], ["/es", "es"], ["/pt-br", "pt"], ["/de", "de"], ["/th", "th"], ["/vi", "vi"], ["/id", "id"]] as const) {
       await setProfileLocale(email, password, saved);
       for (const percent of [100, 300]) {
         const where = `${saved} at ${percent} %`;
