@@ -7,9 +7,9 @@
   (src/lib/legalContent.test.ts).
 -->
 ## Moodbow Privacy Policy
-Last updated: 8 December 2026
+Last updated: 9 December 2026
 
-{pending:ai_live}**What changed{dated} on {notice_date}{/dated}:** Moodbow now offers optional AI features: reflections on your entries and a weekly report. They stay off unless you turn them on, with your separate, explicit AI consent (§2). If you do, the parts of your journal needed for a reflection or report are sent to our AI provider, Anthropic, in the USA (§3). You can withdraw your AI consent at any time in Me → AI (§5). Our Terms also gain a short section on these features. Nothing else about how we use your journal has changed.{/pending}
+{pending:ai_live}**What changed{dated} on {notice_date}{/dated}:** Moodbow now offers optional AI features: reflections on your entries and a weekly report. They stay off unless you turn them on, with your separate, explicit AI consent (§2). If you do, the parts of your journal needed for a reflection or report are sent to our AI provider, Anthropic, in the USA (§3). You can withdraw your AI consent at any time in Me → AI (§6). Our Terms also gain a short section on these features. Nothing else about how we use your journal has changed.{/pending}
 
 Moodbow is a private journal made by Vitor Carvalho, trading as BurrowSoft (297 Moo 1, Baan Sanian, Mueang Nan, Nan 55000, Thailand), "we" in this policy. We wrote this to be read, not skimmed past. If anything is unclear, email support@moodbow.com.
 
@@ -50,7 +50,7 @@ Moodbow is a private journal made by Vitor Carvalho, trading as BurrowSoft (297 
 
 {pending:me_picture_live|app_me_picture}**Your picture in Me:** {pending:me_picture_live}If you choose a picture for Me on the website, it's kept only in this browser, never sent to us, and removed when you sign out, delete your account, or remove it. {/pending}{pending:app_me_picture}If you choose a picture for Me in the app, it's kept on your phone (and in your phone's own backup, if you use one), never sent to us, and removed when you sign out, remove it, or delete the app's data. {/pending}Location and other hidden details are removed from the picture when you choose it.{/pending}
 
-**Technical logs:** like almost every online service, our hosting providers record IP addresses, the page requested, and device or browser information when you connect, for security and to fix problems. They keep these logs for a limited time (see §4). We also keep daily totals of AI use (how many reflections were made that day and what they cost us), with no link to any person, so we can keep costs under control. We also count, in daily totals with no link to any person or phone, how many new installs reach each first step (opening the app, the first check-in, the consent screen, the account), by platform, app version and language, so we can see where people stop.
+**Technical logs:** like almost every online service, our hosting providers record IP addresses, the page requested, and device or browser information when you connect, for security and to fix problems. They keep these logs for a limited time (see §5). We also keep daily totals of AI use (how many reflections were made that day and what they cost us), with no link to any person, so we can keep costs under control. We also count, in daily totals with no link to any person or phone, how many new installs reach each first step (opening the app, the first check-in, the consent screen, the account), by platform, app version and language, so we can see where people stop.
 
 **Emails you send us:** if you write to support@moodbow.com, we keep the conversation so we can answer you, and delete it when it's no longer needed.
 
@@ -88,12 +88,21 @@ To show helplines near you when we don't know your country, we use the country y
 
 {pending:wear|plus|app_plus|purchases}Google Play services runs under [Google's own privacy policy](https://policies.google.com/privacy).{/pending}
 
-Each provider may use your data only to provide its service to us. Anthropic doesn't use data sent through its API to train its models, and it deletes it after a short period (at most 30 days) that it keeps for safety and abuse monitoring.
+Each provider may use your data only to provide its service to us. Anthropic doesn't use data sent through its API to train its models, and it normally deletes it within 30 days; content flagged for safety may be kept longer.
 When data goes outside your country (for example from the EU to the USA), we rely on each provider's data-processing agreement and its data-transfer safeguards, such as the EU Standard Contractual Clauses or the EU–US Data Privacy Framework.
 
 We never sell your data, and we never share it with advertisers.
 
-### 4. How long we keep it
+### 4. AI features
+AI features are optional and stay off until you turn them on in Me → AI and agree on the screen that explains them. If you do:
+- **What is sent:** for a reflection, the entry you ask about, your check-ins (mood, sleep, exercise, stress) from the 7 days up to that entry, and your tone, focus and language settings. For a weekly report, that week's entries and your check-ins from that week and the week before, with the same settings. Sleep and exercise values from Apple Health or Health Connect are never sent. Your name, email and account ID are never sent.
+- **When:** only when you ask for a reflection or a report.
+- **Who receives it:** our AI provider, Anthropic PBC (USA), which writes the reflection or report and sends it back to us.
+- **How we use the result:** we save it to your account so you can read it again, and you can delete it at any time. For each request we also record the feature, model, tokens, cost and credits used (not the text), to run your credits and keep costs under control.
+- **Protection:** Anthropic processes this data under its Commercial Terms and Data Processing Addendum with us, only to provide its service to us, with protection equal to this policy. It doesn't use this data to train its models. It normally deletes it within 30 days; content flagged for safety may be kept longer.
+- You can withdraw your AI consent at any time in Me → AI.
+
+### 5. How long we keep it
 - Everything is kept until you delete it or delete your account, except as this policy says.
 - **Deleting your account** removes your journal, check-ins, AI content, settings, credits history and login from our live database immediately.
 {pending:app_suggest}- **Ideas you send us** and our replies are kept until you delete your account, and are then deleted with it.{/pending}
@@ -103,7 +112,7 @@ We never sell your data, and we never share it with advertisers.
 - Technical logs at our providers (hosting, database, email delivery) are kept only for a limited period set by each provider, and then deleted.
 - When you delete your account, copies in those providers' logs also expire under these retention periods.
 
-### 5. Your rights
+### 6. Your rights
 Wherever you live, you can:
 - **see and download** everything: Me → Export my data;
 - **correct** it: edit any entry, check-in or setting;
@@ -116,16 +125,16 @@ Wherever you live, you can:
 
 You can also complain to a data-protection authority: in Thailand, the Personal Data Protection Committee (PDPC); in Mexico, the Secretaría Anticorrupción y Buen Gobierno; in Argentina, the Agencia de Acceso a la Información Pública (AAIP); in Chile, the Agencia de Protección de Datos Personales, once it has begun work; in the EU or UK, your local authority; elsewhere, your country's authority.
 
-### 6. Security
+### 7. Security
 Your data is encrypted in transit (HTTPS) and at rest. Database rules make sure each account can only ever read its own rows. {pending:app_app_lock}You can add an app lock (PIN or fingerprint/face) on your phone.{/pending} No system is perfectly secure; if a breach ever affects your data, we'll tell you and the authorities as the law requires{pending:security_notice_live}: by email if your account has one, and in the app and on moodbow.com otherwise{/pending}.
 
-### 7. Age
+### 8. Age
 Moodbow is for people aged 18 and older. We don't knowingly collect data from anyone younger. If you believe a child has an account, email us and we'll delete it.
 
-### 8. Changes
+### 9. Changes
 If we change this policy in a way that matters, we'll update the date at the top and tell you in the app before the change applies.
 
-### 9. Contact
+### 10. Contact
 Vitor Carvalho, trading as BurrowSoft, 297 Moo 1, Baan Sanian, Mueang Nan, Nan 55000, Thailand · support@moodbow.com
 
 ---
