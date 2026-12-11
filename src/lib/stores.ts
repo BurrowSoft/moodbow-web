@@ -6,10 +6,10 @@ import { conditionMet } from "@/lib/conditions";
 // badge art waits for the live listings (UX): neutral text links until then.
 export const PLAY_PACKAGE = "com.burrowsoft.moodbow";
 export const PLAY_URL = `https://play.google.com/store/apps/details?id=${PLAY_PACKAGE}`;
-// TODO(appstore-live): the numeric app id, once the app exists in App Store
-// Connect (Vitor): the one value launch needs here. Until then the App Store
-// never counts as live, and a test fails if its condition is met without it.
-export const APP_STORE_ID: string | null = null;
+// The numeric App Store id (iPhone 1.4.6 is live, 11 Dec 2026). The badges still
+// wait for the appstore-live condition; /api/get (the video smart link) uses it now.
+// A test fails if appstore-live is met without an id.
+export const APP_STORE_ID: string | null = "6824469255";
 // No country in the path, so Apple sends each person to their own store.
 export const appStoreUrl = (id: string) => `https://apps.apple.com/app/id${id}`;
 export const APP_STORE_URL: string | null = APP_STORE_ID === null ? null : appStoreUrl(APP_STORE_ID);
