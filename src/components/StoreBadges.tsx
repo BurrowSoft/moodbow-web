@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/routing";
 import { APP_STORE_URL, type LiveStores } from "@/lib/stores";
+import { DeviceOnly } from "./DeviceOnly";
 import { PlayStoreLink } from "./PlayStoreLink";
 
 // The official store badges (UX & PM, 17 Nov), from the App Store launch on
@@ -51,30 +52,44 @@ export const googleSize = (locale: Locale) => (GOOGLE_ART[badgeLocale(locale)].l
 export const appStoreBadge = (locale: Locale) => `/badges/app-store-${badgeLocale(locale)}.svg`;
 export const googlePlayBadge = (locale: Locale) => `/badges/google-play-${badgeLocale(locale)}.png`;
 
+// scale: 1 is the brands' 40 px; the home hero uses HERO_SCALE so the badges are the page's
+// main buttons (Vitor, 12 Dec: "HUGE buttons"). Every size and clear space grows by the same
+// factor, so the art stays unmodified and in proportion (the brands set only a minimum size); on a
+// screen narrower than a badge, it shrinks to fit (200 % zoom), never below the page's width.
+// perDevice: a phone sees only its own store's badge (components/DeviceOnly).
+export const HERO_SCALE = 2;
+
 // labels: each badge's own printed words in the page's language (home.storeBadge*),
 // so the link's name contains what it shows (WCAG 2.5.3, the Web Tester + UX).
-export function StoreBadges({ stores, locale, labels, testId }: { stores: LiveStores; locale: Locale; labels: { play: string; appStore: string }; testId: string }) {
+export function StoreBadges({ stores, locale, labels, testId, scale = 1, perDevice = false }: { stores: LiveStores; locale: Locale; labels: { play: string; appStore: string }; testId: string; scale?: number; perDevice?: boolean }) {
   const google = googleSize(locale);
+  const gH = Math.round(google.height * scale);
+  const aH = Math.round(APPLE_HEIGHT * scale);
+  const aW = Math.round((APPLE_WIDTH[badgeLocale(locale)] ?? 120) * scale);
   return (
     <div className="flex flex-wrap items-center justify-center" data-testid={`${testId}-badges`}>
       {stores.play && (
-        <PlayStoreLink testId={`${testId}-store-play`} className={`inline-flex shrink-0 ${google.className}`}>
+        <DeviceOnly hideOn={perDevice ? "ios" : "none"}>
+        <PlayStoreLink testId={`${testId}-store-play`} className={scale === 1 ? `inline-flex shrink-0 ${google.className}` : "inline-flex max-w-full"} style={scale === 1 ? undefined : { padding: `${google.padY * scale}px ${google.padX * scale}px` }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- the brand's art as it is, no resizing pipeline */}
           <img
             src={googlePlayBadge(locale)}
             alt={labels.play}
-            width={Math.round((GOOGLE_PNG.width / GOOGLE_PNG.height) * google.height)}
-            height={google.height}
-            style={{ height: google.height }}
+            width={Math.round((GOOGLE_PNG.width / GOOGLE_PNG.height) * gH)}
+            height={gH}
+            style={scale === 1 ? { height: gH } : { width: Math.round((GOOGLE_PNG.width / GOOGLE_PNG.height) * gH), maxWidth: "100%", height: "auto" }}
             className="block w-auto"
           />
         </PlayStoreLink>
+        </DeviceOnly>
       )}
       {stores.appStore && APP_STORE_URL && (
-        <a href={APP_STORE_URL} data-testid={`${testId}-store-appstore`} data-count="cta_store_appstore" className="inline-flex shrink-0 p-[10px]">
+        <DeviceOnly hideOn={perDevice ? "android" : "none"}>
+        <a href={APP_STORE_URL} data-testid={`${testId}-store-appstore`} data-count="cta_store_appstore" className={scale === 1 ? "inline-flex shrink-0 p-[10px]" : "inline-flex max-w-full"} style={scale === 1 ? undefined : { padding: 10 * scale }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- the brand's art as it is, no resizing pipeline */}
-          <img src={appStoreBadge(locale)} alt={labels.appStore} width={APPLE_WIDTH[badgeLocale(locale)] ?? 120} height={APPLE_HEIGHT} className="block h-[40px] w-auto" />
+          <img src={appStoreBadge(locale)} alt={labels.appStore} width={aW} height={aH} style={scale === 1 ? { height: aH } : { width: aW, maxWidth: "100%", height: "auto" }} className="block w-auto" />
         </a>
+        </DeviceOnly>
       )}
     </div>
   );

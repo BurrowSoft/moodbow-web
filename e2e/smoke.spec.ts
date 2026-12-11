@@ -42,14 +42,27 @@ test.describe("home", () => {
     const play = conditions["play-live"].met;
     const appStore = conditions["appstore-live"].met;
     const storeLine = page.getByTestId("home-stores");
-    await expect(storeLine).toContainText(play && appStore ? "Get the app:" : play ? "Coming soon to the App Store" : appStore ? "Coming soon to Google Play" : "Coming soon to Google Play and the App Store");
+    // From the App Store launch, the official badges, big and first in the hero (Vitor, 12 Dec); on a computer
+    // (this test's browser) both stores show. Before it, the text line.
+    if (appStore) {
+      await expect(page.getByTestId("home-store-appstore")).toBeVisible();
+      if (play) await expect(page.getByTestId("home-store-play")).toBeVisible();
+    } else {
+      await expect(storeLine).toContainText(play ? "Coming soon to the App Store" : "Coming soon to Google Play and the App Store");
+    }
     await expect(storeLine.getByRole("link")).toHaveCount(Number(play) + Number(appStore));
-    // Decision 274: under the buttons, above the store line, muted; and no price anywhere on the page.
+    // Decision 274: under the buttons (and above the text store line, before the App Store launch), muted; and no price anywhere on the page.
     const free = page.getByTestId("home-free");
     await expect(free).toHaveText("Free to journal. No ads, ever.");
     const [signIn, freeBox, stores] = await Promise.all([page.getByTestId("home-sign-in").boundingBox(), free.boundingBox(), storeLine.boundingBox()]);
     expect(freeBox!.y).toBeGreaterThanOrEqual(signIn!.y + signIn!.height);
-    expect(freeBox!.y + freeBox!.height).toBeLessThanOrEqual(stores!.y);
+    if (appStore) {
+      // The badges sit above Start (the hero's main buttons); the free line stays under the buttons.
+      const start = await page.getByTestId("home-start").boundingBox();
+      expect(stores!.y + stores!.height).toBeLessThanOrEqual(start!.y);
+    } else {
+      expect(freeBox!.y + freeBox!.height).toBeLessThanOrEqual(stores!.y);
+    }
     expect(await page.locator("main").innerText()).not.toMatch(/[€$£¥฿₫₹]|US\$|R\$|\d+[.,]\d{2}\b|a year\b/);
   });
 
