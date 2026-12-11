@@ -14,7 +14,10 @@ const CANONICAL = "https://www.moodbow.com";
 const LEGAL = conditions["privacy-text-approved"].met && conditions["terms-text-approved"].met;
 
 test.describe("home", () => {
-  test("English at /", async ({ page }) => {
+  test("English at /", async ({ page }, testInfo) => {
+    // The mobile project is a Pixel (Android): from the App Store launch, a phone sees only its own store's badge,
+    // and Start opens that store (components/DeviceOnly, StartLink; Vitor, 12 Dec).
+    const android = testInfo.project.name === "mobile";
     await page.goto("/");
     await expect(page).toHaveTitle("Moodbow — A private journal for your days");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -26,7 +29,9 @@ test.describe("home", () => {
     // The web journal is live (launch step): Start and Sign in, no Coming
     // soon and no Get notified.
     // Start goes straight to Create account (1.3 §6).
-    await expect(page.getByTestId("home-start")).toHaveAttribute("href", "/sign-up");
+    const phoneStore = android && conditions["appstore-live"].met && conditions["play-live"].met;
+    if (phoneStore) await expect(page.getByTestId("home-start")).toHaveAttribute("href", /^https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.burrowsoft\.moodbow/);
+    else await expect(page.getByTestId("home-start")).toHaveAttribute("href", "/sign-up");
     await expect(page.getByTestId("home-sign-in")).toHaveAttribute("href", "/sign-in");
     await expect(page.getByTestId("home-coming-soon")).toHaveCount(0);
     await expect(page.getByTestId("home-notify")).toHaveCount(0);
@@ -44,13 +49,18 @@ test.describe("home", () => {
     const storeLine = page.getByTestId("home-stores");
     // From the App Store launch, the official badges, big and first in the hero (Vitor, 12 Dec); on a computer
     // (this test's browser) both stores show. Before it, the text line.
-    if (appStore) {
+    if (appStore && android) {
+      await expect(page.getByTestId("home-store-appstore")).toHaveCount(0);
+      if (play) await expect(page.getByTestId("home-store-play")).toBeVisible();
+      await expect(storeLine.getByRole("link")).toHaveCount(Number(play));
+    } else if (appStore) {
       await expect(page.getByTestId("home-store-appstore")).toBeVisible();
       if (play) await expect(page.getByTestId("home-store-play")).toBeVisible();
+      await expect(storeLine.getByRole("link")).toHaveCount(Number(play) + 1);
     } else {
       await expect(storeLine).toContainText(play ? "Coming soon to the App Store" : "Coming soon to Google Play and the App Store");
+      await expect(storeLine.getByRole("link")).toHaveCount(Number(play));
     }
-    await expect(storeLine.getByRole("link")).toHaveCount(Number(play) + Number(appStore));
     // Decision 274: under the buttons (and above the text store line, before the App Store launch), muted; and no price anywhere on the page.
     const free = page.getByTestId("home-free");
     await expect(free).toHaveText("Free to journal. No ads, ever.");
