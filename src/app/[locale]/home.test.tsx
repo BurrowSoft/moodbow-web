@@ -63,11 +63,12 @@ describe("Home page", () => {
     expect(stores).not.toHaveTextContent(h.storeSoon);
   });
 
-  it("store line: appstore-live without the listing's link yet still says coming soon (no dead link)", async () => {
+  // The id is set now (iPhone 1.4.6 live, 12 Dec 2026), so appstore-live gives the real listing; the
+  // no-dead-link guard (appstore-live met without an id) lives in lib/stores.test.ts.
+  it("store line: appstore-live gives the App Store listing, no country in the link", async () => {
     met = ["appstore-live"];
     await renderHome();
-    expect(screen.getByTestId("home-stores")).toHaveTextContent(h.storeSoon);
-    expect(screen.getByTestId("home-stores").querySelector("a")).toBeNull();
+    expect(screen.getByTestId("home-store-appstore")).toHaveAttribute("href", "https://apps.apple.com/app/id6824469255");
   });
 
   it("once the web journal is live: Start your journal and I already have an account; no Coming soon", async () => {
