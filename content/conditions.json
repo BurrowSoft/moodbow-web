@@ -212,7 +212,7 @@
     "what": "The Play listing is public (Vitor). Then the web shows the Google Play link (decision 185) and the manifest names the app (related_applications)."
   },
   "appstore-live": {
-    "met": false,
+    "met": true,
     "what": "The App Store listing is public (Vitor), and src/lib/stores.ts has its URL and id. Then the web shows the App Store link and the iOS smart app banner (decision 185)."
   },
   "import-live": {
