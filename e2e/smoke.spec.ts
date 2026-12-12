@@ -362,7 +362,9 @@ test.describe("the live legal pages and account deletion (decision 164)", () => 
     await page.goto("/privacy");
     const article = page.locator('[data-content="article"]');
     await expect(article.getByRole("heading", { level: 2, name: "The short version" })).toBeVisible();
-    await expect(article.getByText("Last updated: 9 December 2026")).toBeVisible();
+    await expect(article.getByText("Last updated: 12 December 2026")).toBeVisible();
+    // Cookie-free usage counts (web-analytics, Vitor approved the wording 12 Dec): the met block is live.
+    if (conditions["web-analytics"].met) await expect(article).toContainText("Usage counts (website and web journal):");
     // Every cookie the website sets, as the policy names them (the full-app audit, round 1, item 1).
     await expect(article).toContainText("one that keeps you signed in, one that remembers the language you chose, one that remembers list or calendar view, and, for a minute after you delete your account, one that tells your browser to clear its copies.");
     // The help card's country fallback, as the policy says it (decision 245, #269).
