@@ -132,7 +132,7 @@
     "what": "Me → Want to talk to someone? (the safety card with local hotlines from the country registry) is in a RELEASED app build (the Play closed track counts, decision 164; M7 + M8); on the web it comes with the web journal (web-journal-live)."
   },
   "web-analytics": {
-    "met": false,
+    "met": true,
     "what": "Vercel Web Analytics (cookie-free usage counts, decision 79; specs/analytics.md) is enabled for the moodbow-web project by Vitor in Vercel, and Vitor has approved the privacy policy's usage-count lines. Flipping this shows those lines and loads the counter on production (page views and the listed button taps, with the URL and event scrubber, src/lib/analytics.ts and src/lib/analyticsEvents.ts) in the same deploy."
   },
   "timeline-moments-rpc": {
