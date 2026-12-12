@@ -1,12 +1,12 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 1de9e193298af1fb2798e0d42ab5584850aad8a61d12f1b9e553ad5fc2514377
+  en-sha256: f9ed00d6de79dd26c04f756ce1d5a184cfca47808f3e722384491b7968fbc927
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
 ## Política de privacidad de Moodbow
-Última actualización: 9 de diciembre de 2026
+Última actualización: 12 de diciembre de 2026
 
 {pending:ai_live}**Qué ha cambiado{dated} el {notice_date}{/dated}:** Moodbow ahora ofrece funciones de IA opcionales: reflexiones sobre tus entradas y un informe semanal. Están desactivadas a menos que las actives, con tu consentimiento explícito y separado para la IA (§2). Si las activas, las partes de tu diario necesarias para una reflexión o un informe se envían a nuestro proveedor de IA, Anthropic, en Estados Unidos (§3). Puedes retirar tu consentimiento para la IA en cualquier momento en Yo → IA (§6). Nuestros Términos también incluyen una breve sección sobre estas funciones. No ha cambiado nada más en cómo usamos tu diario.{/pending}
 

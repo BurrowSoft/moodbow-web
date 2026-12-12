@@ -155,7 +155,7 @@ test.describe("home", () => {
     }
   });
 
-  test("visit counts: no analytics script while web-analytics is unmet, even with campaign labels", async ({ page }) => {
+  test("visit counts: no analytics script on a test build (production only), even with campaign labels", async ({ page }) => {
     for (const path of ["/?utm_source=ig&utm_campaign=launch", "/support", "/app"]) {
       await page.goto(path);
       await expect(page.locator('script[src*="/_vercel/insights"], script[src*="va.vercel-scripts"]'), path).toHaveCount(0);
