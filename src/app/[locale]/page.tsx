@@ -9,7 +9,8 @@ import { pageMetadata } from "@/lib/metadata";
 import { notifyMailto } from "@/lib/site";
 import { APP_STORE_URL, liveStores } from "@/lib/stores";
 import { PlayStoreLink } from "@/components/PlayStoreLink";
-import { StoreBadges } from "@/components/StoreBadges";
+import { StartLink } from "@/components/StartLink";
+import { HERO_SCALE, StoreBadges } from "@/components/StoreBadges";
 import { hasSecurityUpdate } from "@/lib/securityUpdate";
 import { jsonLdText, softwareApplication } from "@/lib/jsonLd";
 
@@ -73,16 +74,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         )}
         <h1 className="mt-5 text-balance [overflow-wrap:anywhere] [font-size:min(1.875rem,max(12vw,32px))] font-medium leading-tight tracking-tight sm:text-[2.75rem]">{t("heroTitle")}</h1>
         <p className="mt-4 max-w-[30rem] [font-size:min(1rem,max(10vw,32px))] leading-relaxed text-muted sm:text-[1.125rem]">{t("heroSub")}</p>
+        {/* From the App Store launch, the store badges are the hero's main buttons, big and first (Vitor, 12 Dec:
+            ads land here, and the download must be the first thing seen). The web journal follows. */}
+        {stores.appStore && (
+          <div className="mt-8" data-testid="home-stores">
+            <StoreBadges stores={stores} locale={locale as Locale} labels={{ play: t("storeBadgePlay"), appStore: t("storeBadgeAppStore") }} testId="home" scale={HERO_SCALE} perDevice />
+            {!stores.play && <p className="mt-1 leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))] text-muted">{t("storeSoonPlay")}</p>}
+          </div>
+        )}
         {live ? (
           <div className="mt-9 flex w-full flex-col items-center gap-4 sm:w-auto">
-            <Link
-              href="/sign-up"
-              data-testid="home-start"
-              data-count="cta_home_start"
-              className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full text-center sm:w-auto sm:min-w-[220px] bg-accent px-[20px] py-3.5 sm:px-[32px] [font-size:min(1rem,max(10vw,32px))] font-medium text-on-accent transition-opacity hover:bg-accent-hover"
-            >
+            <StartLink stores={stores} className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full text-center sm:w-auto sm:min-w-[220px] bg-accent px-[20px] py-3.5 sm:px-[32px] [font-size:min(1rem,max(10vw,32px))] font-medium text-on-accent transition-opacity hover:bg-accent-hover">
               {t("start")}
-            </Link>
+            </StartLink>
             <Link href="/sign-in" data-testid="home-sign-in" data-count="cta_home_sign_in" className="min-h-11 content-center leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))] font-medium text-accent underline underline-offset-4">
               {to("welcomeHaveAccount")}
             </Link>
@@ -113,13 +117,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             links, the other store's "coming soon"; neither live, the joint
             line. From the App Store launch (appstore-live), the official
             badges for both stores (UX & PM, 17 Nov; components/StoreBadges). */}
+        {!stores.appStore && (
         <div className="mt-6 leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))] text-muted" data-testid="home-stores">
-          {stores.appStore ? (
-            <>
-              <StoreBadges stores={stores} locale={locale as Locale} labels={{ play: t("storeBadgePlay"), appStore: t("storeBadgeAppStore") }} testId="home" />
-              {!stores.play && <p className="mt-1">{t("storeSoonPlay")}</p>}
-            </>
-          ) : stores.play ? (
+          {stores.play ? (
             <>
               <p>
                 {t("storeGetApp")}{" "}
@@ -141,6 +141,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <p>{t("storeSoon")}</p>
           )}
         </div>
+        )}
       </section>
 
       <ul className="grid w-full max-w-4xl grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-3">
