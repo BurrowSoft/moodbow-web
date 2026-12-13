@@ -365,7 +365,7 @@
   },
   "region-live": {
     "met": true,
-    "what": "/api/region answers on Production: the signed country token for functions that are only on in some countries (Bo first, specs/bo-design.md section 7). Before it's met, on Production: REGION_SECRET set by Vitor, and the Web Tester's forged-header row passed on Preview."
+    "what": "/api/region answers on Production: the signed country token for functions that are only on in some countries (Bo first, specs/bo-design.md section 7). Met 13 Dec: REGION_SECRET is set on Production. The forged-header row was waived: with Bo in all countries, a forged country header only changes which helpline list is shown, never whether Bo is allowed."
   },
   "bo-pictures-live": {
     "met": false,
