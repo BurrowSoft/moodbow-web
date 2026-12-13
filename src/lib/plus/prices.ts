@@ -1,10 +1,9 @@
 import { sellingPrice } from "./ours";
 import { getStripe, stripeConfigured } from "./stripe";
-import { plusPriceLabel } from "./view";
 import { TimedOut, withTimeout } from "@/lib/ui/withTimeout";
 
-// How long a page waits for Stripe's price reads (UX, 14 Nov): past it, the no-Stripe path (the
-// placeholder price, no offer), so a slow Stripe never holds Today's check-in. Not cached: the next
+// How long a page waits for Stripe's price reads (UX, 14 Nov): past it, the no-Stripe path (no price,
+// no offer, Start off; UX 13 Dec: never a typed price), so a slow Stripe never holds Today's check-in. Not cached: the next
 // page asks again.
 export const STRIPE_DEADLINE_MS = 8_000;
 
@@ -42,10 +41,10 @@ export function formatPrice(value: number, currency: string, locale: string): st
   return /(^|[^A-Za-z])\$/.test(symbol) ? fmt("code") : symbol;
 }
 
-// The deal for one person: the currency (theirs where the Price has it, else the Price's own), the
-// yearly amount, and the first year's only when the offer is wanted AND the coupon gives a first
-// year in that very currency (firstYearUnder). In minor units. null: Stripe isn't there or can't be
-// read.
+// The deal for one person: their currency (only where the Price has it), the yearly amount, and the
+// first year's only when the offer is wanted AND the coupon gives a first year in that very currency
+// (firstYearUnder). In minor units. null: Stripe isn't there or can't be read, or the Price has no
+// amount in their currency.
 export type PlusDeal = { currency: string; year: number; firstYear: number | null; coupon: string | null };
 
 // The coupon fields the offer reads (Stripe's Coupon has them all).
@@ -124,10 +123,16 @@ export async function plusDeal(country: string | null | undefined, withOffer: bo
 async function readDeal(priceId: string, wanted: string, withOffer: boolean): Promise<PlusDeal | null> {
   const stripe = getStripe();
   const price = await stripe.prices.retrieve(priceId, { expand: ["currency_options"] });
+  // The person's currency only: its option, or the Price's own when that is it. Neither (an option left out
+  // in Stripe): no deal, so no price and no checkout, never another currency (UX, 13 Dec). Logged with the
+  // Price and the currency only, so a missing option can be found.
   const own = price.currency_options?.[wanted]?.unit_amount;
-  const currency = typeof own === "number" ? wanted : price.currency;
-  const year = typeof own === "number" ? own : price.unit_amount;
-  if (typeof year !== "number") return null;
+  const year = typeof own === "number" ? own : price.currency === wanted ? price.unit_amount : null;
+  if (typeof year !== "number") {
+    console.warn("[plus-prices] no amount for this currency", { priceId, currency: wanted });
+    return null;
+  }
+  const currency = wanted;
   let firstYear: number | null = null;
   const couponId = process.env.STRIPE_PLUS_OFFER_COUPON_ID?.trim() || null;
   if (withOffer && couponId) {
@@ -137,12 +142,13 @@ async function readDeal(priceId: string, wanted: string, withOffer: boolean): Pr
   return { currency, year, firstYear, coupon: firstYear === null ? null : couponId };
 }
 
-export type PlusPrices = { year: string; firstYear: string | null };
+export type PlusPrices = { year: string | null; firstYear: string | null };
 
-// The yearly price and, when the deal has one, the first year's, formatted for the page.
+// The yearly price and, when the deal has one, the first year's, formatted for the page. No deal (Stripe
+// unread or slow, or no amount in the person's currency): no price at all, never a typed one (UX, 13 Dec).
 export async function readPlusPrices(country: string | null | undefined, locale: string, withOffer: boolean): Promise<PlusPrices> {
   const d = await plusDeal(country, withOffer);
-  if (!d) return { year: plusPriceLabel(locale), firstYear: null };
+  if (!d) return { year: null, firstYear: null };
   return {
     year: formatPrice(fromMinor(d.year, d.currency), d.currency, locale),
     firstYear: d.firstYear === null ? null : formatPrice(fromMinor(d.firstYear, d.currency), d.currency, locale),

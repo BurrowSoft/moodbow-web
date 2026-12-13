@@ -42,29 +42,43 @@ describe("prices from Stripe, never typed in (the Reviewer's ruling)", () => {
     expect(coupons.retrieve).not.toHaveBeenCalled();
     expect((await readPlusPrices("GB", "en", true)).firstYear).toBeNull();
   });
-  it("a currency the Price doesn't have: the Price's own (US$), never a bare $", async () => {
-    const p = await readPlusPrices("BR", "pt-br", true);
+  it("the Price's own currency when it's theirs (US$ fallbacks here), never a bare $", async () => {
+    const p = await readPlusPrices("AR", "pt-br", true);
     expect(p.year).toContain("59,99");
     expect(p.year).not.toMatch(/(^|[^A-Za-z])\$/);
   });
-  it("Stripe can't be read: the pre-launch label, and no offer", async () => {
+  it("a currency in neither the options nor the Price's own: no price and no deal, never another currency; logged without user data (UX, 13 Dec)", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      expect(await readPlusPrices("BR", "pt-br", false)).toEqual({ year: null, firstYear: null });
+      clearPriceCache();
+      expect(await plusDeal("BR", true)).toBeNull();
+      expect(coupons.retrieve).not.toHaveBeenCalled();
+      expect(warn).toHaveBeenCalledWith("[plus-prices] no amount for this currency", { priceId: "price_1", currency: "brl" });
+      // A BRL-default Price (Stripe's own currency) still sells in BRL to Brazil, and US$ only from its usd option.
+      prices.retrieve.mockResolvedValue({ currency: "brl", unit_amount: 8999, currency_options: { usd: { unit_amount: 1699 } } });
+      clearPriceCache();
+      expect(await plusDeal("BR", false)).toEqual({ currency: "brl", year: 8999, firstYear: null, coupon: null });
+      expect(await plusDeal(null, false)).toEqual({ currency: "usd", year: 1699, firstYear: null, coupon: null });
+      expect(await plusDeal("FR", false)).toBeNull();
+    } finally {
+      warn.mockRestore();
+    }
+  });
+  it("Stripe can't be read: no price at all and no offer, never a typed one (UX, 13 Dec)", async () => {
     prices.retrieve.mockRejectedValue(new Error("down"));
-    const p = await readPlusPrices("FR", "en", true);
-    expect(p.firstYear).toBeNull();
-    expect(p.year).toContain("59.99");
+    expect(await readPlusPrices("FR", "en", true)).toEqual({ year: null, firstYear: null });
   });
 });
 
 describe("a slow Stripe never holds a page (UX, 14 Nov)", () => {
-  it("past STRIPE_DEADLINE_MS: the no-Stripe path (placeholder price, no offer), and not remembered", async () => {
+  it("past STRIPE_DEADLINE_MS: the no-Stripe path (no price, no offer), and not remembered", async () => {
     vi.useFakeTimers();
     try {
       prices.retrieve.mockReturnValueOnce(new Promise(() => {}));
       const slow = readPlusPrices("FR", "en", true);
       await vi.advanceTimersByTimeAsync(STRIPE_DEADLINE_MS);
-      const p = await slow;
-      expect(p.firstYear).toBeNull();
-      expect(p.year).toContain("59.99");
+      expect(await slow).toEqual({ year: null, firstYear: null });
       // The next page asks Stripe again (a timeout isn't cached), and gets the real price.
       expect(await plusDeal("FR", true)).toEqual({ currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_1" });
       expect(prices.retrieve).toHaveBeenCalledTimes(2);
@@ -93,7 +107,7 @@ describe("plusDeal: the one decision the page and the checkout share (the Review
   it("the currency charged is the one shown: theirs where the Price has it, else the Price's own", async () => {
     expect(await plusDeal("FR", true)).toEqual({ currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_1" });
     clearPriceCache();
-    expect(await plusDeal("BR", true)).toEqual({ currency: "usd", year: 5999, firstYear: 2999, coupon: "coupon_1" });
+    expect(await plusDeal("AR", true)).toEqual({ currency: "usd", year: 5999, firstYear: 2999, coupon: "coupon_1" });
   });
   it("no first-year price, so no coupon, when the coupon lacks that currency", async () => {
     expect(await plusDeal("GB", true)).toEqual({ currency: "gbp", year: 4999, firstYear: null, coupon: null });
@@ -120,7 +134,7 @@ describe("a percent_off coupon (UX, 20 Nov: Vitor's Christmas offer is 50 % off)
     // amount_off coupon had no amount for: a percentage needs none.
     expect(await plusDeal("FR", true)).toEqual({ currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_1" });
     clearPriceCache();
-    expect(await plusDeal("BR", true)).toEqual({ currency: "usd", year: 5999, firstYear: 2999, coupon: "coupon_1" });
+    expect(await plusDeal("AR", true)).toEqual({ currency: "usd", year: 5999, firstYear: 2999, coupon: "coupon_1" });
     clearPriceCache();
     expect(await plusDeal("JP", true)).toEqual({ currency: "jpy", year: 9599, firstYear: 4799, coupon: "coupon_1" });
     clearPriceCache();

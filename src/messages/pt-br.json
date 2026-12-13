@@ -993,6 +993,7 @@
     "cancelWhere": "Cancele quando quiser em Perfil → Moodbow Plus.",
     "start": "Começar o Plus",
     "manage": "Gerenciar o Plus",
+    "pricesUnavailable": "Não foi possível carregar os preços agora. Tente novamente mais tarde.",
     "managePlay": "Gerencie no Google Play",
     "manageApple": "Gerencie na App Store",
     "trialTitle": "Teste do Plus",

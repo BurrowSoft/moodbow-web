@@ -2040,6 +2040,26 @@ test("large text: the Plus screen at 300 % on a 320 px phone, free and in the fr
       }));
       expect(wide, `${route || "/en"}: nothing scrolls sideways`).toEqual({ overflow: 0, sticksOut: [] });
     };
+    // No Price configured where this runs (CI has no Stripe; UX 13 Dec): the Plus screen shows no price, the line
+    // saying so and Start off, never a typed one. That layout is checked here, in en and de, at 300 % on landing and
+    // at the end; the priced checks below need a Price (Stripe test mode, or the Web Tester's Preview row).
+    await open("");
+    if ((await page.getByTestId("plus-top-unavailable").count()) > 0) {
+      for (const [route, saved] of [["", "en"], ["/de", "de"]] as const) {
+        if (!route) await page.context().clearCookies({ name: "NEXT_LOCALE" });
+        await setProfileLocale(email, password, saved);
+        await open(route);
+        for (const id of ["plus-top-unavailable", "plus-top-start"]) expect(await inView(id), `${saved}, no price: ${id} on landing`).toBe(true);
+        await expect(page.getByTestId("plus-top-start")).toBeDisabled();
+        for (const id of ["plus-top-price", "plus-top-trial", "plus-top-renews"]) await expect(page.getByTestId(id), `${saved}, no price: no ${id}`).toHaveCount(0);
+        await page.getByTestId("plus-footer").evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+        for (const id of ["plus-unavailable", "plus-start"]) expect(await inView(id), `${saved}, no price, at the end: ${id} in view`).toBe(true);
+        await expect(page.getByTestId("plus-start")).toBeDisabled();
+      }
+      console.log("Plus screen at 300 %: no Price configured here, so the no-price layout was checked; the priced checks need Stripe test mode");
+      return;
+    }
     // UX, 20 Nov (the fr re-check): "Test: fr/en/de/pt-BR all have the renewal line's bottom ≤ 640 on landing."
     // The profile keeps pt-br as "pt" (routing.dataLocale).
     for (const [route, saved] of [["", "en"], ["/de", "de"], ["/fr", "fr"], ["/pt-br", "pt"]] as const) {

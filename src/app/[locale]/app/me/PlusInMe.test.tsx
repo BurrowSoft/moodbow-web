@@ -16,10 +16,10 @@ vi.mock("@/i18n/navigation", () => ({
 const { PlusInMe, endsOnLabel } = await import("./PlusInMe");
 const m = messages.plus;
 
-const show = (view: PlusView) =>
+const show = (view: PlusView, price: string | null = "US$59.99") =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <PlusInMe view={view} price="US$59.99" />
+      <PlusInMe view={view} price={price} />
     </NextIntlClientProvider>,
   );
 beforeEach(() => window.localStorage.clear());
@@ -40,6 +40,15 @@ describe("PlusInMe: the banner", () => {
     expect(screen.getByTestId("me-plus-banner-trial")).toHaveTextContent(m.trialIncluded);
     expect(screen.getByTestId("me-plus-try")).toHaveAttribute("href", "/app/me/plus");
     expect(screen.getByTestId("me-plus-try")).toHaveTextContent(m.seePlus);
+  });
+
+  it("no price from Stripe (UX, 13 Dec): the card without a price or a trial line, See Plus still there", () => {
+    show({ kind: "free", trial: true }, null);
+    expect(screen.getByTestId("me-plus-banner")).toHaveTextContent(m.bannerTitle);
+    expect(screen.queryByTestId("me-plus-banner-price")).toBeNull();
+    expect(screen.queryByTestId("me-plus-banner-trial")).toBeNull();
+    expect(screen.getByTestId("me-plus-try")).toHaveAttribute("href", "/app/me/plus");
+    expect(screen.getByTestId("me-plus-banner").textContent).not.toMatch(/\d/);
   });
 
   it("the free week used: the yearly price, bold, no trial line, and See Plus", () => {

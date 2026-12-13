@@ -993,6 +993,7 @@
     "cancelWhere": "Cancel anytime in Me → Moodbow Plus.",
     "start": "Start Plus",
     "manage": "Manage Plus",
+    "pricesUnavailable": "Prices can't load right now. Please try again later.",
     "managePlay": "Manage it in Google Play",
     "manageApple": "Manage it in the App Store",
     "trialTitle": "Plus trial",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { EntitlementRow } from "./entitlements";
-import { plusPriceLabel, plusView } from "./view";
+import { plusView } from "./view";
 
 const NOW = Date.parse("2026-11-11T12:00:00Z");
 const DAY = 86_400_000;
@@ -48,16 +48,5 @@ describe("plusView: what a page shows about Plus", () => {
   it("ended, with the free week used: free, without the trial", () => {
     expect(plusView(row({ status: "canceled" }), NOW)).toEqual({ kind: "free", trial: false });
     expect(plusView(row({ current_period_end: at(NOW - 1) }), NOW)).toEqual({ kind: "free", trial: false });
-  });
-});
-
-describe("plusPriceLabel: US$59.99 in the language's own format, never a bare $", () => {
-  it.each(["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"])("%s", (locale) => {
-    const label = plusPriceLabel(locale);
-    expect(label).toMatch(/59[.,]99/);
-    expect(label).toMatch(/US|USD/);
-  });
-  it("English: US$59.99", () => {
-    expect(plusPriceLabel("en")).toBe("US$59.99");
   });
 });
