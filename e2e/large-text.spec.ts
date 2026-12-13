@@ -1160,7 +1160,7 @@ test("price first: the billed amount is the largest, boldest pricing text, above
         ],
         [
           "the Plus screen's footer, with the free week",
-          `<div class="flex flex-col gap-[4px] text-center [font-size:min(1rem,max(10vw,32px))]"><p data-role="price" class="${PRICE_LINE}">${yearly}</p><p data-role="minor" class="${SECONDARY_LINE}">${p.trialIncluded}</p><button data-role="button" class="${dialogButton(true)}">${p.start}</button><p data-role="minor" class="${SECONDARY_LINE}">${p.renews}</p></div>`,
+          `<div class="flex flex-col gap-[4px] text-center [font-size:min(1rem,max(10vw,32px))]"><p data-role="price" class="${PRICE_LINE}">${yearly}</p><p data-role="minor" class="${SECONDARY_LINE}">${p.trialThen.replace("{price}", "29,99 €")}</p><button data-role="button" class="${dialogButton(true)}">${p.startTrial}</button><p data-role="minor" class="${SECONDARY_LINE}">${p.renews}</p></div>`,
         ],
         [
           "the Plus screen's footer, the Christmas offer",
@@ -1189,7 +1189,8 @@ test("price first: the billed amount is the largest, boldest pricing text, above
   }
 });
 
-// No button names the trial, "free" or the offer (rule 3): See Plus and Start Plus share no word with the free week's line
+// See Plus and Start Plus never name the trial, "free" or the offer (rule 3); with the free week the Plus screen's
+// button is startTrial instead, which names it by design (UX ruling A, 13 Dec, as in the app). They share no word with the free week's line
 // or the offer's name, in any language. (Not the strip's words: vi "Bắt đầu" is "start", its "năm đầu tiên" "the first
 // year".) Thai has no spaces, so its labels are checked for the Thai words themselves: free, trial, offer.
 test("price first: Plus's buttons never name the trial, free or the offer, in any language", async () => {

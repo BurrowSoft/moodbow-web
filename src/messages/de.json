@@ -989,7 +989,7 @@
     "rowPdf": "Gestaltetes PDF deines Tagebuchs",
     "rowReminders": "Mehr als eine tägliche Erinnerung",
     "rowAiPlus": "Mehr KI-Reflexionen und ein wöchentlicher KI-Bericht",
-    "renews": "Verlängert sich automatisch.",
+    "renews": "Verlängert sich jährlich. Jederzeit kündbar.",
     "cancelWhere": "Jederzeit kündbar unter Ich → Moodbow Plus.",
     "start": "Plus starten",
     "manage": "Plus verwalten",
@@ -1085,6 +1085,8 @@
     "rowAiWeek": "KI-Reflexionen pro Woche",
     "rowAiDeeper": "Tiefere KI-Antworten",
     "trialIncluded": "Mit einer 7-tägigen kostenlosen Testphase.",
+    "startTrial": "Meine 7 kostenlosen Tage starten",
+    "trialThen": "7 Tage kostenlos, danach {price} pro Jahr",
     "offerPriceLine": "{offer} im ersten Jahr, danach {price} pro Jahr"
   },
   "year": {

@@ -279,19 +279,22 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
     ) : (
       <>
         {/* Price first (priceFirst.ts): the yearly price is the largest, boldest pricing text, with or without the
-            free week; the free week is a smaller line under it, and the button never names it. At large text the
+            free week; the free week is a smaller line under it ("7 days free, then …"), and with the free week the
+            button names it (UX ruling A, 13 Dec, as in the app). At large text the
             lines sit closer (de: three lines at 32 px), so the content keeps room. The order (UX, the Web Tester's
             board comparison): the price, the button, the renewal line under it, then where to cancel. */}
         <p data-testid={id("price")} className={`${PRICE_LINE} ${large ? "leading-tight" : ""}`}>
           {t("priceYear", { price })}
         </p>
-        {view.trial && (
-          <p data-testid={id("trial")} className={`${SECONDARY_LINE} ${large ? "leading-tight" : ""}`}>
-            {t("trialIncluded")}
+        {/* At large text the block keeps the price, the trial-naming button and the renewal line together in view, so
+            the "7 days free, then …" line steps aside there (UX, 13 Dec: de at 300 % on 320 × 480 didn't fit). */}
+        {view.trial && !large && (
+          <p data-testid={id("trial")} className={SECONDARY_LINE}>
+            {t("trialThen", { price })}
           </p>
         )}
         <button type="button" data-testid={id("start")} disabled={busy} onClick={() => void go("/api/checkout/stripe")} className={`${dialogButton(true)} ${large ? "leading-tight" : ""}`}>
-          {t("start")}
+          {view.trial ? t("startTrial") : t("start")}
         </button>
         {/* In em, so it follows the footer's cap at large text (the same size as before otherwise). */}
         {/* Under the title its lines sit a little closer still, so the three are in view on landing (#410's CI, de). */}
