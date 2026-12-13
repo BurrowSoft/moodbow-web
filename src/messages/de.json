@@ -993,6 +993,7 @@
     "cancelWhere": "Jederzeit kündbar unter Ich → Moodbow Plus.",
     "start": "Plus starten",
     "manage": "Plus verwalten",
+    "pricesUnavailable": "Die Preise können gerade nicht geladen werden. Bitte versuche es später noch einmal.",
     "managePlay": "In Google Play verwalten",
     "manageApple": "Im App Store verwalten",
     "trialTitle": "Plus-Testzeit",

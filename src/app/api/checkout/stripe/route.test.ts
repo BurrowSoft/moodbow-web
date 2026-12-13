@@ -13,8 +13,8 @@ let entitlement: { data: unknown; error: unknown } = { data: null, error: null }
 let country: string | null = "FR";
 // The deal the page shows and the checkout charges (lib/plus/prices plusDeal), mocked here; its own
 // rules (the currency, the coupon in that currency, once only) are prices.test.
-type Deal = { currency: string; year: number; firstYear: number | null; coupon: string | null };
-let deal: Deal | null = { currency: "eur", year: 4999, firstYear: null, coupon: null };
+type Deal = { priceId: string; currency: string; year: number; firstYear: number | null; coupon: string | null };
+let deal: Deal | null = { priceId: "price_plus_yearly", currency: "eur", year: 4999, firstYear: null, coupon: null };
 const dealCalls: [string | null, boolean][] = [];
 vi.mock("@/lib/plus/prices", async (actual) => ({ ...(await actual<typeof import("@/lib/plus/prices")>()), plusDeal: async (c: string | null, withOffer: boolean) => (dealCalls.push([c, withOffer]), deal) }));
 vi.mock("@/lib/supabase/server", () => ({
@@ -67,7 +67,7 @@ beforeEach(() => {
   user = { id: "u1", email: "a@example.com" };
   entitlement = { data: null, error: null };
   country = "FR";
-  deal = { currency: "eur", year: 4999, firstYear: null, coupon: null };
+  deal = { priceId: "price_plus_yearly", currency: "eur", year: 4999, firstYear: null, coupon: null };
   dealCalls.length = 0;
   listed.complete = [];
   listed.open = [];
@@ -147,7 +147,7 @@ describe("POST /api/checkout/stripe", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-12-10T12:00:00Z"));
     try {
-      deal = { currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_xmas" };
+      deal = { priceId: "price_plus_yearly", currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_xmas" };
       await post();
       const p = createParams();
       expect(dealCalls.at(-1)).toEqual(["FR", true]);
@@ -168,7 +168,7 @@ describe("POST /api/checkout/stripe", () => {
     vi.setSystemTime(new Date("2026-12-10T12:00:00Z"));
     try {
       country = "PL";
-      deal = { currency: "pln", year: 23999, firstYear: null, coupon: null };
+      deal = { priceId: "price_plus_yearly", currency: "pln", year: 23999, firstYear: null, coupon: null };
       await post();
       const p = createParams();
       expect(p.discounts).toBeUndefined();
@@ -256,7 +256,7 @@ describe("POST /api/checkout/stripe", () => {
     const keys = stripe.checkout.sessions.create.mock.calls.map((c) => (c[1] as { idempotencyKey: string }).idempotencyKey);
     expect(keys[0]).toBe(keys[1]);
     // The charged currency is part of the key (one shared deal, #315).
-    expect(keys[0]).toMatch(/^plus-checkout2-u1-en-[a-z]{3}-trial-\d+$/);
+    expect(keys[0]).toMatch(/^plus-checkout3-u1-en-price_plus_yearly-[a-z]{3}-trial-\d+$/);
   });
 
   it("a key replaying an expired session: the next key in the sequence", async () => {
@@ -317,10 +317,11 @@ describe("POST /api/checkout/stripe", () => {
     expect(stripe.checkout.sessions.create).not.toHaveBeenCalled();
   });
 
-  it("several prices of ours (STRIPE_PLUS_PRICE_ID, comma-separated): the first is the one sold", async () => {
-    vi.stubEnv("STRIPE_PLUS_PRICE_ID", " price_new , price_old");
+  it("the Price sold is the one the deal names (plusPriceFor: the US its own, everyone else the world's), in the key too", async () => {
+    deal = { priceId: "price_us", currency: "usd", year: 2999, firstYear: null, coupon: null };
     await post();
-    expect(createParams().line_items).toEqual([{ price: "price_new", quantity: 1 }]);
+    expect(createParams().line_items).toEqual([{ price: "price_us", quantity: 1 }]);
+    expect((stripe.checkout.sessions.create.mock.calls.at(-1)?.[1] as { idempotencyKey: string }).idempotencyKey).toMatch(/^plus-checkout3-u1-en-price_us-usd-/);
     vi.stubEnv("STRIPE_PLUS_PRICE_ID", " , ");
     expect(await (await post()).json()).toEqual({ code: "not_configured" });
   });

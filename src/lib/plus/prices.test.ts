@@ -4,7 +4,7 @@ import type { OfferCoupon } from "./prices";
 const prices = { retrieve: vi.fn() };
 const coupons = { retrieve: vi.fn() };
 vi.mock("./stripe", () => ({ getStripe: () => ({ prices, coupons }), stripeConfigured: () => true }));
-const { clearPriceCache, currencyFor, firstYearUnder, formatPrice, percentDiscount, plusDeal, readPlusPrices, STRIPE_DEADLINE_MS } = await import("./prices");
+const { clearPriceCache, currencyFor, firstYearUnder, formatPrice, percentDiscount, plusDeal, plusPriceFor, readPlusPrices, STRIPE_DEADLINE_MS } = await import("./prices");
 
 const PRICE = { currency: "usd", unit_amount: 5999, currency_options: { eur: { unit_amount: 4999 }, jpy: { unit_amount: 9599 }, gbp: { unit_amount: 4999 } } };
 const COUPON = { valid: true, duration: "once", currency: "usd", amount_off: 3000, currency_options: { eur: { amount_off: 2500 }, jpy: { amount_off: 4800 } } };
@@ -47,26 +47,22 @@ describe("prices from Stripe, never typed in (the Reviewer's ruling)", () => {
     expect(p.year).toContain("59,99");
     expect(p.year).not.toMatch(/(^|[^A-Za-z])\$/);
   });
-  it("Stripe can't be read: the pre-launch label, and no offer", async () => {
+  it("Stripe can't be read: no price at all and no offer, never a typed one (UX, 13 Dec)", async () => {
     prices.retrieve.mockRejectedValue(new Error("down"));
-    const p = await readPlusPrices("FR", "en", true);
-    expect(p.firstYear).toBeNull();
-    expect(p.year).toContain("59.99");
+    expect(await readPlusPrices("FR", "en", true)).toEqual({ year: null, firstYear: null });
   });
 });
 
 describe("a slow Stripe never holds a page (UX, 14 Nov)", () => {
-  it("past STRIPE_DEADLINE_MS: the no-Stripe path (placeholder price, no offer), and not remembered", async () => {
+  it("past STRIPE_DEADLINE_MS: the no-Stripe path (no price, no offer), and not remembered", async () => {
     vi.useFakeTimers();
     try {
       prices.retrieve.mockReturnValueOnce(new Promise(() => {}));
       const slow = readPlusPrices("FR", "en", true);
       await vi.advanceTimersByTimeAsync(STRIPE_DEADLINE_MS);
-      const p = await slow;
-      expect(p.firstYear).toBeNull();
-      expect(p.year).toContain("59.99");
+      expect(await slow).toEqual({ year: null, firstYear: null });
       // The next page asks Stripe again (a timeout isn't cached), and gets the real price.
-      expect(await plusDeal("FR", true)).toEqual({ currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_1" });
+      expect(await plusDeal("FR", true)).toEqual({ priceId: "price_1", currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_1" });
       expect(prices.retrieve).toHaveBeenCalledTimes(2);
     } finally {
       vi.useRealTimers();
@@ -85,18 +81,48 @@ describe("a slow Stripe never holds a page (UX, 14 Nov)", () => {
   });
   it("under the deadline: the real deal", async () => {
     expect(STRIPE_DEADLINE_MS).toBe(8_000);
-    expect(await plusDeal("FR", true)).toEqual({ currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_1" });
+    expect(await plusDeal("FR", true)).toEqual({ priceId: "price_1", currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_1" });
+  });
+});
+
+describe("which Price a person is sold (UX, 13 Dec): the US its own, everyone else the world Price", () => {
+  const LIST = "price_world,price_us,price_old";
+  it("plusPriceFor: US gets STRIPE_PLUS_PRICE_ID_US; any other country, or none, the first of the list", () => {
+    for (const c of ["US", "us", " US "]) expect(plusPriceFor(c, "yearly", { list: LIST, us: "price_us" }), String(c)).toBe("price_us");
+    for (const c of ["BR", "AR", "FR", "XX", "", null, undefined]) expect(plusPriceFor(c, "yearly", { list: LIST, us: "price_us" }), String(c)).toBe("price_world");
+  });
+  it("fails closed for the US: unset, blank or not in the list gives no Price, never the world one", () => {
+    for (const us of [undefined, "", "  ", "price_elsewhere"]) expect(plusPriceFor("US", "yearly", { list: LIST, us }), String(us)).toBeNull();
+    expect(plusPriceFor("BR", "yearly", { list: LIST, us: undefined })).toBe("price_world");
+    expect(plusPriceFor("BR", "yearly", { list: "", us: "price_us" })).toBeNull();
+  });
+  it("plusDeal: the US reads its own Price and the checkout gets that id; no US Price, no deal and no Stripe read", async () => {
+    vi.stubEnv("STRIPE_PLUS_PRICE_ID", LIST);
+    vi.stubEnv("STRIPE_PLUS_PRICE_ID_US", "price_us");
+    expect((await plusDeal("US", false))?.priceId).toBe("price_us");
+    expect(prices.retrieve).toHaveBeenLastCalledWith("price_us", { expand: ["currency_options"] });
+    expect((await plusDeal("AR", false))?.priceId).toBe("price_world");
+    expect((await plusDeal(null, false))?.priceId).toBe("price_world");
+    expect(prices.retrieve).toHaveBeenLastCalledWith("price_world", { expand: ["currency_options"] });
+    // Both are usd: the cache is per Price, so the US never gets the world's amount from it.
+    expect(prices.retrieve).toHaveBeenCalledTimes(2);
+    clearPriceCache();
+    prices.retrieve.mockClear();
+    vi.stubEnv("STRIPE_PLUS_PRICE_ID_US", "");
+    expect(await plusDeal("US", false)).toBeNull();
+    expect(await readPlusPrices("US", "en", false)).toEqual({ year: null, firstYear: null });
+    expect(prices.retrieve).not.toHaveBeenCalled();
   });
 });
 
 describe("plusDeal: the one decision the page and the checkout share (the Reviewer, #315)", () => {
   it("the currency charged is the one shown: theirs where the Price has it, else the Price's own", async () => {
-    expect(await plusDeal("FR", true)).toEqual({ currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_1" });
+    expect(await plusDeal("FR", true)).toEqual({ priceId: "price_1", currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_1" });
     clearPriceCache();
-    expect(await plusDeal("BR", true)).toEqual({ currency: "usd", year: 5999, firstYear: 2999, coupon: "coupon_1" });
+    expect(await plusDeal("BR", true)).toEqual({ priceId: "price_1", currency: "usd", year: 5999, firstYear: 2999, coupon: "coupon_1" });
   });
   it("no first-year price, so no coupon, when the coupon lacks that currency", async () => {
-    expect(await plusDeal("GB", true)).toEqual({ currency: "gbp", year: 4999, firstYear: null, coupon: null });
+    expect(await plusDeal("GB", true)).toEqual({ priceId: "price_1", currency: "gbp", year: 4999, firstYear: null, coupon: null });
   });
   it("a coupon that isn't once-only (or isn't valid): no offer at all, or the renewal line would be untrue", async () => {
     coupons.retrieve.mockResolvedValue({ ...COUPON, duration: "forever" });
@@ -118,13 +144,13 @@ describe("a percent_off coupon (UX, 20 Nov: Vitor's Christmas offer is 50 % off)
     coupons.retrieve.mockResolvedValue(PERCENT);
     // A currency_options price, the Price's own currency, a zero-decimal currency, and one the
     // amount_off coupon had no amount for: a percentage needs none.
-    expect(await plusDeal("FR", true)).toEqual({ currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_1" });
+    expect(await plusDeal("FR", true)).toEqual({ priceId: "price_1", currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_1" });
     clearPriceCache();
-    expect(await plusDeal("BR", true)).toEqual({ currency: "usd", year: 5999, firstYear: 2999, coupon: "coupon_1" });
+    expect(await plusDeal("BR", true)).toEqual({ priceId: "price_1", currency: "usd", year: 5999, firstYear: 2999, coupon: "coupon_1" });
     clearPriceCache();
-    expect(await plusDeal("JP", true)).toEqual({ currency: "jpy", year: 9599, firstYear: 4799, coupon: "coupon_1" });
+    expect(await plusDeal("JP", true)).toEqual({ priceId: "price_1", currency: "jpy", year: 9599, firstYear: 4799, coupon: "coupon_1" });
     clearPriceCache();
-    expect(await plusDeal("GB", true)).toEqual({ currency: "gbp", year: 4999, firstYear: 2499, coupon: "coupon_1" });
+    expect(await plusDeal("GB", true)).toEqual({ priceId: "price_1", currency: "gbp", year: 4999, firstYear: 2499, coupon: "coupon_1" });
     clearPriceCache();
     expect(await readPlusPrices("JP", "en", true)).toEqual({ year: formatPrice(9599, "jpy", "en"), firstYear: formatPrice(4799, "jpy", "en") });
   });

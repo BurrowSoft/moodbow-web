@@ -113,7 +113,7 @@ export function PlusInMe({
   timeZone = "UTC",
 }: {
   view: PlusView;
-  price: string;
+  price: string | null;
   offer?: PlusOfferPrices | null;
   dateLocaleTag?: string;
   timeZone?: string;
@@ -230,7 +230,7 @@ export function useClosedToday(): [boolean, () => void] {
 
 // The Christmas offer (1.3): the same card in its festive look, its own words and price.
 // compact: Today's card during the offer (board 21b): no body, the tree, and a shorter small print.
-export function PlusBanner({ trial, price, offer = null, id, tryId, compact = false }: { trial: boolean; price: string; offer?: PlusOfferPrices | null; id: string; tryId: string; compact?: boolean }) {
+export function PlusBanner({ trial, price, offer = null, id, tryId, compact = false }: { trial: boolean; price: string | null; offer?: PlusOfferPrices | null; id: string; tryId: string; compact?: boolean }) {
   const t = useTranslations("plus");
   const [closed, close] = useClosedToday();
   if (closed) return null;
@@ -273,7 +273,8 @@ export function PlusBanner({ trial, price, offer = null, id, tryId, compact = fa
         </h2>
       )}
       {!(offer && compact) && <p>{offer ? t("offerBannerBody") : t("bannerBody")}</p>}
-      {!offer && (
+      {/* No price from Stripe: the card without it, and no trial line (UX, 13 Dec). */}
+      {!offer && price !== null && (
         <div>
           <p data-testid={`${id}-price`} className={PLUS_CARD_PRICE}>
             {t("priceYear", { price })}

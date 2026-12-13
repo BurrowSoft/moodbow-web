@@ -267,4 +267,10 @@ describe("Today with Your week and Plus: each part stands alone", () => {
     await open();
     expect(screen.getByTestId("today-plus-card")).toBeInTheDocument();
   });
+  it("Plus answering without a price (Stripe unread, UX 13 Dec): no card", async () => {
+    plusRead = async () => ({ view: { kind: "free", trial: true }, price: null, offer: null });
+    await open();
+    expect(screen.getByTestId("checkin-card")).toBeInTheDocument();
+    expect(screen.queryByTestId("today-plus-card")).toBeNull();
+  });
 });

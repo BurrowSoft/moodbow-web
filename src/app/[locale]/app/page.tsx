@@ -242,7 +242,8 @@ export default async function TodayPage({ params, searchParams }: PageProps<"/[l
       {shareNotesToShow.length > 0 && <ShareNotes notes={shareNotesToShow} />}
       {yourWeekCard}
       {yearCard && <YearTodayCard uid={user.id} year={yearCard.year} query={yearCard.query} isNew={yearCard.isNew} />}
-      {plusCard && plusPage && <TodayPlusCard trial={plusCard.trial} price={plusPage.price} offer={plusPage.offer} date={me.today} />}
+      {/* No price from Stripe: no Today card (UX, 13 Dec). */}
+      {plusCard && plusPage?.price && <TodayPlusCard trial={plusCard.trial} price={plusPage.price} offer={plusPage.offer} date={me.today} />}
       {setupLater && <SetupLaterCard />}
       {toolboxOn && <ToolboxCard uid={user.id} today={me.today} todayMood={(data as CheckIn | null)?.mood ?? null} items={toolbox} />}
       {/* With letters on, always: a day's Not now may leave the help offer alone (LetterCard). */}

@@ -1,10 +1,9 @@
-import { sellingPrice } from "./ours";
+import { allowedPrices, sellingPrice } from "./ours";
 import { getStripe, stripeConfigured } from "./stripe";
-import { plusPriceLabel } from "./view";
 import { TimedOut, withTimeout } from "@/lib/ui/withTimeout";
 
-// How long a page waits for Stripe's price reads (UX, 14 Nov): past it, the no-Stripe path (the
-// placeholder price, no offer), so a slow Stripe never holds Today's check-in. Not cached: the next
+// How long a page waits for Stripe's price reads (UX, 14 Nov): past it, the no-Stripe path (no price,
+// no offer, Start off; UX 13 Dec: never a typed price), so a slow Stripe never holds Today's check-in. Not cached: the next
 // page asks again.
 export const STRIPE_DEADLINE_MS = 8_000;
 
@@ -13,8 +12,21 @@ export const STRIPE_DEADLINE_MS = 8_000;
 // Christmas offer the first-year coupon (STRIPE_PLUS_OFFER_COUPON_ID, duration "once"): amount_off
 // per currency, or percent_off for every currency (UX, 20 Nov: Vitor's offer is 50 % off). The first
 // year is the price less the coupon's discount (firstYearUnder). Nothing is typed in here.
-// plusDeal is the ONE decision the page and the checkout share (the Reviewer, #315): the currency
-// shown is the currency charged, and the offer shows exactly when the checkout applies it.
+// plusDeal is the ONE decision the page and the checkout share (the Reviewer, #315): the Price, the
+// currency shown is the currency charged, and the offer shows exactly when the checkout applies it.
+
+// Which Stripe Price a person is sold (UX, 13 Dec): the US its own (STRIPE_PLUS_PRICE_ID_US), everyone
+// else the world Price (the first of STRIPE_PLUS_PRICE_ID), a saved country of none included. The US
+// Price must also be listed in STRIPE_PLUS_PRICE_ID (ours.ts: webhooks and isOurs read that list); unset
+// or unlisted, a US person gets null, so no price and no checkout: never the world Price by mistake.
+// One product today; a later one (a one-time Plus) gets its own row here, keyed the same way.
+export type PlusProduct = "yearly";
+export function plusPriceFor(country: string | null | undefined, product: PlusProduct = "yearly", env: { list?: string; us?: string } = { list: process.env.STRIPE_PLUS_PRICE_ID, us: process.env.STRIPE_PLUS_PRICE_ID_US }): string | null {
+  void product;
+  if ((country ?? "").trim().toUpperCase() !== "US") return sellingPrice(env.list ?? "");
+  const us = env.us?.trim() || null;
+  return us && allowedPrices(env.list ?? "").includes(us) ? us : null;
+}
 
 // The person's currency from their saved country (store/plus-prices.md's 40 rows). Argentina,
 // Turkey, Egypt and Nigeria pay in US$ (the USD fallbacks there); anywhere else not listed too.
@@ -45,8 +57,8 @@ export function formatPrice(value: number, currency: string, locale: string): st
 // The deal for one person: the currency (theirs where the Price has it, else the Price's own), the
 // yearly amount, and the first year's only when the offer is wanted AND the coupon gives a first
 // year in that very currency (firstYearUnder). In minor units. null: Stripe isn't there or can't be
-// read.
-export type PlusDeal = { currency: string; year: number; firstYear: number | null; coupon: string | null };
+// read, or no Price for this person (plusPriceFor). priceId: the Price checkout sells them.
+export type PlusDeal = { priceId: string; currency: string; year: number; firstYear: number | null; coupon: string | null };
 
 // The coupon fields the offer reads (Stripe's Coupon has them all).
 export type OfferCoupon = {
@@ -102,12 +114,12 @@ const TTL_MS = 10 * 60 * 1000;
 
 export async function plusDeal(country: string | null | undefined, withOffer: boolean): Promise<PlusDeal | null> {
   const wanted = currencyFor(country);
-  const key = `${wanted}:${withOffer}`;
+  // The Price this person is sold (plusPriceFor): none, no deal.
+  const priceId = plusPriceFor(country);
+  if (!priceId || !stripeConfigured()) return null;
+  const key = `${priceId}:${wanted}:${withOffer}`;
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < TTL_MS) return hit.value;
-  // The price checkout sells: the first of STRIPE_PLUS_PRICE_ID (ours.ts).
-  const priceId = sellingPrice();
-  if (!priceId || !stripeConfigured()) return null;
   let value: PlusDeal | null;
   try {
     value = await withTimeout(readDeal(priceId, wanted, withOffer), STRIPE_DEADLINE_MS);
@@ -134,15 +146,16 @@ async function readDeal(priceId: string, wanted: string, withOffer: boolean): Pr
     const coupon = await stripe.coupons.retrieve(couponId, { expand: ["currency_options"] });
     firstYear = firstYearUnder(coupon, year, currency);
   }
-  return { currency, year, firstYear, coupon: firstYear === null ? null : couponId };
+  return { priceId, currency, year, firstYear, coupon: firstYear === null ? null : couponId };
 }
 
-export type PlusPrices = { year: string; firstYear: string | null };
+export type PlusPrices = { year: string | null; firstYear: string | null };
 
-// The yearly price and, when the deal has one, the first year's, formatted for the page.
+// The yearly price and, when the deal has one, the first year's, formatted for the page. No deal (Stripe
+// unread or slow, or no Price for this person): no price at all, never a typed one (UX, 13 Dec).
 export async function readPlusPrices(country: string | null | undefined, locale: string, withOffer: boolean): Promise<PlusPrices> {
   const d = await plusDeal(country, withOffer);
-  if (!d) return { year: plusPriceLabel(locale), firstYear: null };
+  if (!d) return { year: null, firstYear: null };
   return {
     year: formatPrice(fromMinor(d.year, d.currency), d.currency, locale),
     firstYear: d.firstYear === null ? null : formatPrice(fromMinor(d.firstYear, d.currency), d.currency, locale),

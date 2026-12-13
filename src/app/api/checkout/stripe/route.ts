@@ -25,8 +25,7 @@ const no = (code: string, status: number) => Response.json({ code }, { status })
 export async function POST(req: Request): Promise<Response> {
   if (pageGate("plus") === "hidden") return new Response(null, { status: 404 });
   if (!sameOrigin(req)) return no("generic", 403);
-  const price = sellingPrice();
-  if (!price || !stripeConfigured()) return no("not_configured", 503);
+  if (!sellingPrice() || !stripeConfigured()) return no("not_configured", 503);
   // Stripe Tax, only if this is exactly "1" (unset: off; see the session below).
   const automaticTax = process.env.STRIPE_AUTOMATIC_TAX?.trim() === "1";
 
@@ -85,6 +84,7 @@ export async function POST(req: Request): Promise<Response> {
   const { data: profile, error: profileError } = await supabase.from("profiles").select("country").eq("user_id", user.id).maybeSingle();
   if (profileError) return no("check_failed", 503);
   const deal = await plusDeal((profile as { country?: string | null } | null)?.country ?? null, offerActive() && offerEligible(row));
+  // No deal: Stripe unread, or no Price for this person (a US person without STRIPE_PLUS_PRICE_ID_US).
   if (!deal) return no("check_failed", 503);
   const offer = deal.firstYear !== null && deal.coupon !== null;
   const coupon = offer ? deal.coupon : null;
@@ -94,9 +94,9 @@ export async function POST(req: Request): Promise<Response> {
   // since Stripe refuses a reused key with different ones.
   const WINDOW_MS = 10 * 60 * 1000;
   const windowStart = Math.floor(Date.now() / WINDOW_MS) * WINDOW_MS;
-  // "checkout2": the session's parameters changed (custom_text, 8 Dec), and Stripe refuses a key it has seen
+  // "checkout3": the session's parameters changed (custom_text, 8 Dec; the Price by country, 13 Dec), and Stripe refuses a key it has seen
   // with other parameters, so a tap in the window around a deploy would fail under the old prefix.
-  const key = `plus-checkout2-${user.id}-${locale}-${deal.currency}-${offer ? "offer" : trial ? "trial" : "paid"}-${windowStart / WINDOW_MS}`;
+  const key = `plus-checkout3-${user.id}-${locale}-${deal.priceId}-${deal.currency}-${offer ? "offer" : trial ? "trial" : "paid"}-${windowStart / WINDOW_MS}`;
   const expiresAt = Math.floor(windowStart / 1000) + 70 * 60; // 60–70 min from now, inside Stripe's 30 min–24 h
 
   // At most one payable session per person: expire any other still open (an
@@ -121,7 +121,7 @@ export async function POST(req: Request): Promise<Response> {
     stripe.checkout.sessions.create(
       {
         mode: "subscription",
-        line_items: [{ price, quantity: 1 }],
+        line_items: [{ price: deal.priceId, quantity: 1 }],
         // The currency the page showed (the Price's currency_options has it), never Stripe's guess from the IP.
         currency: deal.currency,
         // The card is taken now so the trial can turn into the yearly charge;
