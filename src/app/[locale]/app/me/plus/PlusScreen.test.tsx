@@ -18,10 +18,10 @@ vi.mock("@/i18n/navigation", () => ({
 const { PlusScreen } = await import("./PlusScreen");
 const m = messages.plus;
 
-const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean } = {}) =>
+const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans, price = "US$59.99" }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; price?: string | null } = {}) =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <PlusScreen view={view} price="US$59.99" started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} />
+      <PlusScreen view={view} price={price} started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} />
     </NextIntlClientProvider>,
   );
 const fetchMock = vi.fn();
@@ -105,6 +105,21 @@ describe("PlusScreen: the table scrolls, the footer never does", () => {
     expect(screen.getByTestId("plus-price")).toHaveTextContent("US$59.99 a year");
     expect(screen.getByTestId("plus-renews")).toHaveTextContent(m.renews);
     expect(screen.getByTestId("plus-start")).toHaveTextContent(m.start);
+  });
+
+  it("no price from Stripe (UX, 13 Dec): no price, no trial line, no renewal, the line saying so, and Start off", () => {
+    for (const trial of [true, false]) {
+      const { unmount } = show({ kind: "free", trial }, { price: null });
+      const footer = screen.getByTestId("plus-footer");
+      expect(within(footer).getByTestId("plus-unavailable")).toHaveTextContent(m.pricesUnavailable);
+      for (const id of ["plus-price", "plus-trial", "plus-renews", "plus-cancel"]) expect(within(footer).queryByTestId(id), id).toBeNull();
+      expect(within(footer).getByTestId("plus-start")).toHaveTextContent(m.start);
+      expect(within(footer).getByTestId("plus-start")).toBeDisabled();
+      fireEvent.click(within(footer).getByTestId("plus-start"));
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(footer.textContent).not.toMatch(/\d/);
+      unmount();
+    }
   });
 
   it("the button asks for Stripe's page; a failure is the generic line; no email: the line saying so", async () => {

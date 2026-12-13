@@ -59,7 +59,7 @@ function Lock({ label }: { label: string }) {
 // unchanged).
 // yourWeek: whether the Your week row shows (decision 265): weekly-report-live met and aiShown(me), from the page.
 // Left out, no AI row. aiPlans: the AI plans' two rows (above). Left out, neither.
-export function PlusScreen({ view, price, offer = null, started, safetyPlan = false, yourWeek = false, aiPlans = false }: { view: PlusView; price: string; offer?: PlusOfferPrices | null; started: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean }) {
+export function PlusScreen({ view, price, offer = null, started, safetyPlan = false, yourWeek = false, aiPlans = false }: { view: PlusView; price: string | null; offer?: PlusOfferPrices | null; started: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean }) {
   const t = useTranslations("plus");
   const tt = useTranslations("today");
   const locale = useLocale();
@@ -275,6 +275,16 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
             {t("cancelWhere")}
           </p>
         )}
+      </>
+    ) : price === null ? (
+      <>
+        {/* No price from Stripe (UX, 13 Dec): never a typed one. No price, no trial line, Start off, and why. */}
+        <p data-testid={id("unavailable")} className={`${SECONDARY_LINE} ${large ? "leading-tight" : ""}`}>
+          {t("pricesUnavailable")}
+        </p>
+        <button type="button" data-testid={id("start")} disabled className={`${dialogButton(true)} ${large ? "leading-tight" : ""}`}>
+          {t("start")}
+        </button>
       </>
     ) : (
       <>
