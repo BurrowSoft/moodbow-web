@@ -989,7 +989,7 @@
     "rowPdf": "Bản PDF được thiết kế đẹp cho nhật ký của bạn",
     "rowReminders": "Nhiều hơn một nhắc nhở mỗi ngày",
     "rowAiPlus": "Thêm lời phản hồi từ AI và báo cáo AI hằng tuần",
-    "renews": "Tự động gia hạn.",
+    "renews": "Gia hạn hằng năm. Hủy bất cứ lúc nào.",
     "cancelWhere": "Hủy bất cứ lúc nào trong Tôi → Moodbow Plus.",
     "start": "Bắt đầu Plus",
     "manage": "Quản lý Plus",
@@ -1085,6 +1085,8 @@
     "rowAiWeek": "Lời phản hồi từ AI mỗi tuần",
     "rowAiDeeper": "Câu trả lời AI sâu sắc hơn (Claude Sonnet 5.5)",
     "trialIncluded": "Bao gồm 7 ngày dùng thử miễn phí.",
+    "startTrial": "Bắt đầu 7 ngày dùng thử miễn phí",
+    "trialThen": "Miễn phí 7 ngày, sau đó {price} một năm",
     "offerPriceLine": "{offer} cho năm đầu tiên, sau đó {price} một năm"
   },
   "year": {

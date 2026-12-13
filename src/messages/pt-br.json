@@ -989,7 +989,7 @@
     "rowPdf": "PDF caprichado do seu diário",
     "rowReminders": "Mais de um lembrete diário",
     "rowAiPlus": "Mais reflexões de IA e um relatório de IA semanal",
-    "renews": "Renova automaticamente.",
+    "renews": "Renova todo ano. Cancele quando quiser.",
     "cancelWhere": "Cancele quando quiser em Perfil → Moodbow Plus.",
     "start": "Começar o Plus",
     "manage": "Gerenciar o Plus",
@@ -1085,6 +1085,8 @@
     "rowAiWeek": "Reflexões com IA por semana",
     "rowAiDeeper": "Respostas de IA mais profundas (Claude Sonnet 5.5)",
     "trialIncluded": "Inclui um teste grátis de 7 dias.",
+    "startTrial": "Começar meus 7 dias grátis",
+    "trialThen": "7 dias grátis, depois {price} por ano",
     "offerPriceLine": "{offer} no primeiro ano, depois {price} por ano"
   },
   "year": {
