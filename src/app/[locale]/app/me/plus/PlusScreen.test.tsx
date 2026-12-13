@@ -156,7 +156,8 @@ describe("PlusScreen: the table scrolls, the footer never does", () => {
     const footer = screen.getByTestId("plus-footer");
     expect(screen.getByTestId("plus-screen")).toHaveAttribute("data-large");
     expect(within(footer).getByTestId("plus-price")).toHaveTextContent("US$59.99 a year");
-    expect(within(footer).getByTestId("plus-trial")).toHaveTextContent(m.trialThen.replace("{price}", "US$59.99"));
+    // At large text the "7 days free, then …" line steps aside; the button still names the trial (UX, 13 Dec).
+    expect(within(footer).queryByTestId("plus-trial")).toBeNull();
     expect(within(footer).getByTestId("plus-renews")).toHaveTextContent(m.renews);
     expect(within(footer).getByTestId("plus-start")).toHaveTextContent(m.startTrial);
     // Pinned (wider than a 13em column): no copy under the title.

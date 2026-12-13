@@ -286,8 +286,10 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
         <p data-testid={id("price")} className={`${PRICE_LINE} ${large ? "leading-tight" : ""}`}>
           {t("priceYear", { price })}
         </p>
-        {view.trial && (
-          <p data-testid={id("trial")} className={`${SECONDARY_LINE} ${large ? "leading-tight" : ""}`}>
+        {/* At large text the block keeps the price, the trial-naming button and the renewal line together in view, so
+            the "7 days free, then …" line steps aside there (UX, 13 Dec: de at 300 % on 320 × 480 didn't fit). */}
+        {view.trial && !large && (
+          <p data-testid={id("trial")} className={SECONDARY_LINE}>
             {t("trialThen", { price })}
           </p>
         )}
