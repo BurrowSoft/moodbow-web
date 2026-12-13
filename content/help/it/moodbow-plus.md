@@ -10,7 +10,7 @@ it-draft: true
 
 **Plus aggiunge:** l'Andamento (settimana, mese, 3 mesi, anno e tutto lo storico), gli andamenti e Cosa mi fa stare bene, l'anno in sintesi, le lettere al me del futuro, più temi (e icone nell'app), un PDF curato del tuo diario e una raccolta di domande per scrivere. Le domande di «Giornate difficili» della raccolta di domande sono gratis per tutti.{pending:plus} Sul web, Plus aggiunge anche più modi di respirare in **Cose che mi aiutano** e più promemoria.{/pending}
 
-{pending:ai_plans_live}**Riflessioni AI:** 7 a settimana con il piano gratuito, 21 con Plus, e con Plus puoi scegliere risposte più approfondite (Claude Sonnet 5.5). **La tua settimana**, il resoconto settimanale AI, è incluso in Plus e non conta nelle 21.
+{pending:ai_plans_live}**Riflessioni AI:** 7 a settimana con il piano gratuito, 21 con Plus, e con Plus puoi scegliere risposte più approfondite. **La tua settimana**, il resoconto settimanale AI, è incluso in Plus e non conta nelle 21.
 
 {/pending}**Più andamenti** può includere i tuoi tag, quando inizi a usarli.
 

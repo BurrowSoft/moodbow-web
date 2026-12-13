@@ -10,7 +10,7 @@ de-draft: true
 
 **Plus gibt dazu:** Einblicke (Woche, Monat, 3 Monate, Jahr und alles bisher), Muster und Was mir guttut, den Jahresrückblick, Briefe an mein zukünftiges Ich, mehr Themes (und App-Symbole in der App), ein gestaltetes PDF deines Tagebuchs und eine Fragensammlung zum Schreiben. Die Fragen für „Schwere Tage“ in der Fragensammlung sind für alle kostenlos.{pending:plus} Im Web gibt Plus außerdem mehr Arten zu atmen in **Was mir hilft** und mehr Erinnerungen dazu.{/pending}
 
-{pending:ai_plans_live}**KI-Reflexionen:** 7 pro Woche im kostenlosen Plan, 21 mit Plus, und mit Plus kannst du tiefere Antworten wählen (Claude Sonnet 5.5). **Deine Woche**, der wöchentliche KI-Bericht, gehört zu Plus und zählt nicht zu den 21.
+{pending:ai_plans_live}**KI-Reflexionen:** 7 pro Woche im kostenlosen Plan, 21 mit Plus, und mit Plus kannst du tiefere Antworten wählen. **Deine Woche**, der wöchentliche KI-Bericht, gehört zu Plus und zählt nicht zu den 21.
 
 {/pending}**Mehr Muster** kann auch deine eigenen Tags einbeziehen, sobald du sie nutzt.
 

@@ -9,7 +9,7 @@ topic: Privacy & account
 
 **Plus thêm:** Thống kê (tuần, tháng, 3 tháng, năm và toàn bộ), các xu hướng và Điều nâng đỡ mình, Nhìn lại năm, thư gửi mình của tương lai, thêm giao diện màu (và biểu tượng ứng dụng trong ứng dụng), bản PDF nhật ký được thiết kế và thư viện gợi ý để viết. Các gợi ý Ngày khó khăn trong thư viện gợi ý miễn phí cho mọi người.{pending:plus} Trên web, Plus còn thêm nhiều cách thở hơn trong mục **Điều giúp mình dễ chịu hơn**, và thêm lời nhắc.{/pending}
 
-{pending:ai_plans_live}**Lời phản hồi từ AI:** 7 mỗi tuần với gói miễn phí, 21 với Plus, và với Plus bạn có thể chọn câu trả lời sâu hơn (Claude Sonnet 5.5). **Tuần của bạn**, bản báo cáo AI hằng tuần, đi kèm Plus và không tính vào 21 lượt.
+{pending:ai_plans_live}**Lời phản hồi từ AI:** 7 mỗi tuần với gói miễn phí, 21 với Plus, và với Plus bạn có thể chọn câu trả lời sâu hơn. **Tuần của bạn**, bản báo cáo AI hằng tuần, đi kèm Plus và không tính vào 21 lượt.
 
 {/pending}**Thêm xu hướng** có thể bao gồm các thẻ riêng của bạn, khi bạn dùng chúng.
 

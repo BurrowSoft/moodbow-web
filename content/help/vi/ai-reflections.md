@@ -11,7 +11,7 @@ topic: AI
 
 **Nhận phản hồi lần nữa** (trong ứng dụng): nếu bạn thay đổi bài viết, một check-in trong những ngày trước đó, hoặc cài đặt AI (giọng điệu, trọng tâm, ngôn ngữ hoặc kiểu trả lời), bạn có thể yêu cầu lời phản hồi mới. Lời phản hồi mới thay thế lời cũ và dùng một lượt phản hồi của bạn, hoặc lượt AI nếu bạn đã dùng hết lượt phản hồi của tuần.
 
-**Sâu sắc hoặc Nhanh** (Plus, trong ứng dụng): trong **Tôi → AI → Câu trả lời**, chọn **Sâu sắc** để có câu trả lời sâu hơn (Claude Sonnet 5.5) hoặc **Nhanh** để có câu trả lời ngắn hơn, dùng ít lượt AI hơn (Claude Haiku 5.5). Gói miễn phí dùng Claude Haiku 5.5.
+**Sâu sắc hoặc Nhanh** (Plus, trong ứng dụng): trong **Tôi → AI → Câu trả lời**, chọn **Sâu sắc** để có câu trả lời sâu hơn hoặc **Nhanh** để có câu trả lời ngắn hơn, dùng ít lượt AI hơn.
 
 **Khi mọi thứ khó khăn:** nếu một bài viết cho thấy bạn đang rất khó khăn, lời phản hồi cho bài viết đó luôn miễn phí và không bao giờ bị tính vào lượt của tuần. Sự hỗ trợ không bao giờ phụ thuộc vào gói của bạn.
 

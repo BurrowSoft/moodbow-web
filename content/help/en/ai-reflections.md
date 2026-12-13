@@ -11,7 +11,7 @@ topic: AI
 
 **Reflect again** (in the app): if you change the entry, a check-in from the days before it, or your AI settings (tone, focus, language or reply style), you can ask for a new one. It replaces the old one and uses one of your reflections, or credits if your week is used up.
 
-**Thoughtful or Quick** (Plus, in the app): in **Me → AI → Replies**, choose **Thoughtful** for deeper replies (Claude Sonnet 5.5) or **Quick** for shorter ones that use fewer credits (Claude Haiku 5.5). The free plan uses Claude Haiku 5.5.
+**Thoughtful or Quick** (Plus, in the app): in **Me → AI → Replies**, choose **Thoughtful** for deeper replies or **Quick** for shorter ones that use fewer credits.
 
 **When things are hard:** if an entry sounds like you're having a very hard time, its reflection is always free and never counts toward your week. Help never depends on your plan.
 
