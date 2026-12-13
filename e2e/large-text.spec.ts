@@ -718,7 +718,7 @@ test("large text at 320 px / 300 %: the Plus card, the uppercase labels and the 
       `<section class="${PLUS_CARD} ${offer ? "bg-[#1E5B45] text-white" : "bg-pill"}">` +
       (offer
         ? `<h2 class="${PLUS_CARD_PRICE_TITLE}">${p.offerPriceLine.replace("{offer}", "12,99 €").replace("{price}", "29,99 €")}</h2>${tagRow(true)}<p>${p.offerBannerBody}</p>`
-        : `${tagRow(false)}<h2 class="${PLUS_CARD_TITLE}">${p.bannerTitle}</h2><p>${p.bannerBody}</p><div><p class="${PLUS_CARD_PRICE}">${p.priceYear.replace("{price}", "29,99 €")}</p><p class="${PLUS_CARD_TRIAL}">${p.trialIncluded}</p></div>`) +
+        : `${tagRow(false)}<h2 class="${PLUS_CARD_TITLE}">${p.bannerTitle}</h2><p>${p.bannerBody}</p><div><p class="${PLUS_CARD_PRICE}">${p.trialFree}</p><p class="${PLUS_CARD_TRIAL}">${p.thenPriceYear.replace("{price}", "29,99 €")}</p></div>`) +
       `<a href="#" class="${dialogButton(true)} w-full">${p.seePlus}</a>${offer ? `<p class="${PLUS_CARD_OFFER_SMALL}">${p.offerSmall}</p>` : ""}</section>`;
     const month = new Intl.DateTimeFormat(language === "/" ? "en" : language.slice(1), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 8, 1)));
     const mounted: [string, number, string][] = [
@@ -1141,14 +1141,15 @@ test("price first: the billed amount is the largest, boldest pricing text, above
     await cdp.send("Page.setFontSizes", { fontSizes: { standard: size, fixed: Math.round(size * 0.8125) } });
     for (const [language, m] of all) {
       const p = m.plus;
-      const yearly = p.priceYear.replace("{price}", "29,99 €");
       const offerLine = p.offerPriceLine.replace("{offer}", "12,99 €").replace("{price}", "29,99 €");
-      // [name, html]: each with data-role="price" (the billed amount), data-role="minor" (a trial, offer or renewal line) and
-      // data-role="button".
+      const thenYearly = p.thenPriceYear.replace("{price}", "29,99 €");
+      // [name, html]: each with data-role="price" (the lead line: the billed amount, or with the free week "7 days free",
+      // trial first since Vitor 13 Dec), data-role="minor" (the price under it with the free week, an offer or a renewal
+      // line) and data-role="button".
       const mounted: [string, string][] = [
         [
           "Me's Plus card, with the free week",
-          `<section class="${PLUS_CARD} bg-pill"><h2 class="${PLUS_CARD_TITLE}">${p.bannerTitle}</h2><p>${p.bannerBody}</p><div><p data-role="price" class="${PLUS_CARD_PRICE}">${yearly}</p><p data-role="minor" class="${PLUS_CARD_TRIAL}">${p.trialIncluded}</p></div><a data-role="button" href="#" class="${dialogButton(true)} w-full">${p.seePlus}</a></section>`,
+          `<section class="${PLUS_CARD} bg-pill"><h2 class="${PLUS_CARD_TITLE}">${p.bannerTitle}</h2><p>${p.bannerBody}</p><div><p data-role="price" class="${PLUS_CARD_PRICE}">${p.trialFree}</p><p data-role="minor" class="${PLUS_CARD_TRIAL}">${thenYearly}</p></div><a data-role="button" href="#" class="${dialogButton(true)} w-full">${p.seePlus}</a></section>`,
         ],
         [
           "Me's Christmas card",
@@ -1156,11 +1157,11 @@ test("price first: the billed amount is the largest, boldest pricing text, above
         ],
         [
           "Today's Plus card, with the free week",
-          `<section class="relative rounded-2xl bg-pill py-[12px] ps-[16px] pe-[52px]"><h2 class="font-medium text-text">${p.todayCardTitle}</h2><p data-role="price" class="${TODAY_CARD_PRICE}">${yearly}</p><p data-role="minor" class="${TODAY_CARD_TRIAL}">${p.trialIncluded}</p></section>`,
+          `<section class="relative rounded-2xl bg-pill py-[12px] ps-[16px] pe-[52px]"><h2 class="font-medium text-text">${p.todayCardTitle}</h2><p data-role="price" class="${TODAY_CARD_PRICE}">${p.trialFree}</p><p data-role="minor" class="${TODAY_CARD_TRIAL}">${thenYearly}</p></section>`,
         ],
         [
           "the Plus screen's footer, with the free week",
-          `<div class="flex flex-col gap-[4px] text-center [font-size:min(1rem,max(10vw,32px))]"><p data-role="price" class="${PRICE_LINE}">${yearly}</p><p data-role="minor" class="${SECONDARY_LINE}">${p.trialThen.replace("{price}", "29,99 €")}</p><button data-role="button" class="${dialogButton(true)}">${p.startTrial}</button><p data-role="minor" class="${SECONDARY_LINE}">${p.renews}</p></div>`,
+          `<div class="flex flex-col gap-[4px] text-center [font-size:min(1rem,max(10vw,32px))]"><p data-role="price" class="${PRICE_LINE}">${p.trialFree}</p><p data-role="minor" class="${SECONDARY_LINE}">${thenYearly}</p><button data-role="button" class="${dialogButton(true)}">${p.startTrial}</button><p data-role="minor" class="${SECONDARY_LINE}">${p.renews}</p></div>`,
         ],
         [
           "the Plus screen's footer, the Christmas offer",

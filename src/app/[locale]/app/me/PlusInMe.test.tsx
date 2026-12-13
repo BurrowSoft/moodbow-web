@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
 import { SAVE_WAIT_MS } from "@/lib/ui/withTimeout";
 import type { PlusView } from "@/lib/plus/view";
+import { PLUS_CARD_PRICE, PLUS_CARD_TRIAL } from "@/lib/ui/priceFirst";
 
 vi.mock("@/i18n/navigation", () => ({
   Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
@@ -29,15 +30,17 @@ afterEach(() => {
 });
 
 describe("PlusInMe: the banner", () => {
-  it("free: See the bigger picture, the yearly price, the free week under it, then See Plus to the Plus screen", () => {
+  it("free: See the bigger picture, 7 days free, the price under it, then See Plus to the Plus screen", () => {
     show({ kind: "free", trial: true });
     const banner = screen.getByTestId("me-plus-banner");
     expect(banner).toHaveTextContent(m.bannerTitle);
-    // Price first (UX, 8 Dec; priceFirst.ts): the price, bold, above the free week; the button never names the trial.
-    expect(screen.getByTestId("me-plus-banner-price")).toHaveTextContent("US$59.99 a year");
-    expect(screen.getByTestId("me-plus-banner-price").className).toContain("font-semibold");
-    expect(screen.getByTestId("me-plus-banner-price").nextElementSibling).toBe(screen.getByTestId("me-plus-banner-trial"));
-    expect(screen.getByTestId("me-plus-banner-trial")).toHaveTextContent(m.trialIncluded);
+    // Trial first (Vitor 13 Dec; priceFirst.ts): "7 days free" at the card-price size, bold, then "then … a year" on
+    // the smaller line; the button never names the trial.
+    expect(screen.getByTestId("me-plus-banner-trial")).toHaveTextContent(m.trialFree);
+    expect(screen.getByTestId("me-plus-banner-trial").className).toBe(PLUS_CARD_PRICE);
+    expect(screen.getByTestId("me-plus-banner-trial").nextElementSibling).toBe(screen.getByTestId("me-plus-banner-price"));
+    expect(screen.getByTestId("me-plus-banner-price")).toHaveTextContent(m.thenPriceYear.replace("{price}", "US$59.99"));
+    expect(screen.getByTestId("me-plus-banner-price").className).toBe(PLUS_CARD_TRIAL);
     expect(screen.getByTestId("me-plus-try")).toHaveAttribute("href", "/app/me/plus");
     expect(screen.getByTestId("me-plus-try")).toHaveTextContent(m.seePlus);
   });

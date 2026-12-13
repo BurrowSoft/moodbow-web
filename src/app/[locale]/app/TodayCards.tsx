@@ -44,13 +44,20 @@ export function TodayPlusCard({ trial, price, offer = null, date }: { trial: boo
           {t("todayCardTitle")}
         </Link>
       </h2>
-      {/* Price first (priceFirst.ts): the yearly price in the card's main ink, the free week on its own smaller line. */}
-      <p data-testid="today-plus-price" className={TODAY_CARD_PRICE}>
-        {t("priceYear", { price })}
-      </p>
-      {trial && (
-        <p data-testid="today-plus-trial" className={TODAY_CARD_TRIAL}>
-          {t("trialIncluded")}
+      {/* With the free week, trial first (priceFirst.ts; Vitor 13 Dec): "7 days free" in the card's main ink, then
+          "then {price} a year" on its own smaller line. Without it, price first: the yearly price alone. */}
+      {trial ? (
+        <>
+          <p data-testid="today-plus-trial" className={TODAY_CARD_PRICE}>
+            {t("trialFree")}
+          </p>
+          <p data-testid="today-plus-price" className={TODAY_CARD_TRIAL}>
+            {t("thenPriceYear", { price })}
+          </p>
+        </>
+      ) : (
+        <p data-testid="today-plus-price" className={TODAY_CARD_PRICE}>
+          {t("priceYear", { price })}
         </p>
       )}
     </section>

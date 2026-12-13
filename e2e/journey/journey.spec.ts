@@ -2077,6 +2077,8 @@ test("large text: the Plus screen at 300 % on a 320 px phone, free and in the fr
       expect(landing.title[0], `${saved}: the title's top on screen`).toBeGreaterThanOrEqual(0);
       expect(landing.title[1], `${saved}: the title above the offer`).toBeLessThanOrEqual(landing.offerTop);
       expect(await inView("plus-top-price"), `${saved}: the price on landing`).toBe(true);
+      // With the free week, trial first (Vitor 13 Dec): "7 days free" above the price line, both in view with the rest.
+      if ((await page.getByTestId("plus-top-trial").count()) > 0) expect(await inView("plus-top-trial"), `${saved}: 7 days free on landing`).toBe(true);
       expect(await inView("plus-top-renews"), `${saved}: the renewal line on landing`).toBe(true);
       expect(await inView("plus-top-start"), `${saved}: the button on landing`).toBe(true);
       // Before the feature table.
@@ -2087,6 +2089,7 @@ test("large text: the Plus screen at 300 % on a 320 px phone, free and in the fr
       await page.getByTestId("plus-footer").evaluate((el) => el.scrollIntoView({ block: "start" }));
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
       for (const id of ["plus-price", "plus-renews", "plus-start"]) expect(await inView(id), `${saved}, at the end: ${id} in view`).toBe(true);
+      if ((await page.getByTestId("plus-trial").count()) > 0) expect(await inView("plus-trial"), `${saved}, at the end: 7 days free in view`).toBe(true);
       const order = await page.evaluate(() => {
         const top = (sel: string) => document.querySelector(sel)!.getBoundingClientRect().top;
         return { notNowFirst: top('[data-testid="plus-rest"] [data-testid="plus-not-now"]') < top('[data-testid="plus-price"]') };
@@ -2112,6 +2115,7 @@ test("large text: the Plus screen at 300 % on a 320 px phone, free and in the fr
       await page.getByTestId("plus-footer").evaluate((el) => el.scrollIntoView({ block: "start" }));
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
       for (const id of ["plus-price", "plus-renews", "plus-start"]) expect(await inView(id), `${saved}, short screen, at the end: ${id} in view`).toBe(true);
+      if ((await page.getByTestId("plus-trial").count()) > 0) expect(await inView("plus-trial"), `${saved}, short screen, at the end: 7 days free in view`).toBe(true);
       expect(await page.getByTestId("plus-screen").evaluate((el) => el.lastElementChild?.getAttribute("data-testid")), `${saved}: the price block ends the Plus screen`).toBe("plus-footer");
       const order = await page.evaluate(() => {
         const top = (sel: string) => document.querySelector(sel)!.getBoundingClientRect().top;

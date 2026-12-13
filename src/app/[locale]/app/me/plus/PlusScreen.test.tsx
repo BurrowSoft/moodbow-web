@@ -5,6 +5,7 @@ import messages from "@/messages/en.json";
 import aiPlan from "../../../../../../content/contracts/ai-plan.json";
 import { SAVE_WAIT_MS } from "@/lib/ui/withTimeout";
 import type { PlusView } from "@/lib/plus/view";
+import { PRICE_LINE, SECONDARY_LINE } from "@/lib/ui/priceFirst";
 
 const refresh = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
@@ -36,12 +37,17 @@ describe("PlusScreen: the table scrolls, the footer never does", () => {
   it("before the trial: the price, the renewal line and one button, in the footer; no first-charge date", () => {
     show({ kind: "free", trial: true });
     const footer = screen.getByTestId("plus-footer");
-    // Price first (UX, 8 Dec; priceFirst.ts): the yearly price, "7 days free, then …" under it, the trial button (UX
-    // ruling A, 13 Dec), the renewal.
-    expect(within(footer).getByTestId("plus-price")).toHaveTextContent("US$59.99 a year");
-    expect(within(footer).getByTestId("plus-trial")).toHaveTextContent(m.trialThen.replace("{price}", "US$59.99"));
+    // Trial first (Vitor 13 Dec; priceFirst.ts): "7 days free" leads at the price line's size, "then … a year" under it
+    // at the secondary size, the trial button (UX ruling A, 13 Dec), the renewal.
+    expect(within(footer).getByTestId("plus-trial")).toHaveTextContent(m.trialFree);
+    expect(within(footer).getByTestId("plus-trial").className).toContain(PRICE_LINE);
+    expect(within(footer).getByTestId("plus-trial").nextElementSibling).toBe(within(footer).getByTestId("plus-price"));
+    expect(within(footer).getByTestId("plus-price")).toHaveTextContent(m.thenPriceYear.replace("{price}", "US$59.99"));
+    expect(within(footer).getByTestId("plus-price").className).toContain(SECONDARY_LINE);
     expect(within(footer).getByTestId("plus-renews")).toHaveTextContent(m.renews);
-    expect(within(footer).getByTestId("plus-cancel")).toHaveTextContent(m.cancelWhere);
+    // One cancel line only (Vitor 13 Dec): the renewal says "Cancel anytime"; no separate where-to-cancel line.
+    expect(screen.queryByTestId("plus-cancel")).toBeNull();
+    expect(screen.getByTestId("plus-screen").textContent).not.toContain(m.cancelWhere);
     expect(within(footer).getByTestId("plus-start")).toHaveTextContent(m.startTrial);
     expect(within(footer).getByTestId("plus-not-now")).toHaveAttribute("href", "/app/me");
     expect(footer.textContent).not.toMatch(/20\d\d|charged on|reminder/i);
@@ -102,7 +108,10 @@ describe("PlusScreen: the table scrolls, the footer never does", () => {
 
   it("the free week used: the yearly price and Start Plus", () => {
     show({ kind: "free", trial: false });
+    // No free week: price first, unchanged (the yearly price at the lead size, no trial line).
     expect(screen.getByTestId("plus-price")).toHaveTextContent("US$59.99 a year");
+    expect(screen.getByTestId("plus-price").className).toContain(PRICE_LINE);
+    expect(screen.queryByTestId("plus-trial")).toBeNull();
     expect(screen.getByTestId("plus-renews")).toHaveTextContent(m.renews);
     expect(screen.getByTestId("plus-start")).toHaveTextContent(m.start);
   });
@@ -170,9 +179,10 @@ describe("PlusScreen: the table scrolls, the footer never does", () => {
     const { unmount } = show({ kind: "free", trial: true });
     const footer = screen.getByTestId("plus-footer");
     expect(screen.getByTestId("plus-screen")).toHaveAttribute("data-large");
-    expect(within(footer).getByTestId("plus-price")).toHaveTextContent("US$59.99 a year");
-    // At large text the "7 days free, then …" line steps aside; the button still names the trial (UX, 13 Dec).
-    expect(within(footer).queryByTestId("plus-trial")).toBeNull();
+    // Trial first at large text too (Vitor 13 Dec): the lead line and the price line both stay, with the button
+    // naming the trial and the renewal line (the journey's 300 % rule).
+    expect(within(footer).getByTestId("plus-trial")).toHaveTextContent(m.trialFree);
+    expect(within(footer).getByTestId("plus-price")).toHaveTextContent(m.thenPriceYear.replace("{price}", "US$59.99"));
     expect(within(footer).getByTestId("plus-renews")).toHaveTextContent(m.renews);
     expect(within(footer).getByTestId("plus-start")).toHaveTextContent(m.startTrial);
     // Pinned (wider than a 13em column): no copy under the title.
@@ -330,7 +340,9 @@ describe("PlusScreen: the close X and the Christmas offer (1.3)", () => {
     expect(within(footer).getByTestId("plus-start")).toHaveTextContent(m.start);
     expect(within(footer).getByTestId("plus-renews")).toHaveTextContent(m.renews);
     expect(within(footer).getByTestId("plus-start").nextElementSibling).toBe(within(footer).getByTestId("plus-renews"));
-    expect(within(footer).getByTestId("plus-cancel")).toHaveTextContent(m.cancelWhere);
+    // One cancel line only (Vitor 13 Dec): the renewal says "Cancel anytime"; no separate where-to-cancel line.
+    expect(screen.queryByTestId("plus-cancel")).toBeNull();
+    expect(screen.getByTestId("plus-screen").textContent).not.toContain(m.cancelWhere);
     expect(footer.textContent).not.toMatch(/7 days|free|%|half/i);
   });
   it("the offer at large text: the pinned footer is the price-first block only; the offer's name and end date close the content, small and muted", () => {
@@ -352,8 +364,8 @@ describe("PlusScreen: the close X and the Christmas offer (1.3)", () => {
     expect(note).toHaveTextContent(m.offerStripBody);
     expect(note).toHaveTextContent("31 December");
     expect(note.className).toContain("text-muted");
-    // Next to where to cancel, in the scrolling content.
-    expect(screen.getByTestId("plus-cancel").compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // No where-to-cancel line at large text either (Vitor 13 Dec).
+    expect(screen.queryByTestId("plus-cancel")).toBeNull();
     rect.mockRestore();
     vi.unstubAllGlobals();
   });
@@ -367,10 +379,10 @@ describe("PlusScreen: the close X and the Christmas offer (1.3)", () => {
 });
 
 describe("PlusScreen: the footer's order, and the short screen (#271's unpin, restored)", () => {
-  it("the price, the free week under it, the button, the renewal line under it, then where to cancel", () => {
+  it("with the free week: 7 days free, the price under it, the button, then the renewal line under it", () => {
     show({ kind: "free", trial: true });
     const ids = [...screen.getByTestId("plus-footer").querySelectorAll("[data-testid]")].map((e) => e.getAttribute("data-testid"));
-    const order = ["plus-price", "plus-trial", "plus-start", "plus-renews", "plus-cancel"].map((id) => ids.indexOf(id));
+    const order = ["plus-trial", "plus-price", "plus-start", "plus-renews"].map((id) => ids.indexOf(id));
     expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(order.every((i) => i >= 0)).toBe(true);
   });

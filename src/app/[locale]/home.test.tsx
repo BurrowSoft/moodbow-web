@@ -111,7 +111,7 @@ describe("Home page", () => {
     const shown = [...document.body.querySelectorAll("*:not(script)")].map((e) => [...e.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join("")).join(" ");
     expect(shown).not.toMatch(/[€$£¥฿₫₹]|US\$|R\$|Rp\s?\d|\d+[.,]\d{2}\b/);
     const plus = messages.plus as Record<string, string>;
-    for (const key of ["priceYear", "offerPriceLine", "trialIncluded", "renews"]) {
+    for (const key of ["priceYear", "offerPriceLine", "trialIncluded", "thenPriceYear", "renews"]) {
       const fixed = plus[key].split(/\{\w+\}/).map((s) => s.trim()).filter((s) => s.length > 3);
       for (const part of fixed) expect(shown, key).not.toContain(part);
     }

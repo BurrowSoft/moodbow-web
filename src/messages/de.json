@@ -1064,7 +1064,7 @@
     "paletteSea": "Meer",
     "rowBreathing": "Mehr Arten zu atmen",
     "rowPrompts": "Fragensammlung",
-    "todayCardTitle": "Sieh deine Stimmungen im Verlauf",
+    "todayCardTitle": "Lerne dich mit KI besser kennen",
     "close": "Schließen",
     "offerLabel": "Weihnachts­angebot",
     "offerBannerBody": "Tiefere Einblicke für das kommende Jahr: Jahres­diagramme, deine Muster, Was mir guttut, Briefe an mein zukünftiges Ich und mehr.",
@@ -1088,6 +1088,8 @@
     "trialIncluded": "Mit einer 7-tägigen kostenlosen Testphase.",
     "startTrial": "Meine 7 kostenlosen Tage starten",
     "trialThen": "7 Tage kostenlos, danach {price} pro Jahr",
+    "trialFree": "7 Tage kostenlos",
+    "thenPriceYear": "danach {price} pro Jahr",
     "offerPriceLine": "{offer} im ersten Jahr, danach {price} pro Jahr"
   },
   "year": {

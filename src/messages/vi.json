@@ -1064,7 +1064,7 @@
     "paletteSea": "Biển",
     "rowBreathing": "Thêm cách hít thở",
     "rowPrompts": "Thư viện gợi ý viết",
-    "todayCardTitle": "Xem tâm trạng của bạn theo thời gian",
+    "todayCardTitle": "Hiểu bản thân sâu sắc hơn cùng AI",
     "close": "Đóng",
     "offerLabel": "Ưu đãi đặc biệt mùa Giáng sinh",
     "offerBannerBody": "Thống kê sâu hơn cho năm tới: biểu đồ theo năm, xu hướng, Điều nâng đỡ mình, thư gửi mình của tương lai và hơn thế nữa.",
@@ -1088,6 +1088,8 @@
     "trialIncluded": "Bao gồm 7 ngày dùng thử miễn phí.",
     "startTrial": "Bắt đầu 7 ngày dùng thử miễn phí",
     "trialThen": "Miễn phí 7 ngày, sau đó {price} một năm",
+    "trialFree": "Miễn phí 7 ngày",
+    "thenPriceYear": "sau đó {price} một năm",
     "offerPriceLine": "{offer} cho năm đầu tiên, sau đó {price} một năm"
   },
   "year": {

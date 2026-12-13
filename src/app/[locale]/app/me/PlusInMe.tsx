@@ -274,14 +274,22 @@ export function PlusBanner({ trial, price, offer = null, id, tryId, compact = fa
       )}
       {!(offer && compact) && <p>{offer ? t("offerBannerBody") : t("bannerBody")}</p>}
       {/* No price from Stripe: the card without it, and no trial line (UX, 13 Dec). */}
+      {/* With the free week, trial first (priceFirst.ts; Vitor 13 Dec): "7 days free" at the card-price size, then
+          "then {price} a year" on the smaller line. Without it, price first: the yearly price alone. */}
       {!offer && price !== null && (
         <div>
-          <p data-testid={`${id}-price`} className={PLUS_CARD_PRICE}>
-            {t("priceYear", { price })}
-          </p>
-          {trial && (
-            <p data-testid={`${id}-trial`} className={PLUS_CARD_TRIAL}>
-              {t("trialIncluded")}
+          {trial ? (
+            <>
+              <p data-testid={`${id}-trial`} className={PLUS_CARD_PRICE}>
+                {t("trialFree")}
+              </p>
+              <p data-testid={`${id}-price`} className={PLUS_CARD_TRIAL}>
+                {t("thenPriceYear", { price })}
+              </p>
+            </>
+          ) : (
+            <p data-testid={`${id}-price`} className={PLUS_CARD_PRICE}>
+              {t("priceYear", { price })}
             </p>
           )}
         </div>

@@ -270,11 +270,6 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
         <p data-testid={id("renews")} className={`${SECONDARY_LINE} ${large ? (top ? "leading-tight" : "leading-snug") : ""}`}>
           {t("renews")}
         </p>
-        {!large && (
-          <p data-testid={id("cancel")} className="text-[0.875em] text-muted">
-            {t("cancelWhere")}
-          </p>
-        )}
       </>
     ) : price === null ? (
       <>
@@ -288,19 +283,24 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
       </>
     ) : (
       <>
-        {/* Price first (priceFirst.ts): the yearly price is the largest, boldest pricing text, with or without the
-            free week; the free week is a smaller line under it ("7 days free, then …"), and with the free week the
-            button names it (UX ruling A, 13 Dec, as in the app). At large text the
-            lines sit closer (de: three lines at 32 px), so the content keeps room. The order (UX, the Web Tester's
-            board comparison): the price, the button, the renewal line under it, then where to cancel. */}
-        <p data-testid={id("price")} className={`${PRICE_LINE} ${large ? "leading-tight" : ""}`}>
-          {t("priceYear", { price })}
-        </p>
-        {/* At large text the block keeps the price, the trial-naming button and the renewal line together in view, so
-            the "7 days free, then …" line steps aside there (UX, 13 Dec: de at 300 % on 320 × 480 didn't fit). */}
-        {view.trial && !large && (
-          <p data-testid={id("trial")} className={SECONDARY_LINE}>
-            {t("trialThen", { price })}
+        {/* With the free week, trial first (priceFirst.ts; Vitor 13 Dec): "7 days free" leads at the price line's size,
+            and "then {price} a year" is the smaller line under it, at every text size (it is the price). Without it,
+            price first: the yearly price is the largest, boldest pricing text. The button names the free week when
+            there is one (UX ruling A, 13 Dec, as in the app). At large text the lines sit closer, so the content keeps
+            room. The order (UX, the Web Tester's board comparison): the lead line, the price line when trial, the
+            button, then the renewal line under it. */}
+        {view.trial ? (
+          <>
+            <p data-testid={id("trial")} className={`${PRICE_LINE} ${large ? "leading-tight" : ""}`}>
+              {t("trialFree")}
+            </p>
+            <p data-testid={id("price")} className={`${SECONDARY_LINE} ${large ? "leading-tight" : ""}`}>
+              {t("thenPriceYear", { price })}
+            </p>
+          </>
+        ) : (
+          <p data-testid={id("price")} className={`${PRICE_LINE} ${large ? "leading-tight" : ""}`}>
+            {t("priceYear", { price })}
           </p>
         )}
         <button type="button" data-testid={id("start")} disabled={busy} onClick={() => void go("/api/checkout/stripe")} className={`${dialogButton(true)} ${large ? "leading-tight" : ""}`}>
@@ -308,16 +308,11 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
         </button>
         {/* In em, so it follows the footer's cap at large text (the same size as before otherwise). */}
         {/* Under the title its lines sit a little closer still, so the three are in view on landing (#410's CI, de). */}
+        {/* "Renews yearly. Cancel anytime." is the one cancel line (Vitor 13 Dec: never "cancel anytime" twice, so the
+            separate where-to-cancel line is gone from every purchase block). */}
         <p data-testid={id("renews")} className={`${SECONDARY_LINE} ${large ? (top ? "leading-tight" : "leading-snug") : ""}`}>
           {t("renews")}
         </p>
-        {/* Where to cancel (the Reviewer's ruling): here, or at the end of the content at large text,
-            where the pinned part keeps only the price, the button and the renewal. */}
-        {!large && (
-          <p data-testid={id("cancel")} className="text-[0.875em] text-muted">
-            {t("cancelWhere")}
-          </p>
-        )}
       </>
     );
   };
@@ -338,11 +333,6 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
           </p>
         )
       ) : null}
-      {!has && large && (
-        <p data-testid="plus-cancel" className="text-sm text-muted">
-          {t("cancelWhere")}
-        </p>
-      )}
       {/* During the offer the screen names it and its end date in every layout (UX, 8 Dec). In the large layout the
           footer keeps only the price-first block, so the strip's words come here, small and muted: under the same cap
           as the price's block, so the price stays at least 1.3× them at every size (priceFirst.ts). */}
