@@ -1064,7 +1064,7 @@
     "paletteSea": "Mar",
     "rowBreathing": "Mais formas de respirar",
     "rowPrompts": "Biblioteca de perguntas",
-    "todayCardTitle": "Veja seus humores ao longo do tempo",
+    "todayCardTitle": "Conheça-se mais a fundo com a IA",
     "close": "Fechar",
     "offerLabel": "Oferta especial de Natal",
     "offerBannerBody": "Insights mais profundos para o ano que vem: gráficos anuais, seus padrões, O que me faz bem, as cartas para o meu eu do futuro e mais.",
@@ -1088,6 +1088,8 @@
     "trialIncluded": "Inclui um teste grátis de 7 dias.",
     "startTrial": "Começar meus 7 dias grátis",
     "trialThen": "7 dias grátis, depois {price} por ano",
+    "trialFree": "7 dias grátis",
+    "thenPriceYear": "depois {price} por ano",
     "offerPriceLine": "{offer} no primeiro ano, depois {price} por ano"
   },
   "year": {

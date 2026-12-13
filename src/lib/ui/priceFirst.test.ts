@@ -14,6 +14,8 @@ const size = (classes: string) => {
 };
 
 // Price first (UX, 8 Dec, as the app's #371): the billed amount at least 1.3 times every trial or offer line's size, bold.
+// With the free week the same class pairs carry trial first (Vitor 13 Dec): "7 days free" in the lead class, the price
+// line in the minor one; the sizes and their ratio are unchanged.
 describe("price first: the price is at least 1.3× the trial and offer lines, and bold", () => {
   const pairs: [string, string, string][] = [
     ["the Plus screen: the price over the trial, renewal and offer lines", PRICE_LINE, SECONDARY_LINE],

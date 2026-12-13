@@ -1064,7 +1064,7 @@
     "paletteSea": "Sea",
     "rowBreathing": "More ways to breathe",
     "rowPrompts": "Prompt library",
-    "todayCardTitle": "See your moods over time",
+    "todayCardTitle": "Get to know yourself deeper with AI",
     "close": "Close",
     "offerLabel": "Christmas special offer",
     "offerBannerBody": "Deeper insights for the year ahead: yearly charts, patterns, What lifts me, letters to future me and more.",
@@ -1088,6 +1088,8 @@
     "trialIncluded": "Includes a 7-day free trial.",
     "startTrial": "Start my 7-day free trial",
     "trialThen": "7 days free, then {price} a year",
+    "trialFree": "7 days free",
+    "thenPriceYear": "then {price} a year",
     "offerPriceLine": "{offer} for your first year, then {price} a year"
   },
   "year": {

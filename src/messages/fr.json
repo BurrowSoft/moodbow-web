@@ -1064,7 +1064,7 @@
     "paletteSea": "Mer",
     "rowBreathing": "Plus de façons de respirer",
     "rowPrompts": "Bibliothèque de questions",
-    "todayCardTitle": "Voyez vos humeurs dans le temps",
+    "todayCardTitle": "Apprenez à mieux vous connaître avec l'IA",
     "close": "Fermer",
     "offerLabel": "Offre spéciale de Noël",
     "offerBannerBody": "Des statistiques plus poussées pour l'année à venir : des graphiques annuels, vos tendances, Ce qui me fait du bien, les lettres à mon futur moi et plus encore.",
@@ -1088,6 +1088,8 @@
     "trialIncluded": "Essai gratuit de 7 jours inclus.",
     "startTrial": "Commencer mes 7 jours gratuits",
     "trialThen": "7 jours gratuits, puis {price} par an",
+    "trialFree": "7 jours gratuits",
+    "thenPriceYear": "puis {price} par an",
     "offerPriceLine": "{offer} la première année, puis {price} par an"
   },
   "year": {

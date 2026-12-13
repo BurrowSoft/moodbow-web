@@ -5,6 +5,12 @@
 //   2. the trial and offer lines are smaller and secondary, under it;
 //   3. no button names the trial, "free" or the offer: they say Start Plus or See Plus.
 // The Plus screen's footer (PlusScreen.tsx), Me's Plus card and Today's (PlusInMe.tsx's PlusBanner, TodayCards.tsx).
+// Trial first on the web (Vitor 13 Dec, UX accepted it for the trial case only): with the free week, the lead line is
+// "7 days free" (plus.trialFree) in the price's class, and the billed amount is the smaller line right under it, "then
+// {price} a year" (plus.thenPriceYear), in the trial's class: the same two sizes, swapped. Since #488 the Plus screen's
+// button names the free week (Start my 7-day free trial). Without the free week, and during an offer, rules 1 and 2 hold
+// as above. The app keeps its own rule (3.1.2(c)); it has no link to the web's Plus page or checkout. Stripe Checkout's
+// line above Pay (checkoutLine.ts) is unchanged: Stripe's own summary leads with the free days there.
 // Sizes in em, so each follows its block's own size and decision 231's cap at large text, and the ratio holds at every
 // text size. priceFirst.test.ts pins each ratio; e2e/large-text.spec.ts measures it in a browser at 100 % and 200 %.
 import { LABEL_TRACKING } from "./largeText";
