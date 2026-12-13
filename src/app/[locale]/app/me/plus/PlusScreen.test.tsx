@@ -36,12 +36,13 @@ describe("PlusScreen: the table scrolls, the footer never does", () => {
   it("before the trial: the price, the renewal line and one button, in the footer; no first-charge date", () => {
     show({ kind: "free", trial: true });
     const footer = screen.getByTestId("plus-footer");
-    // Price first (UX, 8 Dec; priceFirst.ts): the yearly price, the free week under it, Start Plus, the renewal.
+    // Price first (UX, 8 Dec; priceFirst.ts): the yearly price, "7 days free, then …" under it, the trial button (UX
+    // ruling A, 13 Dec), the renewal.
     expect(within(footer).getByTestId("plus-price")).toHaveTextContent("US$59.99 a year");
-    expect(within(footer).getByTestId("plus-trial")).toHaveTextContent(m.trialIncluded);
+    expect(within(footer).getByTestId("plus-trial")).toHaveTextContent(m.trialThen.replace("{price}", "US$59.99"));
     expect(within(footer).getByTestId("plus-renews")).toHaveTextContent(m.renews);
     expect(within(footer).getByTestId("plus-cancel")).toHaveTextContent(m.cancelWhere);
-    expect(within(footer).getByTestId("plus-start")).toHaveTextContent(m.start);
+    expect(within(footer).getByTestId("plus-start")).toHaveTextContent(m.startTrial);
     expect(within(footer).getByTestId("plus-not-now")).toHaveAttribute("href", "/app/me");
     expect(footer.textContent).not.toMatch(/20\d\d|charged on|reminder/i);
     // The table is in its own box with a scrollbar that's always there.
@@ -170,9 +171,10 @@ describe("PlusScreen: the table scrolls, the footer never does", () => {
     const footer = screen.getByTestId("plus-footer");
     expect(screen.getByTestId("plus-screen")).toHaveAttribute("data-large");
     expect(within(footer).getByTestId("plus-price")).toHaveTextContent("US$59.99 a year");
-    expect(within(footer).getByTestId("plus-trial")).toHaveTextContent(m.trialIncluded);
+    // At large text the "7 days free, then …" line steps aside; the button still names the trial (UX, 13 Dec).
+    expect(within(footer).queryByTestId("plus-trial")).toBeNull();
     expect(within(footer).getByTestId("plus-renews")).toHaveTextContent(m.renews);
-    expect(within(footer).getByTestId("plus-start")).toBeTruthy();
+    expect(within(footer).getByTestId("plus-start")).toHaveTextContent(m.startTrial);
     // Pinned (wider than a 13em column): no copy under the title.
     expect(screen.queryByTestId("plus-offer-top")).toBeNull();
     expect(within(footer).queryByTestId("plus-not-now")).toBeNull();

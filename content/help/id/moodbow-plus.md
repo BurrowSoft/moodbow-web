@@ -9,7 +9,7 @@ topic: Privacy & account
 
 **Plus menambahkan:** Wawasan (minggu, bulan, 3 bulan, tahun, dan sepanjang waktu), pola dan Yang membuatku lebih baik, Kilas balik tahunan, surat untuk diriku nanti, lebih banyak tema (dan ikon aplikasi di aplikasi), PDF jurnalmu dengan desain khusus, dan pustaka pemantik untuk menulis. Pemantik Hari berat di pustaka pemantik gratis untuk semua orang.{pending:plus} Di web, Plus juga menambahkan lebih banyak cara bernapas di menu **Hal yang membantuku**, dan lebih banyak pengingat.{/pending}
 
-{pending:ai_plans_live}**Refleksi AI:** 7 per minggu di paket gratis, 21 dengan Plus, dan dengan Plus kamu bisa memilih balasan yang lebih dalam (Claude Sonnet 5.5). **Mingguanmu**, laporan AI mingguan, hadir bersama Plus dan tidak dihitung dalam jatah 21.
+{pending:ai_plans_live}**Refleksi AI:** 7 per minggu di paket gratis, 21 dengan Plus, dan dengan Plus kamu bisa memilih balasan yang lebih dalam. **Mingguanmu**, laporan AI mingguan, hadir bersama Plus dan tidak dihitung dalam jatah 21.
 
 {/pending}**Pola lainnya** bisa mencakup tag milikmu sendiri, setelah kamu memakainya.
 

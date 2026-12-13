@@ -156,7 +156,7 @@ describe("POST /api/checkout/stripe", () => {
       expect(p.metadata).toMatchObject({ offer: "christmas", app: "moodbow" });
       expect(String(stripe.checkout.sessions.create.mock.calls[0][1]?.idempotencyKey)).toContain("-offer-");
       // Both billed amounts above Pay; no free week named.
-      expect(p.custom_text).toEqual({ submit: { message: "**€24.99 for your first year, then €49.99 a year**. Renews automatically." } });
+      expect(p.custom_text).toEqual({ submit: { message: "**€24.99 for your first year, then €49.99 a year**. Renews yearly. Cancel anytime." } });
       expect(en.plus.offerPriceLine).toBe("{offer} for your first year, then {price} a year");
     } finally {
       vi.useRealTimers();
@@ -209,7 +209,7 @@ describe("POST /api/checkout/stripe", () => {
     expect(stripe.checkout.sessions.list).toHaveBeenCalledWith({ status: "open", limit: 100, customer: "cus_9" });
     expect(p.success_url).toBe(`${ORIGIN}/app/me/plus?started=1`);
     // No free week in this checkout: the line doesn't name one.
-    expect(p.custom_text).toEqual({ submit: { message: "**€49.99 a year**. Renews automatically." } });
+    expect(p.custom_text).toEqual({ submit: { message: "**€49.99 a year**. Renews yearly. Cancel anytime." } });
   });
 
   it("Thai: the line's parts joined with a space, no full stop (UX, 8 Dec)", async () => {

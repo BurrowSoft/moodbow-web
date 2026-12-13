@@ -989,7 +989,7 @@
     "rowPdf": "PDF jurnalmu dengan desain menarik",
     "rowReminders": "Lebih dari satu pengingat harian",
     "rowAiPlus": "Lebih banyak refleksi AI dan laporan AI mingguan",
-    "renews": "Diperpanjang otomatis.",
+    "renews": "Diperpanjang setiap tahun. Batalkan kapan saja.",
     "cancelWhere": "Batalkan kapan saja di Saya → Moodbow Plus.",
     "start": "Mulai Plus",
     "manage": "Kelola Plus",
@@ -1084,8 +1084,10 @@
     "liftsFooter": "Pola, bukan penyebab. Hanya kamu yang bisa melihat ini.",
     "liftsNone": "Terus beri tag pada hari-harimu. Pola akan muncul setelah beberapa minggu.",
     "rowAiWeek": "Refleksi AI setiap minggu",
-    "rowAiDeeper": "Balasan AI lebih mendalam (Claude Sonnet 5.5)",
+    "rowAiDeeper": "Balasan AI lebih mendalam",
     "trialIncluded": "Termasuk uji coba gratis 7 hari.",
+    "startTrial": "Mulai uji coba gratis 7 hariku",
+    "trialThen": "Gratis 7 hari, lalu {price} per tahun",
     "offerPriceLine": "{offer} untuk tahun pertama, lalu {price} per tahun"
   },
   "year": {

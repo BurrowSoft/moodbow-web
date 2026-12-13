@@ -12,7 +12,7 @@ de-draft: true
 
 **Erneut reflektieren** (in der App): Wenn du den Eintrag, einen Check-in aus den Tagen davor oder deine KI-Einstellungen (Ton, Schwerpunkte, Sprache oder Antwortstil) änderst, kannst du eine neue Reflexion anfordern. Sie ersetzt die alte und nutzt eine deiner Reflexionen, oder Credits, wenn deine Woche aufgebraucht ist.
 
-**Ausführlich oder Kurz** (Plus, in der App): Wähle unter **Ich → KI → Antworten** **Ausführlich** für tiefere Antworten (Claude Sonnet 5.5) oder **Kurz** für kürzere Antworten, die weniger Credits nutzen (Claude Haiku 5.5). Der kostenlose Plan nutzt Claude Haiku 5.5.
+**Ausführlich oder Kurz** (Plus, in der App): Wähle unter **Ich → KI → Antworten** **Ausführlich** für tiefere Antworten oder **Kurz** für kürzere Antworten, die weniger Credits nutzen.
 
 **Wenn es schwer ist:** Wenn ein Eintrag so klingt, als ginge es dir gerade sehr schlecht, ist seine Reflexion immer kostenlos und zählt nie für deine Woche. Hilfe hängt nie von deinem Plan ab.
 
