@@ -136,10 +136,16 @@ export async function plusDeal(country: string | null | undefined, withOffer: bo
 async function readDeal(priceId: string, wanted: string, withOffer: boolean): Promise<PlusDeal | null> {
   const stripe = getStripe();
   const price = await stripe.prices.retrieve(priceId, { expand: ["currency_options"] });
+  // The person's currency only: its option, or the Price's own when that is it. Neither (an option left out
+  // in Stripe): no deal, so no price and no checkout, never another currency (UX, 13 Dec). Logged with the
+  // Price and the currency only, so a missing option can be found.
   const own = price.currency_options?.[wanted]?.unit_amount;
-  const currency = typeof own === "number" ? wanted : price.currency;
-  const year = typeof own === "number" ? own : price.unit_amount;
-  if (typeof year !== "number") return null;
+  const year = typeof own === "number" ? own : price.currency === wanted ? price.unit_amount : null;
+  if (typeof year !== "number") {
+    console.warn("[plus-prices] no amount for this currency", { priceId, currency: wanted });
+    return null;
+  }
+  const currency = wanted;
   let firstYear: number | null = null;
   const couponId = process.env.STRIPE_PLUS_OFFER_COUPON_ID?.trim() || null;
   if (withOffer && couponId) {
