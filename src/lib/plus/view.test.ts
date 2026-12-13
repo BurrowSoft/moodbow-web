@@ -51,13 +51,13 @@ describe("plusView: what a page shows about Plus", () => {
   });
 });
 
-describe("plusPriceLabel: US$59.99 in the language's own format, never a bare $", () => {
+describe("plusPriceLabel: US$29.99 in the language's own format, never a bare $", () => {
   it.each(["en", "fr", "es", "pt-br", "de", "it", "th", "vi", "id"])("%s", (locale) => {
     const label = plusPriceLabel(locale);
-    expect(label).toMatch(/59[.,]99/);
+    expect(label).toMatch(/29[.,]99/);
     expect(label).toMatch(/US|USD/);
   });
-  it("English: US$59.99", () => {
-    expect(plusPriceLabel("en")).toBe("US$59.99");
+  it("English: US$29.99", () => {
+    expect(plusPriceLabel("en")).toBe("US$29.99");
   });
 });

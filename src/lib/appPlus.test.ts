@@ -7,8 +7,8 @@ import { isPendingMet, renderLegal } from "./legalContent";
 // about Plus itself shows with either, so nobody buys in the app without the Plus Terms on moodbow.com. The web's purchase
 // bits (Manage Plus via Stripe, the failed-payment retry) show only with the web's `plus`, the Christmas offer only with
 // offer_live. Three states, each page rendered as Production would render it: today, the app's Plus only, and the web's too.
-// Since group 1 (web Plus, 20 Nov) today is the web's Plus too, with the offer's Terms block: plus and offer_live met
-// (the offer's window opens itself on 1 Dec), after the app's Plus (group 5).
+// Since group 1 (web Plus, 20 Nov) today is the web's Plus too, after the app's Plus (group 5). The Christmas offer
+// ended early on 13 Dec 2026 (offer_live unmet), so today is the web's Plus without the offer's Terms block.
 const WEB = new Set(["plus", "offer_live"]);
 const today = (id: string) => isPendingMet(id);
 const appOnly = (id: string) => id === "app_plus" || (!WEB.has(id) && isPendingMet(id));
@@ -26,10 +26,10 @@ const ALSO_ON_WEB = { en: " On the web, Plus also adds", es: " En la web, Plus t
 const MANAGE_PLUS = { en: "Manage Plus", es: "Gestionar Plus", fr: "Gérer Plus", de: "Plus verwalten", it: "Gestisci Plus", "pt-br": "Gerenciar o Plus", th: "จัดการ Plus", vi: "Quản lý Plus", id: "Kelola Plus" };
 
 describe("Plus in the app before the web's (app_plus alone)", () => {
-  it("today: the app's Plus (group 5) and the web's (group 1) are both met, and the offer", () => {
+  it("today: the app's Plus (group 5) and the web's (group 1) are both met; the offer ended", () => {
     expect(isPendingMet("app_plus")).toBe(true);
     expect(isPendingMet("plus")).toBe(true);
-    expect(isPendingMet("offer_live")).toBe(true);
+    expect(isPendingMet("offer_live")).toBe(false);
   });
 
   it("the Terms: the Plus section and the stores' parts, without Manage Plus via Stripe, the failed-payment retry or the offer", () => {
@@ -39,7 +39,7 @@ describe("Plus in the app before the web's (app_plus alone)", () => {
     };
     for (const [locale, c] of Object.entries(CASES)) {
       const now = legal(locale, "terms", today), app = legal(locale, "terms", appOnly), all = legal(locale, "terms", web);
-      for (const w of [c.section, c.store, ...c.webOnly, c.offer]) expect(now, `${locale} today: ${w}`).toContain(w);
+      expect(now, `${locale} today = the web's Plus, the offer ended`).toBe(all);
       expect(app, `${locale} app`).toContain(c.section);
       expect(app, `${locale} app`).toContain(c.store);
       for (const w of [...c.webOnly, c.offer]) expect(app, `${locale} app: ${w}`).not.toContain(w);
