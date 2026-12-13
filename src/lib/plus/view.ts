@@ -55,11 +55,11 @@ export function extraReminders(view: PlusView | null, stored: unknown): { mode: 
 
 // The price as the page shows it. Until the price table and Stripe's
 // currency_options are read (before launch, UX: the page must show exactly
-// what Checkout charges), US$59.99 in the language's own format.
-export const PLUS_PRICE_USD = 59.99;
+// what Checkout charges), US$29.99 in the language's own format.
+export const PLUS_PRICE_USD = 29.99;
 export function plusPriceLabel(locale: string): string {
   const tag = locale === "en" ? "en-GB" : locale === "pt-br" ? "pt-BR" : locale;
   const symbol = new Intl.NumberFormat(tag, { style: "currency", currency: "USD" }).format(PLUS_PRICE_USD);
-  // Never a bare "$" (de: "59,99 $"): it must say which dollar before the card form.
+  // Never a bare "$" (de: "29,99 $"): it must say which dollar before the card form.
   return symbol.includes("US") ? symbol : new Intl.NumberFormat(tag, { style: "currency", currency: "USD", currencyDisplay: "code" }).format(PLUS_PRICE_USD);
 }
