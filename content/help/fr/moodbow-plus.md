@@ -10,7 +10,7 @@ fr-draft: true
 
 **Plus ajoute :** les Statistiques (semaine, mois, 3 mois, année et tout l'historique), les tendances et Ce qui me fait du bien, le bilan de l'année, les lettres à mon futur moi, plus de thèmes (et d'icônes dans l'app), un PDF soigné de votre journal et une bibliothèque de questions pour écrire. Les questions « Jours difficiles » de la bibliothèque de questions sont gratuites pour tous.{pending:plus} Sur le web, Plus ajoute aussi plus de façons de respirer dans **Ce qui m'aide** et plus de rappels.{/pending}
 
-{pending:ai_plans_live}**Réflexions IA :** 7 par semaine avec l'offre gratuite, 21 avec Plus, et avec Plus vous pouvez choisir des réponses plus approfondies (Claude Sonnet 5.5). **Votre semaine**, le bilan IA de la semaine, est inclus dans Plus et ne compte pas dans les 21.
+{pending:ai_plans_live}**Réflexions IA :** 7 par semaine avec l'offre gratuite, 21 avec Plus, et avec Plus vous pouvez choisir des réponses plus approfondies. **Votre semaine**, le bilan IA de la semaine, est inclus dans Plus et ne compte pas dans les 21.
 
 {/pending}**Plus de tendances** peut inclure vos propres étiquettes, dès que vous les utilisez.
 
