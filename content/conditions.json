@@ -364,8 +364,8 @@
     "what": "1.3 part 2: What lifts me, inside More patterns with Plus (specs/1.3-grounding-and-good-things.md), on the web (#301, with tags-live) and in the app build people have. Ships with 1.3, not with the Plus stack (UX 14 Nov). Also gates the Moodbow Plus article's line about it."
   },
   "region-live": {
-    "met": false,
-    "what": "/api/region answers on Production: the signed country token for functions that are only on in some countries (Bo first, specs/bo-design.md section 7). Before it's met, on Production: REGION_SECRET set by Vitor, and the Web Tester's forged-header row passed on Preview."
+    "met": true,
+    "what": "/api/region answers on Production: the signed country token for functions that are only on in some countries (Bo first, specs/bo-design.md section 7). Met 13 Dec: REGION_SECRET is set on Production. The forged-header row was waived: with Bo in all countries, a forged country header only changes which helpline list is shown, never whether Bo is allowed."
   },
   "bo-pictures-live": {
     "met": false,
