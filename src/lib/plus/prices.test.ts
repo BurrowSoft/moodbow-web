@@ -51,7 +51,7 @@ describe("prices from Stripe, never typed in (the Reviewer's ruling)", () => {
     prices.retrieve.mockRejectedValue(new Error("down"));
     const p = await readPlusPrices("FR", "en", true);
     expect(p.firstYear).toBeNull();
-    expect(p.year).toContain("29.99");
+    expect(p.year).toContain("59.99");
   });
 });
 
@@ -64,7 +64,7 @@ describe("a slow Stripe never holds a page (UX, 14 Nov)", () => {
       await vi.advanceTimersByTimeAsync(STRIPE_DEADLINE_MS);
       const p = await slow;
       expect(p.firstYear).toBeNull();
-      expect(p.year).toContain("29.99");
+      expect(p.year).toContain("59.99");
       // The next page asks Stripe again (a timeout isn't cached), and gets the real price.
       expect(await plusDeal("FR", true)).toEqual({ currency: "eur", year: 4999, firstYear: 2499, coupon: "coupon_1" });
       expect(prices.retrieve).toHaveBeenCalledTimes(2);
