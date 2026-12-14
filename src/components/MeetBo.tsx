@@ -5,8 +5,8 @@ import { MeetBoFigure } from "./MeetBoFigure";
 // Drop, sha 6462ce4d) as inline SVG; globals.css (.meet-bo) runs its idle loop and the 15 s mood cycle with
 // CSS only, and only with no reduced-motion preference. The attributes below are Bo on Good, which is
 // what reduced motion and the pause button (MeetBoFigure, WCAG 2.2.2) keep. Mood colours are the one palette (STEP_HEX, as the app's moodColors).
-// The other 14 pets are small still faces (public/pets/*.svg, made from the same design files): the
-// pictures are decorative and the names are text. Pet names are proper names, the same in every language.
+// The other 14 pets are small, still and whole (public/pets/*.svg, made from the same design files, each
+// fitted to its own drawing, UX 14 Dec): the pictures are decorative and the names are text. Pet names are proper names, the same in every language.
 
 export const PLUS_PETS = ["Mochi", "Fen", "Miso", "Tama", "Kuma", "Biscuit", "Momo", "Pico", "Truffle", "Sage", "Pip", "Sprout", "Lumi", "Arco"] as const;
 
@@ -22,9 +22,9 @@ export function MeetBo({ title, body, alt, pause, play }: MeetBoText) {
       <p className="mt-3 max-w-[30rem] [font-size:min(0.9375rem,max(9.375vw,30px))] leading-relaxed text-muted">{body}</p>
       <ul className="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-4" data-testid="home-meet-bo-pets">
         {PLUS_PETS.map((name) => (
-          <li key={name} className="flex min-w-[3.5rem] flex-col items-center gap-1">
+          <li key={name} className="flex min-w-[4rem] flex-col items-center gap-1">
             {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG; next/image adds nothing here */}
-            <img src={`/pets/${name.toLowerCase()}.svg`} alt="" width={44} height={44} loading="lazy" decoding="async" className="h-[44px] w-[44px]" />
+            <img src={`/pets/${name.toLowerCase()}.svg`} alt="" width={56} height={56} loading="lazy" decoding="async" className="h-[56px] w-[56px]" />
             <span translate="no" className="leading-[1.333] [font-size:min(0.75rem,max(7.5vw,24px))] text-muted">
               {name}
             </span>

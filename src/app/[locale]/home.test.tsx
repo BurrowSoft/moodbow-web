@@ -182,8 +182,8 @@ describe("Home page", () => {
     expect(imgs.map((i) => i.getAttribute("src"))).toEqual(names.map((n) => `/pets/${n.toLowerCase()}.svg`));
     for (const img of imgs) {
       expect(img).toHaveAttribute("alt", "");
-      expect(img).toHaveAttribute("width", "44");
-      expect(img).toHaveAttribute("height", "44");
+      expect(img).toHaveAttribute("width", "56");
+      expect(img).toHaveAttribute("height", "56");
     }
     for (const span of pets.querySelectorAll("span")) expect(span).toHaveAttribute("translate", "no");
   });
