@@ -76,7 +76,7 @@ To show helplines near you when we don't know your country, we use the country y
 | Provider | What for | Where |
 |---|---|---|
 | Supabase (on Amazon Web Services) | Database, accounts, file storage | Ireland (EU) |
-| Anthropic | AI reflections and reports, only if AI is on | USA |
+| Anthropic | AI reflections, reports and Bo, only if AI is on | USA |
 | Vercel | Hosting the website and web journal{pending:web_analytics}; counting page views and button taps (no cookies){/pending} | USA and global edge network |
 | Resend | Sending account emails (confirmation, password reset){pending:app_suggest}, and telling our team a new idea is waiting (the email holds only a link, never your text){/pending} | USA (company); emails are sent from Japan |
 | Sentry | Error and crash reports, with personal details removed | USA |
@@ -102,9 +102,20 @@ AI features are optional and stay off until you turn them on in Me → AI and ag
 - **Protection:** Anthropic processes this data under its Commercial Terms and Data Processing Addendum with us, only to provide its service to us, with protection equal to this policy. It doesn't use this data to train its models. It normally deletes it within 30 days; content flagged for safety may be kept longer.
 - You can withdraw your AI consent at any time in Me → AI.
 
+**Bo:** Bo is an AI you can talk to in the app. It isn't a person or a therapist. Bo needs your AI consent, which you give on the screen that explains it before your first message. If you talk to Bo:
+- **What is sent:** each message you send, with the recent part of your conversation, goes to Anthropic so Bo can reply, with an ID we create for you, never your name or email.
+- **Your journal, only if you choose:** if you turn on "Let Bo read my recent check-ins and entries" in Me, your check-ins and entries from the last 7 days are sent with each message. It's off unless you turn it on.
+- **Pictures:** if you send Bo a picture, it goes to Anthropic for that reply only. We don't keep the picture; your conversation only shows that a message had one.
+- **Safety:** Bo checks your messages for signs of crisis, so it can show you where to find help. We don't keep a record of these checks. Anthropic's automated systems also check messages for safety and may report illegal material to the authorities.
+- **Limits:** Bo has daily message limits, shown in the app. To apply them, we record when each message was sent and whether it had a picture, not its text.
+- **What we keep:** your conversation (your messages and Bo's replies) is saved to your account so you can read it again. Nobody at Moodbow reads it unless you report a reply. If you report one, we keep a copy of that reply and any note you add, so we can look into it.
+- **Your choices:** in Me you can export your conversation (it's also in Export my data), clear it, or turn Bo off. Turning Bo off also stops it reading your journal; your conversation stays until you clear it. Withdrawing your AI consent in Me → AI stops Bo too.
+- **Protection:** the same as for reflections and reports above. Anthropic doesn't use your messages to train its models, and normally deletes them within 30 days; content flagged for safety may be kept longer.
+
 ### 5. How long we keep it
 - Everything is kept until you delete it or delete your account, except as this policy says.
 - **Deleting your account** removes your journal, check-ins, AI content, settings, credits history and login from our live database immediately.
+- **Your conversation with Bo** is kept until you clear it or delete your account. A copy of a reply you report is deleted 90 days after the report, unless we have to keep it longer under our procedure for illegal material, and is deleted with your account either way. When you delete your account, we also ask Anthropic to delete the ID we created for you; Anthropic may keep its own safety records.
 {pending:app_suggest}- **Ideas you send us** and our replies are kept until you delete your account, and are then deleted with it.{/pending}
 {pending:plus|app_plus}- Payment records kept by Stripe, Google Play or the App Store follow their own rules; deleting your Moodbow account cancels a web subscription and removes our copy. A Google Play or App Store subscription has to be cancelled there; deleting your account doesn't stop it.{/pending}
 - Copies in our encrypted backups disappear automatically within {pending:backup_retention}8{/pending} days.
