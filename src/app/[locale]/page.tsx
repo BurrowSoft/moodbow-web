@@ -154,7 +154,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* Meet Bo (UX, 14 Dec): with 2.0's line under the badges, so on the same gates, for the ad traffic that lands here. */}
-      {bo2 && stores.appStore && <MeetBo title={t("meetBoTitle")} body={t("meetBoBody")} alt={t("meetBoAlt")} />}
+      {bo2 && stores.appStore && <MeetBo title={t("meetBoTitle")} body={t("meetBoBody")} alt={t("meetBoAlt")} pause={t("meetBoPause")} play={t("meetBoPlay")} />}
 
       <ul className="grid w-full max-w-4xl grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-3">
         {features.map(({ key, title, body, icon }) => (

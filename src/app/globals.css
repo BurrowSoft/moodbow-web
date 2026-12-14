@@ -503,6 +503,9 @@ input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], 
   .meet-bo .mb-cheer-r { transform-origin: 148px 120px; animation: mb-cheer-r 0.9s ease-in-out infinite; }
   .meet-bo .mb-tear { animation: mb-tear 1.8s linear infinite; }
   .meet-bo .mb-tear-late { animation-delay: 0.9s; }
+  /* Paused by its button (MeetBoFigure, WCAG 2.2.2): no animation, so Bo rests on Good. Last, so it wins. */
+  .meet-bo.mb-still,
+  .meet-bo.mb-still * { animation: none; }
 }
 
 /* Long-form legal text (content/legal/*.md rendered by marked). */
