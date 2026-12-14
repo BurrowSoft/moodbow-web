@@ -682,6 +682,14 @@
     "then": true
    }
   ],
+  "your-pet": [
+   {
+    "ids": [
+     "app_bo_two"
+    ],
+    "then": true
+   }
+  ],
   "your-week-today": [
    {
     "ids": [
