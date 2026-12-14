@@ -14,7 +14,7 @@ Moodbow là cuốn nhật ký riêng tư cho câu chuyện của bạn. Mỗi ng
 
 {pending:web_journal_live}Khi nhật ký của bạn đã có email, bạn có thể dùng Moodbow trong ứng dụng và trên web tại moodbow.com với cùng một tài khoản. Mọi thứ luôn được đồng bộ.{/pending}
 
-{pending:app_bo_two}Ở nơi có Bo, nút tròn ở giữa thanh dưới cùng của ứng dụng sẽ mở Bo, AI của Moodbow. Nút này hiện khuôn mặt thú cưng của bạn theo tâm trạng gần nhất.{/pending}
+{pending:app_bo_two}Ở nơi có Bo, chạm vào thú cưng ở giữa thanh dưới cùng để mở phòng của Bo, nơi bạn trò chuyện với Bo, AI của Moodbow. Khuôn mặt thú cưng thay đổi theo tâm trạng gần nhất của bạn.{/pending}
 
 Chạm vào tab bạn đang ở để quay về đầu trang.
 

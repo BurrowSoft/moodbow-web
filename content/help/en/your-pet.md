@@ -12,7 +12,7 @@ Its face follows your mood. On Today and Timeline it's a drawing with fixed line
 
 Choosing a pet other than Bo is part of **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi and Arco. Without Plus, **Choose** opens Moodbow Plus.
 
-Your pet's name shows on the tab in the middle of the bar, on **Talk to …** on Today, and in the chat. Your choice is kept for your account on this phone. On a new phone you start with Bo until you choose again.
+Your pet's name shows in the middle of the bottom bar, on **Talk to …** on Today, and in the chat. Your choice is kept for your account on this phone. On a new phone you start with Bo until you choose again.
 
 **If Plus ends**
 Your pet goes back to Bo. If Plus comes back, so does the pet you chose.

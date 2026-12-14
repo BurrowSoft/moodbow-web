@@ -7,10 +7,10 @@ O Bo é a IA do Moodbow. Você pode falar com ele sobre o seu dia ou sobre o que
 
 {pending:!bo_live}O Bo está no app Moodbow. Na web, o Bo ainda não está disponível.{/pending}
 
-{pending:!app_bo_two}Toque em "Falar com o Bo" em Hoje, Linha do tempo, Insights ou Perfil.{/pending}{pending:app_bo_two}No app, o Bo tem uma aba própria: o botão redondo no meio da barra de baixo. **Falar com Bo**, embaixo do card do check-in em Hoje, também abre a aba.{pending:bo_live} Na web, toque em "Falar com o Bo" em Hoje, Linha do tempo, Insights ou Perfil.{/pending}{/pending}
+{pending:!app_bo_two}Toque em "Falar com o Bo" em Hoje, Linha do tempo, Insights ou Perfil.{/pending}{pending:app_bo_two}No app, toque no pet no meio da barra de baixo para abrir o cantinho do Bo. **Falar com Bo**, embaixo do card do check-in em Hoje, também abre o cantinho; com outro pet, o botão mostra o nome dele.{pending:bo_live} Na web, toque em "Falar com o Bo" em Hoje, Linha do tempo, Insights ou Perfil.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Seu pet**
-Com o Plus, você pode escolher outro pet no app (veja **Seu pet**). O nome dele aparece então na aba, em **Falar com …** e na conversa. É a mesma IA, e tudo nesta página continua valendo.
+Com o Plus, você pode escolher outro pet no app (veja **Seu pet**). O nome dele aparece então no meio da barra de baixo, em **Falar com …** e na conversa. É a mesma IA, e tudo nesta página continua valendo.
 
 {/pending}Na conversa, toque no seu pet para movê-lo para o canto e dar mais espaço às suas mensagens. Toque de novo para trazê-lo de volta. O rosto dele e a cor da sala acompanham o humor da conversa.{/pending}
 
@@ -30,7 +30,7 @@ Toque em "Quer conversar com alguém?". Ele mostra linhas de apoio e números de
 O Bo não lê o seu diário, a menos que você ative "Deixar o Bo ler meus check-ins e anotações recentes" em Perfil. Se ativar, seus check-ins e anotações dos últimos 7 dias vão para a Anthropic com cada mensagem. Você pode desativar quando quiser.
 
 **Apagar, exportar ou parar**
-Em Perfil, em "Sua conversa com o Bo", você pode exportar, apagar ou desativar "Usar o Bo". Apagar remove a conversa do Moodbow e não dá para desfazer; o que a Anthropic já recebeu segue os prazos de exclusão dela, indicados acima. Desativar "Usar o Bo" interrompe as mensagens novas e desativa a leitura do seu diário; sua conversa fica até você apagá-la.{pending:app_bo_two} No app, a aba continua lá, com seu pet e **Ativar**.{/pending}
+Em Perfil, em "Sua conversa com o Bo", você pode exportar, apagar ou desativar "Usar o Bo". Apagar remove a conversa do Moodbow e não dá para desfazer; o que a Anthropic já recebeu segue os prazos de exclusão dela, indicados acima. Desativar "Usar o Bo" interrompe as mensagens novas e desativa a leitura do seu diário; sua conversa fica até você apagá-la.{pending:app_bo_two} No app, o cantinho do Bo continua lá, com seu pet e **Ativar**.{/pending}
 
 **Limites**
 Você pode enviar 5 mensagens por dia de graça. {pending:plus|app_plus}Com o Plus não há limite diário, mas depois de muitas mensagens o Bo pode precisar de uma pausa curta. {/pending}Se o Bo não estiver disponível no momento ou você tiver chegado ao limite, o resto do Moodbow funciona normalmente, e a ajuda continua ali.

@@ -13,7 +13,7 @@ Son visage suit votre humeur. Dans Aujourd'hui et Chronologie, c'est un dessin a
 
 Choisir un autre compagnon que Bo fait partie de **Moodbow Plus** : Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi et Arco. Sans Plus, le bouton ouvre Moodbow Plus.
 
-Le nom de votre compagnon s'affiche sur l'onglet au milieu de la barre, sur **Parler à …** dans Aujourd'hui, et dans la discussion. Votre choix est gardé pour votre compte sur ce téléphone. Sur un nouveau téléphone, vous commencez avec Bo jusqu'à ce que vous choisissiez à nouveau.
+Le nom de votre compagnon s'affiche au milieu de la barre du bas, sur **Parler à …** dans Aujourd'hui, et dans la discussion. Votre choix est gardé pour votre compte sur ce téléphone. Sur un nouveau téléphone, vous commencez avec Bo jusqu'à ce que vous choisissiez à nouveau.
 
 **Si Plus se termine**
 Votre compagnon redevient Bo. Si Plus revient, le compagnon que vous aviez choisi revient aussi.

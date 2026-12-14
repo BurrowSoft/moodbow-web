@@ -241,15 +241,20 @@ describe("Help → Bo", () => {
   const WEB_TAP = "On the web, tap";
   const WEB_HELP = "always on Bo";
   const NOT_YET = "Bo is in the Moodbow app.";
+  // The app's middle button is the pet and opens Bo's room (UX); shown only once app_bo_two is met.
+  const ROOM = "tap the pet in the middle of the bottom bar";
   it("published on Production: what Bo is, its privacy and limits, and that it isn't on the web yet", () => {
-    const text = renderArticle(article(), (id) => helpPageMet(id, { vercelEnv: "production" }));
+    const production = (id: string) => helpPageMet(id, { vercelEnv: "production" });
+    const text = renderArticle(article(), production);
     for (const part of ["Bo is Moodbow", "Talk to Bo", "Anthropic", "Want to talk to someone?", "5 messages a day", NOT_YET]) expect(text, part).toContain(part);
     expect(text).not.toContain(WEB_HELP);
     expect(text).not.toContain(WEB_TAP);
+    // Follows the flag, so it holds before and after the 2.0 flip (Reviewer).
+    expect(text.includes(ROOM), "the room line follows app_bo_two").toBe(production("app_bo_two"));
   });
   it("2.0 on, Bo not on the web: the app lines, still no web chat", () => {
     const text = renderArticle(article(), (id) => id !== "bo_live");
-    expect(text).toContain("Bo has its own tab");
+    expect(text).toContain(ROOM);
     expect(text).toContain(NOT_YET);
     expect(text).not.toContain(WEB_TAP);
     expect(text).not.toContain(WEB_HELP);
@@ -259,6 +264,7 @@ describe("Help → Bo", () => {
     expect(text).toContain(WEB_TAP);
     expect(text).toContain(WEB_HELP);
     expect(text).not.toContain(NOT_YET);
+    for (const old of ["its own tab", "round button"]) expect(text, old).not.toContain(old);
   });
   it("a Preview drafts the web chat's sentences, as the page did (helpPageMet)", () => {
     expect(renderArticle(article(), (id) => helpPageMet(id, { vercelEnv: "preview" }))).toContain(WEB_HELP);

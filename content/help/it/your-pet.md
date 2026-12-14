@@ -13,7 +13,7 @@ Il suo viso segue il tuo umore. In Oggi e in Cronologia è un disegno con frasi 
 
 Scegliere una mascotte diversa da Bo fa parte di **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi e Arco. Senza Plus, il pulsante apre Moodbow Plus.
 
-Il nome della tua mascotte compare sulla scheda al centro della barra, su **Parla con …** in Oggi e nella chat. La tua scelta viene salvata per il tuo account su questo telefono. Su un telefono nuovo inizi con Bo finché non scegli di nuovo.
+Il nome della tua mascotte compare al centro della barra in basso, su **Parla con …** in Oggi e nella chat. La tua scelta viene salvata per il tuo account su questo telefono. Su un telefono nuovo inizi con Bo finché non scegli di nuovo.
 
 **Se Plus finisce**
 La tua mascotte torna a essere Bo. Se Plus torna, torna anche la mascotte che avevi scelto.

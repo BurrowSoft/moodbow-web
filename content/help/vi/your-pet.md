@@ -12,7 +12,7 @@ Khuôn mặt của thú cưng thay đổi theo tâm trạng của bạn. Trên H
 
 Chọn thú cưng khác Bo là một phần của **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi và Arco. Nếu không có Plus, nút đó sẽ mở Moodbow Plus.
 
-Tên thú cưng của bạn hiện trên tab ở giữa thanh dưới cùng, trên **Trò chuyện với …** ở Hôm nay, và trong cuộc trò chuyện. Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với Bo cho đến khi chọn lại.
+Tên thú cưng của bạn hiện ở giữa thanh dưới cùng, trên **Trò chuyện với …** ở Hôm nay, và trong cuộc trò chuyện. Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với Bo cho đến khi chọn lại.
 
 **Nếu Plus kết thúc**
 Thú cưng của bạn trở lại là Bo. Nếu Plus quay lại, thú cưng bạn đã chọn cũng quay lại.

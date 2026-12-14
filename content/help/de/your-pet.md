@@ -13,7 +13,7 @@ Sein Gesicht folgt deiner Stimmung. Unter Heute und im Verlauf ist er eine Zeich
 
 Einen anderen Begleiter als Bo zu wählen gehört zu **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi und Arco. Ohne Plus öffnet der Knopf Moodbow Plus.
 
-Der Name deines Begleiters steht auf dem Tab in der Mitte der Leiste, auf **Sprich mit …** unter Heute und im Chat. Deine Wahl wird für dein Konto auf diesem Handy gespeichert. Auf einem neuen Handy fängst du mit Bo an, bis du neu wählst.
+Der Name deines Begleiters steht in der Mitte der unteren Leiste, auf **Sprich mit …** unter Heute und im Chat. Deine Wahl wird für dein Konto auf diesem Handy gespeichert. Auf einem neuen Handy fängst du mit Bo an, bis du neu wählst.
 
 **Wenn Plus endet**
 Dein Begleiter wird wieder zu Bo. Wenn Plus zurückkommt, kommt auch der Begleiter zurück, den du gewählt hast.
