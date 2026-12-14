@@ -37,7 +37,7 @@ Moodbow is a private journal made by Vitor Carvalho, trading as BurrowSoft (297 
 {pending:wear}**Watch:** A mood you tap on the watch is saved like any one-tap check-in. The watch stores nothing and never contacts our servers.{/pending}
 **Your settings:** language, country, time zone, reminder time{pending:plus}s{/pending}, and your AI choices (on or off, tone, focus areas).
 **AI content (only if AI is on):** the reflections and reports the AI writes for you{pending:ai_memory}, and the short facts Moodbow remembers about you, which you can see, edit and delete in Me → What Moodbow remembers{/pending}.
-**AI usage:** for each AI request, the feature, the model, the number of tokens, the cost and the credits used. Not the text of your entries or of the AI's answer.
+**AI usage:** for each AI request, the feature, the model, the number of tokens, the cost and the credits used. Not the text of your entries or of the AI's answer. For Bo, we record only when each message was sent and whether it had a picture, not the model, tokens or cost.
 {pending:plus|app_plus}**Moodbow Plus purchases:** if you subscribe to Moodbow Plus, Google Play, the App Store or Stripe handles the payment. Stripe receives your card details, your email address to send receipts and, where the card form asks for them, your billing country and postcode, to take the payment, and keeps its own records. We keep a customer and subscription reference, its status, when the current period {pending:plus_grace_live}starts and {/pending}ends and when a free trial started, never your card details.{/pending}
 {pending:app_suggest}**Ideas you send us:** if you use Suggest an idea in Me, we keep the text you send, the app's language at the time, when you sent it, and our reply. The Moodbow team reads them in order to answer you; they aren't part of your journal, and only you and the team can see them. When an idea arrives, we check its text for words that suggest someone may be in crisis, so we can reply with extra care; that mark is kept with the idea and included in your export. Your ideas and our replies are included when you export your data and deleted when you delete your account.{/pending}
 **Error reports:** if the app or website crashes or another error happens, a technical report (device type, app or browser version, the error) is sent to our error-tracking provider. We remove personal details and any text you've written before it's sent, and the provider doesn't store your IP address.
@@ -68,7 +68,7 @@ To show helplines near you when we don't know your country, we use the country y
 | Running your account and your journal | Our contract with you (the Terms) |
 | Processing your journal, which can reveal health and wellbeing information | Your explicit consent, given separately when you create your account (you can withdraw it by deleting your account) |
 {pending:trusted_share_live|app_trusted_share}| Sharing a summary of your week with someone you choose | Your explicit consent, given when you make the link. You can withdraw it by stopping the link |{/pending}
-{pending:ai_live}| AI reflections and reports | Your separate, explicit AI consent. You can withdraw it at any time in Me → AI |{/pending}
+{pending:ai_live}| AI reflections, reports and Bo | Your separate, explicit AI consent. You can withdraw it at any time in Me → AI |{/pending}
 | Keeping the service secure and fixing crashes and errors | Our legitimate interest in a working, safe service |
 | Answering your emails | Our legitimate interest, or our contract with you |
 

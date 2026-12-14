@@ -1,7 +1,7 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 677ff44a64c1a5b8719e99a4b4755f8d38c418769b97acc56197c408a7273c87
+  en-sha256: 5c658672c845e97ef786451d4b2c5863d1cebc8c0574d3b9881b50f28aaa328d
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
@@ -36,7 +36,7 @@ Moodbow es un diario privado creado por Vitor Carvalho, que opera como BurrowSof
 {pending:wear}**Reloj:** un estado de ánimo que tocas en el reloj se guarda como cualquier registro de un toque. El reloj no guarda nada y nunca se conecta a nuestros servidores.{/pending}
 **Tus ajustes:** idioma, país, zona horaria, hora{pending:plus}s{/pending} del recordatorio y tus opciones de IA (activada o desactivada, tono, áreas de enfoque).
 **Contenido de IA (solo si la IA está activada):** las reflexiones y los informes que la IA escribe para ti{pending:ai_memory}, y los datos breves que Moodbow recuerda sobre ti, que puedes ver, editar y eliminar en Yo → Lo que Moodbow recuerda{/pending}.
-**Uso de la IA:** por cada solicitud a la IA, la función, el modelo, el número de tokens, el costo y los créditos usados. No el texto de tus entradas ni el de la respuesta de la IA.
+**Uso de la IA:** por cada solicitud a la IA, la función, el modelo, el número de tokens, el costo y los créditos usados. No el texto de tus entradas ni el de la respuesta de la IA. En Bo, solo registramos cuándo se envió cada mensaje y si tenía una foto, no el modelo, los tokens ni el costo.
 {pending:plus|app_plus}**Compras de Moodbow Plus:** si te suscribes a Moodbow Plus, Google Play, el App Store o Stripe se encargan del pago. Stripe recibe los datos de tu tarjeta, tu dirección de correo para enviarte los recibos y, cuando el formulario de la tarjeta los pide, tu país de facturación y tu código postal, para procesar el pago, y guarda sus propios registros. Nosotros guardamos una referencia de cliente y de suscripción, su estado, cuándo {pending:plus_grace_live}empieza y {/pending}termina el periodo actual y cuándo empezó una prueba gratuita, nunca los datos de tu tarjeta.{/pending}
 {pending:app_suggest}**Ideas que nos envías:** si usas Sugerir una idea en Yo, guardamos el texto que envías, el idioma de la app en ese momento, cuándo lo enviaste y nuestra respuesta. El equipo de Moodbow las lee para poder responderte; no forman parte de tu diario y solo tú y el equipo pueden verlas. Cuando llega una idea, revisamos su texto en busca de palabras que indiquen que alguien puede estar en crisis, para poder responder con especial cuidado; esa marca se guarda con la idea y se incluye en tu exportación. Tus ideas y nuestras respuestas se incluyen cuando exportas tus datos y se eliminan cuando eliminas tu cuenta.{/pending}
 **Informes de errores:** si la app o el sitio web fallan o se produce otro error, se envía un informe técnico (tipo de dispositivo, versión de la app o del navegador, el error) a nuestro proveedor de seguimiento de errores. Antes de que se envíe, quitamos los datos que te identifican y cualquier texto que hayas escrito, y el proveedor no guarda tu dirección IP.
@@ -67,7 +67,7 @@ Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos e
 | Hacer funcionar tu cuenta y tu diario | Nuestro contrato contigo (los Términos) |
 | Tratar tu diario, que puede revelar información sobre tu salud y bienestar | Tu consentimiento explícito, dado por separado al crear tu cuenta (puedes retirarlo eliminando tu cuenta) |
 {pending:trusted_share_live|app_trusted_share}| Compartir un resumen de tu semana con alguien que eliges | Tu consentimiento explícito, que das al crear el enlace. Puedes retirarlo deteniendo el enlace |{/pending}
-{pending:ai_live}| Reflexiones e informes con IA | Tu consentimiento explícito y separado para la IA. Puedes retirarlo en cualquier momento en Yo → IA |{/pending}
+{pending:ai_live}| Reflexiones e informes con IA y Bo | Tu consentimiento explícito y separado para la IA. Puedes retirarlo en cualquier momento en Yo → IA |{/pending}
 | Mantener la seguridad del servicio y solucionar fallos y errores | Nuestro interés legítimo en un servicio seguro y que funcione |
 | Responder a tus correos | Nuestro interés legítimo o nuestro contrato contigo |
 
