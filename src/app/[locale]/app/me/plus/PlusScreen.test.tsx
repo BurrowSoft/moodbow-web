@@ -19,10 +19,10 @@ vi.mock("@/i18n/navigation", () => ({
 const { PlusScreen } = await import("./PlusScreen");
 const m = messages.plus;
 
-const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans, price = "US$59.99" }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; price?: string | null } = {}) =>
+const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans, pets, price = "US$59.99" }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean; price?: string | null } = {}) =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <PlusScreen view={view} price={price} started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} />
+      <PlusScreen view={view} price={price} started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} pets={pets} />
     </NextIntlClientProvider>,
   );
 const fetchMock = vi.fn();
@@ -447,5 +447,34 @@ describe("the AI plans' rows", () => {
     const [dFree, dPlus] = within(deeper).getAllByRole("cell");
     expect(within(dFree).getByRole("img", { name: m.plusOnly })).toBeInTheDocument();
     expect(within(dPlus).getByRole("img", { name: m.included })).toBeInTheDocument();
+  });
+});
+
+// Moodbow 2.0's pets (UX, 14 Dec): Bo free after Your journal, the 14 others with Plus after themes, both "in the
+// app"; only with the page's pets (app-bo-two and ai-live met).
+describe("the 2.0 pet rows", () => {
+  it("off: neither row", () => {
+    show({ kind: "free", trial: true });
+    expect(screen.queryByTestId("plus-row-rowBoPet")).toBeNull();
+    expect(screen.queryByTestId("plus-row-rowPets")).toBeNull();
+  });
+
+  it("on: Bo free after Your journal, ticked in both; 14 pets with Plus after themes, locked on free", () => {
+    show({ kind: "free", trial: true }, { pets: true });
+    const order = screen.getAllByTestId(/^plus-row-/).map((r) => r.getAttribute("data-testid"));
+    expect(order).toEqual(
+      ["rowNoAds", "rowJournal", "rowBoPet", "rowTimeline", "rowHelp", "rowAppointment", "rowData", "rowInsights", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes", "rowPets"].map((k) => `plus-row-${k}`),
+    );
+    const bo = screen.getByTestId("plus-row-rowBoPet");
+    expect(within(bo).getByRole("rowheader")).toHaveTextContent(m.rowBoPet);
+    for (const cell of within(bo).getAllByRole("cell")) expect(within(cell).getByRole("img", { name: m.included })).toBeInTheDocument();
+    const pets = screen.getByTestId("plus-row-rowPets");
+    expect(within(pets).getByRole("rowheader")).toHaveTextContent(m.rowPets);
+    const [free, plus] = within(pets).getAllByRole("cell");
+    expect(within(free).getByRole("img", { name: m.plusOnly })).toBeInTheDocument();
+    expect(within(plus).getByRole("img", { name: m.included })).toBeInTheDocument();
+    // The web has no pets: both rows say so.
+    expect(m.rowBoPet).toMatch(/in the app$/);
+    expect(m.rowPets).toMatch(/in the app$/);
   });
 });
