@@ -3,9 +3,11 @@ title: Hablar con Bo
 summary: Dónde está Bo, qué es, cómo se trata tu conversación y cómo parar.
 topic: AI
 ---
-{pending:bo_live}Bo es la IA de Moodbow. Puedes hablarle de tu día o de lo que tengas en mente. Puede que Bo no esté disponible para todas las cuentas.
+Bo es la IA de Moodbow. Puedes hablarle de tu día o de lo que tengas en mente. Puede que Bo no esté disponible para todas las cuentas.
 
-{pending:!app_bo_two}Toca «Hablar con Bo» en Hoy, Cronología, Resumen o Yo.{/pending}{pending:app_bo_two}En la app, Bo tiene su propia pestaña: el botón redondo en el centro de la barra de abajo. **Hablar con Bo**, debajo de la tarjeta del registro en Hoy, también la abre. En la web, toca «Hablar con Bo» en Hoy, Cronología, Resumen o Yo.{/pending}
+{pending:!bo_live}Bo está en la app de Moodbow. En la web, Bo todavía no está disponible.{/pending}
+
+{pending:!app_bo_two}Toca «Hablar con Bo» en Hoy, Cronología, Resumen o Yo.{/pending}{pending:app_bo_two}En la app, Bo tiene su propia pestaña: el botón redondo en el centro de la barra de abajo. **Hablar con Bo**, debajo de la tarjeta del registro en Hoy, también la abre.{pending:bo_live} En la web, toca «Hablar con Bo» en Hoy, Cronología, Resumen o Yo.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Tu mascota**
 Con Plus, puedes elegir otra mascota en la app (consulta **Tu mascota**). Su nombre aparece entonces en la pestaña, en **Hablar con …** y en el chat. Es la misma IA, y todo lo de esta página sigue valiendo.
@@ -16,7 +18,7 @@ Con Plus, puedes elegir otra mascota en la app (consulta **Tu mascota**). Su nom
 Bo es una IA, no una persona ni un terapeuta. No está para diagnosticar ni para dar consejos médicos, y no puede llamar a nadie por ti. Puede equivocarse. Nadie en Moodbow lee tu conversación. Si reportas una respuesta, leemos esa respuesta y la nota que añadas. Moodbow es para personas de 18 años o más, y Bo también.
 
 **Si necesitas a alguien ahora**
-Toca «¿Quieres hablar con alguien?». Muestra líneas de ayuda y números de emergencia donde los tenemos. En la web, siempre está en la pantalla de Bo.{pending:app_bo_two} En la app, siempre está arriba en **Yo** y a través del salvavidas de **Hoy**. En el chat de Bo, también aparece debajo del cuadro de mensaje cuando tu mascota se ve muy triste, o cuando algo en la conversación sugiere que podrías necesitarlo.{/pending} Si estás en peligro ahora mismo, llama a tu número local de emergencias.
+Toca «¿Quieres hablar con alguien?». Muestra líneas de ayuda y números de emergencia donde los tenemos.{pending:bo_live} En la web, siempre está en la pantalla de Bo.{/pending}{pending:app_bo_two} En la app, siempre está arriba en **Yo** y a través del salvavidas de **Hoy**. En el chat de Bo, también aparece debajo del cuadro de mensaje cuando tu mascota se ve muy triste, o cuando algo en la conversación sugiere que podrías necesitarlo.{/pending} Si estás en peligro ahora mismo, llama a tu número local de emergencias.
 
 **Cómo se trata tu conversación**
 - Tus mensajes van a Anthropic, la empresa cuya IA escribe las respuestas de Bo, con un identificador que creamos para ti, no con tu nombre ni tu correo. Anthropic normalmente los elimina en 30 días y puede conservarlos más tiempo si sus sistemas de seguridad los marcan. Esos sistemas pueden denunciar material ilegal a las autoridades.
@@ -34,4 +36,4 @@ En Yo, en «Tu conversación con Bo», puedes exportarla, borrarla o desactivar 
 Puedes enviar 5 mensajes al día gratis. {pending:plus|app_plus}Con Plus no hay límite diario, pero después de muchos mensajes Bo puede necesitar un breve descanso. {/pending}Si Bo no está disponible en este momento o llegaste al límite, el resto de Moodbow funciona como siempre, y la ayuda sigue ahí.
 
 **Reportar una respuesta**
-Si una respuesta parece incorrecta o dañina, toca «Reportar esta respuesta». Nadie lee los reportes de inmediato: si necesitas a alguien ahora, usa «¿Quieres hablar con alguien?». Eliminamos los reportes después de 90 días, salvo que necesitemos conservar alguno más tiempo por material ilegal.{/pending}
+Si una respuesta parece incorrecta o dañina, toca «Reportar esta respuesta». Nadie lee los reportes de inmediato: si necesitas a alguien ahora, usa «¿Quieres hablar con alguien?». Eliminamos los reportes después de 90 días, salvo que necesitemos conservar alguno más tiempo por material ilegal.
