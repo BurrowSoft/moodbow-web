@@ -9,7 +9,7 @@ topic: Your journal
 
 Trước khi ảnh được tải lên, Moodbow thu nhỏ ảnh và loại bỏ các thông tin ẩn, chẳng hạn nơi ảnh được chụp. Ảnh được lưu cùng nhật ký, chỉ mình bạn xem được. AI của Moodbow không bao giờ thấy ảnh của bạn, và ảnh không bao giờ xuất hiện trong thẻ chia sẻ, tiện ích, màn hình khóa hay thông báo.
 
-Ảnh hiển thị trong bài viết, dưới dạng hình thu nhỏ trên **Dòng thời gian**, và dưới dạng 📷 vào ngày đó trên lịch.
+Ảnh hiển thị trong bài viết, dưới dạng hình thu nhỏ trên **Dòng thời gian**, và dưới dạng một máy ảnh nhỏ bên dưới ngày đó trên lịch.
 
 **Giới hạn:** tối đa 3 ảnh cho một khoảnh khắc, và một hạn mức hằng tháng cho mỗi tài khoản. Khi bạn đạt hạn mức, Moodbow sẽ cho biết, và bạn có thể thêm ảnh vào tháng sau.
 
