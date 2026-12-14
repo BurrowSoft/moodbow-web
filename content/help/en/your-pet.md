@@ -17,6 +17,6 @@ Your pet's name shows on the tab in the middle of the bar, on **Talk to …** on
 **If Plus ends**
 Your pet goes back to Bo. If Plus comes back, so does the pet you chose.
 
-We count which pets are looked at and chosen, in daily totals with no link to you or your phone.
+We count, in daily totals with no link to you or your phone, which pets are looked at, chosen and shown each day.
 
 Pets are in the app only, not on the web.{/pending}

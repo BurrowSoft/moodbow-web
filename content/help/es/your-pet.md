@@ -18,6 +18,6 @@ El nombre de tu mascota aparece en la pestaña del centro de la barra, en **Habl
 **Si Plus termina**
 Tu mascota vuelve a ser Bo. Si Plus vuelve, también vuelve la mascota que elegiste.
 
-Contamos qué mascotas se miran y se eligen, en totales diarios sin ningún vínculo contigo ni con tu teléfono.
+Contamos, en totales diarios sin ningún vínculo contigo ni con tu teléfono, qué mascotas se miran, se eligen y se muestran cada día.
 
 Las mascotas solo están en la app, no en la web.{/pending}

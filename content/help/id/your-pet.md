@@ -17,6 +17,6 @@ Nama peliharaanmu muncul di tab di tengah bilah, di **Bicara dengan …** di Har
 **Jika Plus berakhir**
 Peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.
 
-Kami menghitung peliharaan mana yang dilihat dan dipilih, dalam total harian tanpa kaitan dengan kamu atau ponselmu.
+Kami menghitung, dalam total harian tanpa kaitan dengan kamu atau ponselmu, peliharaan mana yang dilihat, dipilih, dan ditampilkan setiap hari.
 
 Peliharaan hanya ada di aplikasi, tidak di web.{/pending}

@@ -18,6 +18,6 @@ Le nom de votre compagnon s'affiche sur l'onglet au milieu de la barre, sur **Pa
 **Si Plus se termine**
 Votre compagnon redevient Bo. Si Plus revient, le compagnon que vous aviez choisi revient aussi.
 
-Nous comptons quels compagnons sont regardés et choisis, en totaux quotidiens, sans lien avec vous ni avec votre téléphone.
+Nous comptons, en totaux quotidiens, sans lien avec vous ni avec votre téléphone, quels compagnons sont regardés, choisis et affichés chaque jour.
 
 Les compagnons n'existent que dans l'app, pas sur le web.{/pending}

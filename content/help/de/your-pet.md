@@ -18,6 +18,6 @@ Der Name deines Begleiters steht auf dem Tab in der Mitte der Leiste, auf **Spri
 **Wenn Plus endet**
 Dein Begleiter wird wieder zu Bo. Wenn Plus zurückkommt, kommt auch der Begleiter zurück, den du gewählt hast.
 
-Wir zählen, welche Begleiter angesehen und gewählt werden, in täglichen Summen ohne Verbindung zu dir oder deinem Handy.
+Wir zählen, in täglichen Summen ohne Verbindung zu dir oder deinem Handy, welche Begleiter jeden Tag angesehen, gewählt und gezeigt werden.
 
 Begleiter gibt es nur in der App, nicht im Web.{/pending}

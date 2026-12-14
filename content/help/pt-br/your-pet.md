@@ -18,6 +18,6 @@ O nome do seu pet aparece na aba do meio da barra, em **Falar com …** em Hoje 
 **Se o Plus terminar**
 Seu pet volta a ser o Bo. Se o Plus voltar, o pet que você escolheu volta também.
 
-Contamos quais pets são vistos e escolhidos, em totais diários sem ligação com você ou com seu celular.
+Contamos, em totais diários sem ligação com você ou com seu celular, quais pets são vistos, escolhidos e mostrados a cada dia.
 
 Os pets existem só no app, não na web.{/pending}
