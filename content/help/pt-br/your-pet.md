@@ -13,7 +13,7 @@ O rosto dele acompanha o seu humor. Em Hoje e na Linha do tempo, ele é um desen
 
 Escolher um pet diferente do Bo faz parte do **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi e Arco. Sem o Plus, o botão abre o Moodbow Plus.
 
-O nome do seu pet aparece na aba do meio da barra, em **Falar com …** em Hoje e na conversa. Sua escolha fica guardada para a sua conta neste celular. Em um celular novo, você começa com o Bo até escolher de novo.
+O nome do seu pet aparece no meio da barra de baixo, em **Falar com …** em Hoje e na conversa. Sua escolha fica guardada para a sua conta neste celular. Em um celular novo, você começa com o Bo até escolher de novo.
 
 **Se o Plus terminar**
 Seu pet volta a ser o Bo. Se o Plus voltar, o pet que você escolheu volta também.

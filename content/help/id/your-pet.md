@@ -12,7 +12,7 @@ Wajahnya mengikuti suasana hatimu. Di Hari ini dan Linimasa, peliharaan adalah g
 
 Memilih peliharaan selain Bo adalah bagian dari **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi, dan Arco. Tanpa Plus, tombol itu membuka Moodbow Plus.
 
-Nama peliharaanmu muncul di tab di tengah bilah, di **Bicara dengan …** di Hari ini, dan di obrolan. Pilihanmu disimpan untuk akunmu di ponsel ini. Di ponsel baru, kamu mulai dengan Bo sampai kamu memilih lagi.
+Nama peliharaanmu muncul di tengah bilah bawah, di **Bicara dengan …** di Hari ini, dan di obrolan. Pilihanmu disimpan untuk akunmu di ponsel ini. Di ponsel baru, kamu mulai dengan Bo sampai kamu memilih lagi.
 
 **Jika Plus berakhir**
 Peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.

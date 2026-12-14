@@ -7,10 +7,10 @@ Bo là AI của Moodbow. Bạn có thể trò chuyện với Bo về ngày của
 
 {pending:!bo_live}Bo có trong ứng dụng Moodbow. Trên web, Bo hiện chưa khả dụng.{/pending}
 
-{pending:!app_bo_two}Chạm “Trò chuyện với Bo” trên Hôm nay, Dòng thời gian, Thống kê hoặc Tôi.{/pending}{pending:app_bo_two}Trong ứng dụng, Bo có tab riêng: nút tròn ở giữa thanh dưới cùng. **Trò chuyện với Bo** dưới thẻ check-in trên Hôm nay cũng mở tab này.{pending:bo_live} Trên web, chạm “Trò chuyện với Bo” trên Hôm nay, Dòng thời gian, Thống kê hoặc Tôi.{/pending}{/pending}
+{pending:!app_bo_two}Chạm “Trò chuyện với Bo” trên Hôm nay, Dòng thời gian, Thống kê hoặc Tôi.{/pending}{pending:app_bo_two}Trong ứng dụng, chạm vào thú cưng ở giữa thanh dưới cùng để mở phòng của Bo. **Trò chuyện với Bo** dưới thẻ check-in trên Hôm nay cũng mở phòng này; với thú cưng khác, nút sẽ hiện tên của thú cưng đó.{pending:bo_live} Trên web, chạm “Trò chuyện với Bo” trên Hôm nay, Dòng thời gian, Thống kê hoặc Tôi.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Thú cưng của bạn**
-Với Plus, bạn có thể chọn một thú cưng khác trong ứng dụng (xem **Thú cưng của bạn**). Khi đó tên của thú cưng sẽ hiện trên tab, trên **Trò chuyện với …** và trong cuộc trò chuyện. Đó vẫn là cùng một AI, và mọi điều trên trang này vẫn áp dụng.
+Với Plus, bạn có thể chọn một thú cưng khác trong ứng dụng (xem **Thú cưng của bạn**). Khi đó tên của thú cưng sẽ hiện ở giữa thanh dưới cùng, trên **Trò chuyện với …** và trong cuộc trò chuyện. Đó vẫn là cùng một AI, và mọi điều trên trang này vẫn áp dụng.
 
 {/pending}Trong cuộc trò chuyện, chạm vào thú cưng để chuyển nó xuống góc và dành thêm chỗ cho tin nhắn. Chạm lần nữa để đưa nó trở lại. Khuôn mặt của thú cưng và màu của căn phòng thay đổi theo tâm trạng của cuộc trò chuyện.{/pending}
 
@@ -30,7 +30,7 @@ Chạm “Bạn muốn nói chuyện với ai đó?”. Nút này hiển thị c
 Bo không đọc nhật ký của bạn trừ khi bạn bật “Cho Bo đọc các check-in và bài viết gần đây của mình” trong Tôi. Nếu bạn bật, các check-in và bài viết của bạn trong 7 ngày qua sẽ được gửi đến Anthropic cùng mỗi tin nhắn. Bạn có thể tắt bất cứ lúc nào.
 
 **Xóa, xuất hoặc dừng**
-Trong Tôi, ở mục “Cuộc trò chuyện của bạn với Bo”, bạn có thể xuất cuộc trò chuyện, xóa cuộc trò chuyện, hoặc tắt “Dùng Bo”. Xóa sẽ xóa cuộc trò chuyện khỏi Moodbow và không thể hoàn tác; những gì Anthropic đã nhận sẽ theo thời hạn xóa của riêng họ, nêu ở trên. Tắt “Dùng Bo” sẽ dừng tin nhắn mới và tắt công tắc nhật ký; cuộc trò chuyện vẫn còn cho đến khi bạn xóa.{pending:app_bo_two} Trong ứng dụng, tab vẫn còn, với thú cưng của bạn và nút **Bật lên**.{/pending}
+Trong Tôi, ở mục “Cuộc trò chuyện của bạn với Bo”, bạn có thể xuất cuộc trò chuyện, xóa cuộc trò chuyện, hoặc tắt “Dùng Bo”. Xóa sẽ xóa cuộc trò chuyện khỏi Moodbow và không thể hoàn tác; những gì Anthropic đã nhận sẽ theo thời hạn xóa của riêng họ, nêu ở trên. Tắt “Dùng Bo” sẽ dừng tin nhắn mới và tắt công tắc nhật ký; cuộc trò chuyện vẫn còn cho đến khi bạn xóa.{pending:app_bo_two} Trong ứng dụng, phòng của Bo vẫn còn, với thú cưng của bạn và nút **Bật lên**.{/pending}
 
 **Giới hạn**
 Bạn có thể gửi miễn phí 5 tin nhắn mỗi ngày. {pending:plus|app_plus}Với Plus thì không giới hạn mỗi ngày, nhưng sau rất nhiều tin nhắn, Bo có thể cần nghỉ một chút. {/pending}Nếu Bo hiện không khả dụng hoặc bạn đã đạt giới hạn, phần còn lại của Moodbow vẫn hoạt động bình thường, và sự hỗ trợ vẫn ở đó.
