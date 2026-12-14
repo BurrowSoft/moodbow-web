@@ -1,7 +1,7 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 193304e7fb9d240122cb45e88c05d31a531550096db97fd846ccf9146220e939
+  en-sha256: 677ff44a64c1a5b8719e99a4b4755f8d38c418769b97acc56197c408a7273c87
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
@@ -107,14 +107,14 @@ Las funciones de IA son opcionales y siguen desactivadas hasta que las activas e
 - **Fotos:** si envías una foto a Bo, va a Anthropic solo para esa respuesta. No guardamos la foto; tu conversación solo muestra que un mensaje tenía una.
 - **Seguridad:** Bo revisa tus mensajes en busca de señales de crisis, para poder mostrarte dónde encontrar ayuda. No guardamos ningún registro de estas revisiones. Los sistemas automáticos de Anthropic también revisan los mensajes por seguridad y pueden denunciar material ilegal a las autoridades.
 - **Límites:** Bo tiene límites diarios de mensajes, que se muestran en la app. Para aplicarlos, registramos cuándo se envió cada mensaje y si tenía una foto, no su texto.
-- **Qué conservamos:** tu conversación (tus mensajes y las respuestas de Bo) se guarda en tu cuenta para que puedas volver a leerla. Nadie en Moodbow la lee salvo que reportes una respuesta. Si reportas una, guardamos una copia de esa respuesta y de cualquier nota que añadas, para poder revisarla.
+- **Qué conservamos:** tu conversación (tus mensajes y las respuestas de Bo) se guarda en tu cuenta para que puedas volver a leerla. Nadie en Moodbow la lee salvo que reportes una respuesta. Si reportas una, guardamos una copia de esa respuesta y de cualquier nota que añadas, para poder revisarla. Si tenemos que detener Bo, o las fotos, para una cuenta según nuestro procedimiento para material ilegal, guardamos un registro de esa detención: la cuenta, qué se detuvo y cuándo.
 - **Tus opciones:** en Yo puedes exportar tu conversación (también está en Exportar mis datos), borrarla o desactivar Bo. Desactivar Bo también hace que deje de leer tu diario; tu conversación se queda hasta que la borres. Retirar tu consentimiento de IA en Yo → IA también detiene a Bo.
 - **Protección:** la misma que para las reflexiones y los informes de arriba. Anthropic no usa tus mensajes para entrenar sus modelos, y normalmente los elimina en un plazo de 30 días; el contenido marcado por motivos de seguridad puede conservarse más tiempo.
 
 ### 5. Cuánto tiempo lo conservamos
 - Todo se conserva hasta que lo elimines o elimines tu cuenta, salvo que esta política indique otra cosa.
 - **Eliminar tu cuenta** quita de inmediato tu diario, tus registros, tu contenido de IA, tus ajustes, tu historial de créditos y tus datos de acceso de nuestra base de datos activa.
-- **Tu conversación con Bo** se conserva hasta que la borres o elimines tu cuenta. La copia de una respuesta que reportas se elimina 90 días después del reporte, salvo que debamos conservarla más tiempo según nuestro procedimiento para material ilegal, y se elimina con tu cuenta en cualquier caso. Cuando eliminas tu cuenta, también pedimos a Anthropic que elimine el identificador que creamos para ti; Anthropic puede conservar sus propios registros de seguridad.
+- **Tu conversación con Bo** se conserva hasta que la borres o elimines tu cuenta. La copia de una respuesta que reportas se elimina 90 días después del reporte, salvo que debamos conservarla más tiempo según nuestro procedimiento para material ilegal, y se elimina con tu cuenta en cualquier caso. El registro de una detención se conserva hasta que la levantemos, y se elimina con tu cuenta. Cuando eliminas tu cuenta, también pedimos a Anthropic que elimine el identificador que creamos para ti; Anthropic puede conservar sus propios registros de seguridad.
 {pending:app_suggest}- **Las ideas que nos envías** y nuestras respuestas se conservan hasta que elimines tu cuenta, y entonces se eliminan con ella.{/pending}
 {pending:plus|app_plus}- Los registros de pago que guardan Stripe, Google Play o el App Store siguen sus propias reglas; eliminar tu cuenta de Moodbow cancela una suscripción web y quita nuestra copia. Una suscripción de Google Play o del App Store hay que cancelarla allí; eliminar tu cuenta no la detiene.{/pending}
 - Los datos en nuestras copias de seguridad cifradas desaparecen automáticamente en un plazo de {pending:backup_retention}8{/pending} días.
