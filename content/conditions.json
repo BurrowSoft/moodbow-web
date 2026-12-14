@@ -91,6 +91,10 @@
     "met": true,
     "what": "Help only (decision 212): \"My month's moodbow\" sharing is in the app build people have (0.9 closed test on), so its Help lines show. Not the web's own share cards (share-cards); Chart, Milestone and Year cards stay hidden."
   },
+  "app-bo-two": {
+    "met": false,
+    "what": "Help only (decision 212 pattern, UX 2026-12-14; plans/bo2-web-help-draft.md v2): Moodbow 2.0 is in the app build people have in both stores: Bo's tab, the pet on Today and Timeline, the new calendar cells, the Timeline band and From Bo card, and choosing a pet with Plus. Gates the app-only 2.0 lines in Help and the Your pet article. App only: the web has no pets and keeps its own calendar and Talk to Bo buttons."
+  },
   "ai-memory": {
     "met": false,
     "what": "The AI memory screen (Me → What Moodbow remembers: see, edit, delete facts) is live on the app and the web (R2)."

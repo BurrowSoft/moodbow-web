@@ -1,0 +1,22 @@
+---
+title: Your pet
+summary: The little friend on Today, Timeline and in the chat.
+topic: Settings
+---
+{pending:app_bo_two}{pending:plus|app_plus}In the Moodbow app, a small pet keeps you company on **Today**, on **Timeline** and in the chat. Everyone starts with Bo, and Bo is free.
+
+Its face follows your mood. On Today and Timeline it's a drawing with fixed lines, not AI, so it stays even if you turn AI off. Chatting with it is Bo, Moodbow's AI: see **Talking with Bo**.
+
+**Choosing another pet**
+**Me → Choose your pet** shows all 15 pets. Anyone can look around: tap a pet to see it big, and tap the moods to see how it reacts. To make one yours, tap the button under it.
+
+Choosing a pet other than Bo is part of **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi and Arco. Without Plus, **Choose** opens Moodbow Plus.
+
+Your pet's name shows on the tab in the middle of the bar, on **Talk to …** on Today, and in the chat. Your choice is kept for your account on this phone. On a new phone you start with Bo until you choose again.
+
+**If Plus ends**
+Your pet goes back to Bo. If Plus comes back, so does the pet you chose.
+
+We count, in daily totals with no link to you or your phone, which pets are looked at, chosen and shown each day.
+
+Pets are in the app only, not on the web.{/pending}{/pending}

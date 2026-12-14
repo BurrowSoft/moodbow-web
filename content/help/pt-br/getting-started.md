@@ -15,6 +15,8 @@ O Moodbow é um diário privado para a sua história. Todo dia você pode regist
 
 {pending:web_journal_live}Depois que seu diário tiver um e-mail, você pode usar o Moodbow no app e na web, em moodbow.com, com a mesma conta. Tudo fica sincronizado.{/pending}
 
+{pending:app_bo_two}Onde o Bo está disponível, o botão redondo no meio da barra de baixo do app abre o Bo, a IA do Moodbow. Ele mostra o rosto do seu pet no seu humor mais recente.{/pending}
+
 Toque na aba em que você está para voltar ao topo dela.
 
 Não há sequências nem metas para cumprir. Pular dias é normal. O Moodbow está aqui quando você estiver.

@@ -1,15 +1,22 @@
 ---
 title: Mit Bo sprechen
-summary: Was Bo ist, wie deine Unterhaltung behandelt wird und wie du aufhörst.
+summary: Wo du Bo findest, was Bo ist, wie deine Unterhaltung behandelt wird und wie du aufhörst.
 topic: AI
 ---
-{pending:bo_live}Bo ist die KI von Moodbow. Du kannst mit Bo über deinen Tag sprechen oder über das, was dich beschäftigt. Tippe auf „Mit Bo sprechen“ unter Heute, Verlauf, Einblicke oder Ich. Bo ist in ausgewählten Ländern verfügbar.
+{pending:bo_live}Bo ist die KI von Moodbow. Du kannst mit Bo über deinen Tag sprechen oder über das, was dich beschäftigt. Bo ist vielleicht nicht für jedes Konto verfügbar.
+
+{pending:!app_bo_two}Tippe auf „Mit Bo sprechen“ unter Heute, Verlauf, Einblicke oder Ich.{/pending}{pending:app_bo_two}In der App hat Bo einen eigenen Tab: den runden Knopf in der Mitte der Leiste unten. Auch **Sprich mit Bo** unter der Check-in-Karte auf **Heute** öffnet ihn. Im Web tippst du auf „Mit Bo sprechen“ unter Heute, Verlauf, Einblicke oder Ich.{/pending}
+
+{pending:app_bo_two}{pending:plus|app_plus}**Dein Begleiter**
+Mit Plus kannst du in der App einen anderen Begleiter wählen (siehe **Dein Begleiter**). Sein Name steht dann auf dem Tab, auf **Sprich mit …** und im Chat. Es ist dieselbe KI, und alles auf dieser Seite gilt weiter.
+
+{/pending}Tippe im Chat auf deinen Begleiter, um ihn in die Ecke zu schieben und deinen Nachrichten mehr Platz zu geben. Tippe noch einmal, um ihn zurückzuholen. Sein Gesicht und die Farbe des Raums folgen der Stimmung der Unterhaltung.{/pending}
 
 **Was Bo ist und was nicht**
 Bo ist eine KI, kein Mensch und kein Therapeut. Bo ist nicht dafür da, Diagnosen zu stellen oder medizinische Ratschläge zu geben, und kann niemanden für dich anrufen. Bo kann sich irren. Niemand bei Moodbow liest deine Unterhaltung. Wenn du eine Antwort meldest, lesen wir diese Antwort und deine Notiz, falls du eine hinzufügst. Moodbow ist für Menschen ab 18 Jahren, und Bo auch.
 
 **Wenn du jetzt jemanden brauchst**
-Tippe auf "Möchtest du mit jemandem reden?". Der Button ist auf Bos Bildschirm immer da und zeigt Krisentelefone und Notrufnummern, wo wir welche haben. Wenn du gerade in Gefahr bist, ruf deine örtliche Notrufnummer an.
+Tippe auf "Möchtest du mit jemandem reden?". Er zeigt Krisentelefone und Notrufnummern, wo wir welche haben. Im Web ist er auf Bos Bildschirm immer da.{pending:app_bo_two} In der App findest du ihn immer oben unter **Ich** und über den Rettungsring auf **Heute**. In Bos Chat erscheint er außerdem unter dem Nachrichtenfeld, wenn dein Begleiter sehr traurig aussieht oder wenn etwas in der Unterhaltung darauf hindeutet, dass du ihn brauchen könntest.{/pending} Wenn du gerade in Gefahr bist, ruf deine örtliche Notrufnummer an.
 
 **Wie deine Unterhaltung behandelt wird**
 - Deine Nachrichten gehen an Anthropic, das Unternehmen, dessen KI Bos Antworten schreibt, mit einer ID, die wir für dich erstellen, nicht mit deinem Namen oder deiner E-Mail. Anthropic löscht sie normalerweise innerhalb von 30 Tagen und kann sie länger behalten, wenn die Sicherheitssysteme sie markieren. Diese Systeme können illegale Inhalte den Behörden melden.
@@ -21,10 +28,10 @@ Tippe auf "Möchtest du mit jemandem reden?". Der Button ist auf Bos Bildschirm 
 Bo liest dein Tagebuch nur, wenn du unter Ich „Bo meine letzten Check-ins und Einträge lesen lassen“ einschaltest. Dann gehen deine Check-ins und Einträge der letzten 7 Tage mit jeder Nachricht an Anthropic. Du kannst das jederzeit ausschalten.
 
 **Löschen, exportieren oder aufhören**
-Unter Ich kannst du bei „Deine Unterhaltung mit Bo“ sie exportieren, löschen oder „Bo verwenden“ ausschalten. Das Löschen entfernt sie aus Moodbow und lässt sich nicht rückgängig machen; was Anthropic schon erhalten hat, folgt den oben genannten Löschfristen. „Bo verwenden“ auszuschalten stoppt neue Nachrichten und schaltet das Lesen deines Tagebuchs aus; deine Unterhaltung bleibt, bis du sie löschst.
+Unter Ich kannst du bei „Deine Unterhaltung mit Bo“ sie exportieren, löschen oder „Bo verwenden“ ausschalten. Das Löschen entfernt sie aus Moodbow und lässt sich nicht rückgängig machen; was Anthropic schon erhalten hat, folgt den oben genannten Löschfristen. „Bo verwenden“ auszuschalten stoppt neue Nachrichten und schaltet das Lesen deines Tagebuchs aus; deine Unterhaltung bleibt, bis du sie löschst.{pending:app_bo_two} In der App bleibt der Tab, mit deinem Begleiter und **Einschalten**.{/pending}
 
 **Grenzen**
-Es gibt ein tägliches Limit für Nachrichten. Konten mit E-Mail haben mehr. Wenn Bo gerade nicht verfügbar ist oder du das Limit erreicht hast, funktioniert der Rest von Moodbow wie gewohnt, und Hilfe bleibt da.
+Du kannst kostenlos 5 Nachrichten am Tag senden. {pending:plus|app_plus}Mit Plus gibt es kein Tageslimit, aber nach sehr vielen Nachrichten braucht Bo vielleicht eine kurze Pause. {/pending}Wenn Bo gerade nicht verfügbar ist oder du das Limit erreicht hast, funktioniert der Rest von Moodbow wie gewohnt, und Hilfe bleibt da.
 
 **Eine Antwort melden**
 Wenn eine Antwort falsch oder schädlich wirkt, tippe auf „Diese Antwort melden“. Niemand liest Meldungen sofort. Wenn du jetzt jemanden brauchst, nutze "Möchtest du mit jemandem reden?". Wir löschen Meldungen nach 90 Tagen, außer wir müssen eine wegen illegaler Inhalte länger behalten.{/pending}

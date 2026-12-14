@@ -290,11 +290,11 @@ describe("Help → Want to talk to someone?: Today's lifebuoy", () => {
 
 // 1.3.0 ships with Plus off (decision 255): no help text may name Plus while plus is unmet, even with
 // every free feature on. The Plus features' own conditions stay off with it.
+// Plus off = neither the web's nor the app's (app_plus, legal/app-plus): a Plus line shows with either.
+// ai_plans_live: the AI plans are Basic and Plus (specs/ai-plans.md), so they flip only with Plus on sale; their
+// Help names Plus and goes with it.
+const PLUS_ONLY = new Set(["plus", "app_plus", "offer_live", "letters_live", "app_letters", "pictures_live", "app_pictures", "lifts_live", "app_icons", "ai_plans_live"]);
 describe("Help with Plus off: no article names Plus", () => {
-  // Plus off = neither the web's nor the app's (app_plus, legal/app-plus): a Plus line shows with either.
-  // ai_plans_live: the AI plans are Basic and Plus (specs/ai-plans.md), so they flip only with Plus on sale; their
-  // Help names Plus and goes with it.
-  const PLUS_ONLY = new Set(["plus", "app_plus", "offer_live", "letters_live", "app_letters", "pictures_live", "app_pictures", "lifts_live", "app_icons", "ai_plans_live"]);
   it.each(ALL_LOCALES)("%s", (language) => {
     for (const a of helpArticles(language)) {
       const text = renderArticle(a, (id) => !PLUS_ONLY.has(id));
@@ -302,6 +302,26 @@ describe("Help with Plus off: no article names Plus", () => {
       // French "Plus de…" / "Plus d'…" means "more", not the product.
       expect(text, `${language}/${a.slug}`).not.toMatch(/\bPlus\b(?! de\b| d['’])/);
     }
+  });
+});
+
+// Moodbow 2.0 with Plus off (UX, 14 Dec): its Plus lines sit behind {pending:plus|app_plus} inside app_bo_two, so 2.0
+// itself never makes a page name Plus. Your pet is all about choosing with Plus: without Plus it's a 404, and no page
+// names it (bo.md's "see Your pet" is behind the same gate).
+describe("2.0 on, Plus off: no Plus, and no Your pet", () => {
+  // Everything else on, app_bo_two and bo_live included.
+  const plusOff = (id: string) => !PLUS_ONLY.has(id);
+  it.each(ALL_LOCALES)("%s", (language) => {
+    const pet = findArticle(language, "your-pet")!;
+    expect(renderArticle(pet, () => true), `${language}: Your pet with everything on`).not.toBe("");
+    expect(renderArticle(pet, plusOff), `${language}: Your pet with Plus off`).toBe("");
+    for (const a of helpArticles(language)) {
+      const text = renderArticle(a, plusOff);
+      expect(text, `${language}/${a.slug} names Your pet`).not.toContain(`<strong>${pet.title}</strong>`);
+      expect(text, `${language}/${a.slug} names Plus`).not.toMatch(/\bPlus\b(?! de\b| d['’])/);
+    }
+    // The Limits line keeps its free allowance with Plus off.
+    expect(renderArticle(findArticle(language, "bo")!, plusOff), `${language}: Limits`).toMatch(/\b5\b/);
   });
 });
 
