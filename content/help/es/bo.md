@@ -1,15 +1,22 @@
 ---
 title: Hablar con Bo
-summary: Qué es Bo, cómo se trata tu conversación y cómo parar.
+summary: Dónde está Bo, qué es, cómo se trata tu conversación y cómo parar.
 topic: AI
 ---
-{pending:bo_live}Bo es la IA de Moodbow. Puedes hablarle de tu día o de lo que tengas en mente. Toca «Hablar con Bo» en Hoy, Cronología, Resumen o Yo. Bo está disponible en algunos países.
+{pending:bo_live}Bo es la IA de Moodbow. Puedes hablarle de tu día o de lo que tengas en mente. Puede que Bo no esté disponible para todas las cuentas.
+
+{pending:!app_bo_two}Toca «Hablar con Bo» en Hoy, Cronología, Resumen o Yo.{/pending}{pending:app_bo_two}En la app, Bo tiene su propia pestaña: el botón redondo en el centro de la barra de abajo. **Hablar con Bo**, debajo de la tarjeta del registro en Hoy, también la abre. En la web, toca «Hablar con Bo» en Hoy, Cronología, Resumen o Yo.{/pending}
+
+{pending:app_bo_two}**Tu mascota**
+Con Plus, puedes elegir otra mascota en la app (consulta **Tu mascota**). Su nombre aparece entonces en la pestaña, en **Hablar con …** y en el chat. Es la misma IA, y todo lo de esta página sigue valiendo.
+
+En el chat, toca a tu mascota para moverla a la esquina y dejar más espacio a tus mensajes. Tócala otra vez para volver a subirla. Su cara y el color de la sala siguen el ánimo de la conversación.{/pending}
 
 **Qué es Bo y qué no**
 Bo es una IA, no una persona ni un terapeuta. No está para diagnosticar ni para dar consejos médicos, y no puede llamar a nadie por ti. Puede equivocarse. Nadie en Moodbow lee tu conversación. Si reportas una respuesta, leemos esa respuesta y la nota que añadas. Moodbow es para personas de 18 años o más, y Bo también.
 
 **Si necesitas a alguien ahora**
-Toca «¿Quieres hablar con alguien?». Siempre está en la pantalla de Bo y muestra líneas de ayuda y números de emergencia donde los tenemos. Si estás en peligro ahora mismo, llama a tu número local de emergencias.
+Toca «¿Quieres hablar con alguien?». Muestra líneas de ayuda y números de emergencia donde los tenemos. En la web, siempre está en la pantalla de Bo.{pending:app_bo_two} En la app, siempre está arriba en **Yo** y a través del salvavidas de **Hoy**. En el chat de Bo, también aparece debajo del cuadro de mensaje cuando tu mascota se ve muy triste, o cuando algo en la conversación sugiere que podrías necesitarlo.{/pending} Si estás en peligro ahora mismo, llama a tu número local de emergencias.
 
 **Cómo se trata tu conversación**
 - Tus mensajes van a Anthropic, la empresa cuya IA escribe las respuestas de Bo, con un identificador que creamos para ti, no con tu nombre ni tu correo. Anthropic normalmente los elimina en 30 días y puede conservarlos más tiempo si sus sistemas de seguridad los marcan. Esos sistemas pueden denunciar material ilegal a las autoridades.
@@ -21,10 +28,10 @@ Toca «¿Quieres hablar con alguien?». Siempre está en la pantalla de Bo y mue
 Bo no lee tu diario, salvo que actives «Dejar que Bo lea mis registros y entradas recientes» en Yo. Si lo haces, tus registros y entradas de los últimos 7 días van a Anthropic con cada mensaje. Puedes desactivarlo cuando quieras.
 
 **Borrar, exportar o parar**
-En Yo, en «Tu conversación con Bo», puedes exportarla, borrarla o desactivar «Usar Bo». Borrarla la elimina de Moodbow y no se puede deshacer; lo que Anthropic ya recibió sigue sus propios plazos de eliminación, indicados arriba. Desactivar «Usar Bo» detiene los mensajes nuevos y desactiva la lectura de tu diario; tu conversación se queda hasta que la borres.
+En Yo, en «Tu conversación con Bo», puedes exportarla, borrarla o desactivar «Usar Bo». Borrarla la elimina de Moodbow y no se puede deshacer; lo que Anthropic ya recibió sigue sus propios plazos de eliminación, indicados arriba. Desactivar «Usar Bo» detiene los mensajes nuevos y desactiva la lectura de tu diario; tu conversación se queda hasta que la borres.{pending:app_bo_two} En la app, la pestaña se queda, con tu mascota y **Activarlo**.{/pending}
 
 **Límites**
-Hay un límite diario de mensajes. Las cuentas con correo tienen más. Si Bo no está disponible en este momento o llegaste al límite, el resto de Moodbow funciona como siempre, y la ayuda sigue ahí.
+Puedes enviar 5 mensajes al día gratis. Con Plus no hay límite diario, pero después de muchos mensajes Bo puede necesitar un breve descanso. Si Bo no está disponible en este momento o llegaste al límite, el resto de Moodbow funciona como siempre, y la ayuda sigue ahí.
 
 **Reportar una respuesta**
 Si una respuesta parece incorrecta o dañina, toca «Reportar esta respuesta». Nadie lee los reportes de inmediato: si necesitas a alguien ahora, usa «¿Quieres hablar con alguien?». Eliminamos los reportes después de 90 días, salvo que necesitemos conservar alguno más tiempo por material ilegal.{/pending}

@@ -1,0 +1,23 @@
+---
+title: Dein Begleiter
+summary: Der kleine Freund unter Heute, im Verlauf und im Chat.
+topic: Settings
+de-draft: true
+---
+{pending:app_bo_two}In der Moodbow-App leistet dir ein kleiner Begleiter Gesellschaft: unter **Heute**, im **Verlauf** und im Chat. Alle fangen mit Bo an, und Bo ist kostenlos.
+
+Sein Gesicht folgt deiner Stimmung. Unter Heute und im Verlauf ist er eine Zeichnung mit festen Sätzen, keine KI, deshalb bleibt er auch, wenn du KI ausschaltest. Mit ihm zu chatten ist Bo, die KI von Moodbow: siehe **Mit Bo sprechen**.
+
+**Einen anderen Begleiter wählen**
+**Ich → Wähle deinen Begleiter** zeigt alle 15 Begleiter. Alle können sich umsehen: Tippe auf einen Begleiter, um ihn groß zu sehen, und tippe auf die Stimmungen, um zu sehen, wie er reagiert. Um einen zu deinem zu machen, tippe auf den Knopf darunter.
+
+Einen anderen Begleiter als Bo zu wählen gehört zu **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi und Arco. Ohne Plus öffnet der Knopf Moodbow Plus.
+
+Der Name deines Begleiters steht auf dem Tab in der Mitte der Leiste, auf **Sprich mit …** unter Heute und im Chat. Deine Wahl wird für dein Konto auf diesem Handy gespeichert. Auf einem neuen Handy fängst du mit Bo an, bis du neu wählst.
+
+**Wenn Plus endet**
+Dein Begleiter wird wieder zu Bo. Wenn Plus zurückkommt, kommt auch der Begleiter zurück, den du gewählt hast.
+
+Wir zählen, welche Begleiter angesehen und gewählt werden, in täglichen Summen ohne Verbindung zu dir oder deinem Handy.
+
+Begleiter gibt es nur in der App, nicht im Web.{/pending}

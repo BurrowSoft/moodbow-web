@@ -8,7 +8,9 @@ de-draft: true
 
 **Kostenlos:** Check-ins und dein Tagebuch ohne Grenze, der Verlauf, der Kalender und die Suche, Hilfe{pending:safety_plan_live} und dein Sicherheitsplan{/pending}, Was mir hilft und seine Übungen (5-4-3-2-1, Body-Scan, Benennen), die Zusammenfassung für den Termin, Export, Import und Löschen.
 
-**Plus gibt dazu:** Einblicke (Woche, Monat, 3 Monate, Jahr und alles bisher), Muster und Was mir guttut, den Jahresrückblick, Briefe an mein zukünftiges Ich, mehr Themes (und App-Symbole in der App), ein gestaltetes PDF deines Tagebuchs und eine Fragensammlung zum Schreiben. Die Fragen für „Schwere Tage“ in der Fragensammlung sind für alle kostenlos.{pending:plus} Im Web gibt Plus außerdem mehr Arten zu atmen in **Was mir hilft** und mehr Erinnerungen dazu.{/pending}
+**Plus gibt dazu:** Einblicke (Woche, Monat, 3 Monate, Jahr und alles bisher), Muster und Was mir guttut, den Jahresrückblick, Briefe an mein zukünftiges Ich, mehr Themes (und App-Symbole{pending:app_bo_two} und die Wahl aus 14 Begleitern{/pending} in der App), ein gestaltetes PDF deines Tagebuchs und eine Fragensammlung zum Schreiben. Die Fragen für „Schwere Tage“ in der Fragensammlung sind für alle kostenlos.{pending:plus} Im Web gibt Plus außerdem mehr Arten zu atmen in **Was mir hilft** und mehr Erinnerungen dazu.{/pending}
+
+{pending:app_bo_two}Bo, der Begleiter, mit dem alle anfangen, ist kostenlos. Siehe **Dein Begleiter**.{/pending}
 
 {pending:ai_plans_live}**KI-Reflexionen:** 7 pro Woche im kostenlosen Plan, 21 mit Plus, und mit Plus kannst du tiefere Antworten wählen. **Deine Woche**, der wöchentliche KI-Bericht, gehört zu Plus und zählt nicht zu den 21.
 
@@ -22,6 +24,6 @@ de-draft: true
 {pending:plus}- Im Web gekauft: **Ich → Moodbow Plus → Plus verwalten**.{/pending}
 - Wenn du Plus über Google Play oder den App Store hast, kündige es dort unter deinen Abos. Die App zu löschen kündigt es nicht.
 
-**Wenn Plus endet:** alles, was du geschrieben hast, bleibt, und alle kostenlosen Funktionen laufen weiter. Die Plus-Ansichten werden wieder gesperrt, und dein Theme geht auf den Standard zurück. Nichts wird gelöscht.
+**Wenn Plus endet:** alles, was du geschrieben hast, bleibt, und alle kostenlosen Funktionen laufen weiter. Die Plus-Ansichten werden wieder gesperrt, und dein Theme geht auf den Standard zurück.{pending:app_bo_two} In der App wird dein Begleiter wieder zu Bo. Wenn Plus zurückkommt, kommt auch der Begleiter zurück, den du gewählt hast.{/pending} Nichts wird gelöscht.
 
 **Dein Konto zu löschen** kündigt im Web gekauftes Plus sofort. Wenn du Plus über Google Play oder den App Store hast, kündige es auch dort: Das Löschen deines Kontos beendet das Abo im Store nicht.{/pending}

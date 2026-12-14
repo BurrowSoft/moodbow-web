@@ -1,0 +1,22 @@
+---
+title: Peliharaanmu
+summary: Teman kecil di Hari ini, Linimasa, dan obrolan.
+topic: Settings
+---
+{pending:app_bo_two}Di aplikasi Moodbow, peliharaan kecil menemanimu di **Hari ini**, di **Linimasa**, dan di obrolan. Semua orang mulai dengan Bo, dan Bo gratis.
+
+Wajahnya mengikuti suasana hatimu. Di Hari ini dan Linimasa, peliharaan adalah gambar dengan kalimat tetap, bukan AI, jadi tetap ada walaupun kamu mematikan AI. Mengobrol dengannya berarti mengobrol dengan Bo, AI Moodbow: lihat **Mengobrol dengan Bo**.
+
+**Memilih peliharaan lain**
+**Saya → Pilih peliharaanmu** menampilkan ke-15 peliharaan. Siapa pun bisa melihat-lihat: ketuk peliharaan untuk melihatnya dalam ukuran besar, dan ketuk suasana hati untuk melihat reaksinya. Untuk menjadikannya milikmu, ketuk tombol di bawahnya.
+
+Memilih peliharaan selain Bo adalah bagian dari **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi, dan Arco. Tanpa Plus, tombol itu membuka Moodbow Plus.
+
+Nama peliharaanmu muncul di tab di tengah bilah, di **Bicara dengan …** di Hari ini, dan di obrolan. Pilihanmu disimpan untuk akunmu di ponsel ini. Di ponsel baru, kamu mulai dengan Bo sampai kamu memilih lagi.
+
+**Jika Plus berakhir**
+Peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.
+
+Kami menghitung peliharaan mana yang dilihat dan dipilih, dalam total harian tanpa kaitan dengan kamu atau ponselmu.
+
+Peliharaan hanya ada di aplikasi, tidak di web.{/pending}
