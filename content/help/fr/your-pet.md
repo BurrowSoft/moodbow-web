@@ -4,7 +4,7 @@ summary: Le petit compagnon d'Aujourd'hui, de la Chronologie et de la discussion
 topic: Settings
 fr-draft: true
 ---
-{pending:app_bo_two}Dans l'app Moodbow, un petit compagnon vous tient compagnie dans **Aujourd'hui**, dans **Chronologie** et dans la discussion. Tout le monde commence avec Bo, et Bo est gratuit.
+{pending:app_bo_two}{pending:plus|app_plus}Dans l'app Moodbow, un petit compagnon vous tient compagnie dans **Aujourd'hui**, dans **Chronologie** et dans la discussion. Tout le monde commence avec Bo, et Bo est gratuit.
 
 Son visage suit votre humeur. Dans Aujourd'hui et Chronologie, c'est un dessin avec des phrases fixes, pas de l'IA : il reste donc même si vous désactivez l'IA. Discuter avec lui, c'est parler à Bo, l'IA de Moodbow : voir **Parler avec Bo**.
 
@@ -20,4 +20,4 @@ Votre compagnon redevient Bo. Si Plus revient, le compagnon que vous aviez chois
 
 Nous comptons, en totaux quotidiens, sans lien avec vous ni avec votre téléphone, quels compagnons sont regardés, choisis et affichés chaque jour.
 
-Les compagnons n'existent que dans l'app, pas sur le web.{/pending}
+Les compagnons n'existent que dans l'app, pas sur le web.{/pending}{/pending}

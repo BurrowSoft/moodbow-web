@@ -7,10 +7,10 @@ topic: AI
 
 {pending:!app_bo_two}Chạm “Trò chuyện với Bo” trên Hôm nay, Dòng thời gian, Thống kê hoặc Tôi.{/pending}{pending:app_bo_two}Trong ứng dụng, Bo có tab riêng: nút tròn ở giữa thanh dưới cùng. **Trò chuyện với Bo** dưới thẻ check-in trên Hôm nay cũng mở tab này. Trên web, chạm “Trò chuyện với Bo” trên Hôm nay, Dòng thời gian, Thống kê hoặc Tôi.{/pending}
 
-{pending:app_bo_two}**Thú cưng của bạn**
+{pending:app_bo_two}{pending:plus|app_plus}**Thú cưng của bạn**
 Với Plus, bạn có thể chọn một thú cưng khác trong ứng dụng (xem **Thú cưng của bạn**). Khi đó tên của thú cưng sẽ hiện trên tab, trên **Trò chuyện với …** và trong cuộc trò chuyện. Đó vẫn là cùng một AI, và mọi điều trên trang này vẫn áp dụng.
 
-Trong cuộc trò chuyện, chạm vào thú cưng để chuyển nó xuống góc và dành thêm chỗ cho tin nhắn. Chạm lần nữa để đưa nó trở lại. Khuôn mặt của thú cưng và màu của căn phòng thay đổi theo tâm trạng của cuộc trò chuyện.{/pending}
+{/pending}Trong cuộc trò chuyện, chạm vào thú cưng để chuyển nó xuống góc và dành thêm chỗ cho tin nhắn. Chạm lần nữa để đưa nó trở lại. Khuôn mặt của thú cưng và màu của căn phòng thay đổi theo tâm trạng của cuộc trò chuyện.{/pending}
 
 **Bo là gì, và không phải là gì**
 Bo là một AI, không phải con người hay nhà trị liệu. Bo không ở đó để chẩn đoán bất cứ điều gì hay đưa ra lời khuyên y tế, và Bo không thể gọi cho ai thay bạn. Bo có thể sai. Không ai ở Moodbow đọc cuộc trò chuyện của bạn. Nếu bạn báo cáo một câu trả lời, chúng tôi sẽ đọc câu trả lời đó và mọi ghi chú bạn thêm vào. Moodbow dành cho người từ 18 tuổi trở lên, và Bo cũng vậy.
@@ -31,7 +31,7 @@ Bo không đọc nhật ký của bạn trừ khi bạn bật “Cho Bo đọc c
 Trong Tôi, ở mục “Cuộc trò chuyện của bạn với Bo”, bạn có thể xuất cuộc trò chuyện, xóa cuộc trò chuyện, hoặc tắt “Dùng Bo”. Xóa sẽ xóa cuộc trò chuyện khỏi Moodbow và không thể hoàn tác; những gì Anthropic đã nhận sẽ theo thời hạn xóa của riêng họ, nêu ở trên. Tắt “Dùng Bo” sẽ dừng tin nhắn mới và tắt công tắc nhật ký; cuộc trò chuyện vẫn còn cho đến khi bạn xóa.{pending:app_bo_two} Trong ứng dụng, tab vẫn còn, với thú cưng của bạn và nút **Bật lên**.{/pending}
 
 **Giới hạn**
-Bạn có thể gửi miễn phí 5 tin nhắn mỗi ngày. Với Plus thì không giới hạn mỗi ngày, nhưng sau rất nhiều tin nhắn, Bo có thể cần nghỉ một chút. Nếu Bo hiện không khả dụng hoặc bạn đã đạt giới hạn, phần còn lại của Moodbow vẫn hoạt động bình thường, và sự hỗ trợ vẫn ở đó.
+Bạn có thể gửi miễn phí 5 tin nhắn mỗi ngày. {pending:plus|app_plus}Với Plus thì không giới hạn mỗi ngày, nhưng sau rất nhiều tin nhắn, Bo có thể cần nghỉ một chút. {/pending}Nếu Bo hiện không khả dụng hoặc bạn đã đạt giới hạn, phần còn lại của Moodbow vẫn hoạt động bình thường, và sự hỗ trợ vẫn ở đó.
 
 **Báo cáo một câu trả lời**
 Nếu một câu trả lời có vẻ sai hoặc có hại, hãy chạm “Báo cáo câu trả lời này”. Không ai đọc báo cáo ngay lập tức, vì vậy nếu bạn cần ai đó ngay bây giờ, hãy dùng “Bạn muốn nói chuyện với ai đó?”. Chúng tôi xóa báo cáo sau 90 ngày, trừ khi cần giữ một báo cáo lâu hơn để xử lý nội dung bất hợp pháp.{/pending}

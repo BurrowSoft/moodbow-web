@@ -4,7 +4,7 @@ summary: La pequeña compañía de Hoy, la Cronología y el chat.
 topic: Settings
 es-draft: true
 ---
-{pending:app_bo_two}En la app de Moodbow, una pequeña mascota te acompaña en **Hoy**, en **Cronología** y en el chat. Todo el mundo empieza con Bo, y Bo es gratis.
+{pending:app_bo_two}{pending:plus|app_plus}En la app de Moodbow, una pequeña mascota te acompaña en **Hoy**, en **Cronología** y en el chat. Todo el mundo empieza con Bo, y Bo es gratis.
 
 Su cara sigue tu ánimo. En Hoy y en Cronología es un dibujo con frases fijas, no IA, así que se queda aunque desactives la IA. Chatear con ella es hablar con Bo, la IA de Moodbow: consulta **Hablar con Bo**.
 
@@ -20,4 +20,4 @@ Tu mascota vuelve a ser Bo. Si Plus vuelve, también vuelve la mascota que elegi
 
 Contamos, en totales diarios sin ningún vínculo contigo ni con tu teléfono, qué mascotas se miran, se eligen y se muestran cada día.
 
-Las mascotas solo están en la app, no en la web.{/pending}
+Las mascotas solo están en la app, no en la web.{/pending}{/pending}

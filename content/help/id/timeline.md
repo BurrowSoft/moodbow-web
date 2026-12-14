@@ -7,7 +7,7 @@ topic: Your journal
 
 {pending:app_bo_two}Di aplikasi, bagian atas Linimasa mengikuti warna suasana hati terakhirmu, dengan nama bulan dan jumlah check-in-mu bulan itu.
 
-Di bawah kalender, kartu kecil dari peliharaanmu, misalnya **Dari Bo**, bisa menampilkan salah satu polamu, dengan kata-kata yang sama seperti di Wawasan. Isinya dari check-in-mu, bukan dari AI. Kartu ini hanya muncul kalau ada pola untuk ditampilkan, dan pola yang termasuk Plus hanya muncul di sana kalau kamu punya Plus.{/pending}
+Di bawah kalender, kartu kecil dari peliharaanmu, misalnya **Dari Bo**, bisa menampilkan salah satu polamu, dengan kata-kata yang sama seperti di Wawasan. Isinya dari check-in-mu, bukan dari AI. Kartu ini hanya muncul kalau ada pola untuk ditampilkan{pending:plus|app_plus}, dan pola yang termasuk Plus hanya muncul di sana kalau kamu punya Plus{/pending}.{/pending}
 
 Buka sebuah hari untuk melihat semua isinya, mengubahnya, atau menambahkan check-in atau catatan untuk hari itu.
 

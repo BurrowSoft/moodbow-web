@@ -7,10 +7,10 @@ topic: AI
 
 {pending:!app_bo_two}Tocca «Parla con Bo» in Oggi, Cronologia, Andamento o Profilo.{/pending}{pending:app_bo_two}Nell'app, Bo ha una scheda tutta sua: il pulsante rotondo al centro della barra in basso. Si apre anche con **Parla con Bo**, sotto la card del check-in in Oggi. Sul web, tocca «Parla con Bo» in Oggi, Cronologia, Andamento o Profilo.{/pending}
 
-{pending:app_bo_two}**La tua mascotte**
+{pending:app_bo_two}{pending:plus|app_plus}**La tua mascotte**
 Con Plus puoi scegliere un'altra mascotte nell'app (vedi **La tua mascotte**). Il suo nome compare allora sulla scheda, su **Parla con …** e nella chat. È la stessa AI, e tutto ciò che c'è in questa pagina resta valido.
 
-Nella chat, tocca la tua mascotte per spostarla nell'angolo e lasciare più spazio ai tuoi messaggi. Toccala di nuovo per riportarla su. Il suo viso e il colore della stanza seguono l'umore della conversazione.{/pending}
+{/pending}Nella chat, tocca la tua mascotte per spostarla nell'angolo e lasciare più spazio ai tuoi messaggi. Toccala di nuovo per riportarla su. Il suo viso e il colore della stanza seguono l'umore della conversazione.{/pending}
 
 **Che cos'è Bo e che cosa non è**
 Bo è un'AI, non una persona né un terapeuta. Non serve a fare diagnosi né a dare consigli medici, e non può chiamare nessuno per te. Può sbagliare. Nessuno in Moodbow legge la tua conversazione. Se segnali una risposta, leggiamo quella risposta e la nota che aggiungi. Moodbow è per persone dai 18 anni in su, e Bo anche.
@@ -31,7 +31,7 @@ Bo non legge il tuo diario, a meno che tu non attivi «Lascia che Bo legga i mie
 In Profilo, in «La tua conversazione con Bo», puoi esportarla, cancellarla o disattivare «Usa Bo». Cancellarla la rimuove da Moodbow e non si può annullare; ciò che Anthropic ha già ricevuto segue i suoi tempi di eliminazione, indicati sopra. Disattivare «Usa Bo» ferma i nuovi messaggi e disattiva la lettura del tuo diario; la conversazione resta finché non la cancelli.{pending:app_bo_two} Nell'app la scheda resta, con la tua mascotte e **Attivala**.{/pending}
 
 **Limiti**
-Puoi inviare 5 messaggi al giorno gratis. Con Plus non c'è un limite giornaliero, ma dopo moltissimi messaggi Bo potrebbe aver bisogno di una breve pausa. Se Bo non è disponibile al momento o hai raggiunto il limite, il resto di Moodbow funziona come sempre, e l'aiuto resta disponibile.
+Puoi inviare 5 messaggi al giorno gratis. {pending:plus|app_plus}Con Plus non c'è un limite giornaliero, ma dopo moltissimi messaggi Bo potrebbe aver bisogno di una breve pausa. {/pending}Se Bo non è disponibile al momento o hai raggiunto il limite, il resto di Moodbow funziona come sempre, e l'aiuto resta disponibile.
 
 **Segnalare una risposta**
 Se una risposta sembra sbagliata o dannosa, tocca «Segnala questa risposta». Nessuno legge subito le segnalazioni: se hai bisogno di qualcuno adesso, usa "Vuoi parlare con qualcuno?". Eliminiamo le segnalazioni dopo 90 giorni, salvo che dobbiamo conservarne una più a lungo per materiale illegale.{/pending}

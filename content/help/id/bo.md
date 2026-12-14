@@ -7,10 +7,10 @@ topic: AI
 
 {pending:!app_bo_two}Ketuk "Bicara dengan Bo" di Hari ini, Linimasa, Wawasan, atau Saya.{/pending}{pending:app_bo_two}Di aplikasi, Bo punya tab sendiri: tombol bulat di tengah bilah bawah. **Bicara dengan Bo** di bawah kartu check-in di Hari ini juga membukanya. Di web, ketuk "Bicara dengan Bo" di Hari ini, Linimasa, Wawasan, atau Saya.{/pending}
 
-{pending:app_bo_two}**Peliharaanmu**
+{pending:app_bo_two}{pending:plus|app_plus}**Peliharaanmu**
 Dengan Plus, kamu bisa memilih peliharaan lain di aplikasi (lihat **Peliharaanmu**). Namanya lalu muncul di tab, di **Bicara dengan …**, dan di obrolan. AI-nya tetap sama, dan semua yang ada di halaman ini tetap berlaku.
 
-Di obrolan, ketuk peliharaanmu untuk memindahkannya ke pojok dan memberi lebih banyak ruang untuk pesanmu. Ketuk lagi untuk mengembalikannya. Wajahnya dan warna ruangan mengikuti suasana hati obrolan.{/pending}
+{/pending}Di obrolan, ketuk peliharaanmu untuk memindahkannya ke pojok dan memberi lebih banyak ruang untuk pesanmu. Ketuk lagi untuk mengembalikannya. Wajahnya dan warna ruangan mengikuti suasana hati obrolan.{/pending}
 
 **Apa Bo itu, dan apa yang bukan**
 Bo adalah AI, bukan manusia atau terapis. Bo tidak ada untuk mendiagnosis apa pun atau memberi nasihat medis, dan Bo tidak bisa menelepon siapa pun untukmu. Bo bisa salah. Tidak ada seorang pun di Moodbow yang membaca percakapanmu. Jika kamu melaporkan sebuah balasan, kami membaca balasan itu dan pesan tambahan yang kamu tulis. Moodbow untuk orang berusia 18 tahun ke atas, begitu juga Bo.
@@ -31,7 +31,7 @@ Bo tidak membaca jurnalmu kecuali kamu menyalakan "Izinkan Bo membaca check-in d
 Di Saya, di bagian "Percakapanmu dengan Bo", kamu bisa mengekspornya, membersihkannya, atau mematikan "Pakai Bo". Membersihkan percakapan berarti menghapusnya dari Moodbow dan tidak bisa dibatalkan; apa yang sudah diterima Anthropic mengikuti waktu penghapusannya sendiri, seperti di atas. Mematikan "Pakai Bo" menghentikan pesan baru dan mematikan sakelar jurnal; percakapanmu tetap ada sampai kamu membersihkannya.{pending:app_bo_two} Di aplikasi, tab-nya tetap ada, dengan peliharaanmu dan tombol **Nyalakan**.{/pending}
 
 **Batas**
-Kamu bisa mengirim 5 pesan sehari secara gratis. Dengan Plus tidak ada batas harian, tapi setelah sangat banyak pesan, Bo mungkin perlu istirahat sebentar. Jika Bo sedang tidak tersedia atau kamu sudah mencapai batas, bagian lain Moodbow tetap berfungsi seperti biasa, dan bantuan tetap ada.
+Kamu bisa mengirim 5 pesan sehari secara gratis. {pending:plus|app_plus}Dengan Plus tidak ada batas harian, tapi setelah sangat banyak pesan, Bo mungkin perlu istirahat sebentar. {/pending}Jika Bo sedang tidak tersedia atau kamu sudah mencapai batas, bagian lain Moodbow tetap berfungsi seperti biasa, dan bantuan tetap ada.
 
 **Melaporkan balasan**
 Jika sebuah balasan tampak salah atau berbahaya, ketuk "Laporkan balasan ini". Tidak ada yang langsung membaca laporan, jadi jika kamu butuh seseorang sekarang, gunakan "Ingin bicara dengan seseorang?". Kami menghapus laporan setelah 90 hari, kecuali kami perlu menyimpannya lebih lama untuk menangani materi ilegal.{/pending}

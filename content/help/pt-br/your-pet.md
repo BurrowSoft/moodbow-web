@@ -4,7 +4,7 @@ summary: O amiguinho de Hoje, da Linha do tempo e da conversa.
 topic: Settings
 pt-BR-draft: true
 ---
-{pending:app_bo_two}No app Moodbow, um pequeno pet faz companhia a você em **Hoje**, na **Linha do tempo** e na conversa. Todo mundo começa com o Bo, e o Bo é grátis.
+{pending:app_bo_two}{pending:plus|app_plus}No app Moodbow, um pequeno pet faz companhia a você em **Hoje**, na **Linha do tempo** e na conversa. Todo mundo começa com o Bo, e o Bo é grátis.
 
 O rosto dele acompanha o seu humor. Em Hoje e na Linha do tempo, ele é um desenho com frases fixas, não IA, então continua lá mesmo se você desligar a IA. Conversar com ele é falar com o Bo, a IA do Moodbow: veja **Conversar com o Bo**.
 
@@ -20,4 +20,4 @@ Seu pet volta a ser o Bo. Se o Plus voltar, o pet que você escolheu volta tamb�
 
 Contamos, em totais diários sem ligação com você ou com seu celular, quais pets são vistos, escolhidos e mostrados a cada dia.
 
-Os pets existem só no app, não na web.{/pending}
+Os pets existem só no app, não na web.{/pending}{/pending}

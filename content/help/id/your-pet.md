@@ -3,7 +3,7 @@ title: Peliharaanmu
 summary: Teman kecil di Hari ini, Linimasa, dan obrolan.
 topic: Settings
 ---
-{pending:app_bo_two}Di aplikasi Moodbow, peliharaan kecil menemanimu di **Hari ini**, di **Linimasa**, dan di obrolan. Semua orang mulai dengan Bo, dan Bo gratis.
+{pending:app_bo_two}{pending:plus|app_plus}Di aplikasi Moodbow, peliharaan kecil menemanimu di **Hari ini**, di **Linimasa**, dan di obrolan. Semua orang mulai dengan Bo, dan Bo gratis.
 
 Wajahnya mengikuti suasana hatimu. Di Hari ini dan Linimasa, peliharaan adalah gambar dengan kalimat tetap, bukan AI, jadi tetap ada walaupun kamu mematikan AI. Mengobrol dengannya berarti mengobrol dengan Bo, AI Moodbow: lihat **Mengobrol dengan Bo**.
 
@@ -19,4 +19,4 @@ Peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih j
 
 Kami menghitung, dalam total harian tanpa kaitan dengan kamu atau ponselmu, peliharaan mana yang dilihat, dipilih, dan ditampilkan setiap hari.
 
-Peliharaan hanya ada di aplikasi, tidak di web.{/pending}
+Peliharaan hanya ada di aplikasi, tidak di web.{/pending}{/pending}

@@ -3,7 +3,7 @@ title: Thú cưng của bạn
 summary: Người bạn nhỏ trên Hôm nay, Dòng thời gian và trong cuộc trò chuyện.
 topic: Settings
 ---
-{pending:app_bo_two}Trong ứng dụng Moodbow, một thú cưng nhỏ bầu bạn với bạn trên **Hôm nay**, trên **Dòng thời gian** và trong cuộc trò chuyện. Ai cũng bắt đầu với Bo, và Bo là miễn phí.
+{pending:app_bo_two}{pending:plus|app_plus}Trong ứng dụng Moodbow, một thú cưng nhỏ bầu bạn với bạn trên **Hôm nay**, trên **Dòng thời gian** và trong cuộc trò chuyện. Ai cũng bắt đầu với Bo, và Bo là miễn phí.
 
 Khuôn mặt của thú cưng thay đổi theo tâm trạng của bạn. Trên Hôm nay và Dòng thời gian, thú cưng là một hình vẽ với các câu cố định, không phải AI, nên vẫn ở đó kể cả khi bạn tắt AI. Trò chuyện với thú cưng là trò chuyện với Bo, AI của Moodbow: xem **Trò chuyện với Bo**.
 
@@ -19,4 +19,4 @@ Thú cưng của bạn trở lại là Bo. Nếu Plus quay lại, thú cưng b�
 
 Chúng tôi đếm, theo tổng số mỗi ngày, không liên kết với bạn hay điện thoại của bạn, những thú cưng được xem, được chọn và được hiển thị mỗi ngày.
 
-Thú cưng chỉ có trong ứng dụng, không có trên web.{/pending}
+Thú cưng chỉ có trong ứng dụng, không có trên web.{/pending}{/pending}

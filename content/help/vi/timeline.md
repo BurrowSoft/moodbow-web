@@ -7,7 +7,7 @@ topic: Your journal
 
 {pending:app_bo_two}Trong ứng dụng, phần trên cùng của Dòng thời gian mang màu tâm trạng gần nhất của bạn, cùng với tháng và số lần check-in của bạn trong tháng đó.
 
-Dưới lịch, một thẻ nhỏ từ thú cưng của bạn, ví dụ **Từ Bo**, có thể hiện một xu hướng của bạn, với cách diễn đạt giống trong Thống kê. Thẻ này lấy từ các lần check-in của bạn, không phải từ AI. Thẻ chỉ hiện khi có xu hướng để hiện, và xu hướng thuộc Plus chỉ hiện ở đó khi bạn có Plus.{/pending}
+Dưới lịch, một thẻ nhỏ từ thú cưng của bạn, ví dụ **Từ Bo**, có thể hiện một xu hướng của bạn, với cách diễn đạt giống trong Thống kê. Thẻ này lấy từ các lần check-in của bạn, không phải từ AI. Thẻ chỉ hiện khi có xu hướng để hiện{pending:plus|app_plus}, và xu hướng thuộc Plus chỉ hiện ở đó khi bạn có Plus{/pending}.{/pending}
 
 Mở một ngày để xem mọi thứ của ngày đó, sửa, hoặc thêm check-in hay bài viết cho ngày đó.
 

@@ -3,7 +3,7 @@ title: Your pet
 summary: The little friend on Today, Timeline and in the chat.
 topic: Settings
 ---
-{pending:app_bo_two}In the Moodbow app, a small pet keeps you company on **Today**, on **Timeline** and in the chat. Everyone starts with Bo, and Bo is free.
+{pending:app_bo_two}{pending:plus|app_plus}In the Moodbow app, a small pet keeps you company on **Today**, on **Timeline** and in the chat. Everyone starts with Bo, and Bo is free.
 
 Its face follows your mood. On Today and Timeline it's a drawing with fixed lines, not AI, so it stays even if you turn AI off. Chatting with it is Bo, Moodbow's AI: see **Talking with Bo**.
 
@@ -19,4 +19,4 @@ Your pet goes back to Bo. If Plus comes back, so does the pet you chose.
 
 We count, in daily totals with no link to you or your phone, which pets are looked at, chosen and shown each day.
 
-Pets are in the app only, not on the web.{/pending}
+Pets are in the app only, not on the web.{/pending}{/pending}

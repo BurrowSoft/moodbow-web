@@ -7,10 +7,10 @@ topic: AI
 
 {pending:!app_bo_two}Toque em "Falar com o Bo" em Hoje, Linha do tempo, Insights ou Perfil.{/pending}{pending:app_bo_two}No app, o Bo tem uma aba própria: o botão redondo no meio da barra de baixo. **Falar com Bo**, embaixo do card do check-in em Hoje, também abre a aba. Na web, toque em "Falar com o Bo" em Hoje, Linha do tempo, Insights ou Perfil.{/pending}
 
-{pending:app_bo_two}**Seu pet**
+{pending:app_bo_two}{pending:plus|app_plus}**Seu pet**
 Com o Plus, você pode escolher outro pet no app (veja **Seu pet**). O nome dele aparece então na aba, em **Falar com …** e na conversa. É a mesma IA, e tudo nesta página continua valendo.
 
-Na conversa, toque no seu pet para movê-lo para o canto e dar mais espaço às suas mensagens. Toque de novo para trazê-lo de volta. O rosto dele e a cor da sala acompanham o humor da conversa.{/pending}
+{/pending}Na conversa, toque no seu pet para movê-lo para o canto e dar mais espaço às suas mensagens. Toque de novo para trazê-lo de volta. O rosto dele e a cor da sala acompanham o humor da conversa.{/pending}
 
 **O que o Bo é, e o que não é**
 O Bo é uma IA, não uma pessoa nem um terapeuta. Ele não está aqui para fazer diagnósticos nem dar conselhos médicos, e não pode ligar para ninguém por você. Ele pode errar. Ninguém no Moodbow lê a sua conversa. Se você reportar uma resposta, lemos essa resposta e qualquer nota que você adicionar. O Moodbow é para pessoas com 18 anos ou mais, e o Bo também.
@@ -31,7 +31,7 @@ O Bo não lê o seu diário, a menos que você ative "Deixar o Bo ler meus check
 Em Perfil, em "Sua conversa com o Bo", você pode exportar, apagar ou desativar "Usar o Bo". Apagar remove a conversa do Moodbow e não dá para desfazer; o que a Anthropic já recebeu segue os prazos de exclusão dela, indicados acima. Desativar "Usar o Bo" interrompe as mensagens novas e desativa a leitura do seu diário; sua conversa fica até você apagá-la.{pending:app_bo_two} No app, a aba continua lá, com seu pet e **Ativar**.{/pending}
 
 **Limites**
-Você pode enviar 5 mensagens por dia de graça. Com o Plus não há limite diário, mas depois de muitas mensagens o Bo pode precisar de uma pausa curta. Se o Bo não estiver disponível no momento ou você tiver chegado ao limite, o resto do Moodbow funciona normalmente, e a ajuda continua ali.
+Você pode enviar 5 mensagens por dia de graça. {pending:plus|app_plus}Com o Plus não há limite diário, mas depois de muitas mensagens o Bo pode precisar de uma pausa curta. {/pending}Se o Bo não estiver disponível no momento ou você tiver chegado ao limite, o resto do Moodbow funciona normalmente, e a ajuda continua ali.
 
 **Reportar uma resposta**
 Se uma resposta parecer errada ou prejudicial, toque em "Reportar esta resposta". Ninguém lê os reportes na hora: se você precisa de alguém agora, use "Quer conversar com alguém?". Apagamos os reportes após 90 dias, a menos que precisemos manter algum por mais tempo por causa de material ilegal.{/pending}

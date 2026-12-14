@@ -333,7 +333,15 @@
     "ids": [
      "app_bo_two"
     ],
-    "then": true
+    "then": [
+     {
+      "ids": [
+       "plus",
+       "app_plus"
+      ],
+      "then": true
+     }
+    ]
    }
   ],
   "your-week-today": [
@@ -695,7 +703,15 @@
     "ids": [
      "app_bo_two"
     ],
-    "then": true
+    "then": [
+     {
+      "ids": [
+       "plus",
+       "app_plus"
+      ],
+      "then": true
+     }
+    ]
    }
   ],
   "your-week-today": [
@@ -1057,7 +1073,15 @@
     "ids": [
      "app_bo_two"
     ],
-    "then": true
+    "then": [
+     {
+      "ids": [
+       "plus",
+       "app_plus"
+      ],
+      "then": true
+     }
+    ]
    }
   ],
   "your-week-today": [
@@ -1419,7 +1443,15 @@
     "ids": [
      "app_bo_two"
     ],
-    "then": true
+    "then": [
+     {
+      "ids": [
+       "plus",
+       "app_plus"
+      ],
+      "then": true
+     }
+    ]
    }
   ],
   "your-week-today": [
@@ -1781,7 +1813,15 @@
     "ids": [
      "app_bo_two"
     ],
-    "then": true
+    "then": [
+     {
+      "ids": [
+       "plus",
+       "app_plus"
+      ],
+      "then": true
+     }
+    ]
    }
   ],
   "your-week-today": [
@@ -2143,7 +2183,15 @@
     "ids": [
      "app_bo_two"
     ],
-    "then": true
+    "then": [
+     {
+      "ids": [
+       "plus",
+       "app_plus"
+      ],
+      "then": true
+     }
+    ]
    }
   ],
   "your-week-today": [
@@ -2505,7 +2553,15 @@
     "ids": [
      "app_bo_two"
     ],
-    "then": true
+    "then": [
+     {
+      "ids": [
+       "plus",
+       "app_plus"
+      ],
+      "then": true
+     }
+    ]
    }
   ],
   "your-week-today": [
@@ -2867,7 +2923,15 @@
     "ids": [
      "app_bo_two"
     ],
-    "then": true
+    "then": [
+     {
+      "ids": [
+       "plus",
+       "app_plus"
+      ],
+      "then": true
+     }
+    ]
    }
   ],
   "your-week-today": [
@@ -3229,7 +3293,15 @@
     "ids": [
      "app_bo_two"
     ],
-    "then": true
+    "then": [
+     {
+      "ids": [
+       "plus",
+       "app_plus"
+      ],
+      "then": true
+     }
+    ]
    }
   ],
   "your-week-today": [

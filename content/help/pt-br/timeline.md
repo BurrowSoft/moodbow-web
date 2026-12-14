@@ -8,7 +8,7 @@ A **Linha do tempo** mostra seus dias, dos mais recentes para os mais antigos, c
 
 {pending:app_bo_two}No app, o topo da Linha do tempo fica com a cor do seu humor mais recente, com o mês e quantos check-ins você tem nesse mês.
 
-Embaixo do calendário, um card pequeno do seu pet, como **De Bo**, pode mostrar um dos seus padrões, com as mesmas palavras dos Insights. Ele vem dos seus check-ins, não da IA. Só aparece quando há um padrão para mostrar, e um padrão que faz parte do Plus só aparece ali com o Plus.{/pending}
+Embaixo do calendário, um card pequeno do seu pet, como **De Bo**, pode mostrar um dos seus padrões, com as mesmas palavras dos Insights. Ele vem dos seus check-ins, não da IA. Só aparece quando há um padrão para mostrar{pending:plus|app_plus}, e um padrão que faz parte do Plus só aparece ali com o Plus{/pending}.{/pending}
 
 Abra um dia para ver tudo dele, editar, ou adicionar um check-in ou uma anotação naquele dia.
 
