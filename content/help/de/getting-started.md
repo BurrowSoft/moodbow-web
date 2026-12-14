@@ -15,7 +15,7 @@ Moodbow ist ein privates Tagebuch für deine Geschichte. Jeden Tag kannst du in 
 
 {pending:web_journal_live}Sobald dein Tagebuch eine E-Mail hat, kannst du Moodbow mit demselben Konto in der App und im Web auf moodbow.com nutzen. Alles bleibt synchron.{/pending}
 
-{pending:app_bo_two}Wo Bo verfügbar ist, öffnet der runde Knopf in der Mitte der Leiste unten in der App Bo, die KI von Moodbow. Er zeigt das Gesicht deines Begleiters in deiner letzten Stimmung.{/pending}
+{pending:app_bo_two}Wo Bo verfügbar ist, tippst du auf den Begleiter in der Mitte der unteren Leiste, um Bos Raum zu öffnen, wo du mit Bo sprichst, der KI von Moodbow. Das Gesicht des Begleiters folgt deiner letzten Stimmung.{/pending}
 
 Tippe auf den Tab, auf dem du gerade bist, um wieder nach oben zu springen.
 

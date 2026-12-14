@@ -249,7 +249,7 @@ describe("Help → Bo", () => {
   });
   it("2.0 on, Bo not on the web: the app lines, still no web chat", () => {
     const text = renderArticle(article(), (id) => id !== "bo_live");
-    expect(text).toContain("Bo has its own tab");
+    expect(text).toContain("tap the pet in the middle of the bottom bar");
     expect(text).toContain(NOT_YET);
     expect(text).not.toContain(WEB_TAP);
     expect(text).not.toContain(WEB_HELP);

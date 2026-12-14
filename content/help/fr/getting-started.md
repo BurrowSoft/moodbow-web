@@ -15,7 +15,7 @@ Moodbow est un journal privé pour votre histoire. Chaque jour, vous pouvez note
 
 {pending:web_journal_live}Une fois qu'un e-mail est associé à votre journal, vous pouvez utiliser Moodbow dans l'app et sur le web, sur moodbow.com, avec le même compte. Tout reste synchronisé.{/pending}
 
-{pending:app_bo_two}Là où Bo est disponible, le bouton rond au milieu de la barre en bas de l'app ouvre Bo, l'IA de Moodbow. Il montre le visage de votre compagnon dans votre dernière humeur.{/pending}
+{pending:app_bo_two}Là où Bo est disponible, touchez le compagnon au milieu de la barre du bas pour ouvrir l'espace de Bo, où vous parlez avec Bo, l'IA de Moodbow. Le visage du compagnon suit votre dernière humeur.{/pending}
 
 Appuyez sur l'onglet où vous êtes pour revenir tout en haut.
 

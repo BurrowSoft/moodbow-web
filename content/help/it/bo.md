@@ -7,10 +7,10 @@ Bo è l'AI di Moodbow. Puoi parlargli della tua giornata o di ciò che hai in me
 
 {pending:!bo_live}Bo è nell'app Moodbow. Sul web, Bo non è ancora disponibile.{/pending}
 
-{pending:!app_bo_two}Tocca «Parla con Bo» in Oggi, Cronologia, Andamento o Profilo.{/pending}{pending:app_bo_two}Nell'app, Bo ha una scheda tutta sua: il pulsante rotondo al centro della barra in basso. Si apre anche con **Parla con Bo**, sotto la card del check-in in Oggi.{pending:bo_live} Sul web, tocca «Parla con Bo» in Oggi, Cronologia, Andamento o Profilo.{/pending}{/pending}
+{pending:!app_bo_two}Tocca «Parla con Bo» in Oggi, Cronologia, Andamento o Profilo.{/pending}{pending:app_bo_two}Nell'app, tocca la mascotte al centro della barra in basso per aprire la stanza di Bo. Si apre anche con **Parla con Bo**, sotto la card del check-in in Oggi; con un'altra mascotte, il pulsante mostra il suo nome.{pending:bo_live} Sul web, tocca «Parla con Bo» in Oggi, Cronologia, Andamento o Profilo.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**La tua mascotte**
-Con Plus puoi scegliere un'altra mascotte nell'app (vedi **La tua mascotte**). Il suo nome compare allora sulla scheda, su **Parla con …** e nella chat. È la stessa AI, e tutto ciò che c'è in questa pagina resta valido.
+Con Plus puoi scegliere un'altra mascotte nell'app (vedi **La tua mascotte**). Il suo nome compare allora al centro della barra in basso, su **Parla con …** e nella chat. È la stessa AI, e tutto ciò che c'è in questa pagina resta valido.
 
 {/pending}Nella chat, tocca la tua mascotte per spostarla nell'angolo e lasciare più spazio ai tuoi messaggi. Toccala di nuovo per riportarla su. Il suo viso e il colore della stanza seguono l'umore della conversazione.{/pending}
 
@@ -30,7 +30,7 @@ Tocca "Vuoi parlare con qualcuno?". Mostra linee di ascolto e numeri di emergenz
 Bo non legge il tuo diario, a meno che tu non attivi «Lascia che Bo legga i miei check-in e le mie pagine recenti» in Profilo. In quel caso, i check-in e le pagine degli ultimi 7 giorni vanno ad Anthropic con ogni messaggio. Puoi disattivarlo quando vuoi.
 
 **Cancellare, esportare o smettere**
-In Profilo, in «La tua conversazione con Bo», puoi esportarla, cancellarla o disattivare «Usa Bo». Cancellarla la rimuove da Moodbow e non si può annullare; ciò che Anthropic ha già ricevuto segue i suoi tempi di eliminazione, indicati sopra. Disattivare «Usa Bo» ferma i nuovi messaggi e disattiva la lettura del tuo diario; la conversazione resta finché non la cancelli.{pending:app_bo_two} Nell'app la scheda resta, con la tua mascotte e **Attivala**.{/pending}
+In Profilo, in «La tua conversazione con Bo», puoi esportarla, cancellarla o disattivare «Usa Bo». Cancellarla la rimuove da Moodbow e non si può annullare; ciò che Anthropic ha già ricevuto segue i suoi tempi di eliminazione, indicati sopra. Disattivare «Usa Bo» ferma i nuovi messaggi e disattiva la lettura del tuo diario; la conversazione resta finché non la cancelli.{pending:app_bo_two} Nell'app la stanza di Bo resta, con la tua mascotte e **Attivala**.{/pending}
 
 **Limiti**
 Puoi inviare 5 messaggi al giorno gratis. {pending:plus|app_plus}Con Plus non c'è un limite giornaliero, ma dopo moltissimi messaggi Bo potrebbe aver bisogno di una breve pausa. {/pending}Se Bo non è disponibile al momento o hai raggiunto il limite, il resto di Moodbow funziona come sempre, e l'aiuto resta disponibile.

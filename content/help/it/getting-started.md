@@ -15,7 +15,7 @@ Moodbow è un diario privato per la tua storia. Ogni giorno puoi registrare come
 
 {pending:web_journal_live}Quando il tuo diario ha un'email, puoi usare Moodbow nell'app e sul web, su moodbow.com, con lo stesso account. Tutto resta sincronizzato.{/pending}
 
-{pending:app_bo_two}Dove Bo è disponibile, il pulsante rotondo al centro della barra in basso dell'app apre Bo, l'AI di Moodbow. Mostra il viso della tua mascotte con il tuo ultimo umore.{/pending}
+{pending:app_bo_two}Dove Bo è disponibile, tocca la mascotte al centro della barra in basso per aprire la stanza di Bo, dove parli con Bo, l'AI di Moodbow. Il viso della mascotte segue il tuo ultimo umore.{/pending}
 
 Tocca la scheda in cui ti trovi per tornare all'inizio.
 
