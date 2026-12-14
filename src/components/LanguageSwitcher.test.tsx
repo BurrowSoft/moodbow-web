@@ -57,4 +57,18 @@ describe("LanguageSwitcher", () => {
     expect(th).toHaveAttribute("href", "/th/help");
     expect(th).toHaveAttribute("lang", "th");
   });
+
+  // 320 px at 200 % text: «Bahasa Indonesia» wrapped onto two left-aligned lines while the other names were
+  // centred (the Reviewer's find, UX 14 Dec). Every name, current or link, centres its own wrapped lines, and
+  // none is kept on one line (that would run past the edge).
+  it("every language name centres its wrapped lines and may wrap", () => {
+    offered = ["en", "th"];
+    renderIt();
+    const names = [...screen.getByRole("navigation", { name: messages.common.language }).children];
+    expect(names).toHaveLength(2);
+    for (const name of names) {
+      expect(name).toHaveClass("text-center", "justify-center", "max-w-full");
+      expect(name).not.toHaveClass("whitespace-nowrap");
+    }
+  });
 });
