@@ -18,11 +18,13 @@ export function LanguageSwitcher() {
   // control: a link here would be sent straight back (UX 2026-11-05).
   if (pathname === "/app" || pathname.startsWith("/app/")) return null;
 
+  // A long name that wraps at 320 px and 200 % text («Bahasa Indonesia») stays centred like the rest: the wrapped
+  // lines get text-align: center (justify-center only moves the box). No nowrap: it would run past the edge.
   return (
     <nav data-language-switcher aria-label={t("language")} className="flex max-w-full flex-wrap items-center justify-center gap-1">
       {locales.map((l) =>
         l === locale ? (
-          <span key={l} aria-current="true" lang={l} className="inline-flex min-h-12 max-w-full items-center px-[12px] font-medium text-text">
+          <span key={l} aria-current="true" lang={l} className="inline-flex min-h-12 max-w-full items-center justify-center px-[12px] text-center font-medium text-text">
             {t(`languageNames.${l}`)}
           </span>
         ) : (
@@ -34,7 +36,7 @@ export function LanguageSwitcher() {
             hrefLang={l}
             data-count="language_switch"
             data-count-locale={l}
-            className="inline-flex min-h-12 max-w-full items-center rounded-full px-[12px] font-medium text-accent underline-offset-4 hover:underline"
+            className="inline-flex min-h-12 max-w-full items-center justify-center rounded-full px-[12px] text-center font-medium text-accent underline-offset-4 hover:underline"
           >
             {t(`languageNames.${l}`)}
           </Link>
