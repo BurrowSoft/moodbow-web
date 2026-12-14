@@ -10,7 +10,7 @@ de-draft: true
 
 Bevor ein Foto hochgeladen wird, macht Moodbow es kleiner und entfernt versteckte Angaben, zum Beispiel wo es aufgenommen wurde. Es wird mit deinem Tagebuch gespeichert und ist nur für dich sichtbar. Die KI von Moodbow sieht deine Fotos nie, und sie erscheinen nie auf Teilen-Karten, im Widget, auf dem Sperrbildschirm oder in Benachrichtigungen.
 
-Fotos erscheinen im Eintrag, als kleine Vorschaubilder im **Verlauf** und als 📷 an diesem Tag im Kalender.
+Fotos erscheinen im Eintrag, als kleine Vorschaubilder im **Verlauf** und als kleine Kamera unter diesem Tag im Kalender.
 
 **Grenzen:** bis zu 3 Fotos pro Moment und eine monatliche Menge pro Konto. Wenn du sie erreichst, sagt Moodbow es dir, und im nächsten Monat kannst du wieder welche hinzufügen.
 
