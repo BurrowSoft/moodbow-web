@@ -10,7 +10,9 @@ import { BoFigure } from "./BoFigure";
 export function MeetBoFigure({ alt, pauseLabel, playLabel }: { alt: string; pauseLabel: string; playLabel: string }) {
   const [paused, setPaused] = useState(false);
   return (
-    <div className="relative w-[140px] sm:w-[160px]">
+    // 120 px below a 360 px page: at 200 % zoom on a phone (a 160 px page) a centred 140 px Bo puts the button,
+    // 12 px outside it, 2 px past the edge (smoke.spec.ts, the #497 flip's CI, 14 Dec).
+    <div className="relative w-[120px] min-[360px]:w-[140px] sm:w-[160px]">
       <BoFigure alt={alt} className={`h-auto w-full${paused ? " mb-still" : ""}`} />
       <button
         type="button"
