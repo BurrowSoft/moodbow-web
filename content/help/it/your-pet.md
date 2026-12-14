@@ -18,6 +18,6 @@ Il nome della tua mascotte compare al centro della barra in basso, su **Parla co
 **Se Plus finisce**
 La tua mascotte torna a essere Bo. Se Plus torna, torna anche la mascotte che avevi scelto.
 
-Contiamo, in totali giornalieri senza alcun legame con te o con il tuo telefono, quali mascotte vengono guardate, scelte e mostrate ogni giorno.
+Contiamo, in totali giornalieri senza alcun legame con te o con il tuo telefono, quali mascotte vengono guardate, scelte e mostrate ogni giorno, e quali portano a Plus.
 
 Le mascotte ci sono solo nell'app, non sul web.{/pending}{/pending}
