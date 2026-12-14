@@ -2,6 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
+import { STEP_HEX } from "@/lib/journal/valueColours";
 
 // The home page's two lives (launch readiness, UX): before and after the web
 // journal and AI go live. The conditions are mocked; the e2e smoke covers
@@ -144,6 +145,64 @@ describe("Home page", () => {
       } else expect(line, ids.join()).toBeNull();
       cleanup();
     }
+  });
+
+  // Meet Bo (UX, 14 Dec): on the same gates as 2.0's line, between the hero and the feature blocks.
+  it("Meet Bo: only with 2.0's line, after the hero and before the features", async () => {
+    const launched = ["web-journal-live", "play-live", "appstore-live"];
+    for (const [ids, shown] of [
+      [[...launched, "app-bo-two", "ai-live"], true],
+      [[...launched, "ai-live"], false],
+      [[...launched, "app-bo-two"], false],
+      [["app-bo-two", "ai-live"], false],
+    ] as const) {
+      met = [...ids];
+      await renderHome();
+      const section = screen.queryByTestId("home-meet-bo");
+      if (shown) {
+        expect(section, ids.join()).not.toBeNull();
+        const follows = (a: Element, b: Element) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+        expect(follows(screen.getByTestId("home-new-bo2"), section!), "after the hero").toBe(true);
+        expect(follows(section!, screen.getByTestId("home-feature-checkIn")), "before the features").toBe(true);
+      } else expect(section, ids.join()).toBeNull();
+      cleanup();
+    }
+  });
+
+  it("Meet Bo: the title, the body, Bo named, and 14 pets as decorative pictures with their names as text", async () => {
+    met = ["web-journal-live", "play-live", "appstore-live", "app-bo-two", "ai-live"];
+    await renderHome();
+    expect(screen.getByRole("heading", { level: 2, name: h.meetBoTitle })).toBeVisible();
+    expect(screen.getByTestId("home-meet-bo")).toHaveTextContent(h.meetBoBody);
+    expect(screen.getByRole("img", { name: h.meetBoAlt })).toBe(screen.getByTestId("meet-bo-figure"));
+    const pets = screen.getByTestId("home-meet-bo-pets");
+    const names = ["Mochi", "Fen", "Miso", "Tama", "Kuma", "Biscuit", "Momo", "Pico", "Truffle", "Sage", "Pip", "Sprout", "Lumi", "Arco"];
+    expect([...pets.querySelectorAll("li")].map((li) => li.textContent)).toEqual(names);
+    const imgs = [...pets.querySelectorAll("img")];
+    expect(imgs.map((i) => i.getAttribute("src"))).toEqual(names.map((n) => `/pets/${n.toLowerCase()}.svg`));
+    for (const img of imgs) {
+      expect(img).toHaveAttribute("alt", "");
+      expect(img).toHaveAttribute("width", "44");
+      expect(img).toHaveAttribute("height", "44");
+    }
+    for (const span of pets.querySelectorAll("span")) expect(span).toHaveAttribute("translate", "no");
+  });
+
+  it("Meet Bo: still on Good without the motion styles, with its glow in the one palette", async () => {
+    met = ["web-journal-live", "play-live", "appstore-live", "app-bo-two", "ai-live"];
+    await renderHome();
+    const bo = screen.getByTestId("meet-bo-figure");
+    expect(bo).toHaveAttribute("width", "160");
+    expect(bo).toHaveAttribute("height", "176");
+    const glows = [...bo.querySelectorAll("[data-mood-step]")];
+    expect(glows.map((g) => g.getAttribute("fill"))).toEqual([STEP_HEX[3], STEP_HEX[2], STEP_HEX[1], STEP_HEX[0], STEP_HEX[4]]);
+    expect(glows.map((g) => g.getAttribute("opacity"))).toEqual(["1", "0", "0", "0", "0"]);
+    // Good's layers show and every other mood's are hidden, from the attributes alone.
+    const shown = (cls: string) => [...bo.querySelectorAll(`.${cls}`)].map((e) => e.getAttribute("opacity"));
+    expect(shown("mb-s0")).toEqual(["1", "1"]);
+    for (const cls of ["mb-s1", "mb-s2", "mb-s3", "mb-s4", "mb-low"]) expect(shown(cls).every((o) => o === "0"), cls).toBe(true);
+    expect(shown("mb-not-great")).toEqual(["1", "1"]);
+    expect(shown("mb-cheek")).toEqual(["0.65"]);
   });
 
   it("the arc: one Sunrise band per day, decorative", async () => {

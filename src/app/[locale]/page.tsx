@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/Logo";
+import { MeetBo } from "@/components/MeetBo";
 import { MoodbowArc } from "@/components/MoodbowArc";
 import { conditionMet } from "@/lib/conditions";
 import { pageMetadata } from "@/lib/metadata";
@@ -151,6 +152,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
         )}
       </section>
+
+      {/* Meet Bo (UX, 14 Dec): with 2.0's line under the badges, so on the same gates, for the ad traffic that lands here. */}
+      {bo2 && stores.appStore && <MeetBo title={t("meetBoTitle")} body={t("meetBoBody")} alt={t("meetBoAlt")} />}
 
       <ul className="grid w-full max-w-4xl grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-3">
         {features.map(({ key, title, body, icon }) => (
