@@ -18,6 +18,6 @@ Der Name deines Begleiters steht in der Mitte der unteren Leiste, auf **Sprich m
 **Wenn Plus endet**
 Dein Begleiter wird wieder zu Bo. Wenn Plus zurückkommt, kommt auch der Begleiter zurück, den du gewählt hast.
 
-Wir zählen, in täglichen Summen ohne Verbindung zu dir oder deinem Handy, welche Begleiter jeden Tag angesehen, gewählt und gezeigt werden.
+Wir zählen, in täglichen Summen ohne Verbindung zu dir oder deinem Handy, welche Begleiter jeden Tag angesehen, gewählt und gezeigt werden und welche zu Plus führen.
 
 Begleiter gibt es nur in der App, nicht im Web.{/pending}{/pending}

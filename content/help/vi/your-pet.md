@@ -17,6 +17,6 @@ Tên thú cưng của bạn hiện ở giữa thanh dưới cùng, trên **Trò 
 **Nếu Plus kết thúc**
 Thú cưng của bạn trở lại là Bo. Nếu Plus quay lại, thú cưng bạn đã chọn cũng quay lại.
 
-Chúng tôi đếm, theo tổng số mỗi ngày, không liên kết với bạn hay điện thoại của bạn, những thú cưng được xem, được chọn và được hiển thị mỗi ngày.
+Chúng tôi đếm, theo tổng số mỗi ngày, không liên kết với bạn hay điện thoại của bạn, những thú cưng được xem, được chọn và được hiển thị mỗi ngày, và những thú cưng nào dẫn đến Plus.
 
 Thú cưng chỉ có trong ứng dụng, không có trên web.{/pending}{/pending}
