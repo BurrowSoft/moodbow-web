@@ -34,14 +34,7 @@
    }
   ],
   "backing-up": true,
-  "bo": [
-   {
-    "ids": [
-     "bo_live"
-    ],
-    "then": true
-   }
-  ],
+  "bo": true,
   "bring-this-back": [
    {
     "ids": [
@@ -404,14 +397,7 @@
    }
   ],
   "backing-up": true,
-  "bo": [
-   {
-    "ids": [
-     "bo_live"
-    ],
-    "then": true
-   }
-  ],
+  "bo": true,
   "bring-this-back": [
    {
     "ids": [
@@ -774,14 +760,7 @@
    }
   ],
   "backing-up": true,
-  "bo": [
-   {
-    "ids": [
-     "bo_live"
-    ],
-    "then": true
-   }
-  ],
+  "bo": true,
   "bring-this-back": [
    {
     "ids": [
@@ -1144,14 +1123,7 @@
    }
   ],
   "backing-up": true,
-  "bo": [
-   {
-    "ids": [
-     "bo_live"
-    ],
-    "then": true
-   }
-  ],
+  "bo": true,
   "bring-this-back": [
    {
     "ids": [
@@ -1514,14 +1486,7 @@
    }
   ],
   "backing-up": true,
-  "bo": [
-   {
-    "ids": [
-     "bo_live"
-    ],
-    "then": true
-   }
-  ],
+  "bo": true,
   "bring-this-back": [
    {
     "ids": [
@@ -1884,14 +1849,7 @@
    }
   ],
   "backing-up": true,
-  "bo": [
-   {
-    "ids": [
-     "bo_live"
-    ],
-    "then": true
-   }
-  ],
+  "bo": true,
   "bring-this-back": [
    {
     "ids": [
@@ -2254,14 +2212,7 @@
    }
   ],
   "backing-up": true,
-  "bo": [
-   {
-    "ids": [
-     "bo_live"
-    ],
-    "then": true
-   }
-  ],
+  "bo": true,
   "bring-this-back": [
    {
     "ids": [
@@ -2624,14 +2575,7 @@
    }
   ],
   "backing-up": true,
-  "bo": [
-   {
-    "ids": [
-     "bo_live"
-    ],
-    "then": true
-   }
-  ],
+  "bo": true,
   "bring-this-back": [
    {
     "ids": [
@@ -2994,14 +2938,7 @@
    }
   ],
   "backing-up": true,
-  "bo": [
-   {
-    "ids": [
-     "bo_live"
-    ],
-    "then": true
-   }
-  ],
+  "bo": true,
   "bring-this-back": [
    {
     "ids": [

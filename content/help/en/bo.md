@@ -3,9 +3,11 @@ title: Talking with Bo
 summary: Where to find Bo, what it is, how your conversation is handled, and how to stop.
 topic: AI
 ---
-{pending:bo_live}Bo is Moodbow's AI. You can talk to it about your day or whatever is on your mind. Bo may not be available for every account.
+Bo is Moodbow's AI. You can talk to it about your day or whatever is on your mind. Bo may not be available for every account.
 
-{pending:!app_bo_two}Tap "Talk to Bo" on Today, Timeline, Insights or Me.{/pending}{pending:app_bo_two}In the app, Bo has its own tab: the round button in the middle of the bar at the bottom. **Talk to Bo** under the check-in card on Today opens it too. On the web, tap **Talk to Bo** on Today, Timeline, Insights or Me.{/pending}
+{pending:!bo_live}Bo is in the Moodbow app. On the web, Bo isn't available yet.{/pending}
+
+{pending:!app_bo_two}Tap "Talk to Bo" on Today, Timeline, Insights or Me.{/pending}{pending:app_bo_two}In the app, Bo has its own tab: the round button in the middle of the bar at the bottom. **Talk to Bo** under the check-in card on Today opens it too.{pending:bo_live} On the web, tap **Talk to Bo** on Today, Timeline, Insights or Me.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Your pet**
 With Plus, you can choose another pet in the app (see **Your pet**). Its name then shows on the tab, on **Talk to …** and in the chat. It's the same AI, and everything on this page still applies.
@@ -16,7 +18,7 @@ With Plus, you can choose another pet in the app (see **Your pet**). Its name th
 Bo is an AI, not a person or a therapist. It isn't there to diagnose anything or give medical advice, and it can't call anyone for you. It can be wrong. Nobody at Moodbow reads your conversation. If you report a reply, we read that reply and any note you add. Moodbow is for people aged 18 and older, and so is Bo.
 
 **If you need someone now**
-Tap "Want to talk to someone?". It shows helplines and emergency numbers where we have them. On the web, it's always on Bo's screen.{pending:app_bo_two} In the app, it's always at the top of **Me** and behind the lifebuoy on **Today**. In Bo's chat, it also shows under the message box when your pet looks very sad, or when something in the conversation suggests you might need it.{/pending} If you're in danger right now, call your local emergency number.
+Tap "Want to talk to someone?". It shows helplines and emergency numbers where we have them.{pending:bo_live} On the web, it's always on Bo's screen.{/pending}{pending:app_bo_two} In the app, it's always at the top of **Me** and behind the lifebuoy on **Today**. In Bo's chat, it also shows under the message box when your pet looks very sad, or when something in the conversation suggests you might need it.{/pending} If you're in danger right now, call your local emergency number.
 
 **How your conversation is handled**
 - Your messages go to Anthropic, the company whose AI writes Bo's replies, with an ID we create for you, not your name or email. Anthropic normally deletes them within 30 days and may keep them longer if its safety systems flag them. Those systems may report illegal material to the authorities.
@@ -34,4 +36,4 @@ In Me, under "Your conversation with Bo", you can export it, clear it, or turn o
 You can send 5 messages a day for free. {pending:plus|app_plus}With Plus there's no daily limit, but after a lot of messages Bo may need a short break. {/pending}If Bo isn't available right now or you've reached the limit, the rest of Moodbow works as usual, and help is still there.
 
 **Reporting a reply**
-If a reply seems wrong or harmful, tap "Report this reply". No one reads reports right away, so if you need someone now, use "Want to talk to someone?". We delete reports after 90 days, unless we need one longer to deal with illegal material.{/pending}
+If a reply seems wrong or harmful, tap "Report this reply". No one reads reports right away, so if you need someone now, use "Want to talk to someone?". We delete reports after 90 days, unless we need one longer to deal with illegal material.

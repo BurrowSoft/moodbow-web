@@ -3,9 +3,11 @@ title: Conversar com o Bo
 summary: Onde encontrar o Bo, o que ele é, como a sua conversa é tratada e como parar.
 topic: AI
 ---
-{pending:bo_live}O Bo é a IA do Moodbow. Você pode falar com ele sobre o seu dia ou sobre o que estiver pensando. O Bo pode não estar disponível para todas as contas.
+O Bo é a IA do Moodbow. Você pode falar com ele sobre o seu dia ou sobre o que estiver pensando. O Bo pode não estar disponível para todas as contas.
 
-{pending:!app_bo_two}Toque em "Falar com o Bo" em Hoje, Linha do tempo, Insights ou Perfil.{/pending}{pending:app_bo_two}No app, o Bo tem uma aba própria: o botão redondo no meio da barra de baixo. **Falar com Bo**, embaixo do card do check-in em Hoje, também abre a aba. Na web, toque em "Falar com o Bo" em Hoje, Linha do tempo, Insights ou Perfil.{/pending}
+{pending:!bo_live}O Bo está no app Moodbow. Na web, o Bo ainda não está disponível.{/pending}
+
+{pending:!app_bo_two}Toque em "Falar com o Bo" em Hoje, Linha do tempo, Insights ou Perfil.{/pending}{pending:app_bo_two}No app, o Bo tem uma aba própria: o botão redondo no meio da barra de baixo. **Falar com Bo**, embaixo do card do check-in em Hoje, também abre a aba.{pending:bo_live} Na web, toque em "Falar com o Bo" em Hoje, Linha do tempo, Insights ou Perfil.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Seu pet**
 Com o Plus, você pode escolher outro pet no app (veja **Seu pet**). O nome dele aparece então na aba, em **Falar com …** e na conversa. É a mesma IA, e tudo nesta página continua valendo.
@@ -16,7 +18,7 @@ Com o Plus, você pode escolher outro pet no app (veja **Seu pet**). O nome dele
 O Bo é uma IA, não uma pessoa nem um terapeuta. Ele não está aqui para fazer diagnósticos nem dar conselhos médicos, e não pode ligar para ninguém por você. Ele pode errar. Ninguém no Moodbow lê a sua conversa. Se você reportar uma resposta, lemos essa resposta e qualquer nota que você adicionar. O Moodbow é para pessoas com 18 anos ou mais, e o Bo também.
 
 **Se você precisa de alguém agora**
-Toque em "Quer conversar com alguém?". Ele mostra linhas de apoio e números de emergência onde os temos. Na web, ele está sempre na tela do Bo.{pending:app_bo_two} No app, ele está sempre no topo de **Perfil** e também pela boia em **Hoje**. Na conversa com o Bo, ele aparece ainda embaixo da caixa de mensagem quando seu pet parece muito triste, ou quando algo na conversa sugere que você pode precisar dele.{/pending} Se você está em perigo agora, ligue para o número de emergência local.
+Toque em "Quer conversar com alguém?". Ele mostra linhas de apoio e números de emergência onde os temos.{pending:bo_live} Na web, ele está sempre na tela do Bo.{/pending}{pending:app_bo_two} No app, ele está sempre no topo de **Perfil** e também pela boia em **Hoje**. Na conversa com o Bo, ele aparece ainda embaixo da caixa de mensagem quando seu pet parece muito triste, ou quando algo na conversa sugere que você pode precisar dele.{/pending} Se você está em perigo agora, ligue para o número de emergência local.
 
 **Como a sua conversa é tratada**
 - Suas mensagens vão para a Anthropic, a empresa cuja IA escreve as respostas do Bo, com um identificador que criamos para você, sem seu nome nem seu e-mail. A Anthropic normalmente as apaga em 30 dias e pode mantê-las por mais tempo se os sistemas de segurança dela as sinalizarem. Esses sistemas podem denunciar material ilegal às autoridades.
@@ -34,4 +36,4 @@ Em Perfil, em "Sua conversa com o Bo", você pode exportar, apagar ou desativar 
 Você pode enviar 5 mensagens por dia de graça. {pending:plus|app_plus}Com o Plus não há limite diário, mas depois de muitas mensagens o Bo pode precisar de uma pausa curta. {/pending}Se o Bo não estiver disponível no momento ou você tiver chegado ao limite, o resto do Moodbow funciona normalmente, e a ajuda continua ali.
 
 **Reportar uma resposta**
-Se uma resposta parecer errada ou prejudicial, toque em "Reportar esta resposta". Ninguém lê os reportes na hora: se você precisa de alguém agora, use "Quer conversar com alguém?". Apagamos os reportes após 90 dias, a menos que precisemos manter algum por mais tempo por causa de material ilegal.{/pending}
+Se uma resposta parecer errada ou prejudicial, toque em "Reportar esta resposta". Ninguém lê os reportes na hora: se você precisa de alguém agora, use "Quer conversar com alguém?". Apagamos os reportes após 90 dias, a menos que precisemos manter algum por mais tempo por causa de material ilegal.

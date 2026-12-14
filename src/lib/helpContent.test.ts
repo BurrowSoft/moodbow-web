@@ -94,8 +94,8 @@ describe("Help is public, scoped to what's live (decision 212)", () => {
     // The AI go-live (UX, 23 Nov) publishes these: each is out exactly when its condition is met.
     expect(published("ai-reflections") === "", "ai-reflections").toBe(!isPendingMet("ai_live"));
     expect(published("your-week") === "", "your-week").toBe(!isPendingMet("weekly_report_live"));
-    // Bo stays off: nothing left of its article.
-    expect(published("bo"), "bo").toBe("");
+    // Bo's article is published for everyone (UX, 14 Dec: Bo is in the app); only the web chat's sentences wait.
+    expect(published("bo"), "bo").not.toBe("");
     // The shortcuts go live with the web launch step (UX 2026-11-04): a
     // 404 before it, published after.
     expect(published("keyboard-shortcuts") === "").toBe(!isPendingMet("shortcuts_live"));
@@ -233,18 +233,38 @@ describe("Help is public, scoped to what's live (decision 212)", () => {
 
 // A journal with no email can't be opened again after signing out: Forgot PIN's advice
 // must not reach those people without the warning (UX).
+// Help → Bo (UX, 14 Dec): Bo is in the app, and app users had no Bo page, so the article is published for everyone.
+// Only the web chat's two sentences wait for bo-live (Bo's own web gate); until then one line says Bo isn't on the web yet.
+// (Fragments without apostrophes: marked writes ' as &#39;.)
 describe("Help → Bo", () => {
   const article = () => findArticle("en", "bo")!;
-  it("a 404 on Production until bo-live; published with it", () => {
-    expect(renderArticle(article())).toBe("");
-    expect(renderArticle(article(), () => true)).toContain("Talk to Bo");
+  const WEB_TAP = "On the web, tap";
+  const WEB_HELP = "always on Bo";
+  const NOT_YET = "Bo is in the Moodbow app.";
+  it("published on Production: what Bo is, its privacy and limits, and that it isn't on the web yet", () => {
+    const text = renderArticle(article(), (id) => helpPageMet(id, { vercelEnv: "production" }));
+    for (const part of ["Bo is Moodbow", "Talk to Bo", "Anthropic", "Want to talk to someone?", "5 messages a day", NOT_YET]) expect(text, part).toContain(part);
+    expect(text).not.toContain(WEB_HELP);
+    expect(text).not.toContain(WEB_TAP);
   });
-  it("through the page's own gate: nothing on Production, and readable on a Preview", () => {
-    expect(renderArticle(article(), (id) => helpPageMet(id, { vercelEnv: "production" }))).toBe("");
-    expect(renderArticle(article(), (id) => helpPageMet(id, { vercelEnv: "preview" }))).toContain("Talk to Bo");
+  it("2.0 on, Bo not on the web: the app lines, still no web chat", () => {
+    const text = renderArticle(article(), (id) => id !== "bo_live");
+    expect(text).toContain("Bo has its own tab");
+    expect(text).toContain(NOT_YET);
+    expect(text).not.toContain(WEB_TAP);
+    expect(text).not.toContain(WEB_HELP);
   });
-  it("isn't in the Help index until then", () => {
-    expect(helpIndex("en").flatMap((g) => g.articles.map((a) => a.slug))).not.toContain("bo");
+  it("with Bo on the web: its sentences show and the not-yet line goes", () => {
+    const text = renderArticle(article(), () => true);
+    expect(text).toContain(WEB_TAP);
+    expect(text).toContain(WEB_HELP);
+    expect(text).not.toContain(NOT_YET);
+  });
+  it("a Preview drafts the web chat's sentences, as the page did (helpPageMet)", () => {
+    expect(renderArticle(article(), (id) => helpPageMet(id, { vercelEnv: "preview" }))).toContain(WEB_HELP);
+  });
+  it("is in the Help index", () => {
+    expect(helpIndex("en").flatMap((g) => g.articles.map((a) => a.slug))).toContain("bo");
   });
 });
 
