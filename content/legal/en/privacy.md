@@ -37,7 +37,7 @@ Moodbow is a private journal made by Vitor Carvalho, trading as BurrowSoft (297 
 {pending:wear}**Watch:** A mood you tap on the watch is saved like any one-tap check-in. The watch stores nothing and never contacts our servers.{/pending}
 **Your settings:** language, country, time zone, reminder time{pending:plus}s{/pending}, and your AI choices (on or off, tone, focus areas).
 **AI content (only if AI is on):** the reflections and reports the AI writes for you{pending:ai_memory}, and the short facts Moodbow remembers about you, which you can see, edit and delete in Me → What Moodbow remembers{/pending}.
-**AI usage:** for each AI request, the feature, the model, the number of tokens, the cost and the credits used. Not the text of your entries or of the AI's answer.
+**AI usage:** for each AI request, the feature, the model, the number of tokens, the cost and the credits used. Not the text of your entries or of the AI's answer. For Bo, we record only when each message was sent and whether it had a picture, not the model, tokens or cost.
 {pending:plus|app_plus}**Moodbow Plus purchases:** if you subscribe to Moodbow Plus, Google Play, the App Store or Stripe handles the payment. Stripe receives your card details, your email address to send receipts and, where the card form asks for them, your billing country and postcode, to take the payment, and keeps its own records. We keep a customer and subscription reference, its status, when the current period {pending:plus_grace_live}starts and {/pending}ends and when a free trial started, never your card details.{/pending}
 {pending:app_suggest}**Ideas you send us:** if you use Suggest an idea in Me, we keep the text you send, the app's language at the time, when you sent it, and our reply. The Moodbow team reads them in order to answer you; they aren't part of your journal, and only you and the team can see them. When an idea arrives, we check its text for words that suggest someone may be in crisis, so we can reply with extra care; that mark is kept with the idea and included in your export. Your ideas and our replies are included when you export your data and deleted when you delete your account.{/pending}
 **Error reports:** if the app or website crashes or another error happens, a technical report (device type, app or browser version, the error) is sent to our error-tracking provider. We remove personal details and any text you've written before it's sent, and the provider doesn't store your IP address.
@@ -68,7 +68,7 @@ To show helplines near you when we don't know your country, we use the country y
 | Running your account and your journal | Our contract with you (the Terms) |
 | Processing your journal, which can reveal health and wellbeing information | Your explicit consent, given separately when you create your account (you can withdraw it by deleting your account) |
 {pending:trusted_share_live|app_trusted_share}| Sharing a summary of your week with someone you choose | Your explicit consent, given when you make the link. You can withdraw it by stopping the link |{/pending}
-{pending:ai_live}| AI reflections and reports | Your separate, explicit AI consent. You can withdraw it at any time in Me → AI |{/pending}
+{pending:ai_live}| AI reflections, reports and Bo | Your separate, explicit AI consent. You can withdraw it at any time in Me → AI |{/pending}
 | Keeping the service secure and fixing crashes and errors | Our legitimate interest in a working, safe service |
 | Answering your emails | Our legitimate interest, or our contract with you |
 
@@ -76,7 +76,7 @@ To show helplines near you when we don't know your country, we use the country y
 | Provider | What for | Where |
 |---|---|---|
 | Supabase (on Amazon Web Services) | Database, accounts, file storage | Ireland (EU) |
-| Anthropic | AI reflections and reports, only if AI is on | USA |
+| Anthropic | AI reflections, reports and Bo, only if AI is on | USA |
 | Vercel | Hosting the website and web journal{pending:web_analytics}; counting page views and button taps (no cookies){/pending} | USA and global edge network |
 | Resend | Sending account emails (confirmation, password reset){pending:app_suggest}, and telling our team a new idea is waiting (the email holds only a link, never your text){/pending} | USA (company); emails are sent from Japan |
 | Sentry | Error and crash reports, with personal details removed | USA |
@@ -102,9 +102,20 @@ AI features are optional and stay off until you turn them on in Me → AI and ag
 - **Protection:** Anthropic processes this data under its Commercial Terms and Data Processing Addendum with us, only to provide its service to us, with protection equal to this policy. It doesn't use this data to train its models. It normally deletes it within 30 days; content flagged for safety may be kept longer.
 - You can withdraw your AI consent at any time in Me → AI.
 
+**Bo:** Bo is an AI you can talk to in the app. It isn't a person or a therapist. Bo needs your AI consent, which you give on the screen that explains it before your first message. If you talk to Bo:
+- **What is sent:** each message you send, with the recent part of your conversation, goes to Anthropic so Bo can reply, with an ID we create for you, never your name or email.
+- **Your journal, only if you choose:** if you turn on "Let Bo read my recent check-ins and entries" in Me, your check-ins and entries from the last 7 days are sent with each message. It's off unless you turn it on.
+- **Pictures:** if you send Bo a picture, it goes to Anthropic for that reply only. We don't keep the picture; your conversation only shows that a message had one.
+- **Safety:** Bo checks your messages for signs of crisis, so it can show you where to find help. We don't keep a record of these checks. Anthropic's automated systems also check messages for safety and may report illegal material to the authorities.
+- **Limits:** Bo has daily message limits, shown in the app. To apply them, we record when each message was sent and whether it had a picture, not its text.
+- **What we keep:** your conversation (your messages and Bo's replies) is saved to your account so you can read it again. Nobody at Moodbow reads it unless you report a reply. If you report one, we keep a copy of that reply and any note you add, so we can look into it. If we have to stop Bo, or pictures, for an account under our procedure for illegal material, we keep a record of that stop: the account, what was stopped and when.
+- **Your choices:** in Me you can export your conversation (it's also in Export my data), clear it, or turn Bo off. Turning Bo off also stops it reading your journal; your conversation stays until you clear it. Withdrawing your AI consent in Me → AI stops Bo too.
+- **Protection:** the same as for reflections and reports above. Anthropic doesn't use your messages to train its models, and normally deletes them within 30 days; content flagged for safety may be kept longer.
+
 ### 5. How long we keep it
 - Everything is kept until you delete it or delete your account, except as this policy says.
 - **Deleting your account** removes your journal, check-ins, AI content, settings, credits history and login from our live database immediately.
+- **Your conversation with Bo** is kept until you clear it or delete your account. A copy of a reply you report is deleted 90 days after the report, unless we have to keep it longer under our procedure for illegal material, and is deleted with your account either way. A record of a stop is kept until we lift the stop, and is deleted with your account. When you delete your account, we also ask Anthropic to delete the ID we created for you; Anthropic may keep its own safety records.
 {pending:app_suggest}- **Ideas you send us** and our replies are kept until you delete your account, and are then deleted with it.{/pending}
 {pending:plus|app_plus}- Payment records kept by Stripe, Google Play or the App Store follow their own rules; deleting your Moodbow account cancels a web subscription and removes our copy. A Google Play or App Store subscription has to be cancelled there; deleting your account doesn't stop it.{/pending}
 - Copies in our encrypted backups disappear automatically within {pending:backup_retention}8{/pending} days.
