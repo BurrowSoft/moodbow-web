@@ -4,7 +4,7 @@ summary: Notez votre humeur, votre sommeil, votre activité et votre stress en q
 topic: Your journal
 fr-draft: true
 ---
-Dans **Aujourd'hui**, appuyez sur ce que vous ressentez. C'est la seule partie obligatoire. Si vous le souhaitez, ajoutez :
+Dans **Aujourd'hui**, appuyez sur ce que vous ressentez. C'est la seule partie obligatoire.{pending:app_bo_two} Dans l'app, votre compagnon est sur la carte du bilan et réagit à l'humeur que vous touchez, avant même d'enregistrer. Ses mots y sont des phrases fixes, pas de l'IA : ils s'affichent donc même si l'IA est désactivée. Là où Bo est disponible, **Parler à Bo** (ou le nom de votre compagnon) sous la carte ouvre la discussion.{/pending} Si vous le souhaitez, ajoutez :
 - **Sommeil :** le nombre d'heures et la qualité de votre sommeil
 - **Activité :** combien de minutes vous avez bougé (une marche compte ; un jour de repos, c'est très bien aussi)
 - **Stress :** de faible à élevé

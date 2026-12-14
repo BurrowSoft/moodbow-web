@@ -14,6 +14,8 @@ Moodbow is a private journal for your story. Each day you can log how you feel i
 
 {pending:web_journal_live}Once your journal has an email, you can use Moodbow in the app and on the web at moodbow.com with the same account. Everything stays in sync.{/pending}
 
+{pending:app_bo_two}Where Bo is available, the round button in the middle of the bar at the bottom of the app opens Bo, Moodbow's AI. It shows your pet's face in your latest mood.{/pending}
+
 Tap the tab you're on to jump back to its top.
 
 There are no streaks and nothing to keep up with. Missing days is normal. Moodbow is here when you are.

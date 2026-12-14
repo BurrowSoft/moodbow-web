@@ -14,6 +14,8 @@ Moodbow adalah jurnal pribadi untuk ceritamu. Setiap hari kamu bisa mencatat per
 
 {pending:web_journal_live}Setelah jurnalmu punya email, kamu bisa memakai Moodbow di aplikasi dan di web di moodbow.com dengan akun yang sama. Semuanya tetap tersinkron.{/pending}
 
+{pending:app_bo_two}Di tempat Bo tersedia, tombol bulat di tengah bilah bawah aplikasi membuka Bo, AI Moodbow. Tombol ini menampilkan wajah peliharaanmu sesuai suasana hati terakhirmu.{/pending}
+
 Ketuk tab yang sedang kamu buka untuk kembali ke bagian atasnya.
 
 Tidak ada runtunan dan tidak ada yang harus dikejar. Melewatkan hari itu wajar. Moodbow ada di sini kapan pun kamu datang.

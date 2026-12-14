@@ -3,6 +3,10 @@ title: Lịch tháng
 summary: Xem tâm trạng cả tháng chỉ trong một cái nhìn.
 topic: Your journal
 ---
-{pending:app_calendar}Trên **Dòng thời gian**, chuyển từ **Danh sách** sang **Lịch** để xem từng tháng. Mỗi ngày bạn check-in có một chấm mang màu tâm trạng của ngày đó; dấu ★ đánh dấu một khoảnh khắc, và một vạch nhỏ nghĩa là bạn đã viết bài. Những ngày không có check-in chỉ hiện ngày: bỏ lỡ vài ngày là chuyện bình thường.
+{pending:app_calendar}Trên **Dòng thời gian**, chuyển từ **Danh sách** sang **Lịch** để xem từng tháng. Moodbow ghi nhớ lựa chọn của bạn trên thiết bị này.
 
-Dùng ‹ và › để chuyển giữa các tháng, và chạm vào một ngày để mở. **Chia sẻ tháng này** tạo thẻ moodbow giống như trong mục Thống kê. Moodbow ghi nhớ bạn thích danh sách hay lịch trên thiết bị này.{/pending}
+{pending:!app_bo_two}Mỗi ngày bạn check-in có một chấm mang màu tâm trạng của ngày đó ở phía trên số ngày.{/pending}{pending:app_bo_two}Trong ứng dụng, mỗi ngày bạn check-in là một hình tròn mang màu tâm trạng của ngày đó, với số ngày ở bên trong. Ngày hôm nay có một vòng viền đậm. Trên web, mỗi ngày bạn check-in có một chấm mang màu tâm trạng của ngày đó ở phía trên số ngày.{/pending}
+
+Một cây bút chì nhỏ dưới một ngày nghĩa là bạn đã viết gì đó, và một máy ảnh nhỏ nghĩa là ngày đó có ảnh. Chú thích dưới lịch giải thích cả hai. Khoảnh khắc không được đánh dấu trên lịch; bạn tìm chúng trong **Danh sách**. Những ngày không có check-in chỉ hiện ngày: bỏ lỡ vài ngày là chuyện bình thường.
+
+Dùng ‹ và › để chuyển giữa các tháng, và chạm vào một ngày để mở. **Chia sẻ tháng này** tạo thẻ moodbow giống như trong mục Thống kê.{/pending}

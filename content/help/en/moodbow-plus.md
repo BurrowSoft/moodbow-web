@@ -7,7 +7,9 @@ topic: Privacy & account
 
 **Free:** check-ins and your journal with no limit, the Timeline, the calendar and search, help{pending:safety_plan_live} and your safety plan{/pending}, Things that help me and its exercises (5-4-3-2-1, Body scan, Name it), the appointment summary, export, import and delete.
 
-**Plus adds:** Insights (week, month, 3 months, year and all time), patterns and What lifts me, Year in review, letters to future me, more themes (and app icons in the app), a designed PDF of your journal and a prompt library to write from. The prompt library's Hard days prompts are free for everyone.{pending:plus} On the web, Plus also adds more ways to breathe in **Things that help me**, and more reminders.{/pending}
+**Plus adds:** Insights (week, month, 3 months, year and all time), patterns and What lifts me, Year in review, letters to future me, more themes (and{pending:app_bo_two} your choice of 14 pets and{/pending} app icons in the app), a designed PDF of your journal and a prompt library to write from. The prompt library's Hard days prompts are free for everyone.{pending:plus} On the web, Plus also adds more ways to breathe in **Things that help me**, and more reminders.{/pending}
+
+{pending:app_bo_two}Bo, the pet everyone starts with, is free. See **Your pet**.{/pending}
 
 {pending:ai_plans_live}**AI reflections:** 7 a week on the free plan, 21 with Plus, and with Plus you can choose deeper replies. **Your week**, the weekly AI report, comes with Plus and doesn't count toward the 21.
 
@@ -21,6 +23,6 @@ topic: Privacy & account
 {pending:plus}- Bought on the web: **Me → Moodbow Plus → Manage Plus**.{/pending}
 - If you have Plus through Google Play or the App Store, cancel it there, under your subscriptions. Deleting the app doesn't cancel it.
 
-**If Plus ends:** everything you wrote stays, and every free feature keeps working. The Plus views lock again, and your theme goes back to the default. Nothing is deleted.
+**If Plus ends:** everything you wrote stays, and every free feature keeps working. The Plus views lock again, and your theme goes back to the default.{pending:app_bo_two} In the app, your pet goes back to Bo. If Plus comes back, so does the pet you chose.{/pending} Nothing is deleted.
 
 **Deleting your account** cancels Plus bought on the web straight away. If you have Plus through Google Play or the App Store, cancel it there too: deleting your account doesn't stop the store's subscription.{/pending}

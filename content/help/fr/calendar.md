@@ -4,6 +4,10 @@ summary: Voyez les humeurs de tout un mois d'un coup d'œil.
 topic: Your journal
 fr-draft: true
 ---
-{pending:app_calendar}Dans **Chronologie**, passez de **Liste** à **Calendrier** pour voir un mois à la fois. Chaque jour où vous avez fait le point porte un rond de la couleur de l'humeur du jour ; une ★ signale un moment fort, et un petit trait indique que vous avez écrit une note. Les jours sans bilan montrent simplement leur date : il est normal de sauter des jours.
+{pending:app_calendar}Dans **Chronologie**, passez de **Liste** à **Calendrier** pour voir un mois à la fois. Moodbow retient votre choix sur cet appareil.
 
-Utilisez ‹ et › pour changer de mois, et appuyez sur un jour pour l'ouvrir. **Partager ce mois** crée la même carte moodbow que dans Statistiques. Moodbow retient si vous préférez la liste ou le calendrier sur cet appareil.{/pending}
+{pending:!app_bo_two}Chaque jour où vous avez fait le point porte un petit rond de la couleur de l'humeur du jour au-dessus de la date.{/pending}{pending:app_bo_two}Dans l'app, chaque jour où vous avez fait le point est un cercle plein de la couleur de l'humeur du jour, avec la date dessus. Le jour d'aujourd'hui a un anneau foncé. Sur le web, chaque jour où vous avez fait le point porte un petit rond de la couleur de l'humeur du jour au-dessus de la date.{/pending}
+
+Un petit crayon sous un jour indique que vous avez écrit quelque chose, et un petit appareil photo qu'il contient des photos. La légende sous le calendrier explique les deux. Les moments forts ne sont pas marqués dans le calendrier : vous les trouvez dans **Liste**. Les jours sans bilan montrent simplement leur date : il est normal de sauter des jours.
+
+Utilisez ‹ et › pour changer de mois, et appuyez sur un jour pour l'ouvrir. **Partager ce mois** crée la même carte moodbow que dans Statistiques.{/pending}

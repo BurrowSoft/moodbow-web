@@ -4,6 +4,10 @@ summary: Veja os humores de um mês inteiro de uma vez.
 topic: Your journal
 pt-BR-draft: true
 ---
-{pending:app_calendar}Na **Linha do tempo**, troque de **Lista** para **Calendário** para ver um mês por vez. Cada dia com check-in tem um ponto na cor do humor daquele dia; uma ★ marca um momento, e um pequeno traço indica que você escreveu uma anotação. Dias sem check-in mostram só a data: pular dias é normal.
+{pending:app_calendar}Na **Linha do tempo**, troque de **Lista** para **Calendário** para ver um mês por vez. O Moodbow lembra sua escolha neste aparelho.
 
-Use ‹ e › para mudar de mês e toque em um dia para abri-lo. **Compartilhar este mês** cria o mesmo card do moodbow que em Insights. O Moodbow lembra se você prefere a lista ou o calendário neste aparelho.{/pending}
+{pending:!app_bo_two}Cada dia com check-in tem um ponto na cor do humor daquele dia acima da data.{/pending}{pending:app_bo_two}No app, cada dia com check-in é um círculo na cor do humor daquele dia, com a data dentro. O dia de hoje tem um anel escuro. Na web, cada dia com check-in tem um ponto na cor do humor daquele dia acima da data.{/pending}
+
+Um lápis pequeno embaixo de um dia indica que você escreveu algo, e uma câmera pequena, que ele tem fotos. A legenda embaixo do calendário explica os dois. Os momentos não são marcados no calendário; você os encontra na **Lista**. Dias sem check-in mostram só a data: pular dias é normal.
+
+Use ‹ e › para mudar de mês e toque em um dia para abri-lo. **Compartilhar este mês** cria o mesmo card do moodbow que em Insights.{/pending}
