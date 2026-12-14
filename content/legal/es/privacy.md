@@ -1,7 +1,7 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: d10cf10b7cd26769613d60cf215b4f9d4d1e680f4dd9dc921058673817fb71ab
+  en-sha256: 5c658672c845e97ef786451d4b2c5863d1cebc8c0574d3b9881b50f28aaa328d
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
@@ -36,7 +36,7 @@ Moodbow es un diario privado creado por Vitor Carvalho, que opera como BurrowSof
 {pending:wear}**Reloj:** un estado de ánimo que tocas en el reloj se guarda como cualquier registro de un toque. El reloj no guarda nada y nunca se conecta a nuestros servidores.{/pending}
 **Tus ajustes:** idioma, país, zona horaria, hora{pending:plus}s{/pending} del recordatorio y tus opciones de IA (activada o desactivada, tono, áreas de enfoque).
 **Contenido de IA (solo si la IA está activada):** las reflexiones y los informes que la IA escribe para ti{pending:ai_memory}, y los datos breves que Moodbow recuerda sobre ti, que puedes ver, editar y eliminar en Yo → Lo que Moodbow recuerda{/pending}.
-**Uso de la IA:** por cada solicitud a la IA, la función, el modelo, el número de tokens, el costo y los créditos usados. No el texto de tus entradas ni el de la respuesta de la IA.
+**Uso de la IA:** por cada solicitud a la IA, la función, el modelo, el número de tokens, el costo y los créditos usados. No el texto de tus entradas ni el de la respuesta de la IA. En Bo, solo registramos cuándo se envió cada mensaje y si tenía una foto, no el modelo, los tokens ni el costo.
 {pending:plus|app_plus}**Compras de Moodbow Plus:** si te suscribes a Moodbow Plus, Google Play, el App Store o Stripe se encargan del pago. Stripe recibe los datos de tu tarjeta, tu dirección de correo para enviarte los recibos y, cuando el formulario de la tarjeta los pide, tu país de facturación y tu código postal, para procesar el pago, y guarda sus propios registros. Nosotros guardamos una referencia de cliente y de suscripción, su estado, cuándo {pending:plus_grace_live}empieza y {/pending}termina el periodo actual y cuándo empezó una prueba gratuita, nunca los datos de tu tarjeta.{/pending}
 {pending:app_suggest}**Ideas que nos envías:** si usas Sugerir una idea en Yo, guardamos el texto que envías, el idioma de la app en ese momento, cuándo lo enviaste y nuestra respuesta. El equipo de Moodbow las lee para poder responderte; no forman parte de tu diario y solo tú y el equipo pueden verlas. Cuando llega una idea, revisamos su texto en busca de palabras que indiquen que alguien puede estar en crisis, para poder responder con especial cuidado; esa marca se guarda con la idea y se incluye en tu exportación. Tus ideas y nuestras respuestas se incluyen cuando exportas tus datos y se eliminan cuando eliminas tu cuenta.{/pending}
 **Informes de errores:** si la app o el sitio web fallan o se produce otro error, se envía un informe técnico (tipo de dispositivo, versión de la app o del navegador, el error) a nuestro proveedor de seguimiento de errores. Antes de que se envíe, quitamos los datos que te identifican y cualquier texto que hayas escrito, y el proveedor no guarda tu dirección IP.
@@ -67,7 +67,7 @@ Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos e
 | Hacer funcionar tu cuenta y tu diario | Nuestro contrato contigo (los Términos) |
 | Tratar tu diario, que puede revelar información sobre tu salud y bienestar | Tu consentimiento explícito, dado por separado al crear tu cuenta (puedes retirarlo eliminando tu cuenta) |
 {pending:trusted_share_live|app_trusted_share}| Compartir un resumen de tu semana con alguien que eliges | Tu consentimiento explícito, que das al crear el enlace. Puedes retirarlo deteniendo el enlace |{/pending}
-{pending:ai_live}| Reflexiones e informes con IA | Tu consentimiento explícito y separado para la IA. Puedes retirarlo en cualquier momento en Yo → IA |{/pending}
+{pending:ai_live}| Reflexiones e informes con IA y Bo | Tu consentimiento explícito y separado para la IA. Puedes retirarlo en cualquier momento en Yo → IA |{/pending}
 | Mantener la seguridad del servicio y solucionar fallos y errores | Nuestro interés legítimo en un servicio seguro y que funcione |
 | Responder a tus correos | Nuestro interés legítimo o nuestro contrato contigo |
 
@@ -75,7 +75,7 @@ Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos e
 | Proveedor | Para qué | Dónde |
 |---|---|---|
 | Supabase (en Amazon Web Services) | Base de datos, cuentas, almacenamiento de archivos | Irlanda (UE) |
-| Anthropic | Reflexiones e informes con IA, solo si la IA está activada | Estados Unidos |
+| Anthropic | Reflexiones e informes con IA y Bo, solo si la IA está activada | Estados Unidos |
 | Vercel | Alojamiento del sitio web y del diario web{pending:web_analytics}; recuento de vistas de página y toques de botones (sin cookies){/pending} | Estados Unidos y red global de servidores |
 | Resend | Envío de correos de la cuenta (confirmación, restablecimiento de contraseña){pending:app_suggest} y aviso a nuestro equipo de que hay una idea nueva esperando (el correo solo lleva un enlace, nunca tu texto){/pending} | Estados Unidos (empresa); los correos se envían desde Japón |
 | Sentry | Informes de errores y fallos, una vez quitados los datos que te identifican | Estados Unidos |
@@ -101,9 +101,20 @@ Las funciones de IA son opcionales y siguen desactivadas hasta que las activas e
 - **Protección:** Anthropic trata estos datos según sus Términos Comerciales y su Anexo de Tratamiento de Datos con nosotros, solo para prestarnos su servicio, con una protección equivalente a la de esta política. No usa estos datos para entrenar sus modelos. Normalmente los elimina en un plazo de 30 días; el contenido marcado por motivos de seguridad puede conservarse más tiempo.
 - Puedes retirar tu consentimiento de IA en cualquier momento en Yo → IA.
 
+**Bo:** Bo es una IA con la que puedes hablar en la app. No es una persona ni un terapeuta. Bo necesita tu consentimiento de IA, que das en la pantalla que lo explica antes de tu primer mensaje. Si hablas con Bo:
+- **Qué se envía:** cada mensaje que envías, con la parte reciente de tu conversación, va a Anthropic para que Bo pueda responder, con un identificador que creamos para ti, nunca con tu nombre ni tu correo.
+- **Tu diario, solo si lo eliges:** si activas «Dejar que Bo lea mis registros y entradas recientes» en Yo, tus registros y entradas de los últimos 7 días se envían con cada mensaje. Está desactivado a menos que lo actives.
+- **Fotos:** si envías una foto a Bo, va a Anthropic solo para esa respuesta. No guardamos la foto; tu conversación solo muestra que un mensaje tenía una.
+- **Seguridad:** Bo revisa tus mensajes en busca de señales de crisis, para poder mostrarte dónde encontrar ayuda. No guardamos ningún registro de estas revisiones. Los sistemas automáticos de Anthropic también revisan los mensajes por seguridad y pueden denunciar material ilegal a las autoridades.
+- **Límites:** Bo tiene límites diarios de mensajes, que se muestran en la app. Para aplicarlos, registramos cuándo se envió cada mensaje y si tenía una foto, no su texto.
+- **Qué conservamos:** tu conversación (tus mensajes y las respuestas de Bo) se guarda en tu cuenta para que puedas volver a leerla. Nadie en Moodbow la lee salvo que reportes una respuesta. Si reportas una, guardamos una copia de esa respuesta y de cualquier nota que añadas, para poder revisarla. Si tenemos que detener Bo, o las fotos, para una cuenta según nuestro procedimiento para material ilegal, guardamos un registro de esa detención: la cuenta, qué se detuvo y cuándo.
+- **Tus opciones:** en Yo puedes exportar tu conversación (también está en Exportar mis datos), borrarla o desactivar Bo. Desactivar Bo también hace que deje de leer tu diario; tu conversación se queda hasta que la borres. Retirar tu consentimiento de IA en Yo → IA también detiene a Bo.
+- **Protección:** la misma que para las reflexiones y los informes de arriba. Anthropic no usa tus mensajes para entrenar sus modelos, y normalmente los elimina en un plazo de 30 días; el contenido marcado por motivos de seguridad puede conservarse más tiempo.
+
 ### 5. Cuánto tiempo lo conservamos
 - Todo se conserva hasta que lo elimines o elimines tu cuenta, salvo que esta política indique otra cosa.
 - **Eliminar tu cuenta** quita de inmediato tu diario, tus registros, tu contenido de IA, tus ajustes, tu historial de créditos y tus datos de acceso de nuestra base de datos activa.
+- **Tu conversación con Bo** se conserva hasta que la borres o elimines tu cuenta. La copia de una respuesta que reportas se elimina 90 días después del reporte, salvo que debamos conservarla más tiempo según nuestro procedimiento para material ilegal, y se elimina con tu cuenta en cualquier caso. El registro de una detención se conserva hasta que la levantemos, y se elimina con tu cuenta. Cuando eliminas tu cuenta, también pedimos a Anthropic que elimine el identificador que creamos para ti; Anthropic puede conservar sus propios registros de seguridad.
 {pending:app_suggest}- **Las ideas que nos envías** y nuestras respuestas se conservan hasta que elimines tu cuenta, y entonces se eliminan con ella.{/pending}
 {pending:plus|app_plus}- Los registros de pago que guardan Stripe, Google Play o el App Store siguen sus propias reglas; eliminar tu cuenta de Moodbow cancela una suscripción web y quita nuestra copia. Una suscripción de Google Play o del App Store hay que cancelarla allí; eliminar tu cuenta no la detiene.{/pending}
 - Los datos en nuestras copias de seguridad cifradas desaparecen automáticamente en un plazo de {pending:backup_retention}8{/pending} días.

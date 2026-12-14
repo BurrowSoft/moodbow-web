@@ -52,15 +52,16 @@ describe("Help article page", () => {
     expect(en.includes("ai-reflections"), "ai-reflections").toBe(conditionMet("ai-live"));
   });
 
-  // Previews keep what they had: pending blocks follow conditions only (isPendingMet), and the one
-  // draft-aware article, Bo's, follows pageGate("bo-live") as the page does (helpPageMet).
-  it("Bo's article is served on a draft build (Preview) and not on Production", () => {
+  // Previews keep what they had: pending blocks follow conditions only (isPendingMet), and Bo's web-chat
+  // sentences follow pageGate("bo-live") as the page does (helpPageMet). The article itself is published for
+  // everyone (UX, 14 Dec: Bo is in the app), so it's served on every build.
+  it("Bo's article is served on a draft build (Preview) and on Production", () => {
     const slugs = () => generateStaticParams().filter((p) => p.locale === "en").map((p) => p.slug);
     try {
       build.gate = "draft";
       expect(slugs()).toContain("bo");
       build.gate = "hidden";
-      expect(slugs()).not.toContain("bo");
+      expect(slugs()).toContain("bo");
     } finally {
       build.gate = "draft";
     }
