@@ -37,6 +37,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const stores = liveStores();
   const storeLink = "font-medium text-accent underline underline-offset-4";
   const ai = conditionMet("ai-live");
+  // Moodbow 2.0's line under the store badges (UX, 14 Dec): only once 2.0 is in both stores and AI is on, since it's
+  // about Bo, the AI. Either one off: the page as before.
+  const bo2 = conditionMet("app-bo-two") && ai;
   // schema.org SoftwareApplication, once a platform is live (launch SEO).
   // A JSON data block isn't executed, so the CSP doesn't apply to it.
   const tm = await getTranslations("meta");
@@ -80,6 +83,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div className="mt-8" data-testid="home-stores">
             <StoreBadges stores={stores} locale={locale as Locale} labels={{ play: t("storeBadgePlay"), appStore: t("storeBadgeAppStore") }} testId="home" scale={HERO_SCALE} perDevice />
             {!stores.play && <p className="mt-1 leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))] text-muted">{t("storeSoonPlay")}</p>}
+            {bo2 && (
+              <p className="mt-1 text-balance leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))] text-muted" data-testid="home-new-bo2">
+                {t("newBo2")}
+              </p>
+            )}
           </div>
         )}
         {live ? (

@@ -124,6 +124,28 @@ describe("Home page", () => {
     expect(screen.getByTestId("home-feature-write")).toHaveTextContent(h.featureWriteBody);
   });
 
+  // Moodbow 2.0 (UX, 14 Dec): one muted line under the store badges, only with app-bo-two and ai-live both met
+  // (and so only where the badges show); either one off, the page as before.
+  it("2.0: New in the app under the store badges, only with app-bo-two and ai-live", async () => {
+    const launched = ["web-journal-live", "play-live", "appstore-live"];
+    for (const [ids, shown] of [
+      [[...launched, "app-bo-two", "ai-live"], true],
+      [[...launched, "ai-live"], false],
+      [[...launched, "app-bo-two"], false],
+      [["app-bo-two", "ai-live"], false], // coming soon: no badges, so no line
+    ] as const) {
+      met = [...ids];
+      await renderHome();
+      const line = screen.queryByTestId("home-new-bo2");
+      if (shown) {
+        expect(line, ids.join()).toHaveTextContent(h.newBo2);
+        expect(screen.getByTestId("home-stores").contains(line), "under the badges").toBe(true);
+        expect(line!.className.split(/\s+/)).toContain("text-muted");
+      } else expect(line, ids.join()).toBeNull();
+      cleanup();
+    }
+  });
+
   it("the arc: one Sunrise band per day, decorative", async () => {
     met = [];
     await renderHome();

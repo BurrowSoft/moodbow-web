@@ -25,8 +25,11 @@ const narrowLargeText = () => typeof window !== "undefined" && window.matchMedia
 // AI plans (specs/ai-plans.md §5), only while the plans are on and AI is available (the page's aiPlans):
 // rowAiWeek, with a number in each column (each plan's weekly reflections), and rowAiDeeper (Plus).
 // Their place is the app's (#328, UX): after Insights, then Your week.
-const FREE_ROWS = ["rowNoAds", "rowJournal", "rowTimeline", "rowHelp", "rowAppointment", "rowData"] as const;
-const PLUS_ROWS = ["rowInsights", "rowAiWeek", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes"] as const;
+// Moodbow 2.0's pets (UX, 14 Dec): Bo free and the 14 others with Plus, both "in the app" (the web has no pets; a
+// Plus bought here unlocks them there). Only with the page's pets (app-bo-two and ai-live met). Left out, neither.
+const FREE_ROWS = ["rowNoAds", "rowJournal", "rowBoPet", "rowTimeline", "rowHelp", "rowAppointment", "rowData"] as const;
+const PLUS_ROWS = ["rowInsights", "rowAiWeek", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes", "rowPets"] as const;
+const PET_ROWS: readonly string[] = ["rowBoPet", "rowPets"];
 
 // Rows that show a value in each column instead of a tick (Free, Plus).
 const VALUES: Partial<Record<(typeof FREE_ROWS)[number] | (typeof PLUS_ROWS)[number], [string, string]>> = { rowAiWeek: ["7", "21"] };
@@ -58,8 +61,8 @@ function Lock({ label }: { label: string }) {
 // UX, 26 Nov: a claim never goes live before the feature). Without it, the same row without the plan (its test id
 // unchanged).
 // yourWeek: whether the Your week row shows (decision 265): weekly-report-live met and aiShown(me), from the page.
-// Left out, no AI row. aiPlans: the AI plans' two rows (above). Left out, neither.
-export function PlusScreen({ view, price, offer = null, started, safetyPlan = false, yourWeek = false, aiPlans = false }: { view: PlusView; price: string | null; offer?: PlusOfferPrices | null; started: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean }) {
+// Left out, no AI row. aiPlans: the AI plans' two rows (above). Left out, neither. pets: the 2.0 pet rows (above).
+export function PlusScreen({ view, price, offer = null, started, safetyPlan = false, yourWeek = false, aiPlans = false, pets = false }: { view: PlusView; price: string | null; offer?: PlusOfferPrices | null; started: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean }) {
   const t = useTranslations("plus");
   const tt = useTranslations("today");
   const locale = useLocale();
@@ -111,7 +114,7 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
     setBusy(false);
   };
 
-  const shown = (k: string) => (PLAN_ROWS.includes(k) ? aiPlans : true);
+  const shown = (k: string) => (PLAN_ROWS.includes(k) ? aiPlans : PET_ROWS.includes(k) ? pets : true);
   const rows = FREE_ROWS.filter(shown).map((k) => ({ k, free: true }));
   const plusRows = PLUS_ROWS.filter((k) => (k !== "rowYourWeek" || yourWeek) && shown(k)).map((k) => ({ k, free: false }));
 
