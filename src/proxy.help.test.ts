@@ -21,14 +21,19 @@ vi.mock("./lib/supabase/proxy", () => ({
 }));
 vi.mock("next-intl/middleware", () => ({ default: () => (req: NextRequest) => NextResponse.next({ request: { headers: req.headers } }) }));
 const { default: proxy } = await import("./proxy");
+// After the env stubs, as the proxy: Bo's article follows the build (helpIdMet → pageGate).
+const { helpArticlePublished } = await import("./lib/helpGates");
+const { default: gates } = await import("./lib/helpGates.json");
 
 const go = (path: string) => proxy(new NextRequest(`https://www.moodbow.com${path}`));
 const rewritten = (res: Response) => (res.headers.get("x-middleware-rewrite") ?? "").includes("/_not-found-page");
 
 describe("proxy on a Production build: Help articles", () => {
   it("a missing or unpublished article: 404, rewritten to the generic not-found page, in every language's path", async () => {
-    // your-pet: app-only 2.0, hidden on Production until app-bo-two is met.
-    for (const slug of ["no-such-article", "your-pet"]) {
+    // Every article that's unpublished on this build, from the same gates the proxy reads, so a flip that
+    // publishes one (your-pet, with app-bo-two: the #497 CI, 14 Dec) doesn't turn this test red.
+    const unpublished = Object.keys(gates.en).filter((slug) => !helpArticlePublished("en", slug));
+    for (const slug of ["no-such-article", ...unpublished]) {
       for (const path of [`/help/${slug}`, `/help/${slug}/`, `/fr/help/${slug}`, `/es/help/${slug}?country=TH`, `/pt-br/help/${slug}`]) {
         const res = await go(path);
         expect(res.status, path).toBe(404);
