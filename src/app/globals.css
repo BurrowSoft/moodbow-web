@@ -435,6 +435,79 @@ input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], 
   .milestone-in { animation: none; }
 }
 
+/* Meet Bo on the home page (components/MeetBo.tsx; specs: plans/bo-2.0-spec.md §A, Bo.dc.html).
+   The SVG's own attributes draw Bo still on Good, which is what reduced motion keeps. Only with
+   no motion preference: the idle loop (breathe 3.2 s, sway 5.4 s, blink 4.6 s, glance 9 s, arms
+   3.2 s or a 0.9 s cheer, tears 1.8 s) and the 15 s mood cycle, 3 s a mood: Good, Okay, Bad,
+   Awful, Great. A layer holds for 17 % (2.55 s) of its 20 % slot and crossfades over the last
+   3 % (0.45 s); the squash holds 14 % and springs over 6 % (0.9 s). Everything is a transform
+   or an opacity inside a fixed-size SVG, so nothing around it moves. */
+.meet-bo g,
+.meet-bo ellipse,
+.meet-bo path {
+  transform-box: view-box;
+}
+
+@keyframes mb-s0 { 0%, 17% { opacity: 1; } 20%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes mb-s1 { 0%, 17% { opacity: 0; } 20%, 37% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes mb-s2 { 0%, 37% { opacity: 0; } 40%, 57% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes mb-s3 { 0%, 57% { opacity: 0; } 60%, 77% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes mb-s4 { 0%, 77% { opacity: 0; } 80%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mb-not-great { 0%, 77% { opacity: 1; } 80%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes mb-low { 0%, 37% { opacity: 0; } 40%, 77% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes mb-cheek {
+  0%, 17% { opacity: 0.65; } 20%, 37% { opacity: 0.4; } 40%, 57% { opacity: 0.22; }
+  60%, 77% { opacity: 0.15; } 80%, 97% { opacity: 0.85; } 100% { opacity: 0.65; }
+}
+@keyframes mb-eye-y {
+  0%, 17% { transform: translateY(0); } 20%, 37% { transform: translateY(1px); } 40%, 57% { transform: translateY(3px); }
+  60%, 77% { transform: translateY(4px); } 80%, 100% { transform: translateY(0); }
+}
+@keyframes mb-squash {
+  0%, 14% { transform: scale(1, 1); } 20%, 34% { transform: scale(1, 0.99); } 40%, 54% { transform: scale(1.02, 0.965); }
+  60%, 74% { transform: scale(1.05, 0.93); } 80%, 94% { transform: scale(0.97, 1.05); } 100% { transform: scale(1, 1); }
+}
+@keyframes mb-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 0.965); } }
+@keyframes mb-shadow { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.893); } }
+@keyframes mb-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes mb-blink { 0%, 90% { transform: scaleY(1); } 93.5% { transform: scaleY(0.08); } 97%, 100% { transform: scaleY(1); } }
+@keyframes mb-glance {
+  0%, 30% { transform: translate(0, 0); } 35%, 55% { transform: translate(2.6px, -0.6px); }
+  60%, 88% { transform: translate(-2.6px, 0.4px); } 100% { transform: translate(0, 0); }
+}
+@keyframes mb-arm-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-9deg); } }
+@keyframes mb-arm-r { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(9deg); } }
+@keyframes mb-cheer-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-12deg); } }
+@keyframes mb-cheer-r { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(12deg); } }
+@keyframes mb-tear { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .meet-bo .mb-s0 { animation: mb-s0 15s ease-in-out infinite; }
+  .meet-bo .mb-s1 { animation: mb-s1 15s ease-in-out infinite; }
+  .meet-bo .mb-s2 { animation: mb-s2 15s ease-in-out infinite; }
+  .meet-bo .mb-s3 { animation: mb-s3 15s ease-in-out infinite; }
+  .meet-bo .mb-s4 { animation: mb-s4 15s ease-in-out infinite; }
+  .meet-bo .mb-not-great { animation: mb-not-great 15s ease-in-out infinite; }
+  .meet-bo .mb-low { animation: mb-low 15s ease-in-out infinite; }
+  .meet-bo .mb-cheek { animation: mb-cheek 15s ease-in-out infinite; }
+  .meet-bo .mb-eye-y { animation: mb-eye-y 15s ease-in-out infinite; }
+  .meet-bo .mb-squash { transform-origin: 100px 204px; animation: mb-squash 15s cubic-bezier(0.34, 1.4, 0.64, 1) infinite; }
+  .meet-bo .mb-breathe { transform-origin: 100px 204px; animation: mb-breathe 3.2s ease-in-out infinite; }
+  .meet-bo .mb-shadow { transform-origin: 100px 209px; animation: mb-shadow 3.2s ease-in-out infinite; }
+  .meet-bo .mb-sway { transform-origin: 100px 204px; animation: mb-sway 5.4s ease-in-out infinite; }
+  .meet-bo .mb-blink { transform-origin: 100px 114px; animation: mb-blink 4.6s linear infinite; }
+  .meet-bo .mb-glance { animation: mb-glance 9s linear infinite; }
+  .meet-bo .mb-arm-l { transform-origin: 54px 138px; animation: mb-arm-l 3.2s ease-in-out infinite; }
+  .meet-bo .mb-arm-r { transform-origin: 146px 138px; animation: mb-arm-r 3.2s ease-in-out infinite; }
+  .meet-bo .mb-cheer-l { transform-origin: 52px 120px; animation: mb-cheer-l 0.9s ease-in-out infinite; }
+  .meet-bo .mb-cheer-r { transform-origin: 148px 120px; animation: mb-cheer-r 0.9s ease-in-out infinite; }
+  .meet-bo .mb-tear { animation: mb-tear 1.8s linear infinite; }
+  .meet-bo .mb-tear-late { animation-delay: 0.9s; }
+  /* Paused by its button (MeetBoFigure, WCAG 2.2.2): no animation, so Bo rests on Good. Last, so it wins. */
+  .meet-bo.mb-still,
+  .meet-bo.mb-still * { animation: none; }
+}
+
 /* Long-form legal text (content/legal/*.md rendered by marked). */
 /* Not the page's anywhere, which would split words in a table's narrow columns at
    the normal size (Web Tester, #206). Tables scroll inside .table-scroll instead. */
