@@ -1,12 +1,12 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: f9ed00d6de79dd26c04f756ce1d5a184cfca47808f3e722384491b7968fbc927
+  en-sha256: d10cf10b7cd26769613d60cf215b4f9d4d1e680f4dd9dc921058673817fb71ab
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
 ## Política de privacidad de Moodbow
-Última actualización: 12 de diciembre de 2026
+Última actualización: 14 de diciembre de 2026
 
 {pending:ai_live}**Qué ha cambiado{dated} el {notice_date}{/dated}:** Moodbow ahora ofrece funciones de IA opcionales: reflexiones sobre tus entradas y un informe semanal. Están desactivadas a menos que las actives, con tu consentimiento explícito y separado para la IA (§2). Si las activas, las partes de tu diario necesarias para una reflexión o un informe se envían a nuestro proveedor de IA, Anthropic, en Estados Unidos (§3). Puedes retirar tu consentimiento para la IA en cualquier momento en Yo → IA (§6). Nuestros Términos también incluyen una breve sección sobre estas funciones. No ha cambiado nada más en cómo usamos tu diario.{/pending}
 
@@ -49,7 +49,7 @@ Moodbow es un diario privado creado por Vitor Carvalho, que opera como BurrowSof
 
 {pending:me_picture_live|app_me_picture}**Tu imagen en Yo:** {pending:me_picture_live}Si eliges una imagen para Yo en el sitio web, se guarda solo en este navegador, nunca se nos envía y se quita cuando cierras sesión, eliminas tu cuenta o la quitas. {/pending}{pending:app_me_picture}Si eliges una imagen para Yo en la app, se guarda en tu teléfono (y en la copia de seguridad de tu teléfono, si usas una), nunca se nos envía y se quita cuando cierras sesión, la quitas o borras los datos de la app. {/pending}La ubicación y otros datos ocultos se quitan de la imagen cuando la eliges.{/pending}
 
-**Registros técnicos:** como casi todos los servicios en línea, nuestros proveedores de alojamiento registran direcciones IP, la página solicitada e información del dispositivo o del navegador cuando te conectas, por seguridad y para solucionar problemas. Conservan estos registros técnicos durante un tiempo limitado (consulta el §5). También guardamos totales diarios de uso de la IA (cuántas reflexiones se hicieron ese día y cuánto nos costaron), sin ningún vínculo con ninguna persona, para mantener los costos bajo control. También contamos, en totales diarios sin ningún vínculo con ninguna persona ni teléfono, cuántas instalaciones nuevas llegan a cada primer paso (abrir la app, el primer registro, la pantalla de consentimiento, la cuenta), por plataforma, versión de la app e idioma, para ver dónde se detiene la gente.
+**Registros técnicos:** como casi todos los servicios en línea, nuestros proveedores de alojamiento registran direcciones IP, la página solicitada e información del dispositivo o del navegador cuando te conectas, por seguridad y para solucionar problemas. Conservan estos registros técnicos durante un tiempo limitado (consulta el §5). También guardamos totales diarios de uso de la IA (cuántas reflexiones se hicieron ese día y cuánto nos costaron), sin ningún vínculo con ninguna persona, para mantener los costos bajo control. También contamos, en totales diarios sin ningún vínculo con ninguna persona ni teléfono, cuántas instalaciones nuevas llegan a cada primer paso (abrir la app, el primer registro, la pantalla de consentimiento, la cuenta) y qué mascotas se miran, se eligen y se muestran cada día, por plataforma, versión de la app e idioma, para ver dónde se detiene la gente y qué mascotas le gustan a la gente.
 
 **Correos que nos envías:** si escribes a support@moodbow.com, conservamos la conversación para poder responderte y la eliminamos cuando ya no sea necesaria.
 
