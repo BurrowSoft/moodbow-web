@@ -4,6 +4,7 @@ import { isTextField, useKeyboardOpen } from "./keyboardOpen";
 
 // A phone's visual viewport, which jsdom doesn't have.
 class FakeViewport extends EventTarget {
+  width = 400;
   height = 800;
   scale = 1;
 }
@@ -35,34 +36,50 @@ const field = (html: string) => {
 };
 
 describe("useKeyboardOpen", () => {
-  it("a phone, a text field focused and the viewport down by more than a quarter: open; blur: closed", () => {
+  it("a phone, a text field focused and the viewport down by more than a quarter: open, until it has grown back", () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useKeyboardOpen());
     const text = field("<textarea></textarea>");
     expect(result.current).toBe(false);
     resize(420);
     expect(result.current).toBe(true);
+    // Focus gone, the keyboard still up: a tap on a button, before it's a click.
     act(() => text.blur());
     act(() => vi.runAllTimers());
+    expect(result.current).toBe(true);
+    resize(500);
+    expect(result.current).toBe(true);
+    resize(800);
     expect(result.current).toBe(false);
   });
 
-  it("focus leaves the field and comes straight back, the keyboard up all along: still open", () => {
+  it("focus leaves the field and comes straight back, the keyboard up all along: open throughout", () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useKeyboardOpen());
     const text = field("<textarea></textarea>");
     resize(420);
     act(() => text.blur());
     act(() => vi.runAllTimers());
-    expect(result.current).toBe(false);
     act(() => text.focus());
     expect(result.current).toBe(true);
-    // And rotated with nothing focused, the new height is the full one.
+    resize(800);
+    expect(result.current).toBe(false);
+    resize(420);
+    expect(result.current).toBe(true);
+  });
+
+  it("turned as the keyboard goes: closed, and the lower height is the full one from then on", () => {
+    const { result } = renderHook(() => useKeyboardOpen());
+    const text = field("<textarea></textarea>");
+    resize(420);
     act(() => text.blur());
-    act(() => vi.runAllTimers());
+    vv.width = 800;
     resize(400);
+    expect(result.current).toBe(false);
     act(() => text.focus());
     expect(result.current).toBe(false);
+    resize(180);
+    expect(result.current).toBe(true);
   });
 
   it("a hardware keyboard (focused, nothing shrinks) or pinch zoom (scale divides out): closed", () => {

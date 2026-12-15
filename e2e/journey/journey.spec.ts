@@ -3878,14 +3878,9 @@ test("Bo's screen at large text: the header covers nothing, and help is reachabl
   }
 });
 
-// "Bo, Moodbow's AI" and help stay on screen while a phone's keyboard is up, reading back too (UX, 15 Dec: it's the only
-// line that says Bo is an AI). No browser here has a phone's keyboard, so its one sign is made: a touch screen whose
-// visible part shrinks to 300 px while the box has focus. A real phone is still looked at by hand.
-test("Bo's screen with a phone's keyboard up: the name and help stay in what's visible", async ({ page, browserName }) => {
-  test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
-  test.setTimeout(240_000);
-  const email = newEmail();
-  const password = newPassword();
+// Bo's screen on a phone with its keyboard up. No browser here has one, so its one sign is made: a touch screen whose
+// visible part (`see`) shrinks to 300 px while the box has focus. Signed in, with Bo agreed to, at 320 × 640.
+async function phoneWithKeyboard(page: Page, email: string, password: string) {
   const cdp = await page.context().newCDPSession(page);
   await page.addInitScript(() => {
     const real = window.matchMedia.bind(window);
@@ -3904,10 +3899,10 @@ test("Bo's screen with a phone's keyboard up: the name and help stay in what's v
     });
   });
   // With the picture button too, the part from the name down to Send is taller than what the keyboard leaves at large text.
-  let pictures = false;
+  const bo = { pictures: false };
   await page.route("**/api/bo", async (route) => {
     const { action } = route.request().postDataJSON() as { action: string };
-    const body = action === "status" ? { status: "ok", available: true, pictures, maxChars: 2000 } : { status: "ok", reply: "A short reply, for the length of a line or two on a phone.", showHelp: false, openCard: false, conversationFull: false };
+    const body = action === "status" ? { status: "ok", available: true, pictures: bo.pictures, maxChars: 2000 } : { status: "ok", reply: "A short reply, for the length of a line or two on a phone.", showHelp: false, openCard: false, conversationFull: false };
     await route.fulfill({ contentType: "application/json", body: JSON.stringify(body) });
   });
   const see = (offsetTop: number, height: number) => page.evaluate(([top, h]) => (window as unknown as { see: (top: number, height: number) => void }).see(top, h), [offsetTop, height]);
@@ -3917,95 +3912,90 @@ test("Bo's screen with a phone's keyboard up: the name and help stay in what's v
       const r = el.getBoundingClientRect();
       return r.height > 0 && r.top >= a - 1 && r.bottom <= b + 1 && el.contains(document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2));
     }, [from, to]);
+  await signedUpUnconfirmed(email, password);
+  await confirmEmail(email);
+  await page.goto("/sign-in");
+  await page.locator("#email").fill(email);
+  await page.locator("#password").fill(password);
+  await page.locator("main form button[type=submit]").first().click();
+  await expect(page).toHaveURL(RegExp("/app$"), { timeout: 20_000 });
+  await expect(page.getByTestId("checkin-card")).toBeVisible({ timeout: 15_000 });
+  await page.setViewportSize({ width: 320, height: 640 });
+  // A finger, or a mouse held a moment: both take focus from the box as a click() in a test doesn't.
+  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
+  const press = async (id: string, how: "touch" | "mouse") => {
+    const r = (await page.getByTestId(id).boundingBox())!;
+    const x = r.x + r.width / 2, y = r.y + r.height / 2;
+    if (how === "touch") {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      return;
+    }
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.waitForTimeout(150);
+    await page.mouse.up();
+  };
+  // Bo's page at this text size, with a few messages to scroll.
+  const open = async (percent: number) => {
+    await cdp.send("Page.setFontSizes", { fontSizes: { standard: (16 * percent) / 100, fixed: (13 * percent) / 100 } });
+    await page.goto("/app/bo");
+    await expect(page.getByTestId("bo-consent-accept").or(page.getByTestId("bo-text"))).toBeVisible();
+    if (await page.getByTestId("bo-consent-accept").isVisible()) await page.getByTestId("bo-consent-accept").click();
+    await expect(page.getByTestId("bo-text")).toBeVisible();
+    for (let n = 0; n < 4; n++) {
+      await page.getByTestId("bo-text").fill(`Message ${n}`);
+      await page.getByTestId("bo-send").click();
+      await expect(page.getByTestId("bo-text")).toHaveValue("");
+    }
+  };
+  // The box focused, the keyboard up, and the window's lower 300 px visible, at the end of the page.
+  const typing = async () => {
+    await page.getByTestId("bo-text").focus();
+    await see(340, 300);
+    await expect(page.getByTestId("bo-typing-row")).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  };
+  // The keyboard still up, scrolled to the start of the page: the bar is there instead of the row.
+  const readingBack = async () => {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await see(0, 300);
+    await expect.poll(() => clearIn("bo-away-row", 0, 300), { message: "the bar" }).toBe(true);
+  };
+  return { bo, see, clearIn, press, open, typing, readingBack };
+}
+
+// "Bo, Moodbow's AI" and help stay on screen while a phone's keyboard is up, reading back too (UX, 15 Dec: it's the only
+// line that says Bo is an AI). A real phone is still looked at by hand.
+test("Bo's screen with a phone's keyboard up: the name and help stay in what's visible", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
+  test.setTimeout(240_000);
+  const email = newEmail();
+  const password = newPassword();
   try {
-    await signedUpUnconfirmed(email, password);
-    await confirmEmail(email);
-    await page.goto("/sign-in");
-    await page.locator("#email").fill(email);
-    await page.locator("#password").fill(password);
-    await page.locator("main form button[type=submit]").first().click();
-    await expect(page).toHaveURL(RegExp("/app$"), { timeout: 20_000 });
-    await expect(page.getByTestId("checkin-card")).toBeVisible({ timeout: 15_000 });
-    await page.setViewportSize({ width: 320, height: 640 });
-    // A finger, or a mouse held a moment: both take focus from the box as a click() in a test doesn't.
-    await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
-    const press = async (id: string, how: "touch" | "mouse") => {
-      const r = (await page.getByTestId(id).boundingBox())!;
-      const x = r.x + r.width / 2, y = r.y + r.height / 2;
-      if (how === "touch") {
-        await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
-        await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-        return;
-      }
-      await page.mouse.move(x, y);
-      await page.mouse.down();
-      await page.waitForTimeout(150);
-      await page.mouse.up();
-    };
-    // The card opens on the first press and is still there a second later, whatever the keyboard does. Closed, focus is
-    // back in the box, so the keyboard and the row it was in are back too.
-    const helpStays = async (id: string, row: string, how: "touch" | "mouse", percent: number) => {
-      const what = `${id} by ${how}, ${percent}%`;
-      await expect(page.getByTestId("bo-text"), what).toBeFocused();
-      await press(id, how);
-      await expect(page.getByTestId("safety-card"), what).toBeVisible();
-      await page.waitForTimeout(1000);
-      await expect(page.getByTestId("safety-card"), `${what}: a second later`).toBeVisible();
-      await page.getByTestId("safety-close").click();
-      await expect(page.getByTestId("safety-card"), what).toHaveCount(0);
-      await expect(page.getByTestId("bo-text"), `${what}: closed`).toBeFocused();
-      await expect(page.getByTestId(row), `${what}: closed`).toBeVisible();
-    };
+    const { bo, see, clearIn, open, typing, readingBack } = await phoneWithKeyboard(page, email, password);
     for (const percent of [100, 200, 300]) {
-      await cdp.send("Page.setFontSizes", { fontSizes: { standard: (16 * percent) / 100, fixed: (13 * percent) / 100 } });
-      await page.goto("/app/bo");
-      if (percent === 100) await page.getByTestId("bo-consent-accept").click();
-      await expect(page.getByTestId("bo-text")).toBeVisible();
-      for (let n = 0; n < 4; n++) {
-        await page.getByTestId("bo-text").fill(`Message ${n}`);
-        await page.getByTestId("bo-send").click();
-        await expect(page.getByTestId("bo-text")).toHaveValue("");
-      }
+      await open(percent);
       // Typing: the visible part is the window's lower 300 px, where the box is. The usual row is there, and no bar.
-      await page.getByTestId("bo-text").focus();
-      await see(340, 300);
-      await expect(page.getByTestId("bo-typing-row"), `typing, ${percent}%`).toBeVisible();
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await typing();
       for (const id of ["bo-typing-row", "bo-text", "bo-send"]) await expect.poll(() => clearIn(id, 340, 640), { message: `${id} while typing, ${percent}%` }).toBe(true);
       await expect(page.getByTestId("bo-away-row")).toHaveCount(0);
-      for (const how of ["touch", "mouse"] as const) await helpStays("bo-get-help-typing", "bo-typing-row", how, percent);
-      // Send, by touch, with the keyboard up.
-      const sent = await page.getByTestId("bo-message-person").count();
-      await page.getByTestId("bo-text").fill("Sent by touch");
-      await press("bo-send", "touch");
-      await expect(page.getByTestId("bo-message-person"), `Send by touch, ${percent}%`).toHaveCount(sent + 1);
-      await expect(page.getByTestId("bo-text")).toHaveValue("");
-      await page.getByTestId("bo-text").focus();
       // Reading back, the box still with focus: the bar is at the top of what's visible, with the name whole and help in it.
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await see(0, 300);
-      await expect.poll(() => clearIn("bo-away-row", 0, 300), { message: `the bar, ${percent}%` }).toBe(true);
+      await readingBack();
       await expect(page.getByTestId("bo-away-row")).toContainText("Bo, Moodbow's AI");
       expect(await clearIn("bo-get-help-away", 0, 300), `help in the bar, ${percent}%`).toBe(true);
       const bar = await page.getByTestId("bo-away-row").evaluate((el) => ({ tall: el.getBoundingClientRect().height, spills: el.scrollWidth > el.clientWidth }));
       expect(bar.tall, `most of the conversation still shows, ${percent}%`).toBeLessThanOrEqual(120);
       expect(bar.spills).toBe(false);
       console.log(`Bo's bar with the keyboard up at ${percent}%: ${bar.tall} px`);
-      for (const how of ["touch", "mouse"] as const) {
-        await page.evaluate(() => window.scrollTo(0, 0));
-        await expect.poll(() => clearIn("bo-get-help-away", 0, 300), { message: `help in the bar, ${percent}%` }).toBe(true);
-        await helpStays("bo-get-help-away", "bo-text", how, percent);
-      }
       await see(0, 640);
 
       // The same with the picture button: at the end of the page nothing lies over Send, and the name and help are whole,
       // in the usual row or, when that has gone off the top, in the bar.
-      pictures = true;
+      bo.pictures = true;
       await page.goto("/app/bo");
       await expect(page.getByTestId("bo-picture-add")).toBeVisible();
-      await page.getByTestId("bo-text").focus();
-      await see(340, 300);
-      await expect(page.getByTestId("bo-typing-row"), `typing, with pictures, ${percent}%`).toBeVisible();
+      await typing();
       // To the end each time: the room the bar needs is only there once the bar is.
       const sendAtTheEnd = async () => {
         await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -4018,7 +4008,107 @@ test("Bo's screen with a phone's keyboard up: the name and help stay in what's v
       expect(await clearIn(inRow ? "bo-get-help-typing" : "bo-get-help-away", 340, 640), `help at the end, with pictures, ${percent}%`).toBe(true);
       console.log(`With pictures at ${percent}%: the name is in ${inRow ? "the usual row" : "the bar"}`);
       await see(0, 640);
-      pictures = false;
+      bo.pictures = false;
+    }
+  } finally {
+    await cleanup(email);
+  }
+});
+
+// One press each, with the keyboard up, on what's there only while typing (the Web Tester and the Reviewer, 15 Dec). The
+// press takes focus from the box and the keyboard goes; the help card must open on it and stay, and Send must send.
+for (const [id, where] of [["bo-get-help-typing", "the row above the box"], ["bo-get-help-away", "the bar"]] as const) {
+  test(`Bo's screen with a phone's keyboard up: one press on help in ${where} opens the card, and it stays`, async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
+    test.setTimeout(180_000);
+    const email = newEmail();
+    try {
+      const { see, clearIn, press, open, typing, readingBack } = await phoneWithKeyboard(page, email, newPassword());
+      for (const percent of [100, 200, 300]) {
+        await open(percent);
+        const said = await page.getByTestId("bo-message-person").count();
+        for (const how of ["touch", "mouse"] as const) {
+          const what = `${how}, ${percent}%`;
+          const back = async () => {
+            await typing();
+            if (id === "bo-get-help-away") await readingBack();
+            await expect.poll(() => clearIn(id, 0, 640), { message: `help is there, ${what}` }).toBe(true);
+          };
+          await back();
+          await expect(page.getByTestId("bo-text")).toBeFocused();
+          await press(id, how);
+          await expect(page.getByTestId("safety-card"), what).toBeVisible();
+          await see(0, 640);
+          await page.waitForTimeout(1000);
+          await expect(page.getByTestId("safety-card"), `${what}: a second later, the keyboard gone`).toBeVisible();
+          // Closed: focus is in the box again, the conversation is as it was, and the help is there as before.
+          await page.getByTestId("safety-close").click();
+          await expect(page.getByTestId("safety-card"), what).toHaveCount(0);
+          await expect(page.getByTestId("bo-text"), `${what}: closed`).toBeFocused();
+          await expect(page.getByTestId("bo-message-person")).toHaveCount(said);
+          await back();
+          await see(0, 640);
+        }
+      }
+    } finally {
+      await cleanup(email);
+    }
+  });
+}
+
+test("Bo's screen with a phone's keyboard up: one press on Send sends", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
+  test.setTimeout(180_000);
+  const email = newEmail();
+  try {
+    const { see, press, open, typing } = await phoneWithKeyboard(page, email, newPassword());
+    for (const percent of [100, 200, 300]) {
+      await open(percent);
+      for (const how of ["touch", "mouse"] as const) {
+        const said = await page.getByTestId("bo-message-person").count();
+        await typing();
+        await page.getByTestId("bo-text").fill(`Sent by ${how}`);
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        await press("bo-send", how);
+        await expect(page.getByTestId("bo-message-person"), `${how}, ${percent}%`).toHaveCount(said + 1);
+        await expect(page.getByTestId("bo-text")).toHaveValue("");
+        await see(0, 640);
+      }
+    }
+  } finally {
+    await cleanup(email);
+  }
+});
+
+test("Bo's screen with a phone's keyboard up: one press on the picture button asks first", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
+  test.setTimeout(180_000);
+  const email = newEmail();
+  try {
+    const { bo, see, clearIn, press, open, typing } = await phoneWithKeyboard(page, email, newPassword());
+    bo.pictures = true;
+    for (const percent of [100, 200, 300]) {
+      await open(percent);
+      for (const how of ["touch", "mouse"] as const) {
+        await typing();
+        // In the middle of what's visible, as someone about to press it has it.
+        const inView = async () => {
+          await page.getByTestId("bo-picture-add").evaluate((el) => {
+            const r = el.getBoundingClientRect();
+            window.scrollBy(0, (r.top + r.bottom) / 2 - 490);
+          });
+          return clearIn("bo-picture-add", 340, 640);
+        };
+        await expect.poll(inView, { message: `the button is there, ${how}, ${percent}%` }).toBe(true);
+        await expect(page.getByTestId("bo-text")).toBeFocused();
+        await press("bo-picture-add", how);
+        await expect(page.getByTestId("bo-picture-consent"), `${how}, ${percent}%`).toBeVisible();
+        await see(0, 640);
+        await page.waitForTimeout(1000);
+        await expect(page.getByTestId("bo-picture-consent"), `${how}, ${percent}%: a second later, the keyboard gone`).toBeVisible();
+        await page.getByTestId("bo-picture-consent-decline").click();
+        await expect(page.getByTestId("bo-picture-consent")).toHaveCount(0);
+      }
     }
   } finally {
     await cleanup(email);

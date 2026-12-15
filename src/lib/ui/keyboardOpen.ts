@@ -7,7 +7,9 @@ import { useEffect, useState } from "react";
 // (coarse pointer) with a text field focused whose visual viewport has
 // shrunk by more than a quarter is the reliable sign (iOS Safari and Android
 // Chrome both shrink it for the keyboard). A hardware keyboard shrinks
-// nothing, so the bar stays; pinch zoom is divided out (scale).
+// nothing, so the bar stays; pinch zoom is divided out (scale). Once up, it's up until the visual viewport has
+// grown back, not until focus leaves the field: a tap on a button takes the focus first, and what's on the page only
+// while typing would go, or move, before the tap is a click (Reviewer, 15 Dec).
 const TEXT_INPUTS = new Set(["text", "search", "email", "url", "tel", "password", "number", "date", "time"]);
 const SHRUNK = 0.75;
 
@@ -23,24 +25,32 @@ export function useKeyboardOpen(): boolean {
     const vv = window.visualViewport;
     if (!vv || !window.matchMedia?.("(pointer: coarse)").matches) return;
     const height = () => vv.height * vv.scale;
-    // The viewport's height without the keyboard: re-measured whenever it changes with no
-    // text field focused (rotation, browser bars). Not as focus leaves one: the keyboard is still
-    // up then, and if focus comes straight back it never goes, so nothing would put it right.
+    const width = () => vv.width * vv.scale;
+    // The viewport's height without the keyboard: re-measured whenever it changes with the
+    // keyboard down and no text field focused (rotation, browser bars).
     let full = height();
-    const update = () => setOpen(isTextField(document.activeElement) && height() < full * SHRUNK);
-    const resized = () => {
-      if (!isTextField(document.activeElement)) full = height();
-      update();
+    let wide = width();
+    let up = false;
+    const show = (next: boolean) => {
+      up = next;
+      setOpen(next);
     };
-    // Focus leaves before the next one arrives: measure after it settles.
-    const later = () => window.setTimeout(update, 0);
+    const focused = () => {
+      if (isTextField(document.activeElement) && height() < full * SHRUNK) show(true);
+    };
+    const resized = () => {
+      const typing = isTextField(document.activeElement);
+      // Turned with no field focused: the old full height says nothing about this one.
+      const turned = !typing && Math.abs(width() - wide) > wide * 0.1;
+      wide = width();
+      show(!turned && (typing || up) && height() < full * SHRUNK);
+      if (!typing && !up) full = height();
+    };
     vv.addEventListener("resize", resized);
-    document.addEventListener("focusin", update);
-    document.addEventListener("focusout", later);
+    document.addEventListener("focusin", focused);
     return () => {
       vv.removeEventListener("resize", resized);
-      document.removeEventListener("focusin", update);
-      document.removeEventListener("focusout", later);
+      document.removeEventListener("focusin", focused);
     };
   }, []);
   return open;
