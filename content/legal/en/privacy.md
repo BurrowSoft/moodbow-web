@@ -7,7 +7,7 @@
   (src/lib/legalContent.test.ts).
 -->
 ## Moodbow Privacy Policy
-Last updated: 14 December 2026
+Last updated: 15 December 2026
 
 {pending:ai_live}**What changed{dated} on {notice_date}{/dated}:** Moodbow now offers optional AI features: reflections on your entries and a weekly report. They stay off unless you turn them on, with your separate, explicit AI consent (§2). If you do, the parts of your journal needed for a reflection or report are sent to our AI provider, Anthropic, in the USA (§3). You can withdraw your AI consent at any time in Me → AI (§6). Our Terms also gain a short section on these features. Nothing else about how we use your journal has changed.{/pending}
 
@@ -44,13 +44,13 @@ Moodbow is a private journal made by Vitor Carvalho, trading as BurrowSoft (297 
 
 **Cookies and storage on your device:** the website uses only the cookies it needs to work: one that keeps you signed in, one that remembers the language you chose, one that remembers list or calendar view, and, for a minute after you delete your account, one that tells your browser to clear its copies. It also keeps a few display choices in your browser, such as light or dark appearance and the cards you've already closed. None of them track you across sites or are used for advertising or analytics.
 
-**What stays only on your device:** unsent drafts{pending:app_app_lock}, your app-lock PIN{/pending}{pending:app_share_cards}, and the share cards you create. Share cards are made on your device and only leave it if you share them yourself{/pending}.
+**What stays only on your device:** unsent drafts{pending:app_app_lock}, your app-lock PIN{/pending}, the hearts you put on messages{pending:app_share_cards}, and the share cards you create. Share cards are made on your device and only leave it if you share them yourself{/pending}.
 
 {pending:app_voice}**Speaking instead of typing (app):** if you tap the microphone while writing, your phone turns what you say into text on the phone itself, and the text goes into your entry as if you'd typed it. Moodbow makes no recording, keeps no audio and sends none anywhere. The microphone is used only while you're speaking, after you've allowed it.{/pending}
 
 {pending:me_picture_live|app_me_picture}**Your picture in Me:** {pending:me_picture_live}If you choose a picture for Me on the website, it's kept only in this browser, never sent to us, and removed when you sign out, delete your account, or remove it. {/pending}{pending:app_me_picture}If you choose a picture for Me in the app, it's kept on your phone (and in your phone's own backup, if you use one), never sent to us, and removed when you sign out, remove it, or delete the app's data. {/pending}Location and other hidden details are removed from the picture when you choose it.{/pending}
 
-**Technical logs:** like almost every online service, our hosting providers record IP addresses, the page requested, and device or browser information when you connect, for security and to fix problems. They keep these logs for a limited time (see §5). We also keep daily totals of AI use (how many reflections were made that day and what they cost us), with no link to any person, so we can keep costs under control. We also count, in daily totals with no link to any person or phone, how many new installs reach each first step (opening the app, the first check-in, the consent screen, the account) and which pets are looked at, chosen and shown each day, and which ones lead to Plus, by platform, app version and language, so we can see where people stop and which pets people like.
+**Technical logs:** like almost every online service, our hosting providers record IP addresses, the page requested, and device or browser information when you connect, for security and to fix problems. They keep these logs for a limited time (see §5). We also keep daily totals of AI use (how many reflections were made that day and what they cost us), with no link to any person, so we can keep costs under control. We also count, in daily totals with no link to any person or phone, how many new installs reach each first step (opening the app, the first check-in, the consent screen, the account) and which pets are looked at, chosen and shown each day, and which ones lead to Plus, and how many times the pet is hidden or shown again, by platform, app version and language, so we can see where people stop and which pets people like.
 
 **Emails you send us:** if you write to support@moodbow.com, we keep the conversation so we can answer you, and delete it when it's no longer needed.
 
