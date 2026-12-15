@@ -39,12 +39,6 @@ export async function POST(req: Request): Promise<Response> {
   const { data: auth } = await supabase.auth.getSession();
   if (!auth.session?.access_token) return json({ status: "error", code: "not_authenticated" });
 
-  // The notice really reached the screen (bo.md: only then, or the timer resets).
-  if (input.action === "notice_shown") {
-    const { error } = await supabase.rpc("bo_notice_shown");
-    return json({ ok: !error });
-  }
-
   const send = input.action === "send";
   if (send && (!isUuid(input.client_key) || typeof input.text !== "string")) return json({ status: "error", code: "invalid_value" }, 400);
   if (!send && input.action !== "status") return json({ status: "error", code: "invalid_value" }, 400);

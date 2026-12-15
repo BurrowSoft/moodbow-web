@@ -29,7 +29,7 @@ vi.mock("@/i18n/navigation", () => ({
 // yet (#182), so these prove the screen's side of supabase/contracts/bo.md only.
 const b = messages.bo;
 const ok = { status: "ok", available: true, pictures: false, maxChars: 2000 };
-const reply = (over: object = {}) => ({ status: "ok", reply: "A reply", showHelp: false, openCard: false, showNotice: false, conversationFull: false, ...over });
+const reply = (over: object = {}) => ({ status: "ok", reply: "A reply", showHelp: false, openCard: false, conversationFull: false, ...over });
 const flagged = CRISIS_KEYWORDS?.languages.en.phrases[0] as string;
 
 let answers: unknown[];
@@ -54,7 +54,6 @@ beforeEach(() => {
       const body = JSON.parse(init.body) as (typeof calls)[number];
       calls.push(body);
       if (body.action === "status") return { json: async () => statusAnswer };
-      if (body.action === "notice_shown") return { json: async () => ({ ok: true }) };
       const next = answers.shift();
       if (next === "throw") throw new Error("offline");
       return { json: async () => next };
@@ -134,6 +133,65 @@ describe("BoConversation", () => {
     expect(screen.queryByTestId("bo-end-row")).toBeNull();
     fireEvent.click(screen.getByTestId("bo-get-help-typing"));
     expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+  });
+
+  // What's visible with the keyboard up: 300 px, from `top` of the window. The row sits at `row`.
+  const seen = { top: 0, row: 0 };
+  const underKeyboard = async () => {
+    const vv = Object.assign(new EventTarget(), { offsetLeft: 0, width: 360, height: 300, scale: 1 });
+    Object.defineProperty(vv, "offsetTop", { get: () => seen.top });
+    vi.stubGlobal("visualViewport", vv);
+    keyboard = true;
+    await open();
+    screen.getByTestId("bo-typing-row").getBoundingClientRect = () => new DOMRect(0, seen.row, 360, 44);
+    return async (row: number, top = 0) => {
+      Object.assign(seen, { row, top });
+      await act(async () => {
+        window.dispatchEvent(new Event("scroll"));
+        vv.dispatchEvent(new Event("scroll"));
+        await new Promise((done) => requestAnimationFrame(done));
+      });
+      return screen.queryByTestId("bo-away-row");
+    };
+  };
+
+  it("reading back with the keyboard up: a bar at the top of what's visible has the line and help", async () => {
+    const scrollTo = await underKeyboard();
+    expect(await scrollTo(200)).toBeNull();
+    // Half behind the keyboard is out of sight too.
+    expect(await scrollTo(280)).toHaveAttribute("data-edge", "top");
+    const bar = await scrollTo(900, 120);
+    expect(bar).toHaveTextContent(b.screenLine);
+    expect(bar).toHaveStyle({ top: "120px", width: "360px" });
+    expect(bar).toHaveClass("fixed");
+    fireEvent.click(screen.getByTestId("bo-get-help-away"));
+    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+    expect(await scrollTo(200, 120)).toBeNull();
+  });
+
+  it("scrolled past the row: the bar is just above the keyboard, clear of the box and Send", async () => {
+    const scrollTo = await underKeyboard();
+    const bar = await scrollTo(-60, 10);
+    expect(bar).toHaveAttribute("data-edge", "bottom");
+    expect(bar).toHaveStyle({ top: "310px", transform: "translateY(-100%)" });
+  });
+
+  it("without the keyboard there's no such bar", async () => {
+    const scrollTo = await underKeyboard();
+    cleanup();
+    keyboard = false;
+    await open();
+    expect(await scrollTo(900)).toBeNull();
+  });
+
+  // UX, 15 Dec: no line about it in the conversation; the name at the top says it on every visit.
+  it("a reply that still asks for the old notice: no line in the conversation, and nothing said back", async () => {
+    await open();
+    answers.push(reply({ showNotice: true }));
+    type("Hello");
+    await send();
+    expect(screen.getByRole("log").children).toHaveLength(2);
+    expect(calls.map((c) => c.action)).not.toContain("notice_shown");
   });
 
   it("with the keyboard up: two rows, a shorter box, and Send beside it", async () => {
@@ -684,43 +742,6 @@ describe("BoConversation", () => {
     expect(boCardMayOpen(0, 10 * 60_000)).toBe(true);
   });
 
-  it("show_notice shows the notice, then says it was shown", async () => {
-    await open();
-    answers.push(reply({ showNotice: true }));
-    type("Hello");
-    await send();
-    expect(screen.getByTestId("bo-notice")).toHaveTextContent(b.notice);
-    expect(calls.filter((c) => c.action === "notice_shown")).toHaveLength(1);
-    // Three hours on, in the same visit: asked again, said again.
-    answers.push(reply({ showNotice: true }));
-    type("Hello again");
-    await send();
-    expect(calls.filter((c) => c.action === "notice_shown")).toHaveLength(2);
-  });
-
-  it("the notice is only said to be shown once it's in view", async () => {
-    let inView: ((entries: { isIntersecting: boolean }[], observer: { disconnect: () => void }) => void) | undefined;
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor(callback: typeof inView) {
-          inView = callback;
-        }
-        observe() {}
-        disconnect() {}
-      },
-    );
-    await open();
-    answers.push(reply({ showNotice: true }));
-    type("Hello");
-    await send();
-    expect(screen.getByTestId("bo-notice")).toBeInTheDocument();
-    inView?.([{ isIntersecting: false }], { disconnect() {} });
-    expect(calls.filter((c) => c.action === "notice_shown")).toHaveLength(0);
-    inView?.([{ isIntersecting: true }], { disconnect() {} });
-    expect(calls.filter((c) => c.action === "notice_shown")).toHaveLength(1);
-  });
-
   it("nothing about the text or a flag reaches browser storage", async () => {
     await open();
     answers.push(reply({ openCard: true, showHelp: true }));
@@ -783,7 +804,6 @@ describe("BoConversation: where a send leaves the page (UX, #205)", () => {
 
   it.each([
     ["a failed Send", "bo-problem", { status: "error", code: "bo_failed" }],
-    ["the notice", "bo-notice", reply({ showNotice: true })],
     ["a full conversation", "bo-full", reply({ conversationFull: true })],
   ])("%s starting above the window: the page goes to its start", async (_name, id, answer) => {
     above = [id];
@@ -969,44 +989,6 @@ describe("BoConversation: where a send leaves the page (UX, #205)", () => {
     above = ["bo-message-ai"];
     await open([{ id: "1", author: "ai", body: "Hello" }]);
     expect(startOf("bo-message-ai")).toEqual([]);
-  });
-
-  it("a notice with a reply: above that reply, and the page goes to the notice's start (UX)", async () => {
-    above = ["bo-notice", "bo-message-ai"];
-    await open();
-    answers.push(reply({ showNotice: true }));
-    type("Hello");
-    await send();
-    const notice = screen.getByTestId("bo-notice");
-    expect(screen.getByTestId("bo-message-person").compareDocumentPosition(notice) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(notice.compareDocumentPosition(screen.getByTestId("bo-message-ai")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(moves.at(-1)).toMatchObject({ to: "bo-notice", block: "start" });
-  });
-
-  it("a later notice moves to its own reply: one notice, above the newest", async () => {
-    await open();
-    answers.push(reply({ showNotice: true }), reply({ showNotice: true }));
-    type("Hello");
-    await send();
-    type("Hello again");
-    await send();
-    const replies = screen.getAllByTestId("bo-message-ai");
-    expect(replies).toHaveLength(2);
-    const notice = screen.getByTestId("bo-notice");
-    expect(replies[0].compareDocumentPosition(notice) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(notice.compareDocumentPosition(replies[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
-  it("an earlier send's notice doesn't pull the page back", async () => {
-    above = ["bo-notice"];
-    await open();
-    answers.push(reply({ showNotice: true }), reply());
-    type("Hello");
-    await send();
-    moves = [];
-    type("Hello again");
-    await send();
-    expect(startOf("bo-notice")).toEqual([]);
   });
 });
 
