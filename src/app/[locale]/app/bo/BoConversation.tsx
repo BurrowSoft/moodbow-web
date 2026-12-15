@@ -122,6 +122,13 @@ export function BoConversation({ uid, initial, country, back, healthData = false
   const keyboard = useKeyboardOpen();
   const typingRow = useRef<HTMLDivElement>(null);
   const away = useOutOfSight(typingRow, keyboard);
+  // At the bottom the bar would lie over Send at the end of the page (large text, with the picture button): as much
+  // room as the bar is tall goes under Send while it's there, so Send can be scrolled clear of it.
+  const awayBar = useRef<HTMLDivElement>(null);
+  const awayRoom = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (awayRoom.current) awayRoom.current.style.height = `${awayBar.current?.offsetHeight ?? 0}px`;
+  }, [away]);
   useEffect(() => {
     if (keyboard) typingRow.current?.scrollIntoView?.({ block: "nearest" });
   }, [keyboard]);
@@ -554,11 +561,12 @@ export function BoConversation({ uid, initial, country, back, healthData = false
         </div>
       )}
       {keyboard && away && (
-        <div data-testid="bo-away-row" data-edge={away.edge} className="fixed z-20 flex flex-wrap items-center justify-between gap-x-[8px] gap-y-[2px] bg-bg px-[16px] py-[4px]" style={away.style}>
+        <div ref={awayBar} data-testid="bo-away-row" data-edge={away.edge} className="fixed z-20 flex flex-wrap items-center justify-between gap-x-[8px] gap-y-[2px] bg-bg px-[16px] py-[4px]" style={away.style}>
           <p className={`min-w-0 font-medium leading-tight text-text [overflow-wrap:anywhere] ${BO_END_TEXT}`}>{t("screenLine")}</p>
           <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-away" className={`${BO_END_HELP} leading-tight`} neutral />
         </div>
       )}
+      {keyboard && away?.edge === "bottom" && <div ref={awayRoom} data-testid="bo-away-room" aria-hidden="true" />}
       {card && <SafetyCard country={country} where={helpCountry} onClose={closeCard} />}
       <div ref={end} />
     </div>

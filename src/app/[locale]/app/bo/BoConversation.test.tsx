@@ -176,6 +176,25 @@ describe("BoConversation", () => {
     expect(bar).toHaveStyle({ top: "310px", transform: "translateY(-100%)" });
   });
 
+  it("the bar at the bottom has its own height of room under Send, and only there", async () => {
+    const tall = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (this: HTMLElement) {
+      return this.dataset.testid === "bo-away-row" ? 108 : 0;
+    });
+    try {
+      const scrollTo = await underKeyboard();
+      expect(screen.queryByTestId("bo-away-room")).toBeNull();
+      await scrollTo(-60, 10);
+      const room = screen.getByTestId("bo-away-room");
+      expect(room).toHaveStyle({ height: "108px" });
+      expect(screen.getByTestId("bo-send").compareDocumentPosition(room) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      await scrollTo(900, 10);
+      expect(screen.getByTestId("bo-away-row")).toHaveAttribute("data-edge", "top");
+      expect(screen.queryByTestId("bo-away-room")).toBeNull();
+    } finally {
+      tall.mockRestore();
+    }
+  });
+
   it("without the keyboard there's no such bar", async () => {
     const scrollTo = await underKeyboard();
     cleanup();

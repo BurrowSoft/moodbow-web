@@ -3964,12 +3964,16 @@ test("Bo's screen with a phone's keyboard up: the name and help stay in what's v
       await page.getByTestId("bo-text").focus();
       await see(340, 300);
       await expect(page.getByTestId("bo-typing-row"), `typing, with pictures, ${percent}%`).toBeVisible();
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-      await expect.poll(() => clearIn("bo-send", 340, 640), { message: `Send at the end, with pictures, ${percent}%` }).toBe(true);
+      // To the end each time: the room the bar needs is only there once the bar is.
+      const sendAtTheEnd = async () => {
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        return clearIn("bo-send", 340, 640);
+      };
+      await expect.poll(sendAtTheEnd, { message: `Send at the end, with pictures, ${percent}%` }).toBe(true);
       const inRow = await clearIn("bo-typing-row", 340, 640);
       if (!inRow) await expect.poll(() => clearIn("bo-away-row", 340, 640), { message: `the bar at the end, with pictures, ${percent}%` }).toBe(true);
+      await expect.poll(sendAtTheEnd, { message: `Send, with the name there too, ${percent}%` }).toBe(true);
       expect(await clearIn(inRow ? "bo-get-help-typing" : "bo-get-help-away", 340, 640), `help at the end, with pictures, ${percent}%`).toBe(true);
-      expect(await clearIn("bo-send", 340, 640), `Send, with the name there too, ${percent}%`).toBe(true);
       console.log(`With pictures at ${percent}%: the name is in ${inRow ? "the usual row" : "the bar"}`);
       await see(0, 640);
       pictures = false;
