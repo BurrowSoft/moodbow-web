@@ -93,6 +93,24 @@ describe("Me → AI", () => {
     expect(await screen.findByTestId("me-ai-tone-warm")).toBeChecked();
   });
 
+  it("Bo goes with this switch: its button's kept answer is dropped, on and off; tone leaves it", async () => {
+    const KEPT = "moodbow.bo-status";
+    sessionStorage.setItem(KEPT, "{}");
+    renderIt(true);
+    fireEvent.click(screen.getByTestId("me-ai-tone-brief"));
+    await act(async () => {});
+    expect(sessionStorage.getItem(KEPT)).toBe("{}");
+    fireEvent.click(screen.getByTestId("me-ai-on"));
+    await act(async () => {});
+    expect(setAiEnabled).toHaveBeenCalledWith(false);
+    expect(sessionStorage.getItem(KEPT)).toBeNull();
+    sessionStorage.setItem(KEPT, "{}");
+    fireEvent.click(screen.getByTestId("me-ai-on"));
+    fireEvent.click(screen.getByTestId("me-ai-sheet-turn-on"));
+    await act(async () => {});
+    expect(sessionStorage.getItem(KEPT)).toBeNull();
+  });
+
   it("Turn on AI is the one control that saves, with the confirm at this build's version, and shows tone and focus", async () => {
     renderIt(false);
     fireEvent.click(screen.getByTestId("me-ai-on"));

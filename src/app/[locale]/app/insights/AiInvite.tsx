@@ -8,6 +8,7 @@ import { useRouter } from "@/i18n/navigation";
 import { POLICY_VERSIONS } from "@/lib/legalVersions";
 import { JOURNAL_CARD } from "@/lib/ui/journalLayout";
 import { wholeNames } from "@/lib/wholeNames";
+import { forgetBoStatus } from "../bo/useBoStatus";
 import { setAiEnabled } from "../me/actions";
 
 const isRedirect = (e: unknown) => typeof (e as { digest?: unknown })?.digest === "string" && (e as { digest: string }).digest.startsWith("NEXT_REDIRECT");
@@ -27,6 +28,7 @@ export function AiInvite() {
   const turnOn = () => {
     setAsking(false);
     setFailed(false);
+    forgetBoStatus();
     startTransition(async () => {
       let ok = false;
       try {

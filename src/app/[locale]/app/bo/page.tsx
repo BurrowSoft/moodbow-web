@@ -31,7 +31,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/app/bo">
 export default async function BoPage({ params }: PageProps<"/[locale]/app/bo">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
-  if (pageGate("bo-live") === "hidden") notFound();
+  // Not without Me → AI in this build: it's the only switch that turns Bo off. The server's own AI
+  // switch turns Bo off too, and the function says so here, with help.
+  if (pageGate("bo-live") === "hidden" || pageGate("ai-live") === "hidden") notFound();
   const supabase = await createSupabaseServerClient();
   const { user, ended } = await currentUser(supabase);
   if (ended) return <SessionEnded />;
@@ -44,10 +46,11 @@ export default async function BoPage({ params }: PageProps<"/[locale]/app/bo">) 
   return (
     <BoConversation
       key={user.id}
+      uid={user.id}
       initial={historyFromRows(data)}
       country={me.profile?.country}
       healthData={conditionMet("consumer-health-data-approved")}
-      consented={hasCurrentConsent(me, "ai") && hasCurrentConsent(me, "age_18")}
+      consented={hasCurrentConsent(me, "ai") && hasCurrentConsent(me, "age_18") && me.settings?.ai_enabled === true}
       picturesAllowed={pageGate("bo-pictures-live") !== "hidden"}
       back={<BackLink href="/app" label={await backLabel("/app", tag, aiShown(me))} testId="nav-back" />}
     />

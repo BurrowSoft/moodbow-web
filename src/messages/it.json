@@ -772,7 +772,6 @@
     "consentAccept": "Accetta e continua",
     "consentDecline": "Non ora",
     "consentFailed": "Non è stato salvato. Riprova.",
-    "useBo": "Usa Bo",
     "journalSwitchNote": "[Placeholder, not final: this text isn't approved yet.] When this is on, your check-ins and entries from the last 7 days go to Anthropic with each message.",
     "pictureAdd": "Aggiungi un'immagine",
     "pictureRemove": "Rimuovi l'immagine",

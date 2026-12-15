@@ -15,6 +15,7 @@ import { flagsCrisis } from "@/lib/safety/crisis";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { useKeyboardOpen } from "@/lib/ui/keyboardOpen";
 import { focusUnclaimed, markLeftBo, takeOpenedByButton } from "./boFocus";
+import { keepBoAgreed, useBoAgreed } from "./boAgreed";
 import { PRIMARY_SAVE } from "@/lib/ui/journalLayout";
 import { BO_HEADING } from "@/lib/ui/largeText";
 import { countTap } from "@/lib/analyticsEvents";
@@ -55,7 +56,7 @@ async function callBo<T>(body: object): Promise<T | { status: "no_answer" }> {
 // The keys that scroll a page, outside a field.
 const BO_SCROLL_KEYS = ["PageUp", "PageDown", "ArrowUp", "ArrowDown", "Home", "End", " "];
 
-export function BoConversation({ initial, country, back, healthData = false, consented = true, picturesAllowed = false }: { initial: BoMessage[]; country: string | null | undefined; back?: ReactNode; healthData?: boolean; consented?: boolean; picturesAllowed?: boolean }) {
+export function BoConversation({ uid, initial, country, back, healthData = false, consented = true, picturesAllowed = false }: { uid: string; initial: BoMessage[]; country: string | null | undefined; back?: ReactNode; healthData?: boolean; consented?: boolean; picturesAllowed?: boolean }) {
   const t = useTranslations("bo");
   // Bo is asked in the page's language, which the function checks against its own list.
   const language = useLocale();
@@ -81,6 +82,13 @@ export function BoConversation({ initial, country, back, healthData = false, con
   const [card, setCard] = useState(false);
   // The page's read, and the function's answer on a send. The text stays, for after a yes.
   const [needsConsent, setNeedsConsent] = useState(!consented);
+  // Bo's own text is shown once, also to someone whose AI is already on: until they have agreed to it
+  // here, or have a conversation (the app's rule). null: this browser hasn't been asked yet, as on the
+  // server, so neither the text nor the box shows for that moment.
+  const agreed = useBoAgreed(uid);
+  const [talkedBefore] = useState(initial.length > 0);
+  const askFirst = needsConsent || (!talkedBefore && agreed === false);
+  const boxReady = !needsConsent && (talkedBefore || agreed === true);
   // Status's or the last reply's help_country: the card's first numbers, only ever a country the
   // server verified (UX, 2026-11-09).
   const [helpCountry, setHelpCountry] = useState<string | null>(null);
@@ -180,8 +188,9 @@ export function BoConversation({ initial, country, back, healthData = false, con
   // 2026-11-09), so the function is asked again once it's given.
   const consentGiven = useCallback(() => {
     setNeedsConsent(false);
+    keepBoAgreed(uid);
     void callBo<BoStatus>({ action: "status", language }).then(showStatus);
-  }, [language, showStatus]);
+  }, [uid, language, showStatus]);
 
   useEffect(() => {
     let current = true;
@@ -441,13 +450,13 @@ export function BoConversation({ initial, country, back, healthData = false, con
       )}
       {/* Today's pictures used: where attach was, plain text (no button, nothing to tap). In the
           page's flow, above the box, so at large text it scrolls away; help never moves (UX, app #228). */}
-      {picturesAllowed && picturesLimit && !picturesOffered && !closed && !needsConsent && (
+      {picturesAllowed && picturesLimit && !picturesOffered && !closed && boxReady && (
         <p data-testid="bo-picture-limit" className="text-sm text-muted">
           {t("pictureLimit")}
         </p>
       )}
-      {needsConsent && !closed && <BoConsent onGiven={consentGiven} />}
-      {!closed && !needsConsent && (
+      {askFirst && !closed && <BoConsent onGiven={consentGiven} />}
+      {!closed && boxReady && (
         <form
           className={`flex gap-2 ${keyboard ? "flex-row flex-wrap items-end" : "flex-col"}`}
           onSubmit={(e) => {

@@ -12,6 +12,9 @@ const updateUser = vi.fn();
 let noClient = false;
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: async () => (noClient ? null : { rpc, auth: { updateUser, getUser, signOut } }) }));
 vi.mock("next-intl/server", () => ({ getLocale: async () => "en" }));
+// Bo's row, Bo's button and Insights are read again after the AI switch.
+const changed = vi.fn();
+vi.mock("@/lib/journal/gateChanged", () => ({ gateChanged: () => changed() }));
 const setCookie = vi.fn();
 vi.mock("next/headers", () => ({ cookies: async () => ({ set: setCookie }) }));
 class Redirect {
@@ -34,6 +37,7 @@ const idle = { status: "idle" } as const;
 
 beforeEach(() => {
   noClient = false;
+  changed.mockReset();
   rpc.mockReset();
   getUser.mockReset();
   signOut.mockReset();
@@ -208,6 +212,7 @@ describe("Me → AI actions (M9; reflect.md, Me → AI)", () => {
       ["record_consents", { p_items: [{ ...AI, granted: true }] }],
       ["update_settings", { p_ai_enabled: true }],
     ]);
+    expect(changed).toHaveBeenCalledTimes(1);
   });
 
   it("on without the sheet's confirm, or with a stale version, and no current consent: nothing recorded, nothing set", async () => {
@@ -233,6 +238,7 @@ describe("Me → AI actions (M9; reflect.md, Me → AI)", () => {
     account({ ai_available: true, consents: { ai: { version: POLICY_VERSIONS.ai, granted: true } } });
     expect(await setAiEnabled(true)).toEqual({ ok: true });
     expect(rpc.mock.calls).toEqual([["get_me", { p_client_ai: 1 }], ["update_settings", { p_ai_enabled: true }]]);
+    expect(changed).toHaveBeenCalledTimes(1);
   });
 
   it("off: the setting first, then the recorded withdrawal", async () => {
@@ -255,9 +261,12 @@ describe("Me → AI actions (M9; reflect.md, Me → AI)", () => {
   it("off: switching off failed → still on; only the withdrawal failed → off, withdrawal pending; the retry records only it (reviewer #33)", async () => {
     rpc.mockResolvedValueOnce({ data: null, error: { message: "boom" } });
     expect(await setAiEnabled(false)).toEqual({ ok: false, aiEnabled: true });
+    expect(changed).not.toHaveBeenCalled();
     rpc.mockReset();
     rpc.mockResolvedValueOnce({ data: null, error: null }).mockResolvedValueOnce({ data: null, error: { message: "boom" } });
     expect(await setAiEnabled(false)).toEqual({ ok: false, aiEnabled: false, pending: "withdrawal" });
+    // Off already counts for Bo's row and button.
+    expect(changed).toHaveBeenCalledTimes(1);
     rpc.mockReset();
     rpc.mockResolvedValue({ data: null, error: null });
     expect(await recordAiWithdrawal()).toEqual({ ok: true });

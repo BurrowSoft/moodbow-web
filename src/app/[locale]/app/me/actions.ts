@@ -7,6 +7,7 @@ import { deleteWordTyped, localDay } from "@/lib/journal/account";
 import { aiShown, isFocusArea, isTone } from "@/lib/journal/ai";
 import { EXTRA_REMINDERS, extraReminderError, parseExtraTimes, toHHMM, type ExtraReminderError } from "@/lib/journal/extraReminders";
 import { recordAiConsentAndTurnOn } from "@/lib/journal/aiConsentWrite";
+import { gateChanged } from "@/lib/journal/gateChanged";
 import { getMe, hasCurrentConsent } from "@/lib/journal/me";
 import { consentItem, POLICY_VERSIONS, withLanguage } from "@/lib/legalVersions";
 import { cancelStripeBeforeDelete } from "@/lib/plus/cancelOnDelete";
@@ -185,14 +186,19 @@ export async function setAiEnabled(on: boolean, confirm?: { version?: unknown } 
     if (!confirmed && !hasCurrentConsent(me, "ai")) return { ok: false, aiEnabled: false };
     if (confirmed) {
       const error = await recordAiConsentAndTurnOn(supabase);
-      return error ? failed(error.message, { ok: false, aiEnabled: false }) : { ok: true };
+      if (error) return failed(error.message, { ok: false, aiEnabled: false });
+      gateChanged();
+      return { ok: true };
     }
     const setting = await supabase.rpc("update_settings", { p_ai_enabled: true });
     if (setting.error) return failed(setting.error.message, { ok: false, aiEnabled: false });
+    gateChanged();
     return { ok: true };
   }
   const setting = await supabase.rpc("update_settings", { p_ai_enabled: false });
   if (setting.error) return failed(setting.error.message, { ok: false, aiEnabled: true });
+  // Off is what counts for Bo's row and button, also if the withdrawal below has to be tried again.
+  gateChanged();
   return recordAiWithdrawal();
 }
 

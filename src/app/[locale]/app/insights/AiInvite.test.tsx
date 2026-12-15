@@ -63,12 +63,15 @@ describe("Insights → AI's invitation (decision 258, board 30b; the Reviewer's 
 
   it("the sheet's Turn on AI: Me's own action, once, with this build's version; then the page reads again as AI on", async () => {
     setAiEnabled.mockResolvedValue({ ok: true });
+    sessionStorage.setItem("moodbow.bo-status", "{}");
     show();
     fireEvent.click(screen.getByTestId("insights-ai-invite-turn-on"));
     fireEvent.click(screen.getByTestId("insights-ai-sheet-turn-on"));
     await settle();
     expect(setAiEnabled.mock.calls).toEqual([[true, { version: POLICY_VERSIONS.ai }]]);
     expect(refresh).toHaveBeenCalledTimes(1);
+    // Bo's button asks again too.
+    expect(sessionStorage.getItem("moodbow.bo-status")).toBeNull();
     expect(screen.queryByRole("alert")).toBeNull();
   });
 

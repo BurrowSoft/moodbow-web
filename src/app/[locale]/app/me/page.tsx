@@ -6,7 +6,7 @@ import { JournalUnavailable } from "@/components/JournalUnavailable";
 import { SessionEnded } from "@/components/SessionEnded";
 import { currentUser } from "@/lib/journal/currentUser";
 import { conditionMet, pageGate } from "@/lib/conditions";
-import { aiShown, FOCUS_AREAS, isTone } from "@/lib/journal/ai";
+import { aiShown, canReflect, FOCUS_AREAS, isTone } from "@/lib/journal/ai";
 import { PLAN_OFF, readAiPlan } from "@/lib/journal/aiPlan";
 import { getMe, hasCurrentConsent } from "@/lib/journal/me";
 import { SUPPORT_EMAIL } from "@/lib/site";
@@ -14,7 +14,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { tabMetadata } from "../pageMeta";
 import { SignOutButton } from "./SignOutButton";
 import { GetHelpNow } from "@/components/SafetyCard";
-import { BoMeRowLive } from "../bo/BoMeRow";
+import { BoMeRow } from "../bo/BoMeRow";
 import { AiSettings } from "./AiSettings";
 import { Appearance } from "./Appearance";
 import { LanguageRegion } from "./LanguageRegion";
@@ -225,7 +225,7 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
           </h2>
         </section>
       )}
-      {pageGate("bo-live") !== "hidden" && <BoMeRowLive uid={user.id} hasConversation={boHas} readsJournal={boReads} consented={hasCurrentConsent(me, "ai")} turnedOff={me.settings?.bo_off === true} />}
+      {pageGate("bo-live") !== "hidden" && <BoMeRow hasConversation={boHas} readsJournal={boReads} consented={canReflect(me)} />}
       <Reminder on={me.settings?.reminder_on ?? true} time={hhmm(me.settings?.reminder_time)} extra={extraReminders(plus, me.settings?.extra_reminder_times)} />
       <LanguageRegion
         initial={{ locale: routeLocale(me.profile?.locale ?? locale), country: me.profile?.country ?? "", time_zone: me.profile?.time_zone ?? "UTC" }}

@@ -772,7 +772,6 @@
     "consentAccept": "Đồng ý và tiếp tục",
     "consentDecline": "Để sau",
     "consentFailed": "Chưa lưu được. Vui lòng thử lại.",
-    "useBo": "Dùng Bo",
     "journalSwitchNote": "[Placeholder, not final: this text isn't approved yet.] Khi bật, các check-in và bài viết của bạn trong 7 ngày qua sẽ được gửi đến Anthropic cùng với mỗi tin nhắn.",
     "pictureAdd": "Thêm hình ảnh",
     "pictureRemove": "Xóa hình ảnh",

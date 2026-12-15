@@ -7,6 +7,7 @@ import { type PlanState, showCredits } from "@/lib/journal/aiPlan";
 import { FOCUS_AREAS, FOCUS_KEYS, TONE_KEYS, TONES, type FocusArea, type Tone } from "@/lib/journal/ai";
 import { POLICY_VERSIONS } from "@/lib/legalVersions";
 import { recordAiWithdrawal, saveFocusAreas, saveTone, setAiEnabled, type AiSaveResult, type AiSwitchResult } from "./actions";
+import { forgetBoStatus } from "../bo/useBoStatus";
 import { useUntilLoaded } from "@/lib/ui/untilLoaded";
 import { wholeNames } from "@/lib/wholeNames";
 import { SWITCH_CONTROL, SWITCH_LABEL, SWITCH_ROW } from "@/lib/ui/switchRow";
@@ -57,6 +58,8 @@ export function AiSettings({ initial, consented, credits, plan = null }: { initi
   const save = <F extends Field>(field: F, next: Values[F], withdrawalOnly = false, confirmed = false) => {
     if (pending) return;
     setFailed(null);
+    // Bo goes with this switch: its button asks again.
+    if (field === "on") forgetBoStatus();
     setValues((v) => ({ ...v, [field]: next }));
     startTransition(async () => {
       let result: AiSaveResult | AiSwitchResult;

@@ -18,7 +18,7 @@ type PageEntry = { path: string; gate?: ConditionId; gates?: ConditionId[]; pref
 // gate (the Reviewer, #338).
 const app = ({ gate, gates, ...p }: Omit<PageEntry, "sitemap">): PageEntry => ({ ...p, gates: ["web-journal-live", ...(gates ?? (gate ? [gate] : []))], sitemap: false });
 const APP_GATED: PageEntry[] = [
-  app({ path: "/app/bo", gate: "bo-live", prefix: true }),
+  app({ path: "/app/bo", gates: ["bo-live", "ai-live"], prefix: true }),
   app({ path: "/app/insights/review", gate: "plus", prefix: true }),
   app({ path: "/app/me/plus", gate: "plus", prefix: true }),
   app({ path: "/app/me/journal-pdf", gate: "plus", prefix: true }),

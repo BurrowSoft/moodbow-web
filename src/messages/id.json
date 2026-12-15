@@ -772,7 +772,6 @@
     "consentAccept": "Setuju dan lanjutkan",
     "consentDecline": "Nanti saja",
     "consentFailed": "Itu tidak tersimpan. Silakan coba lagi.",
-    "useBo": "Pakai Bo",
     "journalSwitchNote": "[Placeholder, belum final: teks ini belum disetujui.] Jika ini aktif, check-in dan catatanmu dari 7 hari terakhir dikirim ke Anthropic bersama setiap pesan.",
     "pictureAdd": "Tambah gambar",
     "pictureRemove": "Hapus gambar",

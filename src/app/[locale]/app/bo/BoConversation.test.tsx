@@ -1,9 +1,11 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { boCardMayOpen, type BoMessage } from "@/lib/journal/bo";
+import { localKey } from "@/lib/localData";
 import { BoConversation } from "./BoConversation";
 
 const prepare = vi.fn(async (_file: File): Promise<unknown> => ({ ok: true, blob: new Blob(["jpeg"]), base64: "QUJD", width: 10, height: 10 }));
@@ -34,7 +36,14 @@ let answers: unknown[];
 let statusAnswer: unknown;
 let calls: { action: string; client_key?: string; text?: string }[];
 
+const UID = "0b5f2c1e-7d3a-4e8b-9c41-2a6f8e1d3b70";
+const AGREED = localKey("bo-agreed", UID);
+// What this browser holds: only ever the yes to Bo's text.
+const stored = () => [...Object.keys(localStorage), ...Object.keys(sessionStorage)];
+
 beforeEach(() => {
+  // Agreed to Bo's text here before; the tests of the text itself take it out.
+  localStorage.setItem(AGREED, "1");
   keyboard = false;
   answers = [];
   calls = [];
@@ -61,7 +70,7 @@ afterEach(() => {
 async function open(initial: BoMessage[] = [], consented = true, picturesAllowed = false) {
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <BoConversation initial={initial} country="NZ" healthData consented={consented} picturesAllowed={picturesAllowed} />
+      <BoConversation uid={UID} initial={initial} country="NZ" healthData consented={consented} picturesAllowed={picturesAllowed} />
     </NextIntlClientProvider>,
   );
   await waitFor(() => expect(calls.some((c) => c.action === "status")).toBe(true));
@@ -391,6 +400,67 @@ describe("BoConversation", () => {
     expect(screen.getByTestId("safety-also-country")).toHaveTextContent("New Zealand");
   });
 
+  describe("Bo's text, once (the app's rule)", () => {
+    it("AI already on, never agreed here, no conversation: the text first; the yes is kept, so it isn't shown again", async () => {
+      localStorage.removeItem(AGREED);
+      await open();
+      expect(screen.getByTestId("bo-consent")).toBeInTheDocument();
+      expect(screen.queryByTestId("bo-text")).toBeNull();
+      expect(localStorage.getItem(AGREED)).toBeNull();
+      fireEvent.click(screen.getByTestId("bo-consent-accept"));
+      await act(async () => {});
+      expect(screen.queryByTestId("bo-consent")).toBeNull();
+      expect(screen.getByTestId("bo-text")).toBeInTheDocument();
+      expect(localStorage.getItem(AGREED)).toBe("1");
+      cleanup();
+      await open();
+      expect(screen.queryByTestId("bo-consent")).toBeNull();
+      expect(screen.getByTestId("bo-text")).toBeInTheDocument();
+    });
+
+    it("a yes that isn't saved keeps nothing", async () => {
+      localStorage.removeItem(AGREED);
+      await open();
+      give.mockResolvedValueOnce({ ok: false });
+      fireEvent.click(screen.getByTestId("bo-consent-accept"));
+      await act(async () => {});
+      expect(screen.getByTestId("bo-consent-failed")).toBeInTheDocument();
+      expect(localStorage.getItem(AGREED)).toBeNull();
+    });
+
+    it("another person's yes in this browser isn't theirs", async () => {
+      localStorage.removeItem(AGREED);
+      localStorage.setItem(localKey("bo-agreed", "someone-else"), "1");
+      await open();
+      expect(screen.getByTestId("bo-consent")).toBeInTheDocument();
+      localStorage.removeItem(localKey("bo-agreed", "someone-else"));
+    });
+
+    it("a conversation, here or from the app: no text", async () => {
+      localStorage.removeItem(AGREED);
+      await open([{ id: "1", author: "person", body: "Hello" }]);
+      expect(screen.queryByTestId("bo-consent")).toBeNull();
+      expect(screen.getByTestId("bo-text")).toBeInTheDocument();
+    });
+
+    it("AI off in Me, agreed before: the text again, as AI needs a new yes", async () => {
+      await open([{ id: "1", author: "person", body: "Hello" }], false);
+      expect(screen.getByTestId("bo-consent")).toBeInTheDocument();
+      expect(screen.queryByTestId("bo-text")).toBeNull();
+    });
+
+    it("until this browser has been asked (the server's page): neither the text nor the box", () => {
+      const html = renderToString(
+        <NextIntlClientProvider locale="en" messages={messages}>
+          <BoConversation uid={UID} initial={[]} country="NZ" />
+        </NextIntlClientProvider>,
+      );
+      expect(html).toContain("bo-get-help");
+      expect(html).not.toContain("bo-consent");
+      expect(html).not.toContain('"bo-text"');
+    });
+  });
+
   it("ai_consent_required on a send: the consent, and after a yes the text is still there", async () => {
     await open();
     answers.push({ status: "error", code: "ai_consent_required" });
@@ -591,7 +661,7 @@ describe("BoConversation", () => {
     it("the object URLs go with the screen, and nothing reaches browser storage", async () => {
       await open([], true, true);
       await choose();
-      expect(localStorage.length + sessionStorage.length).toBe(0);
+      expect(stored()).toEqual([AGREED]);
       cleanup();
       expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:made-here");
     });
@@ -655,9 +725,9 @@ describe("BoConversation", () => {
     await open();
     answers.push(reply({ openCard: true, showHelp: true }));
     type("A marker in the box");
-    expect(localStorage.length + sessionStorage.length).toBe(0);
+    expect(stored()).toEqual([AGREED]);
     await send();
-    expect(localStorage.length + sessionStorage.length).toBe(0);
+    expect(stored()).toEqual([AGREED]);
   });
 });
 
