@@ -3883,7 +3883,7 @@ test("Bo's screen at large text: the header covers nothing, and help is reachabl
 // visible part shrinks to 300 px while the box has focus. A real phone is still looked at by hand.
 test("Bo's screen with a phone's keyboard up: the name and help stay in what's visible", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
-  test.setTimeout(180_000);
+  test.setTimeout(240_000);
   const email = newEmail();
   const password = newPassword();
   const cdp = await page.context().newCDPSession(page);
@@ -3903,9 +3903,11 @@ test("Bo's screen with a phone's keyboard up: the name and help stay in what's v
       },
     });
   });
+  // With the picture button too, the part from the name down to Send is taller than what the keyboard leaves at large text.
+  let pictures = false;
   await page.route("**/api/bo", async (route) => {
     const { action } = route.request().postDataJSON() as { action: string };
-    const body = action === "status" ? { status: "ok", available: true, pictures: false, maxChars: 2000 } : { status: "ok", reply: "A short reply, for the length of a line or two on a phone.", showHelp: false, openCard: false, conversationFull: false };
+    const body = action === "status" ? { status: "ok", available: true, pictures, maxChars: 2000 } : { status: "ok", reply: "A short reply, for the length of a line or two on a phone.", showHelp: false, openCard: false, conversationFull: false };
     await route.fulfill({ contentType: "application/json", body: JSON.stringify(body) });
   });
   const see = (offsetTop: number, height: number) => page.evaluate(([top, h]) => (window as unknown as { see: (top: number, height: number) => void }).see(top, h), [offsetTop, height]);
@@ -3953,6 +3955,24 @@ test("Bo's screen with a phone's keyboard up: the name and help stay in what's v
       expect(bar.spills).toBe(false);
       console.log(`Bo's bar with the keyboard up at ${percent}%: ${bar.tall} px`);
       await see(0, 640);
+
+      // The same with the picture button: at the end of the page nothing lies over Send, and the name and help are whole,
+      // in the usual row or, when that has gone off the top, in the bar.
+      pictures = true;
+      await page.goto("/app/bo");
+      await expect(page.getByTestId("bo-picture-add")).toBeVisible();
+      await page.getByTestId("bo-text").focus();
+      await see(340, 300);
+      await expect(page.getByTestId("bo-typing-row"), `typing, with pictures, ${percent}%`).toBeVisible();
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await expect.poll(() => clearIn("bo-send", 340, 640), { message: `Send at the end, with pictures, ${percent}%` }).toBe(true);
+      const inRow = await clearIn("bo-typing-row", 340, 640);
+      if (!inRow) await expect.poll(() => clearIn("bo-away-row", 340, 640), { message: `the bar at the end, with pictures, ${percent}%` }).toBe(true);
+      expect(await clearIn(inRow ? "bo-get-help-typing" : "bo-get-help-away", 340, 640), `help at the end, with pictures, ${percent}%`).toBe(true);
+      expect(await clearIn("bo-send", 340, 640), `Send, with the name there too, ${percent}%`).toBe(true);
+      console.log(`With pictures at ${percent}%: the name is in ${inRow ? "the usual row" : "the bar"}`);
+      await see(0, 640);
+      pictures = false;
     }
   } finally {
     await cleanup(email);
