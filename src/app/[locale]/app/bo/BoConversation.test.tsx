@@ -731,6 +731,26 @@ describe("BoConversation", () => {
   });
 });
 
+describe("BoConversation: the status asked before the yes, answered after the one asked with it", () => {
+  it("the older answer is dropped: Bo stays open", async () => {
+    const waiting: ((answer: unknown) => void)[] = [];
+    vi.stubGlobal("fetch", vi.fn(async () => ({ json: () => new Promise((done) => waiting.push(done)) })));
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <BoConversation uid={UID} initial={[]} country="NZ" consented={false} />
+      </NextIntlClientProvider>,
+    );
+    await act(async () => {});
+    fireEvent.click(screen.getByTestId("bo-consent-accept"));
+    await act(async () => {});
+    expect(waiting).toHaveLength(2);
+    await act(async () => waiting[1](ok));
+    await act(async () => waiting[0]({ ...ok, available: false, reason: "bo_off" }));
+    expect(screen.getByTestId("bo-send")).toBeInTheDocument();
+    expect(screen.queryByTestId("bo-problem")).toBeNull();
+  });
+});
+
 describe("BoConversation: where a send leaves the page (UX, #205)", () => {
   let moves: { to: string | undefined; block: ScrollLogicalPosition | undefined }[];
   let above: string[];
@@ -792,7 +812,49 @@ describe("BoConversation: where a send leaves the page (UX, #205)", () => {
     render(page, { container, hydrate: true });
     await act(async () => {});
     expect(screen.getByTestId("bo-send")).toBeInTheDocument();
-    expect(withBox.at(-1)).toBe(true);
+    // Once, with the box there: not to the end of a page without it first.
+    expect(withBox).toEqual([true]);
+  });
+
+  it("arriving at Bo's text with nothing said yet: the page stays at its top", async () => {
+    above = ["bo-consent-text"];
+    await open([], false);
+    expect(screen.getByTestId("bo-consent")).toBeInTheDocument();
+    expect(moves).toEqual([]);
+    cleanup();
+    // The same with AI already on.
+    localStorage.removeItem(AGREED);
+    await open();
+    expect(screen.getByTestId("bo-consent")).toBeInTheDocument();
+    expect(moves).toEqual([]);
+  });
+
+  it("the same at large text, with the text starting below the window: the page goes to its start", async () => {
+    Element.prototype.getBoundingClientRect = () => ({ top: window.innerHeight + 40 }) as DOMRect;
+    await open([], false);
+    expect(moves).toEqual([{ to: "bo-consent-text", block: "start" }]);
+  });
+
+  it("the yes: the page goes to the box", async () => {
+    await open([], false);
+    fireEvent.click(screen.getByTestId("bo-consent-accept"));
+    await act(async () => {});
+    expect(screen.getByTestId("bo-send")).toBeInTheDocument();
+    expect(moves.at(-1)).toMatchObject({ block: "end" });
+  });
+
+  it("Bo's text under a kept conversation, or after a send: the page goes to where the text starts", async () => {
+    above = ["bo-consent-text"];
+    await open([{ id: "1", author: "person", body: "Hello" }], false);
+    expect(moves.at(-1)).toMatchObject({ to: "bo-consent-text", block: "start" });
+    cleanup();
+    await open();
+    moves = [];
+    answers.push({ status: "error", code: "ai_consent_required" });
+    type("Hello");
+    await send();
+    expect(screen.getByTestId("bo-consent")).toBeInTheDocument();
+    expect(moves.at(-1)).toMatchObject({ to: "bo-consent-text", block: "start" });
   });
 
   it("all of it in view: the page stays at its end", async () => {

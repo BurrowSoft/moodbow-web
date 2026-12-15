@@ -668,6 +668,8 @@
     "aiSettingsLink": "KI-Einstellungen",
     "reportPlusLine": "Jede Woche schreibt dir die KI von Moodbow einen kurzen Bericht über deine Woche. Berichte gibt es mit Plus.",
     "meAiOffHint": "KI ist aus. Dein Tagebuch funktioniert genauso, du bekommst nur keine Reflexionen oder Berichte.",
+    "meAiOffHintBo": "KI ist aus. Dein Tagebuch funktioniert genauso, nur ohne Chats mit Bo, Reflexionen und Berichte.",
+    "boTurnOffHow": "Um Chats mit Bo zu beenden, schalte „KI-Reflexionen und -Berichte“ aus. Dann sind auch Reflexionen und Berichte aus.",
     "meTone": "Ton",
     "toneWarm": "Herzlich",
     "toneWarmHint": "Freundlich und ermutigend",

@@ -3751,8 +3751,10 @@ test("Me → AI is Bo's switch: Bo's row has none; turning AI on clears an older
     if (await aiAvailable(email, password)) {
       const ai = page.getByTestId("me-ai-on");
       await expect(ai).not.toBeChecked();
+      await expect(page.getByTestId("me-ai-off")).toContainText("Bo");
       await ai.click();
       await page.getByTestId("me-ai-sheet-turn-on").click();
+      await expect(page.getByTestId("me-ai-bo-stop")).toBeVisible({ timeout: 15_000 });
       // Bo's row follows on the same page, with its journal switch, off, and the line that goes with it.
       await expect(page.getByTestId("me-bo-journal")).not.toBeChecked({ timeout: 15_000 });
       await expect(page.getByTestId("me-bo-journal-note")).toBeVisible();

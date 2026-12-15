@@ -668,6 +668,8 @@
     "aiSettingsLink": "Réglages de l'IA",
     "reportPlusLine": "Chaque semaine, l'IA de Moodbow vous écrit un court rapport sur votre semaine. Les rapports sont inclus dans Plus.",
     "meAiOffHint": "L'IA est désactivée. Votre journal fonctionne de la même façon ; vous ne recevrez simplement ni réflexions ni rapports.",
+    "meAiOffHintBo": "L'IA est désactivée. Votre journal fonctionne de la même façon, simplement sans discussions avec Bo, réflexions ni rapports.",
+    "boTurnOffHow": "Pour arrêter les discussions avec Bo, désactivez « Réflexions et rapports IA ». Cela arrête aussi les réflexions et les rapports.",
     "meTone": "Ton",
     "toneWarm": "Chaleureux",
     "toneWarmHint": "Bienveillant et encourageant",

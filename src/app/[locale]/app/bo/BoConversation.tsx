@@ -53,6 +53,8 @@ async function callBo<T>(body: object): Promise<T | { status: "no_answer" }> {
 // with a back link, on a wider one the tabs stay (UX), through the mark on the root
 // (globals.css), as SignedInMark does. The footer goes in both, so this page carries
 // the Consumer Health Data link itself: it collects personal information (Footer).
+// Bo's text starts in view on arriving if it's no further down the window than this.
+const BO_TEXT_START_MOST = 0.75;
 // The keys that scroll a page, outside a field.
 const BO_SCROLL_KEYS = ["PageUp", "PageDown", "ArrowUp", "ArrowDown", "Home", "End", " "];
 
@@ -184,23 +186,30 @@ export function BoConversation({ uid, initial, country, back, healthData = false
       else setProblem(status.code);
     } else setProblem(navigator.onLine ? "region_unknown" : "offline");
   }, []);
+  // Only the latest question's answer counts: one from before a yes that comes after it would
+  // close Bo again until a reload.
+  const statusAsked = useRef(0);
+  const askStatus = useCallback(() => {
+    const mine = ++statusAsked.current;
+    void callBo<BoStatus>({ action: "status", language }).then((status) => {
+      if (mine === statusAsked.current) showStatus(status);
+    });
+  }, [language, showStatus]);
   // The status read before consent can say less than after it (pictures: app #228, Bo window
   // 2026-11-09), so the function is asked again once it's given.
   const consentGiven = useCallback(() => {
     setNeedsConsent(false);
     keepBoAgreed(uid);
-    void callBo<BoStatus>({ action: "status", language }).then(showStatus);
-  }, [uid, language, showStatus]);
+    askStatus();
+  }, [uid, askStatus]);
 
   useEffect(() => {
-    let current = true;
-    void callBo<BoStatus>({ action: "status", language }).then((status) => {
-      if (current) showStatus(status);
-    });
+    askStatus();
+    const asked = statusAsked;
     return () => {
-      current = false;
+      asked.current++;
     };
-  }, [showStatus]);
+  }, [askStatus]);
 
   // Only once it's really on screen, or the three-hour timer resets (bo.md). A long
   // conversation can have it out of view, so it waits to be seen.
@@ -225,6 +234,10 @@ export function BoConversation({ uid, initial, country, back, healthData = false
   // it came stays where they went. Bo's line and help stay in the window: they're sticky.
   const problemLine = useRef<HTMLDivElement>(null);
   const fullLine = useRef<HTMLDivElement>(null);
+  // Bo's own text is read from its start, never from its button. On arriving with nothing said yet the
+  // page stays at its top, or goes to the text where large text leaves its start out of view; after a send, or under a conversation, it goes to where the text starts.
+  const consentText = useRef<HTMLDivElement>(null);
+  const hasSent = useRef(false);
   const placed = useRef({ noticeShows: 0, full: false, reply: initial.at(-1)?.id });
   // What the person did, not how far the page moved: a phone's keyboard closing as Send goes
   // off moves it too (Reviewer). A scrollbar drag isn't seen, and just goes to the reply.
@@ -248,6 +261,13 @@ export function BoConversation({ uid, initial, country, back, healthData = false
     };
   }, [sending]);
   useEffect(() => {
+    // Neither the text nor the box yet, until this browser's yes is read: so arriving moves the page once.
+    if (!askFirst && !boxReady) return;
+    if (askFirst && messages.length === 0 && !problem && !hasSent.current) {
+      const text = consentText.current;
+      if (text && text.getBoundingClientRect().top > window.innerHeight * BO_TEXT_START_MOST) text.scrollIntoView?.({ block: "start" });
+      return;
+    }
     const newNotice = noticeShows !== placed.current.noticeShows;
     const newFull = full && !placed.current.full;
     const last = messages.at(-1);
@@ -255,14 +275,13 @@ export function BoConversation({ uid, initial, country, back, healthData = false
     if (!(newReply && scrolledAway.current)) {
       end.current?.scrollIntoView?.({ block: "end" });
       const replies = document.querySelectorAll<HTMLElement>('[data-testid="bo-message-ai"]');
-      const line = problemLine.current ?? (newNotice ? noticeLine.current : newFull ? fullLine.current : newReply ? replies[replies.length - 1] : null);
+      const line = problemLine.current ?? consentText.current ?? (newNotice ? noticeLine.current : newFull ? fullLine.current : newReply ? replies[replies.length - 1] : null);
       // The pinned header, when there is one, is this much of the window's top.
       const top = parseFloat(document.documentElement.style.scrollPaddingTop) || 0;
       if (line && line.getBoundingClientRect().top < top) line.scrollIntoView?.({ block: "start" });
     }
     placed.current = { noticeShows, full, reply: last?.id };
-    // boxReady: the box comes a moment after the page, once this browser's yes is read, and is in view on arriving.
-  }, [messages, sending, problem, noticeShows, full, boxReady]);
+  }, [messages, sending, problem, noticeShows, full, askFirst, boxReady]);
 
   const tooLong = [...text].length > maxChars;
   const closed = problem !== null && CLOSED.includes(problem);
@@ -289,6 +308,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
     // connection, and that ends as no_answer.
     if (!navigator.onLine) return setProblem("offline");
     const client_key = attempt.current.key;
+    hasSent.current = true;
     setSending(true);
     setProblem(null);
     // A retry sends the picture again: the function checks the key first, and ignores it
@@ -456,7 +476,11 @@ export function BoConversation({ uid, initial, country, back, healthData = false
           {t("pictureLimit")}
         </p>
       )}
-      {askFirst && !closed && <BoConsent onGiven={consentGiven} />}
+      {askFirst && !closed && (
+        <div ref={consentText} data-testid="bo-consent-text">
+          <BoConsent onGiven={consentGiven} />
+        </div>
+      )}
       {!closed && boxReady && (
         <form
           className={`flex gap-2 ${keyboard ? "flex-row flex-wrap items-end" : "flex-col"}`}

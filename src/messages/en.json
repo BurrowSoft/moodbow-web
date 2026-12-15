@@ -668,6 +668,8 @@
     "aiSettingsLink": "AI settings",
     "reportPlusLine": "Each week, Moodbow's AI writes you a short report about your week. Reports come with Plus.",
     "meAiOffHint": "AI is off. Your journal works the same; you just won't get reflections or reports.",
+    "meAiOffHintBo": "AI is off. Your journal works the same, just without chats with Bo, reflections and reports.",
+    "boTurnOffHow": "To stop chats with Bo, turn off \"AI reflections and reports\". That also stops reflections and reports.",
     "meTone": "Tone",
     "toneWarm": "Warm",
     "toneWarmHint": "Kind and encouraging",

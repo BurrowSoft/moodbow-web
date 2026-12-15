@@ -27,7 +27,9 @@ type Field = keyof Values;
 // no sheet. Without scripts the switch does nothing (no form), so nothing is recorded that way either.
 // plan: AI plans (specs/ai-plans.md §4) while they're on: this week's counts, and the credits only above 0, in
 // place of the Lite line. Null: today's section.
-export function AiSettings({ initial, consented, credits, plan = null }: { initial: Values; consented: boolean; credits: { balance: number }; plan?: PlanState | null }) {
+// bo: Bo is offered here (the flag, Bo's languages), so this switch, the only one Bo has, says so: how to stop chats
+// with Bo while AI is on, and what goes while it's off. boOff: turned off in an older app, so there's nothing to stop.
+export function AiSettings({ initial, consented, credits, plan = null, bo = false, boOff = false }: { initial: Values; consented: boolean; credits: { balance: number }; plan?: PlanState | null; bo?: boolean; boOff?: boolean }) {
   const untilLoaded = useUntilLoaded();
   const t = useTranslations("ai");
   const ta = useTranslations("app");
@@ -129,10 +131,15 @@ export function AiSettings({ initial, consented, credits, plan = null }: { initi
 
       {!values.on ? (
         <p className="mt-4 text-sm text-muted" data-testid="me-ai-off">
-          {t("meAiOffHint")}
+          {bo ? wholeNames(t("meAiOffHintBo")) : t("meAiOffHint")}
         </p>
       ) : (
         <>
+          {bo && !boOff && (
+            <p className="mt-4 text-sm text-muted" data-testid="me-ai-bo-stop">
+              {wholeNames(t("boTurnOffHow"))}
+            </p>
+          )}
           <fieldset className="mt-6">
             <legend className="text-sm font-medium text-text">{t("meTone")}</legend>
             <div className="mt-2 space-y-2">

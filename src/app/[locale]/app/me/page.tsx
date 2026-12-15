@@ -14,6 +14,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { tabMetadata } from "../pageMeta";
 import { SignOutButton } from "./SignOutButton";
 import { GetHelpNow } from "@/components/SafetyCard";
+import { boSpeaks } from "@/lib/journal/bo";
 import { BoMeRow } from "../bo/BoMeRow";
 import { AiSettings } from "./AiSettings";
 import { Appearance } from "./Appearance";
@@ -142,6 +143,8 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
           consented={hasCurrentConsent(me, "ai")}
           credits={{ balance: me.credits?.balance ?? 0 }}
           plan={aiPlan.enabled ? aiPlan : null}
+          bo={pageGate("bo-live") !== "hidden" && boSpeaks(locale)}
+          boOff={me.settings?.bo_off === true}
         />
       )}
       {pastReports && (
