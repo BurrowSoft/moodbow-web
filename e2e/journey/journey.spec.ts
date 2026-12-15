@@ -3785,7 +3785,7 @@ test("Bo's screen at large text: the header covers nothing, and help is reachabl
   let failNext = false;
   await page.route("**/api/bo", async (route) => {
     const { action } = route.request().postDataJSON() as { action: string };
-    const reply = { status: "ok", reply: "A short reply, for the length of a line or two on a phone.", showHelp: false, openCard: false, showNotice: false, conversationFull: false };
+    const reply = { status: "ok", reply: "A short reply, for the length of a line or two on a phone.", showHelp: false, openCard: false, conversationFull: false };
     const body = action === "status" ? { status: "ok", available: true, pictures: false, maxChars: 2000 } : failNext ? { status: "error", code: "bo_failed" } : reply;
     failNext = false;
     await route.fulfill({ contentType: "application/json", body: JSON.stringify(body) });
@@ -3843,10 +3843,10 @@ test("Bo's screen at large text: the header covers nothing, and help is reachabl
       await page.getByTestId("bo-text").fill("Another");
       await page.getByTestId("bo-send").click({ trial: true });
 
-      // The line and help are on screen wherever the conversation has got to, at the top
-      // and at the end, whichever holds them at this size.
-      for (const position of ["top", "end"]) {
-        await page.evaluate((to) => window.scrollTo(0, to === "top" ? 0 : document.documentElement.scrollHeight), position);
+      // The line and help are on screen wherever the conversation has got to, at the top, half way
+      // and at the end, whichever holds them at this size: it's the only line that says Bo is an AI.
+      for (const position of ["top", "middle", "end"]) {
+        await page.evaluate((to) => window.scrollTo(0, { top: 0, middle: document.documentElement.scrollHeight / 2, end: document.documentElement.scrollHeight }[to]!), position);
         await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
         const pinnedHere = (await page.getByTestId("bo-header").getAttribute("data-pinned")) !== null;
         const line = pinnedHere ? page.getByRole("heading", { level: 1 }) : page.getByTestId("bo-end-line");
@@ -3872,6 +3872,87 @@ test("Bo's screen at large text: the header covers nothing, and help is reachabl
       await expect(page.getByTestId("safety-card")).toBeVisible();
       await page.getByTestId("safety-close").click();
       console.log(`Bo's header at ${percent}%: ${pinned ? "pinned" : "scrolls away"}`);
+    }
+  } finally {
+    await cleanup(email);
+  }
+});
+
+// "Bo, Moodbow's AI" and help stay on screen while a phone's keyboard is up, reading back too (UX, 15 Dec: it's the only
+// line that says Bo is an AI). No browser here has a phone's keyboard, so its one sign is made: a touch screen whose
+// visible part shrinks to 300 px while the box has focus. A real phone is still looked at by hand.
+test("Bo's screen with a phone's keyboard up: the name and help stay in what's visible", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
+  test.setTimeout(180_000);
+  const email = newEmail();
+  const password = newPassword();
+  const cdp = await page.context().newCDPSession(page);
+  await page.addInitScript(() => {
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = (q) => (q === "(pointer: coarse)" ? real("all") : real(q));
+    const seen = { offsetTop: 0, height: 640 };
+    const vv = Object.defineProperties(new EventTarget(), {
+      offsetLeft: { get: () => 0 }, offsetTop: { get: () => seen.offsetTop }, width: { get: () => document.documentElement.clientWidth }, height: { get: () => seen.height }, scale: { get: () => 1 },
+    });
+    Object.defineProperty(window, "visualViewport", { get: () => vv });
+    Object.assign(window, {
+      see: (offsetTop: number, height: number) => {
+        Object.assign(seen, { offsetTop, height });
+        vv.dispatchEvent(new Event("resize"));
+        vv.dispatchEvent(new Event("scroll"));
+      },
+    });
+  });
+  await page.route("**/api/bo", async (route) => {
+    const { action } = route.request().postDataJSON() as { action: string };
+    const body = action === "status" ? { status: "ok", available: true, pictures: false, maxChars: 2000 } : { status: "ok", reply: "A short reply, for the length of a line or two on a phone.", showHelp: false, openCard: false, conversationFull: false };
+    await route.fulfill({ contentType: "application/json", body: JSON.stringify(body) });
+  });
+  const see = (offsetTop: number, height: number) => page.evaluate(([top, h]) => (window as unknown as { see: (top: number, height: number) => void }).see(top, h), [offsetTop, height]);
+  // On top at its middle, and whole between these two lines of the window.
+  const clearIn = (id: string, from: number, to: number) =>
+    page.getByTestId(id).evaluate((el, [a, b]) => {
+      const r = el.getBoundingClientRect();
+      return r.height > 0 && r.top >= a - 1 && r.bottom <= b + 1 && el.contains(document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2));
+    }, [from, to]);
+  try {
+    await signedUpUnconfirmed(email, password);
+    await confirmEmail(email);
+    await page.goto("/sign-in");
+    await page.locator("#email").fill(email);
+    await page.locator("#password").fill(password);
+    await page.locator("main form button[type=submit]").first().click();
+    await expect(page).toHaveURL(RegExp("/app$"), { timeout: 20_000 });
+    await expect(page.getByTestId("checkin-card")).toBeVisible({ timeout: 15_000 });
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const percent of [100, 200, 300]) {
+      await cdp.send("Page.setFontSizes", { fontSizes: { standard: (16 * percent) / 100, fixed: (13 * percent) / 100 } });
+      await page.goto("/app/bo");
+      if (percent === 100) await page.getByTestId("bo-consent-accept").click();
+      await expect(page.getByTestId("bo-text")).toBeVisible();
+      for (let n = 0; n < 4; n++) {
+        await page.getByTestId("bo-text").fill(`Message ${n}`);
+        await page.getByTestId("bo-send").click();
+        await expect(page.getByTestId("bo-text")).toHaveValue("");
+      }
+      // Typing: the visible part is the window's lower 300 px, where the box is. The usual row is there, and no bar.
+      await page.getByTestId("bo-text").focus();
+      await see(340, 300);
+      await expect(page.getByTestId("bo-typing-row"), `typing, ${percent}%`).toBeVisible();
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      for (const id of ["bo-typing-row", "bo-text", "bo-send"]) await expect.poll(() => clearIn(id, 340, 640), { message: `${id} while typing, ${percent}%` }).toBe(true);
+      await expect(page.getByTestId("bo-away-row")).toHaveCount(0);
+      // Reading back, the box still with focus: the bar is at the top of what's visible, with the name whole and help in it.
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await see(0, 300);
+      await expect.poll(() => clearIn("bo-away-row", 0, 300), { message: `the bar, ${percent}%` }).toBe(true);
+      await expect(page.getByTestId("bo-away-row")).toContainText("Bo, Moodbow's AI");
+      expect(await clearIn("bo-get-help-away", 0, 300), `help in the bar, ${percent}%`).toBe(true);
+      const bar = await page.getByTestId("bo-away-row").evaluate((el) => ({ tall: el.getBoundingClientRect().height, spills: el.scrollWidth > el.clientWidth }));
+      expect(bar.tall, `most of the conversation still shows, ${percent}%`).toBeLessThanOrEqual(120);
+      expect(bar.spills).toBe(false);
+      console.log(`Bo's bar with the keyboard up at ${percent}%: ${bar.tall} px`);
+      await see(0, 640);
     }
   } finally {
     await cleanup(email);
