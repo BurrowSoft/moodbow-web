@@ -261,7 +261,8 @@ export function BoConversation({ uid, initial, country, back, healthData = false
       if (line && line.getBoundingClientRect().top < top) line.scrollIntoView?.({ block: "start" });
     }
     placed.current = { noticeShows, full, reply: last?.id };
-  }, [messages, sending, problem, noticeShows, full]);
+    // boxReady: the box comes a moment after the page, once this browser's yes is read, and is in view on arriving.
+  }, [messages, sending, problem, noticeShows, full, boxReady]);
 
   const tooLong = [...text].length > maxChars;
   const closed = problem !== null && CLOSED.includes(problem);

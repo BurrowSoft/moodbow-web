@@ -775,6 +775,26 @@ describe("BoConversation: where a send leaves the page (UX, #205)", () => {
     expect(moves.at(-1)).toMatchObject({ to: id, block: "start" });
   });
 
+  // From the server's page, as in a browser: the box isn't in it, and comes once this browser's yes is read.
+  it("arriving: the page goes to its end again once the box is there", async () => {
+    const page = (
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <BoConversation uid={UID} initial={[]} country="NZ" />
+      </NextIntlClientProvider>
+    );
+    const container = document.body.appendChild(document.createElement("div"));
+    container.innerHTML = renderToString(page);
+    expect(screen.queryByTestId("bo-send")).toBeNull();
+    const withBox: boolean[] = [];
+    Element.prototype.scrollIntoView = function (options?: boolean | ScrollIntoViewOptions) {
+      if ((options as ScrollIntoViewOptions)?.block === "end") withBox.push(screen.queryByTestId("bo-send") !== null);
+    };
+    render(page, { container, hydrate: true });
+    await act(async () => {});
+    expect(screen.getByTestId("bo-send")).toBeInTheDocument();
+    expect(withBox.at(-1)).toBe(true);
+  });
+
   it("all of it in view: the page stays at its end", async () => {
     await open();
     answers.push({ status: "error", code: "bo_failed" });
