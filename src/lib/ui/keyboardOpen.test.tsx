@@ -45,7 +45,7 @@ describe("useKeyboardOpen", () => {
     expect(result.current).toBe(true);
     // Focus gone, the keyboard still up: a tap on a button, before it's a click.
     act(() => text.blur());
-    act(() => vi.runAllTimers());
+    act(() => vi.advanceTimersByTime(300));
     expect(result.current).toBe(true);
     resize(500);
     expect(result.current).toBe(true);
@@ -59,7 +59,7 @@ describe("useKeyboardOpen", () => {
     const text = field("<textarea></textarea>");
     resize(420);
     act(() => text.blur());
-    act(() => vi.runAllTimers());
+    act(() => vi.advanceTimersByTime(300));
     act(() => text.focus());
     expect(result.current).toBe(true);
     resize(800);
@@ -80,6 +80,44 @@ describe("useKeyboardOpen", () => {
     expect(result.current).toBe(false);
     resize(180);
     expect(result.current).toBe(true);
+  });
+
+  it.each([
+    ["portrait to landscape", [400, 800], 420, [800, 350], 180],
+    ["landscape to portrait", [800, 350], 180, [400, 800], 420],
+  ] as const)("turned with the keyboard up, %s: open; closed with the field still focused: closed, and the next time as usual", (_, before, typingBefore, after, typingAfter) => {
+    vi.useFakeTimers();
+    [vv.width, vv.height] = before;
+    const { result } = renderHook(() => useKeyboardOpen());
+    const text = field("<textarea></textarea>");
+    resize(typingBefore);
+    expect(result.current).toBe(true);
+    vv.width = after[0];
+    resize(typingAfter);
+    expect(result.current).toBe(true);
+    // Android's Back closes the keyboard and leaves the focus where it was.
+    resize(after[1]);
+    expect(result.current).toBe(false);
+    act(() => text.blur());
+    act(() => vi.runAllTimers());
+    expect(result.current).toBe(false);
+    act(() => text.focus());
+    resize(typingAfter);
+    expect(result.current).toBe(true);
+  });
+
+  it("the focus gone for a second and nothing grown back: closed, never open for good", () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useKeyboardOpen());
+    const text = field("<textarea></textarea>");
+    resize(420);
+    act(() => text.blur());
+    act(() => vi.advanceTimersByTime(900));
+    expect(result.current).toBe(true);
+    act(() => vi.advanceTimersByTime(200));
+    expect(result.current).toBe(false);
+    act(() => text.focus());
+    expect(result.current).toBe(false);
   });
 
   it("a hardware keyboard (focused, nothing shrinks) or pinch zoom (scale divides out): closed", () => {
