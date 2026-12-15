@@ -47,6 +47,24 @@ describe("useKeyboardOpen", () => {
     expect(result.current).toBe(false);
   });
 
+  it("focus leaves the field and comes straight back, the keyboard up all along: still open", () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useKeyboardOpen());
+    const text = field("<textarea></textarea>");
+    resize(420);
+    act(() => text.blur());
+    act(() => vi.runAllTimers());
+    expect(result.current).toBe(false);
+    act(() => text.focus());
+    expect(result.current).toBe(true);
+    // And rotated with nothing focused, the new height is the full one.
+    act(() => text.blur());
+    act(() => vi.runAllTimers());
+    resize(400);
+    act(() => text.focus());
+    expect(result.current).toBe(false);
+  });
+
   it("a hardware keyboard (focused, nothing shrinks) or pinch zoom (scale divides out): closed", () => {
     const { result } = renderHook(() => useKeyboardOpen());
     field('<input type="text">');

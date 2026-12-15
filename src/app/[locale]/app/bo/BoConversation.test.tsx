@@ -195,6 +195,23 @@ describe("BoConversation", () => {
     }
   });
 
+  // The card takes focus from the box, so the keyboard closes and these rows go. The card must not go with them.
+  it.each(["bo-get-help-typing", "bo-get-help-away"])("help from %s: a press keeps focus in the box, and the card stays when the row goes", async (id) => {
+    const scrollTo = await underKeyboard();
+    if (id === "bo-get-help-away") await scrollTo(900);
+    const help = screen.getByTestId(id);
+    // false: its default, taking the focus, is prevented.
+    expect(fireEvent.mouseDown(help)).toBe(false);
+    fireEvent.click(help);
+    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+    keyboard = false;
+    type("Hello");
+    expect(screen.queryByTestId(id)).toBeNull();
+    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("safety-close"));
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+  });
+
   it("without the keyboard there's no such bar", async () => {
     const scrollTo = await underKeyboard();
     cleanup();

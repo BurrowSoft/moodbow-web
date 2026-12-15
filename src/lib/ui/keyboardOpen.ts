@@ -23,21 +23,22 @@ export function useKeyboardOpen(): boolean {
     const vv = window.visualViewport;
     if (!vv || !window.matchMedia?.("(pointer: coarse)").matches) return;
     const height = () => vv.height * vv.scale;
-    // The viewport's height without the keyboard: re-measured whenever no
-    // text field is focused (rotation, browser bars).
+    // The viewport's height without the keyboard: re-measured whenever it changes with no
+    // text field focused (rotation, browser bars). Not as focus leaves one: the keyboard is still
+    // up then, and if focus comes straight back it never goes, so nothing would put it right.
     let full = height();
-    const update = () => {
-      const typing = isTextField(document.activeElement);
-      if (!typing) full = height();
-      setOpen(typing && height() < full * SHRUNK);
+    const update = () => setOpen(isTextField(document.activeElement) && height() < full * SHRUNK);
+    const resized = () => {
+      if (!isTextField(document.activeElement)) full = height();
+      update();
     };
     // Focus leaves before the next one arrives: measure after it settles.
     const later = () => window.setTimeout(update, 0);
-    vv.addEventListener("resize", update);
+    vv.addEventListener("resize", resized);
     document.addEventListener("focusin", update);
     document.addEventListener("focusout", later);
     return () => {
-      vv.removeEventListener("resize", update);
+      vv.removeEventListener("resize", resized);
       document.removeEventListener("focusin", update);
       document.removeEventListener("focusout", later);
     };

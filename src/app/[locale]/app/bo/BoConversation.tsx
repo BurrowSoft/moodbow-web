@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { wholeNames } from "@/lib/wholeNames";
@@ -59,6 +59,10 @@ const BO_TEXT_START_MOST = 0.75;
 // The keys that scroll a page, outside a field.
 const BO_SCROLL_KEYS = ["PageUp", "PageDown", "ArrowUp", "ArrowDown", "Home", "End", " "];
 
+// A press in a row that's there only while typing leaves focus in the box: losing it takes the row away before the press
+// is a click, and the box gets focus back when the help card closes.
+const keepTyping = (e: MouseEvent) => e.preventDefault();
+
 export function BoConversation({ uid, initial, country, back, healthData = false, consented = true, picturesAllowed = false }: { uid: string; initial: BoMessage[]; country: string | null | undefined; back?: ReactNode; healthData?: boolean; consented?: boolean; picturesAllowed?: boolean }) {
   const t = useTranslations("bo");
   // Bo is asked in the page's language, which the function checks against its own list.
@@ -78,6 +82,11 @@ export function BoConversation({ uid, initial, country, back, healthData = false
   const [full, setFull] = useState(false);
   const [maxChars, setMaxChars] = useState(BO_DEFAULT_MAX_CHARS);
   const [card, setCard] = useState(false);
+  // Opened by a help button here. Held by the page, not the button: the rows above the box go as the card takes focus
+  // from it (that's the keyboard closing), and the card must stay.
+  const [help, setHelp] = useState(false);
+  const openHelp = useCallback(() => setHelp(true), []);
+  const closeHelp = useCallback(() => setHelp(false), []);
   // The page's read, and the function's answer on a send. The text stays, for after a yes.
   const [needsConsent, setNeedsConsent] = useState(!consented);
   // Bo's own text is shown once, also to someone whose AI is already on: until they have agreed to it
@@ -397,7 +406,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
         <h1 ref={heading} tabIndex={-1} className={BO_HEADING}>
           {wholeNames(t("screenLine"))}
         </h1>
-        <GetHelpNow country={country} where={helpCountry} testId="bo-get-help" counted neutral />
+        <GetHelpNow country={country} where={helpCountry} testId="bo-get-help" counted neutral onOpen={openHelp} />
       </header>
       <p className="text-sm text-muted">
         {t("smallLine")}
@@ -487,9 +496,9 @@ export function BoConversation({ uid, initial, country, back, healthData = false
           }}
         >
           {keyboard && (
-            <div ref={typingRow} data-testid="bo-typing-row" className="flex w-full flex-wrap items-center justify-between gap-x-[8px] gap-y-[2px]">
+            <div ref={typingRow} onMouseDown={keepTyping} data-testid="bo-typing-row" className="flex w-full flex-wrap items-center justify-between gap-x-[8px] gap-y-[2px]">
               <p className={`min-w-0 font-medium leading-tight text-text [overflow-wrap:anywhere] ${BO_END_TEXT}`}>{t("screenLine")}</p>
-              <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-typing" className={BO_END_HELP} neutral />
+              <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-typing" className={BO_END_HELP} neutral onOpen={openHelp} />
             </div>
           )}
           <textarea
@@ -557,17 +566,18 @@ export function BoConversation({ uid, initial, country, back, healthData = false
           <p data-testid="bo-end-line" className={`min-w-0 font-medium leading-tight text-text [overflow-wrap:anywhere] ${BO_END_TEXT}`}>
             {t("screenLine")}
           </p>
-          <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-end" className={BO_END_HELP} neutral />
+          <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-end" className={BO_END_HELP} neutral onOpen={openHelp} />
         </div>
       )}
       {keyboard && away && (
-        <div ref={awayBar} data-testid="bo-away-row" data-edge={away.edge} className="fixed z-20 flex flex-wrap items-center justify-between gap-x-[8px] gap-y-[2px] bg-bg px-[16px] py-[4px]" style={away.style}>
+        <div ref={awayBar} onMouseDown={keepTyping} data-testid="bo-away-row" data-edge={away.edge} className="fixed z-20 flex flex-wrap items-center justify-between gap-x-[8px] gap-y-[2px] bg-bg px-[16px] py-[4px]" style={away.style}>
           <p className={`min-w-0 font-medium leading-tight text-text [overflow-wrap:anywhere] ${BO_END_TEXT}`}>{t("screenLine")}</p>
-          <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-away" className={`${BO_END_HELP} leading-tight`} neutral />
+          <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-away" className={`${BO_END_HELP} leading-tight`} neutral onOpen={openHelp} />
         </div>
       )}
       {keyboard && away?.edge === "bottom" && <div ref={awayRoom} data-testid="bo-away-room" aria-hidden="true" />}
       {card && <SafetyCard country={country} where={helpCountry} onClose={closeCard} />}
+      {help && <SafetyCard country={country} where={helpCountry} onClose={closeHelp} neutral />}
       <div ref={end} />
     </div>
   );

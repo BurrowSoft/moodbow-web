@@ -3927,6 +3927,35 @@ test("Bo's screen with a phone's keyboard up: the name and help stay in what's v
     await expect(page).toHaveURL(RegExp("/app$"), { timeout: 20_000 });
     await expect(page.getByTestId("checkin-card")).toBeVisible({ timeout: 15_000 });
     await page.setViewportSize({ width: 320, height: 640 });
+    // A finger, or a mouse held a moment: both take focus from the box as a click() in a test doesn't.
+    await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
+    const press = async (id: string, how: "touch" | "mouse") => {
+      const r = (await page.getByTestId(id).boundingBox())!;
+      const x = r.x + r.width / 2, y = r.y + r.height / 2;
+      if (how === "touch") {
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+        return;
+      }
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.waitForTimeout(150);
+      await page.mouse.up();
+    };
+    // The card opens on the first press and is still there a second later, whatever the keyboard does. Closed, focus is
+    // back in the box, so the keyboard and the row it was in are back too.
+    const helpStays = async (id: string, row: string, how: "touch" | "mouse", percent: number) => {
+      const what = `${id} by ${how}, ${percent}%`;
+      await expect(page.getByTestId("bo-text"), what).toBeFocused();
+      await press(id, how);
+      await expect(page.getByTestId("safety-card"), what).toBeVisible();
+      await page.waitForTimeout(1000);
+      await expect(page.getByTestId("safety-card"), `${what}: a second later`).toBeVisible();
+      await page.getByTestId("safety-close").click();
+      await expect(page.getByTestId("safety-card"), what).toHaveCount(0);
+      await expect(page.getByTestId("bo-text"), `${what}: closed`).toBeFocused();
+      await expect(page.getByTestId(row), `${what}: closed`).toBeVisible();
+    };
     for (const percent of [100, 200, 300]) {
       await cdp.send("Page.setFontSizes", { fontSizes: { standard: (16 * percent) / 100, fixed: (13 * percent) / 100 } });
       await page.goto("/app/bo");
@@ -3944,6 +3973,14 @@ test("Bo's screen with a phone's keyboard up: the name and help stay in what's v
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       for (const id of ["bo-typing-row", "bo-text", "bo-send"]) await expect.poll(() => clearIn(id, 340, 640), { message: `${id} while typing, ${percent}%` }).toBe(true);
       await expect(page.getByTestId("bo-away-row")).toHaveCount(0);
+      for (const how of ["touch", "mouse"] as const) await helpStays("bo-get-help-typing", "bo-typing-row", how, percent);
+      // Send, by touch, with the keyboard up.
+      const sent = await page.getByTestId("bo-message-person").count();
+      await page.getByTestId("bo-text").fill("Sent by touch");
+      await press("bo-send", "touch");
+      await expect(page.getByTestId("bo-message-person"), `Send by touch, ${percent}%`).toHaveCount(sent + 1);
+      await expect(page.getByTestId("bo-text")).toHaveValue("");
+      await page.getByTestId("bo-text").focus();
       // Reading back, the box still with focus: the bar is at the top of what's visible, with the name whole and help in it.
       await page.evaluate(() => window.scrollTo(0, 0));
       await see(0, 300);
@@ -3954,6 +3991,11 @@ test("Bo's screen with a phone's keyboard up: the name and help stay in what's v
       expect(bar.tall, `most of the conversation still shows, ${percent}%`).toBeLessThanOrEqual(120);
       expect(bar.spills).toBe(false);
       console.log(`Bo's bar with the keyboard up at ${percent}%: ${bar.tall} px`);
+      for (const how of ["touch", "mouse"] as const) {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await expect.poll(() => clearIn("bo-get-help-away", 0, 300), { message: `help in the bar, ${percent}%` }).toBe(true);
+        await helpStays("bo-get-help-away", "bo-text", how, percent);
+      }
       await see(0, 640);
 
       // The same with the picture button: at the end of the page nothing lies over Send, and the name and help are whole,
