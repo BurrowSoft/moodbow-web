@@ -21,6 +21,6 @@ Nelle versioni più recenti dell'app, attiva **Nascondi …** in **Profilo**, op
 **Se Plus finisce**
 La tua mascotte torna a essere Bo. Se Plus torna, torna anche la mascotte che avevi scelto.
 
-Contiamo, in totali giornalieri senza alcun legame con te o con il tuo telefono, quali mascotte vengono guardate, scelte e mostrate ogni giorno, e quali portano a Plus.
+Contiamo, in totali giornalieri senza alcun legame con te o con il tuo telefono, quali mascotte vengono guardate, scelte e mostrate ogni giorno, e quali portano a Plus, e quante volte la mascotte viene nascosta o mostrata di nuovo.
 
 Le mascotte ci sono solo nell'app, non sul web.{/pending}{/pending}

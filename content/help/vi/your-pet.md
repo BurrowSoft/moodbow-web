@@ -20,6 +20,6 @@ Trong các phiên bản mới hơn của ứng dụng, hãy bật **Ẩn …** t
 **Nếu Plus kết thúc**
 Thú cưng của bạn trở lại là Bo. Nếu Plus quay lại, thú cưng bạn đã chọn cũng quay lại.
 
-Chúng tôi đếm, theo tổng số mỗi ngày, không liên kết với bạn hay điện thoại của bạn, những thú cưng được xem, được chọn và được hiển thị mỗi ngày, và những thú cưng nào dẫn đến Plus.
+Chúng tôi đếm, theo tổng số mỗi ngày, không liên kết với bạn hay điện thoại của bạn, những thú cưng được xem, được chọn và được hiển thị mỗi ngày, và những thú cưng nào dẫn đến Plus, cũng như số lần thú cưng bị ẩn hoặc được hiện lại.
 
 Thú cưng chỉ có trong ứng dụng, không có trên web.{/pending}{/pending}

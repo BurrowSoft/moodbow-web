@@ -21,6 +21,6 @@ Nas versões mais recentes do app, ative **Ocultar …** em **Perfil** ou no men
 **Se o Plus terminar**
 Seu pet volta a ser o Bo. Se o Plus voltar, o pet que você escolheu volta também.
 
-Contamos, em totais diários sem ligação com você ou com seu celular, quais pets são vistos, escolhidos e mostrados a cada dia, e quais levam ao Plus.
+Contamos, em totais diários sem ligação com você ou com seu celular, quais pets são vistos, escolhidos e mostrados a cada dia, e quais levam ao Plus, e quantas vezes o pet é ocultado ou mostrado de novo.
 
 Os pets existem só no app, não na web.{/pending}{/pending}

@@ -20,6 +20,6 @@ In newer versions of the app, turn on **Hide …** in **Me**, or in the menu at 
 **If Plus ends**
 Your pet goes back to Bo. If Plus comes back, so does the pet you chose.
 
-We count, in daily totals with no link to you or your phone, which pets are looked at, chosen and shown each day, and which ones lead to Plus.
+We count, in daily totals with no link to you or your phone, which pets are looked at, chosen and shown each day, and which ones lead to Plus, and how many times the pet is hidden or shown again.
 
 Pets are in the app only, not on the web.{/pending}{/pending}

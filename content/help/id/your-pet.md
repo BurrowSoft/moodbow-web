@@ -20,6 +20,6 @@ Di aplikasi versi yang lebih baru, aktifkan **Sembunyikan …** di **Saya**, ata
 **Jika Plus berakhir**
 Peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.
 
-Kami menghitung, dalam total harian tanpa kaitan dengan kamu atau ponselmu, peliharaan mana yang dilihat, dipilih, dan ditampilkan setiap hari, serta mana yang mengarah ke Plus.
+Kami menghitung, dalam total harian tanpa kaitan dengan kamu atau ponselmu, peliharaan mana yang dilihat, dipilih, dan ditampilkan setiap hari, serta mana yang mengarah ke Plus, dan berapa kali peliharaan disembunyikan atau ditampilkan lagi.
 
 Peliharaan hanya ada di aplikasi, tidak di web.{/pending}{/pending}

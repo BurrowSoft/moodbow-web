@@ -21,6 +21,6 @@ In neueren Versionen der App schaltest du **… ausblenden** unter **Ich** ein, 
 **Wenn Plus endet**
 Dein Begleiter wird wieder zu Bo. Wenn Plus zurückkommt, kommt auch der Begleiter zurück, den du gewählt hast.
 
-Wir zählen, in täglichen Summen ohne Verbindung zu dir oder deinem Handy, welche Begleiter jeden Tag angesehen, gewählt und gezeigt werden und welche zu Plus führen.
+Wir zählen, in täglichen Summen ohne Verbindung zu dir oder deinem Handy, welche Begleiter jeden Tag angesehen, gewählt und gezeigt werden und welche zu Plus führen, und wie oft der Begleiter ausgeblendet oder wieder eingeblendet wird.
 
 Begleiter gibt es nur in der App, nicht im Web.{/pending}{/pending}

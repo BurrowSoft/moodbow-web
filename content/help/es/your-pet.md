@@ -21,6 +21,6 @@ En las versiones más recientes de la app, activa **Ocultar a …** en **Yo** o 
 **Si Plus termina**
 Tu mascota vuelve a ser Bo. Si Plus vuelve, también vuelve la mascota que elegiste.
 
-Contamos, en totales diarios sin ningún vínculo contigo ni con tu teléfono, qué mascotas se miran, se eligen y se muestran cada día, y cuáles llevan a Plus.
+Contamos, en totales diarios sin ningún vínculo contigo ni con tu teléfono, qué mascotas se miran, se eligen y se muestran cada día, y cuáles llevan a Plus, y cuántas veces se oculta la mascota o se vuelve a mostrar.
 
 Las mascotas solo están en la app, no en la web.{/pending}{/pending}
