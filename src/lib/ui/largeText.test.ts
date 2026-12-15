@@ -21,6 +21,7 @@ describe("decision 231's cap where words were cut", () => {
     }
     expect(BO_HEADING).toContain(NAMES_FIT);
     expect(BO_HEADING).toContain("max-[13em]:basis-full");
+    expect(BO_HEADING).toContain("flex-[1_1_7em]");
   });
   it("the day page's pill and Me's locked row space in px, so large text doesn't narrow their words' line", () => {
     expect(DAY_ADD_ENTRY).toContain("px-[32px]");
