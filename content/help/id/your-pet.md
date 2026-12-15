@@ -8,11 +8,14 @@ topic: Settings
 Wajahnya mengikuti suasana hatimu. Di Hari ini dan Linimasa, peliharaan adalah gambar dengan kalimat tetap, bukan AI, jadi tetap ada walaupun kamu mematikan AI. Mengobrol dengannya berarti mengobrol dengan Bo, AI Moodbow: lihat **Mengobrol dengan Bo**.
 
 **Memilih peliharaan lain**
-**Saya → Pilih peliharaanmu** menampilkan ke-15 peliharaan. Siapa pun bisa melihat-lihat: ketuk peliharaan untuk melihatnya dalam ukuran besar, dan ketuk suasana hati untuk melihat reaksinya. Untuk menjadikannya milikmu, ketuk tombol di bawahnya.
+**Saya → Pilih peliharaanmu** menampilkan ke-15 peliharaan. Di versi yang lebih baru, **Ganti peliharaan** di Hari ini juga membukanya. Siapa pun bisa melihat-lihat: ketuk peliharaan untuk melihatnya dalam ukuran besar, dan ketuk suasana hati untuk melihat reaksinya. Untuk menjadikannya milikmu, ketuk tombol di bawahnya.
 
 Memilih peliharaan selain Bo adalah bagian dari **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi, dan Arco. Tanpa Plus, tombol itu membuka Moodbow Plus.
 
-Nama peliharaanmu muncul di tengah bilah bawah, di **Bicara dengan …** di Hari ini, dan di obrolan. Pilihanmu disimpan untuk akunmu di ponsel ini. Di ponsel baru, kamu mulai dengan Bo sampai kamu memilih lagi.
+Wajah peliharaanmu muncul di tengah bilah bawah, dan namanya muncul di obrolan. Pilihanmu disimpan untuk akunmu di ponsel ini. Di ponsel baru, kamu mulai dengan Bo sampai kamu memilih lagi.
+
+**Menyembunyikan peliharaanmu**
+Di aplikasi versi yang lebih baru, aktifkan **Sembunyikan …** di **Saya**, atau di menu kanan atas ruangnya. Hanya gambarnya yang hilang. Teksnya tetap ada.
 
 **Jika Plus berakhir**
 Peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.

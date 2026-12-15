@@ -9,11 +9,14 @@ it-draft: true
 Il suo viso segue il tuo umore. In Oggi e in Cronologia è un disegno con frasi fisse, non AI, quindi resta anche se disattivi l'AI. Chattare con lei è parlare con Bo, l'AI di Moodbow: vedi **Parlare con Bo**.
 
 **Scegliere un'altra mascotte**
-**Profilo → Scegli la tua mascotte** mostra tutte le 15 mascotte. Chiunque può dare un'occhiata: tocca una mascotte per vederla in grande e tocca gli umori per vedere come reagisce. Per farla tua, tocca il pulsante sotto.
+**Profilo → Scegli la tua mascotte** mostra tutte le 15 mascotte. Nelle versioni più recenti, anche **Cambia mascotte** in Oggi apre questa schermata. Chiunque può dare un'occhiata: tocca una mascotte per vederla in grande e tocca gli umori per vedere come reagisce. Per farla tua, tocca il pulsante sotto.
 
 Scegliere una mascotte diversa da Bo fa parte di **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi e Arco. Senza Plus, il pulsante apre Moodbow Plus.
 
-Il nome della tua mascotte compare al centro della barra in basso, su **Parla con …** in Oggi e nella chat. La tua scelta viene salvata per il tuo account su questo telefono. Su un telefono nuovo inizi con Bo finché non scegli di nuovo.
+Il viso della tua mascotte compare al centro della barra in basso, e il suo nome nella chat. La tua scelta viene salvata per il tuo account su questo telefono. Su un telefono nuovo inizi con Bo finché non scegli di nuovo.
+
+**Nascondere la tua mascotte**
+Nelle versioni più recenti dell'app, attiva **Nascondi …** in **Profilo**, oppure nel menu in alto a destra nella sua stanza. Sparisce solo l'immagine. I testi restano.
 
 **Se Plus finisce**
 La tua mascotte torna a essere Bo. Se Plus torna, torna anche la mascotte che avevi scelto.
