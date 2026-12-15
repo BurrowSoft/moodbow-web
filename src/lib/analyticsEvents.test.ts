@@ -155,9 +155,9 @@ describe("which help buttons count (cta_help_open)", () => {
   );
   const counted = (b: { props: string }) => /\scounted(\s|=\{true\}|$)/.test(b.props);
 
-  // Bo's typing and end rows sit inside the conversation, next to a crisis turn or after a crisis
-  // close (UX & PM's veto): never. Bo's header and Bo off count.
-  const NEVER = ["import-get-help", "weekly-report-get-help", "reflect-get-help", "letter-open-help", "letter-help", "your-week-help", "past-report-get-help", "entry-library-help", "plan-get-help", "bo-get-help-typing", "bo-get-help-end", "year-hard-help", "entry-prompt-help", "late-note-get-help"];
+  // Bo's typing and end rows, and the bar that stands in for the typing row, sit inside the conversation, next to a crisis
+  // turn or after a crisis close (UX & PM's veto): never. Bo's header and Bo off count.
+  const NEVER = ["import-get-help", "weekly-report-get-help", "reflect-get-help", "letter-open-help", "letter-help", "your-week-help", "past-report-get-help", "entry-library-help", "plan-get-help", "bo-get-help-typing", "bo-get-help-end", "bo-get-help-away", "year-hard-help", "entry-prompt-help", "late-note-get-help"];
   const ALWAYS = [
     "bo-get-help", "editor-help", "entry-help", "insights-example-help", "insights-help", "review-get-help",
     "appointment-get-help", "pdf-get-help", "letters-get-help", "me-get-help", "past-reports-get-help", "toolbox-get-help", "routine-get-help", "grounding-get-help", "sounds-get-help",

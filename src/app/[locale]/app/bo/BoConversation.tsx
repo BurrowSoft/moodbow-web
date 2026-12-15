@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { wholeNames } from "@/lib/wholeNames";
@@ -14,6 +14,7 @@ import { BO_PICTURE_ACCEPT, preparePicture } from "@/lib/journal/boPicture";
 import { flagsCrisis } from "@/lib/safety/crisis";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { useKeyboardOpen } from "@/lib/ui/keyboardOpen";
+import { useOutOfSight } from "@/lib/ui/outOfSight";
 import { focusUnclaimed, markLeftBo, takeOpenedByButton } from "./boFocus";
 import { keepBoAgreed, useBoAgreed } from "./boAgreed";
 import { PRIMARY_SAVE } from "@/lib/ui/journalLayout";
@@ -58,6 +59,10 @@ const BO_TEXT_START_MOST = 0.75;
 // The keys that scroll a page, outside a field.
 const BO_SCROLL_KEYS = ["PageUp", "PageDown", "ArrowUp", "ArrowDown", "Home", "End", " "];
 
+// A press in a row that's there only while typing leaves focus in the box: losing it takes the row away before the press
+// is a click, and the box gets focus back when the help card closes.
+const keepTyping = (e: MouseEvent) => e.preventDefault();
+
 export function BoConversation({ uid, initial, country, back, healthData = false, consented = true, picturesAllowed = false }: { uid: string; initial: BoMessage[]; country: string | null | undefined; back?: ReactNode; healthData?: boolean; consented?: boolean; picturesAllowed?: boolean }) {
   const t = useTranslations("bo");
   // Bo is asked in the page's language, which the function checks against its own list.
@@ -74,14 +79,14 @@ export function BoConversation({ uid, initial, country, back, healthData = false
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
   const [problem, setProblem] = useState<BoProblem | null>(null);
-  // How many times the function has asked for the notice: each one says it was shown.
-  const [noticeShows, setNoticeShows] = useState(0);
-  // The reply it came with: it sits above that one, so reading it leads into the reply (UX).
-  const [noticeBefore, setNoticeBefore] = useState<string | null>(null);
-  const noticeLine = useRef<HTMLParagraphElement>(null);
   const [full, setFull] = useState(false);
   const [maxChars, setMaxChars] = useState(BO_DEFAULT_MAX_CHARS);
   const [card, setCard] = useState(false);
+  // Opened by a help button here. Held by the page, not the button: the rows above the box go as the card takes focus
+  // from it (that's the keyboard closing), and the card must stay.
+  const [help, setHelp] = useState(false);
+  const openHelp = useCallback(() => setHelp(true), []);
+  const closeHelp = useCallback(() => setHelp(false), []);
   // The page's read, and the function's answer on a send. The text stays, for after a yes.
   const [needsConsent, setNeedsConsent] = useState(!consented);
   // Bo's own text is shown once, also to someone whose AI is already on: until they have agreed to it
@@ -120,9 +125,19 @@ export function BoConversation({ uid, initial, country, back, healthData = false
   // quarter of it, it scrolls away and a compact row holds them at the bottom instead.
   // Whichever is pinned, focus and scrolling clear it. A phone's keyboard shrinks only what's
   // visible, leaving anything sticky out of sight (Reviewer), so while it's up they sit just
-  // above the box, which is what the browser keeps in view.
+  // above the box, which is what the browser keeps in view. Reading back with the keyboard up
+  // scrolls that row away too, so a bar holds them at the edge of what's visible until it's back:
+  // the line is the only thing that says on every visit that Bo is an AI (UX, 15 Dec).
   const keyboard = useKeyboardOpen();
   const typingRow = useRef<HTMLDivElement>(null);
+  const away = useOutOfSight(typingRow, keyboard);
+  // At the bottom the bar would lie over Send at the end of the page (large text, with the picture button): as much
+  // room as the bar is tall goes under Send while it's there, so Send can be scrolled clear of it.
+  const awayBar = useRef<HTMLDivElement>(null);
+  const awayRoom = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (awayRoom.current) awayRoom.current.style.height = `${awayBar.current?.offsetHeight ?? 0}px`;
+  }, [away]);
   useEffect(() => {
     if (keyboard) typingRow.current?.scrollIntoView?.({ block: "nearest" });
   }, [keyboard]);
@@ -212,25 +227,9 @@ export function BoConversation({ uid, initial, country, back, healthData = false
     };
   }, [askStatus]);
 
-  // Only once it's really on screen, or the three-hour timer resets (bo.md). A long
-  // conversation can have it out of view, so it waits to be seen.
-  useEffect(() => {
-    const line = noticeLine.current;
-    if (noticeShows === 0 || !line) return;
-    const shown = () => void callBo({ action: "notice_shown" });
-    if (typeof IntersectionObserver === "undefined") return shown();
-    const seen = new IntersectionObserver((entries, observer) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      observer.disconnect();
-      shown();
-    });
-    seen.observe(line);
-    return () => seen.disconnect();
-  }, [noticeShows]);
-
   // To the end, unless that leaves the start of a line about this send above the window, as
   // at large text: then to its start, as the start is what says what happened (UX, #205). A
-  // notice or a full conversation from an earlier send doesn't pull the page back. A new reply
+  // full conversation from an earlier send doesn't pull the page back. A new reply
   // that doesn't fit shows its start too, on arrival only, and a person who scrolled away while
   // it came stays where they went. Bo's line and help stay in the window: they're sticky.
   const problemLine = useRef<HTMLDivElement>(null);
@@ -253,7 +252,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
     };
   }, []);
   const placedFor = useRef<unknown[] | null>(null);
-  const placed = useRef({ noticeShows: 0, full: false, reply: initial.at(-1)?.id });
+  const placed = useRef({ full: false, reply: initial.at(-1)?.id });
   // What the person did, not how far the page moved: a phone's keyboard closing as Send goes
   // off moves it too (Reviewer). A scrollbar drag isn't seen, and just goes to the reply.
   const scrolledAway = useRef(false);
@@ -278,7 +277,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
   useEffect(() => {
     // Neither the text nor the box yet, until this browser's yes is read: so arriving moves the page once.
     if (!askFirst && !boxReady) return;
-    const why = [messages, sending, problem, noticeShows, full, askFirst, boxReady];
+    const why = [messages, sending, problem, full, askFirst, boxReady];
     const onlyLayout = placedFor.current !== null && why.every((v, i) => v === placedFor.current?.[i]);
     placedFor.current = why;
     if (onlyLayout && (touched.current || hasSent.current)) return;
@@ -287,20 +286,19 @@ export function BoConversation({ uid, initial, country, back, healthData = false
       if (text && text.getBoundingClientRect().top > (window.innerHeight - (endRow.current?.offsetHeight ?? 0)) * BO_TEXT_START_MOST) text.scrollIntoView?.({ block: "start" });
       return;
     }
-    const newNotice = noticeShows !== placed.current.noticeShows;
     const newFull = full && !placed.current.full;
     const last = messages.at(-1);
     const newReply = last?.author === "ai" && last.id !== placed.current.reply;
     if (!(newReply && scrolledAway.current)) {
       end.current?.scrollIntoView?.({ block: "end" });
       const replies = document.querySelectorAll<HTMLElement>('[data-testid="bo-message-ai"]');
-      const line = problemLine.current ?? consentText.current ?? (newNotice ? noticeLine.current : newFull ? fullLine.current : newReply ? replies[replies.length - 1] : null);
+      const line = problemLine.current ?? consentText.current ?? (newFull ? fullLine.current : newReply ? replies[replies.length - 1] : null);
       // The pinned header, when there is one, is this much of the window's top.
       const top = parseFloat(document.documentElement.style.scrollPaddingTop) || 0;
       if (line && line.getBoundingClientRect().top < top) line.scrollIntoView?.({ block: "start" });
     }
-    placed.current = { noticeShows, full, reply: last?.id };
-  }, [messages, sending, problem, noticeShows, full, askFirst, boxReady, pinned, picturesOffered, picturesLimit]);
+    placed.current = { full, reply: last?.id };
+  }, [messages, sending, problem, full, askFirst, boxReady, pinned, picturesOffered, picturesLimit]);
 
   const tooLong = [...text].length > maxChars;
   const closed = problem !== null && CLOSED.includes(problem);
@@ -349,10 +347,6 @@ export function BoConversation({ uid, initial, country, back, healthData = false
       // server's line then used Me's, and so does the card (Reviewer, 2026-11-09).
       setHelpCountry(answer.helpCountry ?? null);
       if (answer.openCard) openCard();
-      if (answer.showNotice) {
-        setNoticeShows((n) => n + 1);
-        setNoticeBefore(`${client_key}-reply`);
-      }
       setFull(answer.conversationFull);
       const { reply, conversationFull } = answer;
       const pictureUrl = sentPicture?.url;
@@ -412,7 +406,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
         <h1 ref={heading} tabIndex={-1} className={BO_HEADING}>
           {wholeNames(t("screenLine"))}
         </h1>
-        <GetHelpNow country={country} where={helpCountry} testId="bo-get-help" counted neutral />
+        <GetHelpNow country={country} where={helpCountry} testId="bo-get-help" counted neutral onOpen={openHelp} />
       </header>
       <p className="text-sm text-muted">
         {t("smallLine")}
@@ -433,14 +427,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
         {messages.length === 0 && <p className={bubble("ai")}>{t("firstLine")}</p>}
         {messages.map((m) =>
           m.author === "ai" ? (
-            <Fragment key={m.id}>
-              {m.id === noticeBefore && (
-                <p ref={noticeLine} data-testid="bo-notice" className="rounded-2xl border border-border bg-surface p-[16px] text-sm text-text">
-                  {t("notice")}
-                </p>
-              )}
-              <BoReply message={m} className={bubble("ai")} />
-            </Fragment>
+            <BoReply key={m.id} message={m} className={bubble("ai")} />
           ) : (
             <div key={m.id} data-testid="bo-message-person" data-message-id={m.id} data-picture={m.pictureUrl ? "here" : m.hasPicture ? "kept" : undefined} className={bubble("person")}>
               {m.pictureUrl ? (
@@ -509,9 +496,9 @@ export function BoConversation({ uid, initial, country, back, healthData = false
           }}
         >
           {keyboard && (
-            <div ref={typingRow} data-testid="bo-typing-row" className="flex w-full flex-wrap items-center justify-between gap-x-[8px] gap-y-[2px]">
+            <div ref={typingRow} onMouseDown={keepTyping} data-testid="bo-typing-row" className="flex w-full flex-wrap items-center justify-between gap-x-[8px] gap-y-[2px]">
               <p className={`min-w-0 font-medium leading-tight text-text [overflow-wrap:anywhere] ${BO_END_TEXT}`}>{t("screenLine")}</p>
-              <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-typing" className={BO_END_HELP} neutral />
+              <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-typing" className={BO_END_HELP} neutral onOpen={openHelp} />
             </div>
           )}
           <textarea
@@ -579,11 +566,22 @@ export function BoConversation({ uid, initial, country, back, healthData = false
           <p data-testid="bo-end-line" className={`min-w-0 font-medium leading-tight text-text [overflow-wrap:anywhere] ${BO_END_TEXT}`}>
             {t("screenLine")}
           </p>
-          <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-end" className={BO_END_HELP} neutral />
+          <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-end" className={BO_END_HELP} neutral onOpen={openHelp} />
         </div>
       )}
+      {keyboard && away && (
+        <div ref={awayBar} onMouseDown={keepTyping} data-testid="bo-away-row" data-edge={away.edge} className="fixed z-20 flex flex-wrap items-center justify-between gap-x-[8px] gap-y-[2px] bg-bg px-[16px] py-[4px]" style={away.style}>
+          <p className={`min-w-0 font-medium leading-tight text-text [overflow-wrap:anywhere] ${BO_END_TEXT}`}>{t("screenLine")}</p>
+          <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-away" className={`${BO_END_HELP} leading-tight`} neutral onOpen={openHelp} />
+        </div>
+      )}
+      {keyboard && away?.edge === "bottom" && <div ref={awayRoom} data-testid="bo-away-room" aria-hidden="true" className="-mt-4" />}
       {card && <SafetyCard country={country} where={helpCountry} onClose={closeCard} />}
-      <div ref={end} />
+      {help && <SafetyCard country={country} where={helpCountry} onClose={closeHelp} neutral />}
+      {/* Nothing to see in these two, so no gap above them where the window is short of room (large text, the keyboard
+          up): the gap grows with the text, 48 px at 300 %, and German's two-line name and help then pushed the box's
+          top out of view (Web Tester, 15 Dec). */}
+      <div ref={end} data-testid="bo-end" className={keyboard || !pinned ? "-mt-4" : undefined} />
     </div>
   );
 }

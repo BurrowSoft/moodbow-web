@@ -741,7 +741,6 @@
     "boButton": "Talk to Bo",
     "screenLine": "Bo, Moodbow's AI",
     "smallLine": "Bo is an AI, not a therapist.",
-    "notice": "You're talking with Bo, an AI. It isn't a person or a therapist, and it can't call anyone.",
     "firstLine": "How's your day going?",
     "journalSwitch": "Let Bo read my recent check-ins and entries",
     "clearAction": "Clear conversation",
