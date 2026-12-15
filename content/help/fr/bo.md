@@ -12,7 +12,7 @@ Bo est l'IA de Moodbow. Vous pouvez lui parler de votre journée ou de ce qui vo
 {pending:app_bo_two}{pending:plus|app_plus}**Votre compagnon**
 Avec Plus, vous pouvez choisir un autre compagnon dans l'app (voir **Votre compagnon**). Son visage s'affiche alors au milieu de la barre du bas, et son nom dans la discussion. C'est la même IA, et tout ce qui est sur cette page reste valable.
 
-{/pending}Dans la discussion, appuyez sur votre compagnon pour le déplacer dans le coin et laisser plus de place à vos messages. Appuyez à nouveau pour le remettre en place. Son visage et la couleur de la pièce suivent l'humeur de la conversation.
+{/pending}Dans la discussion, appuyez sur votre compagnon pour le déplacer dans le coin et laisser plus de place à vos messages. Appuyez à nouveau pour le remettre en place. Son visage et la couleur de son espace suivent l'humeur de la conversation.
 
 Dans les versions plus récentes de l'app :
 - Le bouton rond en haut à droite de l'espace de votre compagnon ouvre ses options : **Afficher ses émotions**, **Garder … en haut**, **Masquer …** et **Changer de compagnon**.

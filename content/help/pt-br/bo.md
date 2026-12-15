@@ -12,7 +12,7 @@ O Bo é a IA do Moodbow. Você pode falar com ele sobre o seu dia ou sobre o que
 {pending:app_bo_two}{pending:plus|app_plus}**Seu pet**
 Com o Plus, você pode escolher outro pet no app (veja **Seu pet**). O rosto dele aparece então no meio da barra de baixo, e o nome dele na conversa. É a mesma IA, e tudo nesta página continua valendo.
 
-{/pending}Na conversa, toque no seu pet para movê-lo para o canto e dar mais espaço às suas mensagens. Toque de novo para trazê-lo de volta. O rosto dele e a cor da sala acompanham o humor da conversa.
+{/pending}Na conversa, toque no seu pet para movê-lo para o canto e dar mais espaço às suas mensagens. Toque de novo para trazê-lo de volta. O rosto dele e a cor do cantinho acompanham o humor da conversa.
 
 Nas versões mais recentes do app:
 - O botão redondo no alto, à direita, no cantinho do seu pet, abre as opções dele: **Ver emoções do pet**, **Manter … no topo**, **Ocultar …** e **Trocar de pet**.

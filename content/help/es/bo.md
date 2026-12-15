@@ -12,7 +12,7 @@ Bo es la IA de Moodbow. Puedes hablarle de tu día o de lo que tengas en mente. 
 {pending:app_bo_two}{pending:plus|app_plus}**Tu mascota**
 Con Plus, puedes elegir otra mascota en la app (consulta **Tu mascota**). Su cara aparece entonces en el centro de la barra inferior, y su nombre en el chat. Es la misma IA, y todo lo de esta página sigue valiendo.
 
-{/pending}En el chat, toca a tu mascota para moverla a la esquina y dejar más espacio a tus mensajes. Tócala otra vez para volver a subirla. Su cara y el color de la sala siguen el ánimo de la conversación.
+{/pending}En el chat, toca a tu mascota para moverla a la esquina y dejar más espacio a tus mensajes. Tócala otra vez para volver a subirla. Su cara y el color de su espacio siguen el ánimo de la conversación.
 
 En las versiones más recientes de la app:
 - El botón redondo de arriba a la derecha, en el espacio de tu mascota, abre sus opciones: **Ver sus emociones**, **Mantener a … arriba**, **Ocultar a …** y **Cambiar de mascota**.
