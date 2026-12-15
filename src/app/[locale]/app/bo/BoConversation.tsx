@@ -575,10 +575,13 @@ export function BoConversation({ uid, initial, country, back, healthData = false
           <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-away" className={`${BO_END_HELP} leading-tight`} neutral onOpen={openHelp} />
         </div>
       )}
-      {keyboard && away?.edge === "bottom" && <div ref={awayRoom} data-testid="bo-away-room" aria-hidden="true" />}
+      {keyboard && away?.edge === "bottom" && <div ref={awayRoom} data-testid="bo-away-room" aria-hidden="true" className="-mt-4" />}
       {card && <SafetyCard country={country} where={helpCountry} onClose={closeCard} />}
       {help && <SafetyCard country={country} where={helpCountry} onClose={closeHelp} neutral />}
-      <div ref={end} />
+      {/* Nothing to see in these two, so no gap above them where the window is short of room (large text, the keyboard
+          up): the gap grows with the text, 48 px at 300 %, and German's two-line name and help then pushed the box's
+          top out of view (Web Tester, 15 Dec). */}
+      <div ref={end} data-testid="bo-end" className={keyboard || !pinned ? "-mt-4" : undefined} />
     </div>
   );
 }

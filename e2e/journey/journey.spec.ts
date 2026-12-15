@@ -3880,7 +3880,8 @@ test("Bo's screen at large text: the header covers nothing, and help is reachabl
 
 // Bo's screen on a phone with its keyboard up. No browser here has one, so its one sign is made: a touch screen whose
 // visible part (`see`) shrinks to 300 px while the box has focus. Signed in, with Bo agreed to, at 320 × 640.
-async function phoneWithKeyboard(page: Page, email: string, password: string) {
+async function phoneWithKeyboard(page: Page, email: string, password: string, locale: "en" | "de" = "en") {
+  const route = locale === "en" ? "" : `/${locale}`;
   const cdp = await page.context().newCDPSession(page);
   await page.addInitScript(() => {
     const real = window.matchMedia.bind(window);
@@ -3912,13 +3913,13 @@ async function phoneWithKeyboard(page: Page, email: string, password: string) {
       const r = el.getBoundingClientRect();
       return r.height > 0 && r.top >= a - 1 && r.bottom <= b + 1 && el.contains(document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2));
     }, [from, to]);
-  await signedUpUnconfirmed(email, password);
+  await signedUpUnconfirmed(email, password, { locale });
   await confirmEmail(email);
-  await page.goto("/sign-in");
+  await page.goto(`${route}/sign-in`);
   await page.locator("#email").fill(email);
   await page.locator("#password").fill(password);
   await page.locator("main form button[type=submit]").first().click();
-  await expect(page).toHaveURL(RegExp("/app$"), { timeout: 20_000 });
+  await expect(page).toHaveURL(RegExp(`${route}/app$`), { timeout: 20_000 });
   await expect(page.getByTestId("checkin-card")).toBeVisible({ timeout: 15_000 });
   await page.setViewportSize({ width: 320, height: 640 });
   // A finger, or a mouse held a moment: both take focus from the box as a click() in a test doesn't.
@@ -3939,7 +3940,7 @@ async function phoneWithKeyboard(page: Page, email: string, password: string) {
   // Bo's page at this text size, with a few messages to scroll.
   const open = async (percent: number) => {
     await cdp.send("Page.setFontSizes", { fontSizes: { standard: (16 * percent) / 100, fixed: (13 * percent) / 100 } });
-    await page.goto("/app/bo");
+    await page.goto(`${route}/app/bo`);
     await expect(page.getByTestId("bo-consent-accept").or(page.getByTestId("bo-text"))).toBeVisible();
     if (await page.getByTestId("bo-consent-accept").isVisible()) await page.getByTestId("bo-consent-accept").click();
     await expect(page.getByTestId("bo-text")).toBeVisible();
@@ -4008,6 +4009,47 @@ test("Bo's screen with a phone's keyboard up: the name and help stay in what's v
       expect(await clearIn(inRow ? "bo-get-help-typing" : "bo-get-help-away", 340, 640), `help at the end, with pictures, ${percent}%`).toBe(true);
       console.log(`With pictures at ${percent}%: the name is in ${inRow ? "the usual row" : "the bar"}`);
       await see(0, 640);
+      bo.pictures = false;
+    }
+  } finally {
+    await cleanup(email);
+  }
+});
+
+// German's name and help take two lines each on the smallest phone, the tallest of the nine languages (the Web Tester,
+// 15 Dec): the box must still be whole, on arriving with the picture button and at the end of the page while typing.
+test("Bo's screen in German on the smallest phone: the box is whole on arriving, and while typing", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
+  test.setTimeout(240_000);
+  const email = newEmail();
+  try {
+    const { bo, see, clearIn, open, typing } = await phoneWithKeyboard(page, email, newPassword(), "de");
+    const tops = () => page.evaluate(() => Object.fromEntries(["bo-typing-row", "bo-text", "bo-send", "bo-end-row", "bo-away-row"].map((id) => {
+      const r = document.querySelector(`[data-testid="${id}"]`)?.getBoundingClientRect();
+      return [id, r ? [Math.round(r.top), Math.round(r.bottom)] : null];
+    })));
+    for (const percent of [100, 200, 300]) {
+      await open(percent);
+      await expect(page.locator("html")).toHaveAttribute("lang", "de");
+      await typing();
+      // To the end each time: the room the bar needs is only there once the bar is.
+      const atTheEnd = async (id: string) => {
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        return clearIn(id, 340, 640);
+      };
+      for (const id of ["bo-text", "bo-send"]) await expect.poll(() => atTheEnd(id), { message: `${id} while typing, ${percent}%` }).toBe(true);
+      const help = (await page.getByTestId("bo-away-row").count()) ? "bo-get-help-away" : "bo-get-help-typing";
+      await expect.poll(() => atTheEnd(help), { message: `help while typing, ${percent}%` }).toBe(true);
+      console.log(`German, typing at ${percent}%: ${JSON.stringify(await tops())}`);
+      await see(0, 640);
+
+      bo.pictures = true;
+      await page.goto("/de/app/bo");
+      await expect(page.getByTestId("bo-picture-add")).toBeVisible();
+      // Nobody has touched the page: this is where arriving puts it.
+      const arrived = (await page.getByTestId("bo-header").getAttribute("data-pinned")) === null ? "bo-get-help-end" : "bo-get-help";
+      for (const id of ["bo-text", "bo-send", arrived]) await expect.poll(() => clearIn(id, 0, 640), { message: `${id} on arriving, ${percent}%` }).toBe(true);
+      console.log(`German, arriving at ${percent}%: ${JSON.stringify(await tops())}`);
       bo.pictures = false;
     }
   } finally {

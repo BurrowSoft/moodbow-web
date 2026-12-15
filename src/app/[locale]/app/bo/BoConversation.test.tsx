@@ -114,11 +114,13 @@ describe("BoConversation", () => {
     expect(screen.getByTestId("bo-get-help-end")).toBeInTheDocument();
     expect(screen.getByTestId("bo-end-row")).toHaveClass("sticky");
     expect(screen.getByTestId("bo-end-line")).toHaveTextContent(b.screenLine);
+    expect(screen.getByTestId("bo-end")).toHaveClass("-mt-4");
     cleanup();
     height.mockReturnValue(60);
     await open();
     expect(screen.getByTestId("bo-header")).toHaveClass("sticky");
     expect(screen.queryByTestId("bo-get-help-end")).toBeNull();
+    expect(screen.getByTestId("bo-end")).not.toHaveClass("-mt-4");
     height.mockRestore();
   });
 
@@ -186,6 +188,9 @@ describe("BoConversation", () => {
       await scrollTo(-60, 10);
       const room = screen.getByTestId("bo-away-room");
       expect(room).toHaveStyle({ height: "108px" });
+      // No gap over it: the gap grows with the text.
+      expect(room).toHaveClass("-mt-4");
+      expect(screen.getByTestId("bo-end")).toHaveClass("-mt-4");
       expect(screen.getByTestId("bo-send").compareDocumentPosition(room) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       await scrollTo(900, 10);
       expect(screen.getByTestId("bo-away-row")).toHaveAttribute("data-edge", "top");
