@@ -835,6 +835,39 @@ describe("BoConversation: where a send leaves the page (UX, #205)", () => {
     expect(moves).toEqual([{ to: "bo-consent-text", block: "start" }]);
   });
 
+  it("what comes late on arriving places the page again: the row at the bottom, then the pictures", async () => {
+    const height = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(500);
+    const withRow: boolean[] = [];
+    Element.prototype.scrollIntoView = function () {
+      withRow.push(screen.queryByTestId("bo-end-row") !== null);
+      moves.push({ to: (this as HTMLElement).dataset.testid, block: "end" });
+    };
+    await open();
+    expect(withRow.at(-1)).toBe(true);
+    height.mockRestore();
+    cleanup();
+    let answer: (status: unknown) => void = () => {};
+    vi.stubGlobal("fetch", vi.fn(async () => ({ json: () => new Promise((done) => (answer = done)) })));
+    const arrive = async () => {
+      render(
+        <NextIntlClientProvider locale="en" messages={messages}>
+          <BoConversation uid={UID} initial={[]} country="NZ" picturesAllowed />
+        </NextIntlClientProvider>,
+      );
+      await act(async () => {});
+      moves = [];
+    };
+    await arrive();
+    await act(async () => answer({ ...ok, pictures: true }));
+    expect(moves).toHaveLength(1);
+    cleanup();
+    // Not once the person has done something: the page stays where they are.
+    await arrive();
+    fireEvent.pointerDown(screen.getByTestId("bo-text"));
+    await act(async () => answer({ ...ok, pictures: true }));
+    expect(moves).toEqual([]);
+  });
+
   it("the yes: the page goes to the box", async () => {
     await open([], false);
     fireEvent.click(screen.getByTestId("bo-consent-accept"));

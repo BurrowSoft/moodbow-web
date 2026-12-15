@@ -3817,6 +3817,13 @@ test("Bo's screen at large text: the header covers nothing, and help is reachabl
       // The box is in view on arriving, without anyone scrolling to it: a click would scroll.
       await page.goto("/app/bo");
       await expect(page.getByTestId("bo-send")).toBeInViewport({ ratio: 1 });
+      // And nothing lies over it: in the viewport is also true under the row at the bottom.
+      await expect
+        .poll(() => page.getByTestId("bo-send").evaluate((b) => {
+          const r = b.getBoundingClientRect();
+          return [r.top + 4, (r.top + r.bottom) / 2, r.bottom - 4].every((y) => b.contains(document.elementFromPoint((r.left + r.right) / 2, y)));
+        }), { message: `Send is clear on arriving, ${percent}%` })
+        .toBe(true);
 
       // Enough of a conversation to scroll under the header.
       for (let n = 0; n < 6; n++) {

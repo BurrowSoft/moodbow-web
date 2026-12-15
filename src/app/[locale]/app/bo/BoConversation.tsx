@@ -136,7 +136,8 @@ export function BoConversation({ uid, initial, country, back, healthData = false
   }, []);
   const [pinned, setPinned] = useState(true);
   const endRow = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  // Before the first paint, so the row at the bottom is there when the page is placed, and nobody sees it come.
+  useLayoutEffect(() => {
     const bar = header.current;
     if (!bar) return;
     const root = document.documentElement;
@@ -238,6 +239,20 @@ export function BoConversation({ uid, initial, country, back, healthData = false
   // page stays at its top, or goes to the text where large text leaves its start out of view; after a send, or under a conversation, it goes to where the text starts.
   const consentText = useRef<HTMLDivElement>(null);
   const hasSent = useRef(false);
+  // Until the person does something here, what comes late (the row at the bottom, the pictures) places the
+  // page again: it makes the page longer, and the row would be left lying over Send (Web Tester, #509).
+  const touched = useRef(false);
+  useEffect(() => {
+    const touch = () => {
+      touched.current = true;
+    };
+    const kinds = ["pointerdown", "keydown", "wheel", "touchmove"] as const;
+    for (const kind of kinds) window.addEventListener(kind, touch, { passive: true });
+    return () => {
+      for (const kind of kinds) window.removeEventListener(kind, touch);
+    };
+  }, []);
+  const placedFor = useRef<unknown[] | null>(null);
   const placed = useRef({ noticeShows: 0, full: false, reply: initial.at(-1)?.id });
   // What the person did, not how far the page moved: a phone's keyboard closing as Send goes
   // off moves it too (Reviewer). A scrollbar drag isn't seen, and just goes to the reply.
@@ -263,9 +278,13 @@ export function BoConversation({ uid, initial, country, back, healthData = false
   useEffect(() => {
     // Neither the text nor the box yet, until this browser's yes is read: so arriving moves the page once.
     if (!askFirst && !boxReady) return;
+    const why = [messages, sending, problem, noticeShows, full, askFirst, boxReady];
+    const onlyLayout = placedFor.current !== null && why.every((v, i) => v === placedFor.current?.[i]);
+    placedFor.current = why;
+    if (onlyLayout && (touched.current || hasSent.current)) return;
     if (askFirst && messages.length === 0 && !problem && !hasSent.current) {
       const text = consentText.current;
-      if (text && text.getBoundingClientRect().top > window.innerHeight * BO_TEXT_START_MOST) text.scrollIntoView?.({ block: "start" });
+      if (text && text.getBoundingClientRect().top > (window.innerHeight - (endRow.current?.offsetHeight ?? 0)) * BO_TEXT_START_MOST) text.scrollIntoView?.({ block: "start" });
       return;
     }
     const newNotice = noticeShows !== placed.current.noticeShows;
@@ -281,7 +300,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
       if (line && line.getBoundingClientRect().top < top) line.scrollIntoView?.({ block: "start" });
     }
     placed.current = { noticeShows, full, reply: last?.id };
-  }, [messages, sending, problem, noticeShows, full, askFirst, boxReady]);
+  }, [messages, sending, problem, noticeShows, full, askFirst, boxReady, pinned, picturesOffered, picturesLimit]);
 
   const tooLong = [...text].length > maxChars;
   const closed = problem !== null && CLOSED.includes(problem);
