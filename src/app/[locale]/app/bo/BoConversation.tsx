@@ -556,7 +556,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
       {keyboard && away && (
         <div data-testid="bo-away-row" data-edge={away.edge} className="fixed z-20 flex flex-wrap items-center justify-between gap-x-[8px] gap-y-[2px] bg-bg px-[16px] py-[4px]" style={away.style}>
           <p className={`min-w-0 font-medium leading-tight text-text [overflow-wrap:anywhere] ${BO_END_TEXT}`}>{t("screenLine")}</p>
-          <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-away" className={BO_END_HELP} neutral />
+          <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-away" className={`${BO_END_HELP} leading-tight`} neutral />
         </div>
       )}
       {card && <SafetyCard country={country} where={helpCountry} onClose={closeCard} />}
