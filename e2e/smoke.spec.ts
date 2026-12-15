@@ -362,11 +362,11 @@ test.describe("the live legal pages and account deletion (decision 164)", () => 
     await page.goto("/privacy");
     const article = page.locator('[data-content="article"]');
     await expect(article.getByRole("heading", { level: 2, name: "The short version" })).toBeVisible();
-    await expect(article.getByText("Last updated: 14 December 2026")).toBeVisible();
+    await expect(article.getByText("Last updated: 15 December 2026")).toBeVisible();
     // Cookie-free usage counts (web-analytics, Vitor approved the wording 12 Dec): the met block is live.
     if (conditions["web-analytics"].met) await expect(article).toContainText("Usage counts (website and web journal):");
-    // Daily pet counts (Bo 2.0 spec §J): the Technical logs sentence covers pets too, and which ones lead to Plus (the owner approved, 14 Dec).
-    await expect(article).toContainText("which pets are looked at, chosen and shown each day, and which ones lead to Plus,");
+    // Daily pet counts (Bo 2.0 spec §J): the Technical logs sentence covers pets too, which ones lead to Plus (the owner approved, 14 Dec), and how often the pet is hidden (15 Dec).
+    await expect(article).toContainText("which pets are looked at, chosen and shown each day, and which ones lead to Plus, and how many times the pet is hidden or shown again, by platform,");
     // Every cookie the website sets, as the policy names them (the full-app audit, round 1, item 1).
     await expect(article).toContainText("one that keeps you signed in, one that remembers the language you chose, one that remembers list or calendar view, and, for a minute after you delete your account, one that tells your browser to clear its copies.");
     // The help card's country fallback, as the policy says it (decision 245, #269).
@@ -381,7 +381,7 @@ test.describe("the live legal pages and account deletion (decision 164)", () => 
     else await expect(article).not.toContainText("Me → AI");
     // What stays on the device, as the 0.9 app has it (Vitor's "ok device
     // sentences"): the app-lock PIN and the share cards.
-    await expect(article).toContainText("unsent drafts, your app-lock PIN, and the share cards you create.");
+    await expect(article).toContainText("unsent drafts, your app-lock PIN, the hearts you put on messages, and the share cards you create.");
     // UX resolved every to-confirm mark (decision 67).
     await expect(article.locator("mark.legal-todo")).toHaveCount(0);
     // The draft panel (unmet pending blocks) exists only while it's a draft.
