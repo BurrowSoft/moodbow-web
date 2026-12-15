@@ -34,7 +34,9 @@ Appuyez sur « Envie de parler à quelqu'un ? ». Il indique les lignes d'éc
 Bo ne lit pas votre journal, sauf si vous activez « Laisser Bo lire mes derniers bilans et notes » dans Moi. Dans ce cas, vos bilans et notes des 7 derniers jours vont à Anthropic avec chaque message. Vous pouvez le désactiver à tout moment.
 
 **Effacer, exporter ou arrêter**
-Dans Moi, sous « Votre conversation avec Bo », vous pouvez l'exporter, l'effacer ou désactiver « Utiliser Bo ». L'effacer la supprime de Moodbow et c'est définitif ; ce qu'Anthropic a déjà reçu suit ses propres délais de suppression, indiqués plus haut. Désactiver « Utiliser Bo » arrête les nouveaux messages et désactive la lecture de votre journal ; votre conversation reste jusqu'à ce que vous l'effaciez.{pending:app_bo_two} Dans l'app, l'espace de Bo reste, avec votre compagnon et **Activer**.{/pending}
+Dans Moi, sous « Votre conversation avec Bo », vous pouvez l'exporter ou l'effacer. L'effacer la supprime de Moodbow et c'est définitif ; ce qu'Anthropic a déjà reçu suit ses propres délais de suppression, indiqués plus haut.
+
+Pour désactiver Bo, désactivez l'IA dans **Moi → IA**. Cela arrête Bo, les réflexions et les rapports. Votre conversation reste jusqu'à ce que vous l'effaciez. Pour retrouver Bo, réactivez l'IA dans **Moi → IA**.
 
 **Limites**
 Vous pouvez envoyer 5 messages par jour gratuitement. {pending:plus|app_plus}Avec Plus, il n'y a pas de limite par jour, mais après beaucoup de messages, Bo peut avoir besoin d'une courte pause. {/pending}Si Bo n'est pas disponible pour le moment ou si vous avez atteint la limite, le reste de Moodbow fonctionne normalement, et l'aide reste disponible.

@@ -34,7 +34,9 @@ Tocca "Vuoi parlare con qualcuno?". Mostra linee di ascolto e numeri di emergenz
 Bo non legge il tuo diario, a meno che tu non attivi «Lascia che Bo legga i miei check-in e le mie pagine recenti» in Profilo. In quel caso, i check-in e le pagine degli ultimi 7 giorni vanno ad Anthropic con ogni messaggio. Puoi disattivarlo quando vuoi.
 
 **Cancellare, esportare o smettere**
-In Profilo, in «La tua conversazione con Bo», puoi esportarla, cancellarla o disattivare «Usa Bo». Cancellarla la rimuove da Moodbow e non si può annullare; ciò che Anthropic ha già ricevuto segue i suoi tempi di eliminazione, indicati sopra. Disattivare «Usa Bo» ferma i nuovi messaggi e disattiva la lettura del tuo diario; la conversazione resta finché non la cancelli.{pending:app_bo_two} Nell'app la stanza di Bo resta, con la tua mascotte e **Attivala**.{/pending}
+In Profilo, in «La tua conversazione con Bo», puoi esportarla o cancellarla. Cancellarla la rimuove da Moodbow e non si può annullare; ciò che Anthropic ha già ricevuto segue i suoi tempi di eliminazione, indicati sopra.
+
+Per disattivare Bo, disattiva l'AI in **Profilo → AI**. Così si fermano Bo, le riflessioni e i resoconti. La conversazione resta finché non la cancelli. Per riavere Bo, riattiva l'AI in **Profilo → AI**.
 
 **Limiti**
 Puoi inviare 5 messaggi al giorno gratis. {pending:plus|app_plus}Con Plus non c'è un limite giornaliero, ma dopo moltissimi messaggi Bo potrebbe aver bisogno di una breve pausa. {/pending}Se Bo non è disponibile al momento o hai raggiunto il limite, il resto di Moodbow funziona come sempre, e l'aiuto resta disponibile.

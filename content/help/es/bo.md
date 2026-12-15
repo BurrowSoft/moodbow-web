@@ -34,7 +34,9 @@ Toca «¿Quieres hablar con alguien?». Muestra líneas de ayuda y números de e
 Bo no lee tu diario, salvo que actives «Dejar que Bo lea mis registros y entradas recientes» en Yo. Si lo haces, tus registros y entradas de los últimos 7 días van a Anthropic con cada mensaje. Puedes desactivarlo cuando quieras.
 
 **Borrar, exportar o parar**
-En Yo, en «Tu conversación con Bo», puedes exportarla, borrarla o desactivar «Usar Bo». Borrarla la elimina de Moodbow y no se puede deshacer; lo que Anthropic ya recibió sigue sus propios plazos de eliminación, indicados arriba. Desactivar «Usar Bo» detiene los mensajes nuevos y desactiva la lectura de tu diario; tu conversación se queda hasta que la borres.{pending:app_bo_two} En la app, el espacio de Bo se queda, con tu mascota y **Activarlo**.{/pending}
+En Yo, en «Tu conversación con Bo», puedes exportarla o borrarla. Borrarla la elimina de Moodbow y no se puede deshacer; lo que Anthropic ya recibió sigue sus propios plazos de eliminación, indicados arriba.
+
+Para desactivar Bo, desactiva la IA en **Yo → IA**. Así se detienen Bo, las reflexiones y los informes. Tu conversación se queda hasta que la borres. Para volver a usar Bo, activa de nuevo la IA en **Yo → IA**.
 
 **Límites**
 Puedes enviar 5 mensajes al día gratis. {pending:plus|app_plus}Con Plus no hay límite diario, pero después de muchos mensajes Bo puede necesitar un breve descanso. {/pending}Si Bo no está disponible en este momento o llegaste al límite, el resto de Moodbow funciona como siempre, y la ayuda sigue ahí.
