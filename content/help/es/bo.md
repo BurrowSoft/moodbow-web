@@ -12,7 +12,7 @@ Bo es la IA de Moodbow. Puedes hablarle de tu día o de lo que tengas en mente. 
 {pending:app_bo_two}{pending:plus|app_plus}**Tu mascota**
 Con Plus, puedes elegir otra mascota en la app (consulta **Tu mascota**). Su cara aparece entonces en el centro de la barra inferior, y su nombre en el chat. Es la misma IA, y todo lo de esta página sigue valiendo.
 
-{/pending}En el chat, toca a tu mascota para moverla a la esquina y dejar más espacio a tus mensajes. Tócala otra vez para volver a subirla. Su cara y el color de la sala siguen el ánimo de la conversación.
+{/pending}En el chat, toca a tu mascota para moverla a la esquina y dejar más espacio a tus mensajes. Tócala otra vez para volver a subirla. Su cara y el color de su espacio siguen el ánimo de la conversación.
 
 En las versiones más recientes de la app:
 - El botón redondo de arriba a la derecha, en el espacio de tu mascota, abre sus opciones: **Ver sus emociones**, **Mantener a … arriba**, **Ocultar a …** y **Cambiar de mascota**.
@@ -34,7 +34,9 @@ Toca «¿Quieres hablar con alguien?». Muestra líneas de ayuda y números de e
 Bo no lee tu diario, salvo que actives «Dejar que Bo lea mis registros y entradas recientes» en Yo. Si lo haces, tus registros y entradas de los últimos 7 días van a Anthropic con cada mensaje. Puedes desactivarlo cuando quieras.
 
 **Borrar, exportar o parar**
-En Yo, en «Tu conversación con Bo», puedes exportarla, borrarla o desactivar «Usar Bo». Borrarla la elimina de Moodbow y no se puede deshacer; lo que Anthropic ya recibió sigue sus propios plazos de eliminación, indicados arriba. Desactivar «Usar Bo» detiene los mensajes nuevos y desactiva la lectura de tu diario; tu conversación se queda hasta que la borres.{pending:app_bo_two} En la app, el espacio de Bo se queda, con tu mascota y **Activarlo**.{/pending}
+En Yo, en «Tu conversación con Bo», puedes exportarla o borrarla. Borrarla la elimina de Moodbow y no se puede deshacer; lo que Anthropic ya recibió sigue sus propios plazos de eliminación, indicados arriba.
+
+Para desactivar Bo, desactiva la IA en **Yo → IA**. Así se detienen Bo, las reflexiones y los informes. Tu conversación se queda hasta que la borres. Para volver a usar Bo, activa de nuevo la IA en **Yo → IA**.
 
 **Límites**
 Puedes enviar 5 mensajes al día gratis. {pending:plus|app_plus}Con Plus no hay límite diario, pero después de muchos mensajes Bo puede necesitar un breve descanso. {/pending}Si Bo no está disponible en este momento o llegaste al límite, el resto de Moodbow funciona como siempre, y la ayuda sigue ahí.
