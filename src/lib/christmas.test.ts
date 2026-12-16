@@ -18,11 +18,14 @@ describe("the Christmas look's dates", () => {
     expect(isChristmas(Date.parse("2026-12-25T00:00:00Z"), false)).toBe(false);
   });
 
+  // The drawings, the date, or PageShell's `festive`. Not the word: Plus has a Christmas plan of its own.
+  const LOOK = /(components\/Christmas|lib\/christmas)"|<PageShell\b[^>]*\sfestive\b/;
+
   // Someone having a bad day shouldn't get snow in the diary: a page joins this list only on purpose.
   it("is only on the home page, Help's first page and Support", () => {
     const app = path.join(process.cwd(), "src/app");
     const pages = readdirSync(app, { recursive: true, encoding: "utf8" })
-      .filter((f) => /\.tsx?$/.test(f) && /christmas|festive/i.test(readFileSync(path.join(app, f), "utf8")))
+      .filter((f) => /\.tsx?$/.test(f) && LOOK.test(readFileSync(path.join(app, f), "utf8")))
       .map((f) => f.replaceAll("\\", "/"));
     expect(pages.sort()).toEqual(["[locale]/help/page.tsx", "[locale]/page.tsx", "[locale]/support/page.tsx"]);
   });

@@ -1,7 +1,8 @@
 // The Christmas look's drawings (when and where it shows: lib/christmas.ts). All decoration: hidden from screen readers, no
-// taps, no layout. The lights and the hat are those of the app's Christmas icon and store banner.
+// taps, no layout. The lights and the hat are those of the app's Christmas icon and store banner; the yellow is a lamp's,
+// not the mood colour (valueColours.ts).
 
-const LIGHTS = ["#D93D4A", "#3BA36B", "#6FA8E0", "#F3C24F"];
+const LIGHTS = ["#D93D4A", "#3BA36B", "#6FA8E0", "#F2B632"];
 const WIRE = "#6E6585";
 
 /** A string of small lights along the top edge of its (positioned) parent: 22 px high, over the padding there. */
