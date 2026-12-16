@@ -1,4 +1,5 @@
 import { STEP_HEX } from "@/lib/journal/valueColours";
+import { BoHat } from "./Christmas";
 
 // Bo for Meet Bo on the home page (MeetBo.tsx), from plans/bo2-design/Bo.dc.html (the Drop, sha 6462ce4d): its
 // attributes draw Bo still on Good; globals.css (.meet-bo) runs the idle loop and the mood cycle. The glow is in
@@ -10,7 +11,7 @@ const SLOTS = [4, 3, 2, 1, 5] as const;
 // opacity on Good: on for Good's own layers, off for the rest.
 const onGood = (slot: number) => (slot === 0 ? 1 : 0);
 
-export function BoFigure({ alt, className }: { alt: string; className?: string }) {
+export function BoFigure({ alt, className, hat = false }: { alt: string; className?: string; hat?: boolean }) {
   return (
     <svg viewBox="0 0 200 220" width={160} height={176} role="img" aria-label={alt} className={`meet-bo overflow-visible ${className ?? ""}`} data-testid="meet-bo-figure">
       <defs>
@@ -92,6 +93,7 @@ export function BoFigure({ alt, className }: { alt: string; className?: string }
               <path className="mb-tear" d="M72 126 C68 132 68 136 72 136 C76 136 76 132 72 126 Z" />
               <path className="mb-tear mb-tear-late" d="M128 126 C124 132 124 136 128 136 C132 136 132 132 128 126 Z" />
             </g>
+            {hat && <BoHat />}
           </g>
         </g>
       </g>

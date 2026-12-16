@@ -10,12 +10,13 @@ import { MeetBoFigure } from "./MeetBoFigure";
 
 export const PLUS_PETS = ["Mochi", "Fen", "Miso", "Tama", "Kuma", "Biscuit", "Momo", "Pico", "Truffle", "Sage", "Pip", "Sprout", "Lumi", "Arco"] as const;
 
-type MeetBoText = { title: string; body: string; alt: string; pause: string; play: string };
+// hat: the Christmas look (lib/christmas.ts).
+type MeetBoProps = { title: string; body: string; alt: string; pause: string; play: string; hat?: boolean };
 
-export function MeetBo({ title, body, alt, pause, play }: MeetBoText) {
+export function MeetBo({ title, body, alt, pause, play, hat }: MeetBoProps) {
   return (
     <section aria-labelledby="home-meet-bo-title" className="mb-10 flex w-full max-w-[37.5rem] flex-col items-center text-center sm:mb-14" data-testid="home-meet-bo">
-      <MeetBoFigure alt={alt} pauseLabel={pause} playLabel={play} />
+      <MeetBoFigure alt={alt} pauseLabel={pause} playLabel={play} hat={hat} />
       <h2 id="home-meet-bo-title" className="mt-4 leading-[1.333] [font-size:min(1.5rem,max(11vw,35px))] font-medium tracking-tight">
         {title}
       </h2>
