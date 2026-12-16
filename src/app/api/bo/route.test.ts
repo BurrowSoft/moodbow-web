@@ -91,7 +91,7 @@ describe("POST /api/bo: who may call", () => {
 
 describe("POST /api/bo: what it sends", () => {
   it("a send: the key, the text, a token signed here, and the person's session; never history", async () => {
-    invoke.mockResolvedValue({ data: { reply: "Hello.", show_help: false, open_card: false, show_notice: false, conversation_full: false }, error: null });
+    invoke.mockResolvedValue({ data: { reply: "Hello.", show_help: false, open_card: false, conversation_full: false }, error: null });
     await post({ action: "send", client_key: KEY, text: "Hi", history: ["no"] }, { origin: "https://www.moodbow.com", "x-vercel-ip-country": "MX" });
     const [name, options] = invoke.mock.calls[0] as [string, { body: Record<string, unknown>; headers: Record<string, string>; timeout: number }];
     expect(name).toBe("bo");
@@ -127,10 +127,10 @@ describe("POST /api/bo: what it sends", () => {
 
 describe("POST /api/bo: what it answers", () => {
   it("a reply, its flags passed on, nothing cached", async () => {
-    invoke.mockResolvedValue({ data: { reply: "Hello.", show_help: true, open_card: true, show_notice: true, conversation_full: true }, error: null });
+    invoke.mockResolvedValue({ data: { reply: "Hello.", show_help: true, open_card: true, conversation_full: true }, error: null });
     const res = await post({ action: "send", client_key: KEY, text: "Hi" });
     expect(res.headers.get("cache-control")).toBe("no-store");
-    expect(await res.json()).toEqual({ status: "ok", reply: "Hello.", showHelp: true, openCard: true, showNotice: true, conversationFull: true });
+    expect(await res.json()).toEqual({ status: "ok", reply: "Hello.", showHelp: true, openCard: true, conversationFull: true });
   });
 
   it("no reply in a 200: no answer, never an empty bubble", async () => {
@@ -167,10 +167,10 @@ describe("POST /api/bo: what it answers", () => {
     expect(await (await post({ action: "send", client_key: KEY, text: "Hi" })).json()).toEqual({ status: "no_answer" });
   });
 
-  it("the notice really shown: the RPC, not the function", async () => {
-    rpc.mockResolvedValue({ error: null });
-    expect(await (await post({ action: "notice_shown" })).json()).toEqual({ ok: true });
-    expect(rpc).toHaveBeenCalledWith("bo_notice_shown");
+  // UX, 15 Dec: the line in the conversation is gone, so nothing is said back about it.
+  it("the old \"notice shown\" call is refused: no RPC, no function", async () => {
+    expect((await post({ action: "notice_shown" })).status).toBe(400);
+    expect(rpc).not.toHaveBeenCalled();
     expect(invoke).not.toHaveBeenCalled();
   });
 });

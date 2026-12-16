@@ -164,7 +164,9 @@ export function SafetyCard({ country, onClose, neutral = false, where = null }: 
 // icon: Today's standing help button (UX & PM, 13 Nov; specs/1.2-features.md): a lifebuoy, named
 // and titled with the same words, opening the same card. Quiet (no colour of its own, no banner) and
 // 48 px in px, so large text never makes it push Write out of Today's header.
-export function GetHelpNow({ country, testId, className, neutral, icon, where, counted = false }: { country: string | null | undefined; testId: string; className?: string; neutral?: boolean; icon?: boolean; where?: string | null; counted?: boolean }) {
+// onOpen: Bo only. Where the button itself can go while its card is open (the rows that are there only while a phone's
+// keyboard is up), the page holds the card instead: held here, it would go with the button.
+export function GetHelpNow({ country, testId, className, neutral, icon, where, counted = false, onOpen }: { country: string | null | undefined; testId: string; className?: string; neutral?: boolean; icon?: boolean; where?: string | null; counted?: boolean; onOpen?: () => void }) {
   const count = counted ? "cta_help_open" : undefined;
   const t = useTranslations("me");
   const [open, setOpen] = useState(false);
@@ -173,7 +175,8 @@ export function GetHelpNow({ country, testId, className, neutral, icon, where, c
     // A new tab or window is still theirs to ask for.
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    setOpen(true);
+    if (onOpen) onOpen();
+    else setOpen(true);
   };
   const name = t("meGetHelpNow");
   return (

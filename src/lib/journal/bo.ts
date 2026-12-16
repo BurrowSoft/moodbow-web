@@ -43,7 +43,7 @@ export type BoError = (typeof BO_ERRORS)[number];
 // is resent, and the function replays the stored answer if it had finished.
 // helpCountry (status and send): the region token's country once the server verified it, two
 // capital letters, else absent. The card shows its numbers first (UX, 2026-11-09; bo.md).
-export type BoSend = { status: "ok"; reply: string; showHelp: boolean; openCard: boolean; showNotice: boolean; conversationFull: boolean; helpCountry?: string } | { status: "error"; code: BoError } | { status: "no_answer" };
+export type BoSend = { status: "ok"; reply: string; showHelp: boolean; openCard: boolean; conversationFull: boolean; helpCountry?: string } | { status: "error"; code: BoError } | { status: "no_answer" };
 // Why Bo isn't available: the first switch that says no, in the contract's order (bo.md).
 export const BO_REASONS = ["off", "region_off", "region_unknown", "language_off", "age", "budget", "bo_off", "consent"] as const;
 export type BoReason = (typeof BO_REASONS)[number];
@@ -71,7 +71,7 @@ export function parseBoSend(data: unknown): BoSend {
   const d = (data ?? {}) as Record<string, unknown>;
   // Plain text only, as the contract says; a reply that isn't one is never shown.
   if (typeof d.reply !== "string" || d.reply === "") return { status: "no_answer" };
-  return { status: "ok", reply: d.reply, showHelp: d.show_help === true, openCard: d.open_card === true, showNotice: d.show_notice === true, conversationFull: d.conversation_full === true, ...boHelpCountry(d.help_country) };
+  return { status: "ok", reply: d.reply, showHelp: d.show_help === true, openCard: d.open_card === true, conversationFull: d.conversation_full === true, ...boHelpCountry(d.help_country) };
 }
 
 export function parseBoStatus(data: unknown): BoStatus {
