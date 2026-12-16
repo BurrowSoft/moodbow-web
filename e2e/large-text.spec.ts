@@ -907,6 +907,80 @@ test("Insights' Patterns | AI tabs: whole words, side by side or stacked, every 
   expect(stacked.filter((s) => s.endsWith(" 100 %")), "side by side at the normal size, in every language and width").toEqual([]);
 });
 
+// Bo's header: the back link (phones only), the heading and the help button, as on the page, which needs a session. At
+// 390 px and the normal size the heading was "Bo, / Moodbow' / s AI", under the help button (the Web Tester, 15 Dec).
+test("Bo's heading: breaks only between words, clear of the help button, every language, 320–430 and 1280 px, 100–300 %", async ({ page, browserName }, testInfo) => {
+  test.skip(browserName !== "chromium" || testInfo.project.name !== "desktop", "Page.setFontSizes is Chromium's; once is enough");
+  test.setTimeout(240_000);
+  const cdp = await page.context().newCDPSession(page);
+  const header = (m: typeof en, heading: string) =>
+    `<header class="flex flex-wrap items-center gap-x-[8px] gap-y-[4px] py-[8px] [overflow-wrap:anywhere]"><div class="md:hidden"><a href="#" data-back class="inline-flex h-11 w-11"></a></div><h1 class="${heading}">${m.bo.screenLine.replace("Moodbow", '<span class="whole-name">Moodbow</span>')}</h1><a href="#" data-help-entry class="${dialogButton(false, false)} [font-size:min(1em,max(10vw,32px))]">${m.me.meGetHelpNow}</a></header>`;
+  const faults = (inner: number, html: string, language: string) =>
+    page.evaluate(
+      ([width, markup, lang]) => {
+        document.body.innerHTML = `<div style="width:${width}px">${markup}</div>`;
+        const out: string[] = [];
+        const row = document.querySelector("header")!.getBoundingClientRect();
+        const h1 = document.querySelector("h1")!;
+        const nodes: Text[] = [];
+        for (const walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT); walk.nextNode(); ) nodes.push(walk.currentNode as Text);
+        const at = (index: number): [Text, number] => {
+          let left = index;
+          for (const n of nodes) {
+            if (left <= n.length) return [n, left];
+            left -= n.length;
+          }
+          throw new Error("past the heading's end");
+        };
+        const text = h1.textContent!;
+        // Thai has no spaces: the browser's own dictionary says where its words are.
+        const words = lang === "th" ? [...new Intl.Segmenter("th", { granularity: "word" }).segment(text)].filter((s) => s.isWordLike).map((s) => [s.index, s.segment] as const) : [...text.matchAll(/\S+/g)].map((s) => [s.index, s[0]] as const);
+        if (!words.length) out.push("no words found");
+        for (const [index, word] of words) {
+          const range = document.createRange();
+          range.setStart(...at(index));
+          range.setEnd(...at(index + word.length));
+          if (new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top / 8))).size > 1) out.push(`"${word}" broken`);
+        }
+        const whole = document.createRange();
+        whole.selectNodeContents(h1);
+        // The letters, not their line: a font's own box can reach a little past a tight line.
+        const lines = [...whole.getClientRects()].map((r) => ({ left: r.left, right: r.right, top: r.top + r.height * 0.15, bottom: r.bottom - r.height * 0.15 }));
+        for (const [name, el] of [["the help button", document.querySelector("header > [data-help-entry]")!], ["the back link", document.querySelector("[data-back]")!]] as const) {
+          const r = el.getBoundingClientRect();
+          if (r.width > 0 && lines.some((l) => l.left < r.right - 0.5 && l.right > r.left + 0.5 && l.top < r.bottom - 0.5 && l.bottom > r.top + 0.5)) out.push(`the heading is under ${name}`);
+          if (r.right > row.right + 0.5) out.push(`${name} past the row`);
+        }
+        if (lines.some((l) => l.right > row.right + 0.5)) out.push("the heading past the row");
+        return { root: getComputedStyle(document.documentElement).fontSize, out };
+      },
+      [inner, html, language] as const,
+    );
+  const wrong: string[] = [];
+  for (const [language, m] of [["en", en], ["fr", fr], ["es", es], ["pt-br", pt], ["de", de], ["it", it], ["th", th], ["vi", viMessages], ["id", idMessages]] as const) {
+    await page.goto(language === "en" ? "/" : `/${language}`);
+    // The page settles before the probe goes in (see mountIn).
+    await page.waitForLoadState("networkidle");
+    for (const width of [320, 360, 375, 390, 412, 430, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const percent of [100, 125, 150, 175, 200, 250, 300]) {
+        const root = (16 * percent) / 100;
+        await cdp.send("Page.setFontSizes", { fontSizes: { standard: root, fixed: Math.round((13 * percent) / 100) } });
+        const where = `${language} ${width} px / ${percent} %`;
+        const got = await faults(Math.min(width - 2 * (width < 360 ? 12 : 16), 640), header(m as typeof en, BO_HEADING), language);
+        expect(got.root, where).toBe(`${root}px`);
+        wrong.push(...got.out.map((o) => `${where}: ${o}`));
+        // The check itself: it sees the old heading's fault where the Web Tester did.
+        if (where === "en 390 px / 100 %") {
+          const old = await faults(358, header(en, BO_HEADING.replace("flex-[1_1_7em]", "flex-1")), language);
+          expect(old.out.join("; "), "the old heading's fault").toContain("under the help button");
+        }
+      }
+    }
+  }
+  expect(wrong, "a word broken, or the heading touching something or past its row").toEqual([]);
+});
+
 // Your year's colour strip (the Web Tester's D2, UX 20 Nov): at large text a 4×3 grid, every month's label whole on one
 // line inside its cell, in English (en-GB's "Sept" is its longest) and German ("Sept."); at the normal size a phone's
 // strip is 6 across, as before. The page needs a session, so its markup is put on a public page at the width it has

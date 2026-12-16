@@ -408,7 +408,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
       <header ref={header} data-testid="bo-header" data-pinned={pinned ? "" : undefined} className={`flex flex-wrap items-center gap-x-[8px] gap-y-[4px] bg-bg py-[8px] ${pinned && !keyboard ? "sticky top-0 z-10" : ""}`}>
         {back && <div className="md:hidden">{back}</div>}
         {/* Its own row where the page is a 13em column, where "Moodbow" fits, so the name stays whole (UX, 20 Nov:
-            "Mood / bow" at fr 320 px / 300 %); Get help now goes under it. */}
+            "Mood / bow" at fr 320 px / 300 %); Get help now goes under it, as it does wherever both don't fit. */}
         <h1 ref={heading} tabIndex={-1} className={BO_HEADING}>
           {wholeNames(t("screenLine"))}
         </h1>
