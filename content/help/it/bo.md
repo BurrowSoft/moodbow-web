@@ -7,12 +7,16 @@ Bo è l'AI di Moodbow. Puoi parlargli della tua giornata o di ciò che hai in me
 
 {pending:!bo_live}Bo è nell'app Moodbow. Sul web, Bo non è ancora disponibile.{/pending}
 
-{pending:!app_bo_two}Tocca «Parla con Bo» in Oggi, Cronologia, Andamento o Profilo.{/pending}{pending:app_bo_two}Nell'app, tocca la mascotte al centro della barra in basso per aprire la stanza di Bo. Si apre anche con **Parla con Bo**, sotto la card del check-in in Oggi; con un'altra mascotte, il pulsante mostra il suo nome.{pending:bo_live} Sul web, tocca «Parla con Bo» in Oggi, Cronologia, Andamento o Profilo.{/pending}{/pending}
+{pending:!app_bo_two}Tocca «Parla con Bo» in Oggi, Cronologia, Andamento o Profilo.{/pending}{pending:app_bo_two}Nell'app, tocca il pulsante al centro della barra in basso per aprire la stanza di Bo.{pending:bo_live} Sul web, tocca «Parla con Bo» in Oggi, Cronologia, Andamento o Profilo.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**La tua mascotte**
-Con Plus puoi scegliere un'altra mascotte nell'app (vedi **La tua mascotte**). Il suo nome compare allora al centro della barra in basso, su **Parla con …** e nella chat. È la stessa AI, e tutto ciò che c'è in questa pagina resta valido.
+Con Plus puoi scegliere un'altra mascotte nell'app (vedi **La tua mascotte**). Il suo viso compare allora al centro della barra in basso, e il suo nome nella chat. È la stessa AI, e tutto ciò che c'è in questa pagina resta valido.
 
-{/pending}Nella chat, tocca la tua mascotte per spostarla nell'angolo e lasciare più spazio ai tuoi messaggi. Toccala di nuovo per riportarla su. Il suo viso e il colore della stanza seguono l'umore della conversazione.{/pending}
+{/pending}Nella chat, tocca la tua mascotte per spostarla nell'angolo e lasciare più spazio ai tuoi messaggi. Toccala di nuovo per riportarla su. Il suo viso e il colore della stanza seguono l'umore della conversazione.
+
+Nelle versioni più recenti dell'app:
+- Il pulsante rotondo in alto a destra nella stanza della tua mascotte apre le sue opzioni: **Vedi le sue emozioni**, **Tieni … in alto**, **Nascondi …** e **Cambia mascotte**.
+- Tocca due volte un messaggio per metterci un cuore, e altre due per toglierlo. I cuori restano solo su questo telefono e non fanno parte della tua esportazione. Se esci dall'account, vengono rimossi.{/pending}
 
 **Che cos'è Bo e che cosa non è**
 Bo è un'AI, non una persona né un terapeuta. Non serve a fare diagnosi né a dare consigli medici, e non può chiamare nessuno per te. Può sbagliare. Nessuno in Moodbow legge la tua conversazione. Se segnali una risposta, leggiamo quella risposta e la nota che aggiungi. Moodbow è per persone dai 18 anni in su, e Bo anche.
@@ -36,4 +40,4 @@ In Profilo, in «La tua conversazione con Bo», puoi esportarla, cancellarla o d
 Puoi inviare 5 messaggi al giorno gratis. {pending:plus|app_plus}Con Plus non c'è un limite giornaliero, ma dopo moltissimi messaggi Bo potrebbe aver bisogno di una breve pausa. {/pending}Se Bo non è disponibile al momento o hai raggiunto il limite, il resto di Moodbow funziona come sempre, e l'aiuto resta disponibile.
 
 **Segnalare una risposta**
-Se una risposta sembra sbagliata o dannosa, tocca «Segnala questa risposta». Nessuno legge subito le segnalazioni: se hai bisogno di qualcuno adesso, usa "Vuoi parlare con qualcuno?". Eliminiamo le segnalazioni dopo 90 giorni, salvo che dobbiamo conservarne una più a lungo per materiale illegale.
+Se una risposta sembra sbagliata o dannosa, {pending:!app_bo_two}tocca «Segnala questa risposta».{/pending}{pending:app_bo_two}puoi segnalarla. Nell'app, tieni premuta la risposta e tocca **Segnala questa risposta**. Nelle versioni precedenti dell'app, il pulsante è subito sotto la risposta.{pending:bo_live} Sul web, il pulsante è sempre sotto la risposta.{/pending}{/pending} Nessuno legge subito le segnalazioni: se hai bisogno di qualcuno adesso, usa "Vuoi parlare con qualcuno?". Eliminiamo le segnalazioni dopo 90 giorni, salvo che dobbiamo conservarne una più a lungo per materiale illegale.
