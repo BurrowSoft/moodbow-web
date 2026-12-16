@@ -34,7 +34,9 @@ Tippe auf "Möchtest du mit jemandem reden?". Er zeigt Krisentelefone und Notruf
 Bo liest dein Tagebuch nur, wenn du unter Ich „Bo meine letzten Check-ins und Einträge lesen lassen“ einschaltest. Dann gehen deine Check-ins und Einträge der letzten 7 Tage mit jeder Nachricht an Anthropic. Du kannst das jederzeit ausschalten.
 
 **Löschen, exportieren oder aufhören**
-Unter Ich kannst du bei „Deine Unterhaltung mit Bo“ sie exportieren, löschen oder „Bo nutzen“ ausschalten. Das Löschen entfernt sie aus Moodbow und lässt sich nicht rückgängig machen; was Anthropic schon erhalten hat, folgt den oben genannten Löschfristen. „Bo nutzen“ auszuschalten stoppt neue Nachrichten und schaltet das Lesen deines Tagebuchs aus; deine Unterhaltung bleibt, bis du sie löschst.{pending:app_bo_two} In der App bleibt Bos Raum, mit deinem Begleiter und **Einschalten**.{/pending}
+Unter Ich kannst du bei „Deine Unterhaltung mit Bo“ sie exportieren oder löschen. Das Löschen entfernt sie aus Moodbow und lässt sich nicht rückgängig machen; was Anthropic schon erhalten hat, folgt den oben genannten Löschfristen.
+
+Um Bo auszuschalten, schalte die KI unter **Ich → KI** aus. Dann sind Bo, Reflexionen und Berichte aus. Deine Unterhaltung bleibt, bis du sie löschst. Um Bo zurückzuholen, schalte die KI unter **Ich → KI** wieder ein.
 
 **Grenzen**
 Du kannst kostenlos 5 Nachrichten am Tag senden. {pending:plus|app_plus}Mit Plus gibt es kein Tageslimit, aber nach sehr vielen Nachrichten braucht Bo vielleicht eine kurze Pause. {/pending}Wenn Bo gerade nicht verfügbar ist oder du das Limit erreicht hast, funktioniert der Rest von Moodbow wie gewohnt, und Hilfe bleibt da.
