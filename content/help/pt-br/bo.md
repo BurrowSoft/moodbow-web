@@ -12,7 +12,7 @@ O Bo é a IA do Moodbow. Você pode falar com ele sobre o seu dia ou sobre o que
 {pending:app_bo_two}{pending:plus|app_plus}**Seu pet**
 Com o Plus, você pode escolher outro pet no app (veja **Seu pet**). O rosto dele aparece então no meio da barra de baixo, e o nome dele na conversa. É a mesma IA, e tudo nesta página continua valendo.
 
-{/pending}Na conversa, toque no seu pet para movê-lo para o canto e dar mais espaço às suas mensagens. Toque de novo para trazê-lo de volta. O rosto dele e a cor da sala acompanham o humor da conversa.
+{/pending}Na conversa, toque no seu pet para movê-lo para o canto e dar mais espaço às suas mensagens. Toque de novo para trazê-lo de volta. O rosto dele e a cor do cantinho acompanham o humor da conversa.
 
 Nas versões mais recentes do app:
 - O botão redondo no alto, à direita, no cantinho do seu pet, abre as opções dele: **Ver emoções do pet**, **Manter … no topo**, **Ocultar …** e **Trocar de pet**.
@@ -34,7 +34,9 @@ Toque em "Quer conversar com alguém?". Ele mostra linhas de apoio e números de
 O Bo não lê o seu diário, a menos que você ative "Deixar o Bo ler meus check-ins e anotações recentes" em Perfil. Se ativar, seus check-ins e anotações dos últimos 7 dias vão para a Anthropic com cada mensagem. Você pode desativar quando quiser.
 
 **Apagar, exportar ou parar**
-Em Perfil, em "Sua conversa com o Bo", você pode exportar, apagar ou desativar "Usar o Bo". Apagar remove a conversa do Moodbow e não dá para desfazer; o que a Anthropic já recebeu segue os prazos de exclusão dela, indicados acima. Desativar "Usar o Bo" interrompe as mensagens novas e desativa a leitura do seu diário; sua conversa fica até você apagá-la.{pending:app_bo_two} No app, o cantinho do Bo continua lá, com seu pet e **Ativar**.{/pending}
+Em Perfil, em "Sua conversa com o Bo", você pode exportar ou apagar. Apagar remove a conversa do Moodbow e não dá para desfazer; o que a Anthropic já recebeu segue os prazos de exclusão dela, indicados acima.
+
+Para desativar o Bo, desative a IA em **Perfil → IA**. Isso interrompe o Bo, as reflexões e os relatórios. Sua conversa fica até você apagá-la. Para ter o Bo de volta, ative a IA de novo em **Perfil → IA**.
 
 **Limites**
 Você pode enviar 5 mensagens por dia de graça. {pending:plus|app_plus}Com o Plus não há limite diário, mas depois de muitas mensagens o Bo pode precisar de uma pausa curta. {/pending}Se o Bo não estiver disponível no momento ou você tiver chegado ao limite, o resto do Moodbow funciona normalmente, e a ajuda continua ali.
