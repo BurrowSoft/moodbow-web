@@ -1,7 +1,7 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 488be20b7405cfbc030f67e9a41473a37821cd4f904796f46a31e8b0e229db95
+  en-sha256: 5063b68d2e5dae9cfc6e9841df5f5fa14fb3f7c4b63db78955f3a606007f87bc
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
@@ -101,14 +101,14 @@ Las funciones de IA son opcionales y siguen desactivadas hasta que las activas e
 - **Protección:** Anthropic trata estos datos según sus Términos Comerciales y su Anexo de Tratamiento de Datos con nosotros, solo para prestarnos su servicio, con una protección equivalente a la de esta política. No usa estos datos para entrenar sus modelos. Normalmente los elimina en un plazo de 30 días; el contenido marcado por motivos de seguridad puede conservarse más tiempo.
 - Puedes retirar tu consentimiento de IA en cualquier momento en Yo → IA.
 
-**Bo:** Bo es una IA con la que puedes hablar en la app. No es una persona ni un terapeuta. Bo necesita tu consentimiento de IA, que das en la pantalla que lo explica antes de tu primer mensaje. Si hablas con Bo:
+**Bo:** Bo es una IA con la que puedes hablar en la app. No es una persona ni un terapeuta. En la app, Bo lleva el nombre de la mascota que elijas. Bo necesita tu consentimiento de IA, que das en la pantalla que lo explica antes de tu primer mensaje. Si hablas con Bo:
 - **Qué se envía:** cada mensaje que envías, con la parte reciente de tu conversación, va a Anthropic para que Bo pueda responder, con un identificador que creamos para ti, nunca con tu nombre ni tu correo.
 - **Tu diario, solo si lo eliges:** si activas «Dejar que Bo lea mis registros y entradas recientes» en Yo, tus registros y entradas de los últimos 7 días se envían con cada mensaje. Está desactivado a menos que lo actives.
 - **Fotos:** si envías una foto a Bo, va a Anthropic solo para esa respuesta. No guardamos la foto; tu conversación solo muestra que un mensaje tenía una.
 - **Seguridad:** Bo revisa tus mensajes en busca de señales de crisis, para poder mostrarte dónde encontrar ayuda. No guardamos ningún registro de estas revisiones. Los sistemas automáticos de Anthropic también revisan los mensajes por seguridad y pueden denunciar material ilegal a las autoridades.
 - **Límites:** Bo tiene límites diarios de mensajes, que se muestran en la app. Para aplicarlos, registramos cuándo se envió cada mensaje y si tenía una foto, no su texto.
 - **Qué conservamos:** tu conversación (tus mensajes y las respuestas de Bo) se guarda en tu cuenta para que puedas volver a leerla. Nadie en Moodbow la lee salvo que reportes una respuesta. Si reportas una, guardamos una copia de esa respuesta y de cualquier nota que añadas, para poder revisarla. Si tenemos que detener Bo, o las fotos, para una cuenta según nuestro procedimiento para material ilegal, guardamos un registro de esa detención: la cuenta, qué se detuvo y cuándo.
-- **Tus opciones:** en Yo puedes exportar tu conversación (también está en Exportar mis datos), borrarla o desactivar Bo. Desactivar Bo también hace que deje de leer tu diario; tu conversación se queda hasta que la borres. Retirar tu consentimiento de IA en Yo → IA también detiene a Bo.
+- **Tus opciones:** en Yo puedes exportar tu conversación (también está en Exportar mis datos) o borrarla. Para desactivar Bo, desactiva la IA en Yo → IA. Eso retira tu consentimiento de IA y también detiene las reflexiones y los informes. Mientras la IA está desactivada, Bo no puede leer tu diario; tu conversación se queda hasta que la borres.
 - **Protección:** la misma que para las reflexiones y los informes de arriba. Anthropic no usa tus mensajes para entrenar sus modelos, y normalmente los elimina en un plazo de 30 días; el contenido marcado por motivos de seguridad puede conservarse más tiempo.
 
 ### 5. Cuánto tiempo lo conservamos
