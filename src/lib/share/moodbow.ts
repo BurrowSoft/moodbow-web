@@ -49,11 +49,12 @@ export const LAYOUT = {
 } as const;
 
 // Concentric half-circles (180° → 360°: left, over the top, right), one per
-// check-in, the earliest innermost. g = 4 px up to 15 bands, else 2 px;
+// check-in, the earliest innermost. g = 2 px for any n (2.0.1: the same 2 px
+// gap as the rainbow banner; it was 4 px up to 15 bands, else 2 px);
 // t = (R_out − R_in − g·(n − 1)) / n; band i at r_i = R_in + t/2 + i·(t + g).
 export function bands(n: number, format: CardFormat): { gap: number; thickness: number; radii: number[] } {
   const { rIn, rOut } = LAYOUT[format];
-  const gap = n <= 15 ? 4 : 2;
+  const gap = 2;
   const thickness = (rOut - rIn - gap * (n - 1)) / n;
   const radii = Array.from({ length: n }, (_, i) => rIn + thickness / 2 + i * (thickness + gap));
   return { gap, thickness, radii };
