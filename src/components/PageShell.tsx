@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { isChristmas } from "@/lib/christmas";
+import { LightString } from "./Christmas";
 import { Logo } from "./Logo";
 
 type Props = {
@@ -25,12 +27,14 @@ type Props = {
   // A page whose type stops growing at about 200 % on narrow screens (decision 231): the title, the
   // notice and the body, below the rem-based wide layout.
   capTitle?: boolean;
+  // The Christmas lights along the top, while they last (lib/christmas.ts: which pages).
+  festive?: boolean;
   children: React.ReactNode;
 };
 
 // Layout for the inner pages: the horizontal logo linking home, an optional
 // draft banner, and a readable text column.
-export async function PageShell({ title, draft = false, article = false, after, notice, underTitle, tightTop = false, lang, capTitle = false, children }: Props) {
+export async function PageShell({ title, draft = false, article = false, after, notice, underTitle, tightTop = false, lang, capTitle = false, festive = false, children }: Props) {
   const t = await getTranslations("common");
   return (
     <>
@@ -39,7 +43,8 @@ export async function PageShell({ title, draft = false, article = false, after, 
           {t("draftBanner")}
         </p>
       )}
-      <header className={`px-6 ${tightTop ? "pt-[24px]" : "pt-6"}`}>
+      <header className={`relative px-6 ${tightTop ? "pt-[24px]" : "pt-6"}`}>
+        {festive && isChristmas() && <LightString />}
         <div className="mx-auto max-w-2xl">
           <Link href="/" aria-label={t("homeAria")} className="inline-block rounded-md">
             <Logo variant="horizontal" width={140} alt="" />

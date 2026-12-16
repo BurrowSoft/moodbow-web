@@ -435,6 +435,19 @@ input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], 
   .milestone-in { animation: none; }
 }
 
+/* The Christmas look's snowflakes (components/Christmas.tsx): pale blue on both grounds. One slow drift into
+   place, over within 5 s, so it needs no pause button. Transform and opacity only: nothing around them moves. */
+.christmas-snow { color: #a9b4d6; }
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-flake { animation: christmas-settle 4.5s cubic-bezier(0.25, 0.6, 0.35, 1) backwards; }
+}
+@keyframes christmas-settle { from { transform: translateY(-90px) rotate(-60deg); opacity: 0; } }
+/* The Santa hat's white trim on cream: a grey-lilac edge, 1 px at any size. Dark keeps the drawing's own. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .christmas-trim { stroke: #978bb0; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+}
+:root[data-theme="light"] .christmas-trim { stroke: #978bb0; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+
 /* Meet Bo on the home page (components/MeetBo.tsx; specs: plans/bo-2.0-spec.md §A, Bo.dc.html).
    The SVG's own attributes draw Bo still on Good, which is what reduced motion keeps. Only with
    no motion preference: the idle loop (breathe 3.2 s, sway 5.4 s, blink 4.6 s, glance 9 s, arms

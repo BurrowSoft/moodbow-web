@@ -21,7 +21,7 @@ export default async function SupportPage({ params }: PageProps<"/[locale]/suppo
   const t = await getTranslations("support");
 
   return (
-    <PageShell capTitle title={t("title")}>
+    <PageShell capTitle festive title={t("title")}>
       <p>{t("body")}</p>
       <p>
         {t.rich("emailLine", {

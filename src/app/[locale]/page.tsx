@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
+import { ArcLights, LogoHat, Snowflakes } from "@/components/Christmas";
 import { Logo } from "@/components/Logo";
 import { MeetBo } from "@/components/MeetBo";
 import { MoodbowArc } from "@/components/MoodbowArc";
+import { isChristmas } from "@/lib/christmas";
 import { conditionMet } from "@/lib/conditions";
 import { pageMetadata } from "@/lib/metadata";
 import { notifyMailto } from "@/lib/site";
@@ -38,6 +40,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const stores = liveStores();
   const storeLink = "font-medium text-accent underline underline-offset-4";
   const ai = conditionMet("ai-live");
+  // The Christmas look, never beside a security notice.
+  const christmas = isChristmas() && !hasSecurityUpdate();
   // Moodbow 2.0's line under the store badges (UX, 14 Dec): only once 2.0 is in both stores and AI is on, since it's
   // about Bo, the AI. Either one off: the page as before.
   const bo2 = conditionMet("app-bo-two") && ai;
@@ -56,11 +60,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     // Type stops growing at about 200 % on narrow screens (decision 231); the same sizes at normal size.
-    <main id="main" className="flex flex-1 flex-col items-center px-[16px] [overflow-wrap:anywhere] min-[360px]:px-[24px] sm:px-[32px]">
+    <main id="main" className="relative isolate flex flex-1 flex-col items-center px-[16px] [overflow-wrap:anywhere] min-[360px]:px-[24px] sm:px-[32px]">
       {ld && <script type="application/ld+json" data-testid="home-jsonld" dangerouslySetInnerHTML={{ __html: jsonLdText(ld) }} />}
+      {christmas && <Snowflakes />}
       <section className="flex w-full max-w-[37.5rem] flex-col items-center pb-12 pt-8 text-center sm:pb-16 sm:pt-12">
-        <div className="w-[104px] sm:w-[128px]">
+        <div className="relative w-[104px] sm:w-[128px]">
           <Logo variant="stacked" width={128} alt={tc("logoAlt")} priority />
+          {christmas && <LogoHat />}
         </div>
         {hasSecurityUpdate() && (
           <p className="mt-6 max-w-full rounded-2xl border border-border bg-surface p-[16px] text-center text-text [font-size:min(1rem,max(10vw,32px))] [overflow-wrap:anywhere]" data-testid="home-security">
@@ -70,7 +76,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </Link>
           </p>
         )}
-        <MoodbowArc className="mt-8 w-full max-w-[360px]" />
+        <div className="relative mt-8 w-full max-w-[360px]">
+          <MoodbowArc className="block w-full" />
+          {christmas && <ArcLights />}
+        </div>
         {!live && (
           <p className="mt-6 rounded-full bg-pill px-[14px] py-1.5 [font-size:min(0.8125rem,max(8.125vw,26px))] font-medium tracking-wide text-accent" data-testid="home-coming-soon">
             {t("comingSoon")}
@@ -154,7 +163,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* Meet Bo (UX, 14 Dec): with 2.0's line under the badges, so on the same gates, for the ad traffic that lands here. */}
-      {bo2 && stores.appStore && <MeetBo title={t("meetBoTitle")} body={t("meetBoBody")} alt={t("meetBoAlt")} pause={t("meetBoPause")} play={t("meetBoPlay")} />}
+      {bo2 && stores.appStore && <MeetBo title={t("meetBoTitle")} body={t("meetBoBody")} alt={t("meetBoAlt")} pause={t("meetBoPause")} play={t("meetBoPlay")} hat={christmas} />}
 
       <ul className="grid w-full max-w-4xl grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-3">
         {features.map(({ key, title, body, icon }) => (

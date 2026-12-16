@@ -29,7 +29,7 @@ export default async function HelpPage({ params }: PageProps<"/[locale]/help">) 
   if (state === "hidden") notFound();
   const t = await getTranslations("help");
   return (
-    <PageShell capTitle title={t("helpTitle")} draft={state === "draft"}>
+    <PageShell capTitle festive title={t("helpTitle")} draft={state === "draft"}>
       <p>{withSupportAddress(t("helpIntro", { email: SUPPORT_EMAIL }))}</p>
       {helpIndex(locale).map(({ topic, articles }) => (
         <section key={topic} aria-labelledby={topicId(topic)} className="pt-4">
