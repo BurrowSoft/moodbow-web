@@ -241,12 +241,13 @@ describe("Help → Bo", () => {
   const WEB_TAP = "On the web, tap";
   const WEB_HELP = "always on Bo";
   const NOT_YET = "Bo is in the Moodbow app.";
+  const WEB_REPORT = "On the web, the button is always under the reply.";
   // The app's middle button is the pet and opens Bo's room (UX); shown only once app_bo_two is met.
-  const ROOM = "tap the pet in the middle of the bottom bar";
+  const ROOM = "tap the middle button in the bottom bar";
   it("published on Production: what Bo is, its privacy and limits, and that it isn't on the web yet", () => {
     const production = (id: string) => helpPageMet(id, { vercelEnv: "production" });
     const text = renderArticle(article(), production);
-    for (const part of ["Bo is Moodbow", "Talk to Bo", "Anthropic", "Want to talk to someone?", "5 messages a day", NOT_YET]) expect(text, part).toContain(part);
+    for (const part of ["Bo is Moodbow", "Anthropic", "Want to talk to someone?", "5 messages a day", NOT_YET]) expect(text, part).toContain(part);
     expect(text).not.toContain(WEB_HELP);
     expect(text).not.toContain(WEB_TAP);
     // Follows the flag, so it holds before and after the 2.0 flip (Reviewer).
@@ -258,13 +259,28 @@ describe("Help → Bo", () => {
     expect(text).toContain(NOT_YET);
     expect(text).not.toContain(WEB_TAP);
     expect(text).not.toContain(WEB_HELP);
+    // App 2.0.1 (UX, 15 Dec): no "Talk to Bo" button on Today; a reply is held to report it, and 2.0's button is named as the older way.
+    expect(text).not.toContain("Talk to");
+    expect(text).toContain("hold the reply");
+    expect(text).toContain("In older versions of the app, the button is right under the reply.");
+    // The room's menu and hearts (2.0.1).
+    for (const line of ["Show feelings", "Keep … at the top", "Hide …", "Change pet", "Double-tap a message"]) expect(text, line).toContain(line);
+    expect(text).not.toContain(WEB_REPORT);
+  });
+  it("2.0 off: the app's old buttons, as before", () => {
+    const text = renderArticle(article(), (id) => id !== "bo_live" && id !== "app_bo_two");
+    expect(text).toContain("Talk to Bo");
+    expect(text).toContain("Report this reply");
+    expect(text).not.toContain("hold the reply");
+    for (const line of ["Show feelings", "Double-tap a message"]) expect(text, line).not.toContain(line);
   });
   it("with Bo on the web: its sentences show and the not-yet line goes", () => {
     const text = renderArticle(article(), () => true);
     expect(text).toContain(WEB_TAP);
     expect(text).toContain(WEB_HELP);
+    expect(text).toContain(WEB_REPORT);
     expect(text).not.toContain(NOT_YET);
-    for (const old of ["its own tab", "round button"]) expect(text, old).not.toContain(old);
+    for (const old of ["its own tab", "the pet in the middle"]) expect(text, old).not.toContain(old);
   });
   it("a Preview drafts the web chat's sentences, as the page did (helpPageMet)", () => {
     expect(renderArticle(article(), (id) => helpPageMet(id, { vercelEnv: "preview" }))).toContain(WEB_HELP);
