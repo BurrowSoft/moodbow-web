@@ -7,12 +7,16 @@ Bo is Moodbow's AI. You can talk to it about your day or whatever is on your min
 
 {pending:!bo_live}Bo is in the Moodbow app. On the web, Bo isn't available yet.{/pending}
 
-{pending:!app_bo_two}Tap "Talk to Bo" on Today, Timeline, Insights or Me.{/pending}{pending:app_bo_two}In the app, tap the pet in the middle of the bottom bar to open Bo's room. **Talk to Bo** under the check-in card on Today opens it too; with another pet, the button shows its name.{pending:bo_live} On the web, tap **Talk to Bo** on Today, Timeline, Insights or Me.{/pending}{/pending}
+{pending:!app_bo_two}Tap "Talk to Bo" on Today, Timeline, Insights or Me.{/pending}{pending:app_bo_two}In the app, tap the middle button in the bottom bar to open Bo's room.{pending:bo_live} On the web, tap **Talk to Bo** on Today, Timeline, Insights or Me.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Your pet**
-With Plus, you can choose another pet in the app (see **Your pet**). Its name then shows in the middle of the bottom bar, on **Talk to …** and in the chat. It's the same AI, and everything on this page still applies.
+With Plus, you can choose another pet in the app (see **Your pet**). Its face then shows in the middle of the bottom bar, and its name in the chat. It's the same AI, and everything on this page still applies.
 
-{/pending}In the chat, tap your pet to move it to the corner and give your messages more room. Tap it again to move it back. Its face, and the colour of the room, follow the mood of the conversation.{/pending}
+{/pending}In the chat, tap your pet to move it to the corner and give your messages more room. Tap it again to move it back. Its face, and the colour of the room, follow the mood of the conversation.
+
+In newer versions of the app:
+- The round button at the top right of your pet's room has its options: **Show feelings**, **Keep … at the top**, **Hide …** and **Change pet**.
+- Double-tap a message to put a heart on it, and again to remove it. Hearts stay on this phone only and aren't part of your export. If you sign out, they're removed.{/pending}
 
 **What Bo is, and isn't**
 Bo is an AI, not a person or a therapist. It isn't there to diagnose anything or give medical advice, and it can't call anyone for you. It can be wrong. Nobody at Moodbow reads your conversation. If you report a reply, we read that reply and any note you add. Moodbow is for people aged 18 and older, and so is Bo.
@@ -30,10 +34,12 @@ Tap "Want to talk to someone?". It shows helplines and emergency numbers where w
 Bo doesn't read your journal unless you turn on "Let Bo read my recent check-ins and entries" in Me. If you do, your check-ins and entries from the last 7 days go to Anthropic with each message. You can turn it off at any time.
 
 **Clear, export or stop**
-In Me, under "Your conversation with Bo", you can export it, clear it, or turn off "Use Bo". Clearing deletes it from Moodbow and can't be undone; what Anthropic already received follows its own deletion times, above. Turning off "Use Bo" stops new messages and turns off the journal switch; your conversation stays until you clear it.{pending:app_bo_two} In the app, Bo's room stays, with your pet and **Turn it on**.{/pending}
+In Me, under "Your conversation with Bo", you can export it or clear it. Clearing deletes it from Moodbow and can't be undone; what Anthropic already received follows its own deletion times, above.
+
+To turn Bo off, turn AI off in **Me → AI**. That stops Bo, reflections and reports. Your conversation stays until you clear it. To bring Bo back, turn AI on again in **Me → AI**.
 
 **Limits**
 You can send 5 messages a day for free. {pending:plus|app_plus}With Plus there's no daily limit, but after a lot of messages Bo may need a short break. {/pending}If Bo isn't available right now or you've reached the limit, the rest of Moodbow works as usual, and help is still there.
 
 **Reporting a reply**
-If a reply seems wrong or harmful, tap "Report this reply". No one reads reports right away, so if you need someone now, use "Want to talk to someone?". We delete reports after 90 days, unless we need one longer to deal with illegal material.
+If a reply seems wrong or harmful, {pending:!app_bo_two}tap "Report this reply".{/pending}{pending:app_bo_two}you can report it. In the app, hold the reply and tap **Report this reply**. In older versions of the app, the button is right under the reply.{pending:bo_live} On the web, the button is always under the reply.{/pending}{/pending} No one reads reports right away, so if you need someone now, use "Want to talk to someone?". We delete reports after 90 days, unless we need one longer to deal with illegal material.

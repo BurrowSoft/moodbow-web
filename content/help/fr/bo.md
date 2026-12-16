@@ -7,12 +7,16 @@ Bo est l'IA de Moodbow. Vous pouvez lui parler de votre journée ou de ce qui vo
 
 {pending:!bo_live}Bo est dans l'app Moodbow. Sur le web, Bo n'est pas encore disponible.{/pending}
 
-{pending:!app_bo_two}Appuyez sur « Parler à Bo » dans Aujourd'hui, Chronologie, Statistiques ou Moi.{/pending}{pending:app_bo_two}Dans l'app, touchez le compagnon au milieu de la barre du bas pour ouvrir l'espace de Bo. **Parler à Bo**, sous la carte du bilan dans Aujourd'hui, l'ouvre aussi ; avec un autre compagnon, le bouton porte son nom.{pending:bo_live} Sur le web, appuyez sur « Parler à Bo » dans Aujourd'hui, Chronologie, Statistiques ou Moi.{/pending}{/pending}
+{pending:!app_bo_two}Appuyez sur « Parler à Bo » dans Aujourd'hui, Chronologie, Statistiques ou Moi.{/pending}{pending:app_bo_two}Dans l'app, touchez le bouton au milieu de la barre du bas pour ouvrir l'espace de Bo.{pending:bo_live} Sur le web, appuyez sur « Parler à Bo » dans Aujourd'hui, Chronologie, Statistiques ou Moi.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Votre compagnon**
-Avec Plus, vous pouvez choisir un autre compagnon dans l'app (voir **Votre compagnon**). Son nom s'affiche alors au milieu de la barre du bas, sur **Parler à …** et dans la discussion. C'est la même IA, et tout ce qui est sur cette page reste valable.
+Avec Plus, vous pouvez choisir un autre compagnon dans l'app (voir **Votre compagnon**). Son visage s'affiche alors au milieu de la barre du bas, et son nom dans la discussion. C'est la même IA, et tout ce qui est sur cette page reste valable.
 
-{/pending}Dans la discussion, appuyez sur votre compagnon pour le déplacer dans le coin et laisser plus de place à vos messages. Appuyez à nouveau pour le remettre en place. Son visage et la couleur de la pièce suivent l'humeur de la conversation.{/pending}
+{/pending}Dans la discussion, appuyez sur votre compagnon pour le déplacer dans le coin et laisser plus de place à vos messages. Appuyez à nouveau pour le remettre en place. Son visage et la couleur de son espace suivent l'humeur de la conversation.
+
+Dans les versions plus récentes de l'app :
+- Le bouton rond en haut à droite de l'espace de votre compagnon ouvre ses options : **Afficher ses émotions**, **Garder … en haut**, **Masquer …** et **Changer de compagnon**.
+- Touchez deux fois un message pour y mettre un cœur, et encore deux fois pour le retirer. Les cœurs restent uniquement sur ce téléphone et ne font pas partie de votre export. Si vous vous déconnectez, ils sont supprimés.{/pending}
 
 **Ce qu'est Bo, et ce qu'il n'est pas**
 Bo est une IA, ni une personne ni un thérapeute. Bo n'est pas là pour poser un diagnostic ni pour donner des conseils médicaux, et ne peut appeler personne pour vous. Bo peut se tromper. Personne chez Moodbow ne lit votre conversation. Si vous signalez une réponse, nous lisons cette réponse et la note que vous ajoutez, le cas échéant. Moodbow s'adresse aux personnes de 18 ans et plus, et Bo aussi.
@@ -30,10 +34,12 @@ Appuyez sur « Envie de parler à quelqu'un ? ». Il indique les lignes d'éc
 Bo ne lit pas votre journal, sauf si vous activez « Laisser Bo lire mes derniers bilans et notes » dans Moi. Dans ce cas, vos bilans et notes des 7 derniers jours vont à Anthropic avec chaque message. Vous pouvez le désactiver à tout moment.
 
 **Effacer, exporter ou arrêter**
-Dans Moi, sous « Votre conversation avec Bo », vous pouvez l'exporter, l'effacer ou désactiver « Utiliser Bo ». L'effacer la supprime de Moodbow et c'est définitif ; ce qu'Anthropic a déjà reçu suit ses propres délais de suppression, indiqués plus haut. Désactiver « Utiliser Bo » arrête les nouveaux messages et désactive la lecture de votre journal ; votre conversation reste jusqu'à ce que vous l'effaciez.{pending:app_bo_two} Dans l'app, l'espace de Bo reste, avec votre compagnon et **Activer**.{/pending}
+Dans Moi, sous « Votre conversation avec Bo », vous pouvez l'exporter ou l'effacer. L'effacer la supprime de Moodbow et c'est définitif ; ce qu'Anthropic a déjà reçu suit ses propres délais de suppression, indiqués plus haut.
+
+Pour désactiver Bo, désactivez l'IA dans **Moi → IA**. Cela arrête Bo, les réflexions et les rapports. Votre conversation reste jusqu'à ce que vous l'effaciez. Pour retrouver Bo, réactivez l'IA dans **Moi → IA**.
 
 **Limites**
 Vous pouvez envoyer 5 messages par jour gratuitement. {pending:plus|app_plus}Avec Plus, il n'y a pas de limite par jour, mais après beaucoup de messages, Bo peut avoir besoin d'une courte pause. {/pending}Si Bo n'est pas disponible pour le moment ou si vous avez atteint la limite, le reste de Moodbow fonctionne normalement, et l'aide reste disponible.
 
 **Signaler une réponse**
-Si une réponse semble fausse ou nuisible, appuyez sur « Signaler cette réponse ». Personne ne lit les signalements tout de suite : si vous avez besoin de quelqu'un maintenant, utilisez « Envie de parler à quelqu'un ? ». Nous supprimons les signalements après 90 jours, sauf si nous devons en garder un plus longtemps pour traiter des contenus illégaux.
+Si une réponse semble fausse ou nuisible, {pending:!app_bo_two}appuyez sur « Signaler cette réponse ».{/pending}{pending:app_bo_two}vous pouvez la signaler. Dans l'app, appuyez longuement sur la réponse, puis touchez **Signaler cette réponse**. Dans les anciennes versions de l'app, le bouton est juste sous la réponse.{pending:bo_live} Sur le web, le bouton est toujours sous la réponse.{/pending}{/pending} Personne ne lit les signalements tout de suite : si vous avez besoin de quelqu'un maintenant, utilisez « Envie de parler à quelqu'un ? ». Nous supprimons les signalements après 90 jours, sauf si nous devons en garder un plus longtemps pour traiter des contenus illégaux.
