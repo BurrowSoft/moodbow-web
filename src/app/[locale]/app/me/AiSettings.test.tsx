@@ -45,6 +45,33 @@ describe("Me → AI", () => {
     expect(screen.getByTestId("me-ai-on").closest("section")?.textContent ?? "").not.toMatch(/credit/i);
   });
 
+  it("where Bo is offered, the switch says it's Bo's too: what goes while it's off, how to stop chats while it's on", () => {
+    const show = (on: boolean, bo: object) =>
+      render(
+        <NextIntlClientProvider locale="en" messages={messages}>
+          <AiSettings initial={{ on, tone: "warm", focus: [] }} consented={on} credits={{ balance: 0 }} {...bo} />
+        </NextIntlClientProvider>,
+      );
+    show(false, { bo: true });
+    expect(screen.getByTestId("me-ai-off")).toHaveTextContent(m.meAiOffHintBo);
+    expect(screen.queryByTestId("me-ai-bo-stop")).toBeNull();
+    cleanup();
+    show(true, { bo: true });
+    expect(screen.getByTestId("me-ai-bo-stop")).toHaveTextContent(m.boTurnOffHow);
+    // The line names the switch by its own label.
+    expect(m.boTurnOffHow).toContain(m.meAiOn);
+    fireEvent.click(screen.getByTestId("me-ai-on"));
+    expect(screen.queryByTestId("me-ai-bo-stop")).toBeNull();
+    expect(screen.getByTestId("me-ai-off")).toHaveTextContent(m.meAiOffHintBo);
+    cleanup();
+    // Off in an older app: nothing to stop. Not offered: no word of Bo.
+    show(true, { bo: true, boOff: true });
+    expect(screen.queryByTestId("me-ai-bo-stop")).toBeNull();
+    cleanup();
+    show(true, {});
+    expect(screen.getByTestId("me-ai-on").closest("section")).not.toHaveTextContent(/\bBo\b/);
+  });
+
   it("turning it on without a current consent opens the sheet first (UX, 23 Nov, the AI go-live): its title names it, the consent text word for word describes it, focus starts on Not now; nothing is saved yet", () => {
     renderIt(false);
     fireEvent.click(screen.getByTestId("me-ai-on"));
@@ -91,6 +118,24 @@ describe("Me → AI", () => {
     expect(setAiEnabled).toHaveBeenCalledWith(true);
     expect(setAiEnabled.mock.calls[0]).toHaveLength(1);
     expect(await screen.findByTestId("me-ai-tone-warm")).toBeChecked();
+  });
+
+  it("Bo goes with this switch: its button's kept answer is dropped, on and off; tone leaves it", async () => {
+    const KEPT = "moodbow.bo-status";
+    sessionStorage.setItem(KEPT, "{}");
+    renderIt(true);
+    fireEvent.click(screen.getByTestId("me-ai-tone-brief"));
+    await act(async () => {});
+    expect(sessionStorage.getItem(KEPT)).toBe("{}");
+    fireEvent.click(screen.getByTestId("me-ai-on"));
+    await act(async () => {});
+    expect(setAiEnabled).toHaveBeenCalledWith(false);
+    expect(sessionStorage.getItem(KEPT)).toBeNull();
+    sessionStorage.setItem(KEPT, "{}");
+    fireEvent.click(screen.getByTestId("me-ai-on"));
+    fireEvent.click(screen.getByTestId("me-ai-sheet-turn-on"));
+    await act(async () => {});
+    expect(sessionStorage.getItem(KEPT)).toBeNull();
   });
 
   it("Turn on AI is the one control that saves, with the confirm at this build's version, and shows tone and focus", async () => {

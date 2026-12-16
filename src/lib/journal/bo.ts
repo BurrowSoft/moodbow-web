@@ -57,8 +57,6 @@ export const boHelpCountry = (c: unknown): { helpCountry?: string } => (typeof c
 // What each reason shows (bo.md's Client column): the button only where Bo is available, its
 // budget is spent (the line, with help) or it needs consent (the button opens consent).
 export const boButtonShows = (s: BoStatus) => s.status === "ok" && (s.available || s.reason === "budget" || s.reason === "consent");
-// Me can offer Bo back where the only no is the person's own, or one Bo's screen explains.
-export const boCanTurnOn = (s: BoStatus) => s.status === "ok" && (s.available || s.reason === "budget" || s.reason === "bo_off" || s.reason === "consent");
 // On Bo's screen, a reason is the same stop as its error on send. Consent is the page's own step.
 export const boReasonProblem = (reason: BoReason | null): BoError | null =>
   reason === null || reason === "consent" ? null : reason === "off" || reason === "budget" ? "bo_not_available" : reason === "age" ? "age_off" : reason;

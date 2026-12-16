@@ -8,7 +8,7 @@ import { giveBoConsent } from "./actions";
 import { forgetBoStatus } from "./useBoStatus";
 import { wholeNames } from "@/lib/wholeNames";
 
-// Bo's first open, for anyone without a current AI consent. The body is the English
+// Bo's first open: once for each person, also where AI is already on (BoConversation). The body is the English
 // draft (specs/bo-legal-drafts.md), marked as a placeholder in every language until
 // Vitor's text and its translations are in; bo.test.ts keeps bo-live off while it is. Not now
 // leaves the rest of the journal as it was.

@@ -31,7 +31,8 @@ export const UNSYNCED_KINDS = ["draft-entry", "pending-checkin"] as const;
 // keeping. milestone-seen stays (no text, and no re-offer of the card).
 // lateNote (1.4 D): the night the late-night note last showed; on a shared browser it would tell
 // the next person this user saved a low mood late (the Web Tester, #366).
-export const SIGN_OUT_TRACE_KINDS = ["on-this-day-hidden", "toolbox-card-hidden", "letter-card-hidden", "lateNote"] as const;
+// bo-agreed: that this person agreed to Bo's text here. Someone who never wrote to Bo reads it again.
+export const SIGN_OUT_TRACE_KINDS = ["on-this-day-hidden", "toolbox-card-hidden", "letter-card-hidden", "lateNote", "bo-agreed"] as const;
 
 export function hasLocalKinds(storage: Storage, uid: string, kinds: readonly string[]): boolean {
   return keysOf(storage, uid, kinds).length > 0;

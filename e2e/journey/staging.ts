@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { consentItem } from "../../src/lib/legalVersions";
+import { consentItem, POLICY_VERSIONS } from "../../src/lib/legalVersions";
 import { lastWeekStart } from "../../src/lib/journal/report";
 import { grantedAtConsent } from "../../src/lib/onboardingConsent";
 
@@ -130,6 +130,12 @@ async function getMeAs(user: SupabaseClient) {
 export async function grantAiConsent(email: string, password: string): Promise<void> {
   const { error } = await (await signedInAs(email, password)).rpc("record_consents", { p_items: [consentItem("ai", true)] });
   if (error) throw new Error(`granting the AI consent failed: ${error.message}`);
+}
+
+// An older app's Me → Use Bo, off (migration 018): the website has no such switch any more.
+export async function turnBoOffInOlderApp(email: string, password: string): Promise<void> {
+  const { error } = await (await signedInAs(email, password)).rpc("bo_turn_off", { p_ai_version: POLICY_VERSIONS.ai });
+  if (error) throw new Error(`bo_turn_off failed: ${error.message}`);
 }
 
 export async function boOff(email: string, password: string): Promise<boolean> {
