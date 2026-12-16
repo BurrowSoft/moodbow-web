@@ -7,12 +7,16 @@ Bo là AI của Moodbow. Bạn có thể trò chuyện với Bo về ngày của
 
 {pending:!bo_live}Bo có trong ứng dụng Moodbow. Trên web, Bo hiện chưa khả dụng.{/pending}
 
-{pending:!app_bo_two}Chạm “Trò chuyện với Bo” trên Hôm nay, Dòng thời gian, Thống kê hoặc Tôi.{/pending}{pending:app_bo_two}Trong ứng dụng, chạm vào thú cưng ở giữa thanh dưới cùng để mở phòng của Bo. **Trò chuyện với Bo** dưới thẻ check-in trên Hôm nay cũng mở phòng này; với thú cưng khác, nút sẽ hiện tên của thú cưng đó.{pending:bo_live} Trên web, chạm “Trò chuyện với Bo” trên Hôm nay, Dòng thời gian, Thống kê hoặc Tôi.{/pending}{/pending}
+{pending:!app_bo_two}Chạm “Trò chuyện với Bo” trên Hôm nay, Dòng thời gian, Thống kê hoặc Tôi.{/pending}{pending:app_bo_two}Trong ứng dụng, chạm vào nút ở giữa thanh dưới cùng để mở phòng của Bo.{pending:bo_live} Trên web, chạm “Trò chuyện với Bo” trên Hôm nay, Dòng thời gian, Thống kê hoặc Tôi.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Thú cưng của bạn**
-Với Plus, bạn có thể chọn một thú cưng khác trong ứng dụng (xem **Thú cưng của bạn**). Khi đó tên của thú cưng sẽ hiện ở giữa thanh dưới cùng, trên **Trò chuyện với …** và trong cuộc trò chuyện. Đó vẫn là cùng một AI, và mọi điều trên trang này vẫn áp dụng.
+Với Plus, bạn có thể chọn một thú cưng khác trong ứng dụng (xem **Thú cưng của bạn**). Khi đó khuôn mặt của thú cưng sẽ hiện ở giữa thanh dưới cùng, và tên sẽ hiện trong cuộc trò chuyện. Đó vẫn là cùng một AI, và mọi điều trên trang này vẫn áp dụng.
 
-{/pending}Trong cuộc trò chuyện, chạm vào thú cưng để chuyển nó xuống góc và dành thêm chỗ cho tin nhắn. Chạm lần nữa để đưa nó trở lại. Khuôn mặt của thú cưng và màu của căn phòng thay đổi theo tâm trạng của cuộc trò chuyện.{/pending}
+{/pending}Trong cuộc trò chuyện, chạm vào thú cưng để chuyển nó xuống góc và dành thêm chỗ cho tin nhắn. Chạm lần nữa để đưa nó trở lại. Khuôn mặt của thú cưng và màu của căn phòng thay đổi theo tâm trạng của cuộc trò chuyện.
+
+Trong các phiên bản mới hơn của ứng dụng:
+- Nút tròn ở góc trên bên phải phòng của thú cưng mở các tùy chọn: **Cảm xúc thú cưng**, **Giữ … ở trên**, **Ẩn …** và **Đổi thú cưng**.
+- Chạm hai lần vào một tin nhắn để thêm trái tim, và chạm hai lần nữa để xóa. Trái tim chỉ có trên điện thoại này và không nằm trong bản xuất dữ liệu của bạn. Nếu bạn đăng xuất, trái tim sẽ bị xóa.{/pending}
 
 **Bo là gì, và không phải là gì**
 Bo là một AI, không phải con người hay nhà trị liệu. Bo không ở đó để chẩn đoán bất cứ điều gì hay đưa ra lời khuyên y tế, và Bo không thể gọi cho ai thay bạn. Bo có thể sai. Không ai ở Moodbow đọc cuộc trò chuyện của bạn. Nếu bạn báo cáo một câu trả lời, chúng tôi sẽ đọc câu trả lời đó và mọi ghi chú bạn thêm vào. Moodbow dành cho người từ 18 tuổi trở lên, và Bo cũng vậy.
@@ -36,4 +40,4 @@ Trong Tôi, ở mục “Cuộc trò chuyện của bạn với Bo”, bạn có
 Bạn có thể gửi miễn phí 5 tin nhắn mỗi ngày. {pending:plus|app_plus}Với Plus thì không giới hạn mỗi ngày, nhưng sau rất nhiều tin nhắn, Bo có thể cần nghỉ một chút. {/pending}Nếu Bo hiện không khả dụng hoặc bạn đã đạt giới hạn, phần còn lại của Moodbow vẫn hoạt động bình thường, và sự hỗ trợ vẫn ở đó.
 
 **Báo cáo một câu trả lời**
-Nếu một câu trả lời có vẻ sai hoặc có hại, hãy chạm “Báo cáo câu trả lời này”. Không ai đọc báo cáo ngay lập tức, vì vậy nếu bạn cần ai đó ngay bây giờ, hãy dùng “Bạn muốn nói chuyện với ai đó?”. Chúng tôi xóa báo cáo sau 90 ngày, trừ khi cần giữ một báo cáo lâu hơn để xử lý nội dung bất hợp pháp.
+Nếu một câu trả lời có vẻ sai hoặc có hại, {pending:!app_bo_two}hãy chạm “Báo cáo câu trả lời này”.{/pending}{pending:app_bo_two}bạn có thể báo cáo. Trong ứng dụng, chạm và giữ câu trả lời rồi chạm **Báo cáo câu trả lời này**. Trong các phiên bản cũ của ứng dụng, nút nằm ngay dưới câu trả lời.{pending:bo_live} Trên web, nút luôn nằm dưới câu trả lời.{/pending}{/pending} Không ai đọc báo cáo ngay lập tức, vì vậy nếu bạn cần ai đó ngay bây giờ, hãy dùng “Bạn muốn nói chuyện với ai đó?”. Chúng tôi xóa báo cáo sau 90 ngày, trừ khi cần giữ một báo cáo lâu hơn để xử lý nội dung bất hợp pháp.

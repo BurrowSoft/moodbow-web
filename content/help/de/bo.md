@@ -7,12 +7,16 @@ Bo ist die KI von Moodbow. Du kannst mit Bo über deinen Tag sprechen oder über
 
 {pending:!bo_live}Bo gibt es in der Moodbow-App. Im Web ist Bo noch nicht verfügbar.{/pending}
 
-{pending:!app_bo_two}Tippe auf „Mit Bo sprechen“ unter Heute, Verlauf, Einblicke oder Ich.{/pending}{pending:app_bo_two}In der App tippst du auf den Begleiter in der Mitte der unteren Leiste, um Bos Raum zu öffnen. Auch **Sprich mit Bo** unter der Check-in-Karte auf **Heute** öffnet ihn; bei einem anderen Begleiter steht dort sein Name.{pending:bo_live} Im Web tippst du auf „Mit Bo sprechen“ unter Heute, Verlauf, Einblicke oder Ich.{/pending}{/pending}
+{pending:!app_bo_two}Tippe auf „Sprich mit Bo“ unter Heute, Verlauf, Einblicke oder Ich.{/pending}{pending:app_bo_two}In der App tippst du auf den mittleren Knopf in der unteren Leiste, um Bos Raum zu öffnen.{pending:bo_live} Im Web tippst du auf „Sprich mit Bo“ unter Heute, Verlauf, Einblicke oder Ich.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Dein Begleiter**
-Mit Plus kannst du in der App einen anderen Begleiter wählen (siehe **Dein Begleiter**). Sein Name steht dann in der Mitte der unteren Leiste, auf **Sprich mit …** und im Chat. Es ist dieselbe KI, und alles auf dieser Seite gilt weiter.
+Mit Plus kannst du in der App einen anderen Begleiter wählen (siehe **Dein Begleiter**). Sein Gesicht siehst du dann in der Mitte der unteren Leiste und seinen Namen im Chat. Es ist dieselbe KI, und alles auf dieser Seite gilt weiter.
 
-{/pending}Tippe im Chat auf deinen Begleiter, um ihn in die Ecke zu schieben und deinen Nachrichten mehr Platz zu geben. Tippe noch einmal, um ihn zurückzuholen. Sein Gesicht und die Farbe des Raums folgen der Stimmung der Unterhaltung.{/pending}
+{/pending}Tippe im Chat auf deinen Begleiter, um ihn in die Ecke zu schieben und deinen Nachrichten mehr Platz zu geben. Tippe noch einmal, um ihn zurückzuholen. Sein Gesicht und die Farbe des Raums folgen der Stimmung der Unterhaltung.
+
+In neueren Versionen der App:
+- Der runde Knopf oben rechts im Raum deines Begleiters öffnet seine Optionen: **Seine Gefühle zeigen**, **… oben behalten**, **… ausblenden** und **Begleiter wechseln**.
+- Tippe doppelt auf eine Nachricht, um ihr ein Herz zu geben, und noch einmal doppelt, um es zu entfernen. Herzen bleiben nur auf diesem Handy und sind nicht in deinem Export. Wenn du dich abmeldest, werden sie entfernt.{/pending}
 
 **Was Bo ist und was nicht**
 Bo ist eine KI, kein Mensch und kein Therapeut. Bo ist nicht dafür da, Diagnosen zu stellen oder medizinische Ratschläge zu geben, und kann niemanden für dich anrufen. Bo kann sich irren. Niemand bei Moodbow liest deine Unterhaltung. Wenn du eine Antwort meldest, lesen wir diese Antwort und deine Notiz, falls du eine hinzufügst. Moodbow ist für Menschen ab 18 Jahren, und Bo auch.
@@ -30,10 +34,10 @@ Tippe auf "Möchtest du mit jemandem reden?". Er zeigt Krisentelefone und Notruf
 Bo liest dein Tagebuch nur, wenn du unter Ich „Bo meine letzten Check-ins und Einträge lesen lassen“ einschaltest. Dann gehen deine Check-ins und Einträge der letzten 7 Tage mit jeder Nachricht an Anthropic. Du kannst das jederzeit ausschalten.
 
 **Löschen, exportieren oder aufhören**
-Unter Ich kannst du bei „Deine Unterhaltung mit Bo“ sie exportieren, löschen oder „Bo verwenden“ ausschalten. Das Löschen entfernt sie aus Moodbow und lässt sich nicht rückgängig machen; was Anthropic schon erhalten hat, folgt den oben genannten Löschfristen. „Bo verwenden“ auszuschalten stoppt neue Nachrichten und schaltet das Lesen deines Tagebuchs aus; deine Unterhaltung bleibt, bis du sie löschst.{pending:app_bo_two} In der App bleibt Bos Raum, mit deinem Begleiter und **Einschalten**.{/pending}
+Unter Ich kannst du bei „Deine Unterhaltung mit Bo“ sie exportieren, löschen oder „Bo nutzen“ ausschalten. Das Löschen entfernt sie aus Moodbow und lässt sich nicht rückgängig machen; was Anthropic schon erhalten hat, folgt den oben genannten Löschfristen. „Bo nutzen“ auszuschalten stoppt neue Nachrichten und schaltet das Lesen deines Tagebuchs aus; deine Unterhaltung bleibt, bis du sie löschst.{pending:app_bo_two} In der App bleibt Bos Raum, mit deinem Begleiter und **Einschalten**.{/pending}
 
 **Grenzen**
 Du kannst kostenlos 5 Nachrichten am Tag senden. {pending:plus|app_plus}Mit Plus gibt es kein Tageslimit, aber nach sehr vielen Nachrichten braucht Bo vielleicht eine kurze Pause. {/pending}Wenn Bo gerade nicht verfügbar ist oder du das Limit erreicht hast, funktioniert der Rest von Moodbow wie gewohnt, und Hilfe bleibt da.
 
 **Eine Antwort melden**
-Wenn eine Antwort falsch oder schädlich wirkt, tippe auf „Diese Antwort melden“. Niemand liest Meldungen sofort. Wenn du jetzt jemanden brauchst, nutze "Möchtest du mit jemandem reden?". Wir löschen Meldungen nach 90 Tagen, außer wir müssen eine wegen illegaler Inhalte länger behalten.
+Wenn eine Antwort falsch oder schädlich wirkt, {pending:!app_bo_two}tippe auf „Diese Antwort melden“.{/pending}{pending:app_bo_two}kannst du sie melden. In der App hältst du die Antwort gedrückt und tippst auf **Diese Antwort melden**. In älteren Versionen der App ist der Knopf direkt unter der Antwort.{pending:bo_live} Im Web ist der Knopf immer unter der Antwort.{/pending}{/pending} Niemand liest Meldungen sofort. Wenn du jetzt jemanden brauchst, nutze "Möchtest du mit jemandem reden?". Wir löschen Meldungen nach 90 Tagen, außer wir müssen eine wegen illegaler Inhalte länger behalten.
