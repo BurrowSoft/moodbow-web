@@ -7,7 +7,7 @@
   (src/lib/legalContent.test.ts).
 -->
 ## Moodbow Privacy Policy
-Last updated: 15 December 2026
+Last updated: 17 December 2026
 
 {pending:ai_live}**What changed{dated} on {notice_date}{/dated}:** Moodbow now offers optional AI features: reflections on your entries and a weekly report. They stay off unless you turn them on, with your separate, explicit AI consent (§2). If you do, the parts of your journal needed for a reflection or report are sent to our AI provider, Anthropic, in the USA (§3). You can withdraw your AI consent at any time in Me → AI (§6). Our Terms also gain a short section on these features. Nothing else about how we use your journal has changed.{/pending}
 
@@ -102,14 +102,14 @@ AI features are optional and stay off until you turn them on in Me → AI and ag
 - **Protection:** Anthropic processes this data under its Commercial Terms and Data Processing Addendum with us, only to provide its service to us, with protection equal to this policy. It doesn't use this data to train its models. It normally deletes it within 30 days; content flagged for safety may be kept longer.
 - You can withdraw your AI consent at any time in Me → AI.
 
-**Bo:** Bo is an AI you can talk to in the app. It isn't a person or a therapist. Bo needs your AI consent, which you give on the screen that explains it before your first message. If you talk to Bo:
+**Bo:** Bo is an AI you can talk to in the app. It isn't a person or a therapist. In the app, Bo has the name of the pet you choose. Bo needs your AI consent, which you give on the screen that explains it before your first message. If you talk to Bo:
 - **What is sent:** each message you send, with the recent part of your conversation, goes to Anthropic so Bo can reply, with an ID we create for you, never your name or email.
 - **Your journal, only if you choose:** if you turn on "Let Bo read my recent check-ins and entries" in Me, your check-ins and entries from the last 7 days are sent with each message. It's off unless you turn it on.
 - **Pictures:** if you send Bo a picture, it goes to Anthropic for that reply only. We don't keep the picture; your conversation only shows that a message had one.
 - **Safety:** Bo checks your messages for signs of crisis, so it can show you where to find help. We don't keep a record of these checks. Anthropic's automated systems also check messages for safety and may report illegal material to the authorities.
 - **Limits:** Bo has daily message limits, shown in the app. To apply them, we record when each message was sent and whether it had a picture, not its text.
 - **What we keep:** your conversation (your messages and Bo's replies) is saved to your account so you can read it again. Nobody at Moodbow reads it unless you report a reply. If you report one, we keep a copy of that reply and any note you add, so we can look into it. If we have to stop Bo, or pictures, for an account under our procedure for illegal material, we keep a record of that stop: the account, what was stopped and when.
-- **Your choices:** in Me you can export your conversation (it's also in Export my data), clear it, or turn Bo off. Turning Bo off also stops it reading your journal; your conversation stays until you clear it. Withdrawing your AI consent in Me → AI stops Bo too.
+- **Your choices:** in Me you can export your conversation (it's also in Export my data) or clear it. To turn Bo off, turn off AI in Me → AI. That withdraws your AI consent and also stops reflections and reports. While AI is off, Bo can't read your journal; your conversation stays until you clear it.
 - **Protection:** the same as for reflections and reports above. Anthropic doesn't use your messages to train its models, and normally deletes them within 30 days; content flagged for safety may be kept longer.
 
 ### 5. How long we keep it
