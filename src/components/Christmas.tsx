@@ -95,13 +95,13 @@ export function Snowflakes() {
   );
 }
 
-/** The app icon's Santa hat, in the icon's own units: its brim is 20 wide, centred on x 42.5, its top at y 33.2. */
+/** The app icon's Santa hat, in the icon's own units: its brim is 20 wide, centred on x 42.5, its top at y 33.2. On the light ground the white trim gets a darker edge (globals.css, .christmas-trim). */
 function Hat() {
   return (
     <>
       <path d="M34.5 35.5 C37 27 44 22.5 51 21.5 C55 21 58 22.5 59.5 25 C56 24.6 53.5 26 52 29 L50.5 35.5 Z" fill="#D93D4A" />
-      <rect x="32.5" y="33.2" width="20" height="5.2" rx="2.6" fill="#FFFFFF" stroke="#EADFD6" strokeWidth="0.4" />
-      <circle cx="60" cy="25.6" r="2.9" fill="#FFFFFF" stroke="#EADFD6" strokeWidth="0.4" />
+      <rect x="32.5" y="33.2" width="20" height="5.2" rx="2.6" className="christmas-trim" fill="#FFFFFF" stroke="#EADFD6" strokeWidth="0.4" />
+      <circle cx="60" cy="25.6" r="2.9" className="christmas-trim" fill="#FFFFFF" stroke="#EADFD6" strokeWidth="0.4" />
     </>
   );
 }
