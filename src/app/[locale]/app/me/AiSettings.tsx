@@ -7,6 +7,7 @@ import { type PlanState, showCredits } from "@/lib/journal/aiPlan";
 import { FOCUS_AREAS, FOCUS_KEYS, TONE_KEYS, TONES, type FocusArea, type Tone } from "@/lib/journal/ai";
 import { POLICY_VERSIONS } from "@/lib/legalVersions";
 import { recordAiWithdrawal, saveFocusAreas, saveTone, setAiEnabled, type AiSaveResult, type AiSwitchResult } from "./actions";
+import { forgetBoStatus } from "../bo/useBoStatus";
 import { useUntilLoaded } from "@/lib/ui/untilLoaded";
 import { wholeNames } from "@/lib/wholeNames";
 import { SWITCH_CONTROL, SWITCH_LABEL, SWITCH_ROW } from "@/lib/ui/switchRow";
@@ -26,7 +27,9 @@ type Field = keyof Values;
 // no sheet. Without scripts the switch does nothing (no form), so nothing is recorded that way either.
 // plan: AI plans (specs/ai-plans.md §4) while they're on: this week's counts, and the credits only above 0, in
 // place of the Lite line. Null: today's section.
-export function AiSettings({ initial, consented, credits, plan = null }: { initial: Values; consented: boolean; credits: { balance: number }; plan?: PlanState | null }) {
+// bo: Bo is offered here (the flag, Bo's languages), so this switch, the only one Bo has, says so: how to stop chats
+// with Bo while AI is on, and what goes while it's off. boOff: turned off in an older app, so there's nothing to stop.
+export function AiSettings({ initial, consented, credits, plan = null, bo = false, boOff = false }: { initial: Values; consented: boolean; credits: { balance: number }; plan?: PlanState | null; bo?: boolean; boOff?: boolean }) {
   const untilLoaded = useUntilLoaded();
   const t = useTranslations("ai");
   const ta = useTranslations("app");
@@ -57,6 +60,8 @@ export function AiSettings({ initial, consented, credits, plan = null }: { initi
   const save = <F extends Field>(field: F, next: Values[F], withdrawalOnly = false, confirmed = false) => {
     if (pending) return;
     setFailed(null);
+    // Bo goes with this switch: its button asks again.
+    if (field === "on") forgetBoStatus();
     setValues((v) => ({ ...v, [field]: next }));
     startTransition(async () => {
       let result: AiSaveResult | AiSwitchResult;
@@ -126,10 +131,15 @@ export function AiSettings({ initial, consented, credits, plan = null }: { initi
 
       {!values.on ? (
         <p className="mt-4 text-sm text-muted" data-testid="me-ai-off">
-          {t("meAiOffHint")}
+          {bo ? wholeNames(t("meAiOffHintBo")) : t("meAiOffHint")}
         </p>
       ) : (
         <>
+          {bo && !boOff && (
+            <p className="mt-4 text-sm text-muted" data-testid="me-ai-bo-stop">
+              {wholeNames(t("boTurnOffHow"))}
+            </p>
+          )}
           <fieldset className="mt-6">
             <legend className="text-sm font-medium text-text">{t("meTone")}</legend>
             <div className="mt-2 space-y-2">

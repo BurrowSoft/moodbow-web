@@ -15,6 +15,7 @@ import { flagsCrisis } from "@/lib/safety/crisis";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { useKeyboardOpen } from "@/lib/ui/keyboardOpen";
 import { focusUnclaimed, markLeftBo, takeOpenedByButton } from "./boFocus";
+import { keepBoAgreed, useBoAgreed } from "./boAgreed";
 import { PRIMARY_SAVE } from "@/lib/ui/journalLayout";
 import { BO_HEADING } from "@/lib/ui/largeText";
 import { countTap } from "@/lib/analyticsEvents";
@@ -52,10 +53,12 @@ async function callBo<T>(body: object): Promise<T | { status: "no_answer" }> {
 // with a back link, on a wider one the tabs stay (UX), through the mark on the root
 // (globals.css), as SignedInMark does. The footer goes in both, so this page carries
 // the Consumer Health Data link itself: it collects personal information (Footer).
+// Bo's text starts in view on arriving if it's no further down the window than this.
+const BO_TEXT_START_MOST = 0.75;
 // The keys that scroll a page, outside a field.
 const BO_SCROLL_KEYS = ["PageUp", "PageDown", "ArrowUp", "ArrowDown", "Home", "End", " "];
 
-export function BoConversation({ initial, country, back, healthData = false, consented = true, picturesAllowed = false }: { initial: BoMessage[]; country: string | null | undefined; back?: ReactNode; healthData?: boolean; consented?: boolean; picturesAllowed?: boolean }) {
+export function BoConversation({ uid, initial, country, back, healthData = false, consented = true, picturesAllowed = false }: { uid: string; initial: BoMessage[]; country: string | null | undefined; back?: ReactNode; healthData?: boolean; consented?: boolean; picturesAllowed?: boolean }) {
   const t = useTranslations("bo");
   // Bo is asked in the page's language, which the function checks against its own list.
   const language = useLocale();
@@ -81,6 +84,13 @@ export function BoConversation({ initial, country, back, healthData = false, con
   const [card, setCard] = useState(false);
   // The page's read, and the function's answer on a send. The text stays, for after a yes.
   const [needsConsent, setNeedsConsent] = useState(!consented);
+  // Bo's own text is shown once, also to someone whose AI is already on: until they have agreed to it
+  // here, or have a conversation (the app's rule). null: this browser hasn't been asked yet, as on the
+  // server, so neither the text nor the box shows for that moment.
+  const agreed = useBoAgreed(uid);
+  const [talkedBefore] = useState(initial.length > 0);
+  const askFirst = needsConsent || (!talkedBefore && agreed === false);
+  const boxReady = !needsConsent && (talkedBefore || agreed === true);
   // Status's or the last reply's help_country: the card's first numbers, only ever a country the
   // server verified (UX, 2026-11-09).
   const [helpCountry, setHelpCountry] = useState<string | null>(null);
@@ -126,7 +136,8 @@ export function BoConversation({ initial, country, back, healthData = false, con
   }, []);
   const [pinned, setPinned] = useState(true);
   const endRow = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  // Before the first paint, so the row at the bottom is there when the page is placed, and nobody sees it come.
+  useLayoutEffect(() => {
     const bar = header.current;
     if (!bar) return;
     const root = document.documentElement;
@@ -176,22 +187,30 @@ export function BoConversation({ initial, country, back, healthData = false, con
       else setProblem(status.code);
     } else setProblem(navigator.onLine ? "region_unknown" : "offline");
   }, []);
+  // Only the latest question's answer counts: one from before a yes that comes after it would
+  // close Bo again until a reload.
+  const statusAsked = useRef(0);
+  const askStatus = useCallback(() => {
+    const mine = ++statusAsked.current;
+    void callBo<BoStatus>({ action: "status", language }).then((status) => {
+      if (mine === statusAsked.current) showStatus(status);
+    });
+  }, [language, showStatus]);
   // The status read before consent can say less than after it (pictures: app #228, Bo window
   // 2026-11-09), so the function is asked again once it's given.
   const consentGiven = useCallback(() => {
     setNeedsConsent(false);
-    void callBo<BoStatus>({ action: "status", language }).then(showStatus);
-  }, [language, showStatus]);
+    keepBoAgreed(uid);
+    askStatus();
+  }, [uid, askStatus]);
 
   useEffect(() => {
-    let current = true;
-    void callBo<BoStatus>({ action: "status", language }).then((status) => {
-      if (current) showStatus(status);
-    });
+    askStatus();
+    const asked = statusAsked;
     return () => {
-      current = false;
+      asked.current++;
     };
-  }, [showStatus]);
+  }, [askStatus]);
 
   // Only once it's really on screen, or the three-hour timer resets (bo.md). A long
   // conversation can have it out of view, so it waits to be seen.
@@ -216,6 +235,24 @@ export function BoConversation({ initial, country, back, healthData = false, con
   // it came stays where they went. Bo's line and help stay in the window: they're sticky.
   const problemLine = useRef<HTMLDivElement>(null);
   const fullLine = useRef<HTMLDivElement>(null);
+  // Bo's own text is read from its start, never from its button. On arriving with nothing said yet the
+  // page stays at its top, or goes to the text where large text leaves its start out of view; after a send, or under a conversation, it goes to where the text starts.
+  const consentText = useRef<HTMLDivElement>(null);
+  const hasSent = useRef(false);
+  // Until the person does something here, what comes late (the row at the bottom, the pictures) places the
+  // page again: it makes the page longer, and the row would be left lying over Send (Web Tester, #509).
+  const touched = useRef(false);
+  useEffect(() => {
+    const touch = () => {
+      touched.current = true;
+    };
+    const kinds = ["pointerdown", "keydown", "wheel", "touchmove"] as const;
+    for (const kind of kinds) window.addEventListener(kind, touch, { passive: true });
+    return () => {
+      for (const kind of kinds) window.removeEventListener(kind, touch);
+    };
+  }, []);
+  const placedFor = useRef<unknown[] | null>(null);
   const placed = useRef({ noticeShows: 0, full: false, reply: initial.at(-1)?.id });
   // What the person did, not how far the page moved: a phone's keyboard closing as Send goes
   // off moves it too (Reviewer). A scrollbar drag isn't seen, and just goes to the reply.
@@ -239,6 +276,17 @@ export function BoConversation({ initial, country, back, healthData = false, con
     };
   }, [sending]);
   useEffect(() => {
+    // Neither the text nor the box yet, until this browser's yes is read: so arriving moves the page once.
+    if (!askFirst && !boxReady) return;
+    const why = [messages, sending, problem, noticeShows, full, askFirst, boxReady];
+    const onlyLayout = placedFor.current !== null && why.every((v, i) => v === placedFor.current?.[i]);
+    placedFor.current = why;
+    if (onlyLayout && (touched.current || hasSent.current)) return;
+    if (askFirst && messages.length === 0 && !problem && !hasSent.current) {
+      const text = consentText.current;
+      if (text && text.getBoundingClientRect().top > (window.innerHeight - (endRow.current?.offsetHeight ?? 0)) * BO_TEXT_START_MOST) text.scrollIntoView?.({ block: "start" });
+      return;
+    }
     const newNotice = noticeShows !== placed.current.noticeShows;
     const newFull = full && !placed.current.full;
     const last = messages.at(-1);
@@ -246,13 +294,13 @@ export function BoConversation({ initial, country, back, healthData = false, con
     if (!(newReply && scrolledAway.current)) {
       end.current?.scrollIntoView?.({ block: "end" });
       const replies = document.querySelectorAll<HTMLElement>('[data-testid="bo-message-ai"]');
-      const line = problemLine.current ?? (newNotice ? noticeLine.current : newFull ? fullLine.current : newReply ? replies[replies.length - 1] : null);
+      const line = problemLine.current ?? consentText.current ?? (newNotice ? noticeLine.current : newFull ? fullLine.current : newReply ? replies[replies.length - 1] : null);
       // The pinned header, when there is one, is this much of the window's top.
       const top = parseFloat(document.documentElement.style.scrollPaddingTop) || 0;
       if (line && line.getBoundingClientRect().top < top) line.scrollIntoView?.({ block: "start" });
     }
     placed.current = { noticeShows, full, reply: last?.id };
-  }, [messages, sending, problem, noticeShows, full]);
+  }, [messages, sending, problem, noticeShows, full, askFirst, boxReady, pinned, picturesOffered, picturesLimit]);
 
   const tooLong = [...text].length > maxChars;
   const closed = problem !== null && CLOSED.includes(problem);
@@ -279,6 +327,7 @@ export function BoConversation({ initial, country, back, healthData = false, con
     // connection, and that ends as no_answer.
     if (!navigator.onLine) return setProblem("offline");
     const client_key = attempt.current.key;
+    hasSent.current = true;
     setSending(true);
     setProblem(null);
     // A retry sends the picture again: the function checks the key first, and ignores it
@@ -441,13 +490,17 @@ export function BoConversation({ initial, country, back, healthData = false, con
       )}
       {/* Today's pictures used: where attach was, plain text (no button, nothing to tap). In the
           page's flow, above the box, so at large text it scrolls away; help never moves (UX, app #228). */}
-      {picturesAllowed && picturesLimit && !picturesOffered && !closed && !needsConsent && (
+      {picturesAllowed && picturesLimit && !picturesOffered && !closed && boxReady && (
         <p data-testid="bo-picture-limit" className="text-sm text-muted">
           {t("pictureLimit")}
         </p>
       )}
-      {needsConsent && !closed && <BoConsent onGiven={consentGiven} />}
-      {!closed && !needsConsent && (
+      {askFirst && !closed && (
+        <div ref={consentText} data-testid="bo-consent-text">
+          <BoConsent onGiven={consentGiven} />
+        </div>
+      )}
+      {!closed && boxReady && (
         <form
           className={`flex gap-2 ${keyboard ? "flex-row flex-wrap items-end" : "flex-col"}`}
           onSubmit={(e) => {

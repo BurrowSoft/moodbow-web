@@ -65,14 +65,15 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
   const language = savedLanguageRoute(me.profile?.locale, locale, offeredLocales());
   const languageCopy = language ? await languageGateCopy(language, locale) : null;
 
-  // Bo's button, where it could be: the flag, Bo's languages (decision 239) and the person's own
-  // switch. Whether it shows is the function's status (decision 240), asked by the button once the
-  // page is on screen, so no page waits on Bo. The function refuses whatever a client shows.
-  const boMayShow = pageGate("bo-live") !== "hidden" && boSpeaks(locale) && me.settings?.bo_off !== true;
-
   // Insights' name (insightsName): "AI & Insights" only where AI is shown to this person, worked out
   // here once from this request's `me`, so the tab and the "i" shortcut never wait or flip.
   const ai = aiShown(me);
+
+  // Bo's button, where it could be: the flag, Bo's languages (decision 239), where Me → AI is shown
+  // (it's the only switch that turns Bo off), and not turned off by an older app's Use Bo. Whether
+  // it shows is the function's status (decision 240), asked by the button once the page is on
+  // screen, so no page waits on Bo. The function refuses whatever a client shows.
+  const boMayShow = pageGate("bo-live") !== "hidden" && ai && boSpeaks(locale) && me.settings?.bo_off !== true;
 
   const t = await getTranslations("me");
   // The journal's client components get every message (the root layout sends

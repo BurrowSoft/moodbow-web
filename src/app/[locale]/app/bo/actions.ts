@@ -6,7 +6,6 @@ import { pageGate } from "@/lib/conditions";
 import { recordAiConsentAndTurnOn } from "@/lib/journal/aiConsentWrite";
 import { isUuid } from "@/lib/journal/reflect";
 import { gateChanged } from "@/lib/journal/gateChanged";
-import { POLICY_VERSIONS } from "@/lib/legalVersions";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 // The first open's yes: the AI consent, which also turns AI on (the database's rule,
@@ -22,20 +21,6 @@ export async function giveBoConsent(): Promise<{ ok: boolean }> {
   if (!supabase) return { ok: false };
   const error = await recordAiConsentAndTurnOn(supabase);
   if (error?.message.includes("not_authenticated")) return redirect({ href: "/sign-in", locale: await getLocale() });
-  if (error) return { ok: false };
-  gateChanged();
-  return { ok: true };
-}
-
-// Me → Use Bo, off: one transaction on the server sets bo_off (which the button goes
-// with), turns the journal switch off and records the withdrawal, so nothing else is
-// called here. The conversation stays, to read, export and clear. On again goes
-// through the consent, whose grant clears bo_off; the journal switch stays off.
-export async function turnBoOff(): Promise<{ ok: boolean }> {
-  if (pageGate("bo-live") === "hidden") return { ok: false };
-  const supabase = await createSupabaseServerClient();
-  if (!supabase) return { ok: false };
-  const { error } = await supabase.rpc("bo_turn_off", { p_ai_version: POLICY_VERSIONS.ai });
   if (error) return { ok: false };
   gateChanged();
   return { ok: true };

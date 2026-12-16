@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BO_ERROR_TEXT, BO_ERRORS, BO_PICTURE_MAX_BASE64, BO_REASONS, boButtonShows, boCanTurnOn, boPictureField, boReasonProblem, boSpeaks, historyFromRows, parseBoSend, parseBoStatus, type BoStatus } from "./bo";
+import { BO_ERROR_TEXT, BO_ERRORS, BO_PICTURE_MAX_BASE64, BO_REASONS, boButtonShows, boPictureField, boReasonProblem, boSpeaks, historyFromRows, parseBoSend, parseBoStatus, type BoStatus } from "./bo";
 import { BO_PICTURE_MAX_BYTES } from "./boPicture";
 import conditions from "../../../content/conditions.json";
 import messages from "@/messages/en.json";
@@ -37,9 +37,6 @@ describe("what each of the status's reasons shows (bo.md, Client column; decisio
     expect(boButtonShows({ status: "ok", available: true, reason: null, pictures: false, maxChars: 2000 })).toBe(true);
     for (const reason of BO_REASONS) expect(boButtonShows(no(reason)), reason).toBe(reason === "budget" || reason === "consent");
     expect(boButtonShows({ status: "no_answer" })).toBe(false);
-  });
-  it("Me offers Bo back only where the person's own switch, consent or the budget is all that's in the way", () => {
-    for (const reason of BO_REASONS) expect(boCanTurnOn(no(reason)), reason).toBe(reason === "budget" || reason === "bo_off" || reason === "consent");
   });
   it("on Bo's screen a reason is its send error, which closes the box with help", () => {
     expect(boReasonProblem(null)).toBe(null);

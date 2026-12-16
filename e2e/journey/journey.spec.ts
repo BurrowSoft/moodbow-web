@@ -7,7 +7,7 @@ import fr from "../../src/messages/fr.json";
 import { monthsBefore } from "../../src/lib/journal/onThisDay";
 import { axeAtWidths } from "../axe";
 import { POLICY_VERSIONS } from "../../src/lib/legalVersions";
-import { aiConsent, reflectCode, seedEntry, journalToday, aiAvailable, cleanup, configured, confirmEmail, createConfirmedUser, exists, lastWeekMonday, seedCheckIns, newEmail, newPassword, notConfigured, profileLocale, profileSaver, revokeSessions, setProfileLocale, signedUpUnconfirmed, sweep, grantPlusTrial, plusOnStaging, picturesOnStaging, seedMoment, pictureFiles, seedTags, boOff, grantAiConsent } from "./staging";
+import { aiConsent, reflectCode, seedEntry, journalToday, aiAvailable, cleanup, configured, confirmEmail, createConfirmedUser, exists, lastWeekMonday, seedCheckIns, newEmail, newPassword, notConfigured, profileLocale, profileSaver, revokeSessions, setProfileLocale, signedUpUnconfirmed, sweep, grantPlusTrial, plusOnStaging, picturesOnStaging, seedMoment, pictureFiles, seedTags, boOff, turnBoOffInOlderApp, grantAiConsent } from "./staging";
 
 // The launch-critical journeys (1.0), end to end against staging with a
 // throwaway account each: sign-up → confirm → consent → setup → check-in →
@@ -3723,15 +3723,18 @@ test("Plus more reminders on staging: locked when free; with Plus, saved, read b
   }
 });
 
-// The first of Bo's web against the real database (app's migration 018 on staging). The
-// function isn't there yet, so this stops at Me.
-test("Me → Use Bo off: bo_off is set, the switch goes, the conversation row stays; a granted consent clears it", async ({ page }) => {
+// Bo's switch is Me → AI, the only one (2.1), against the real database. Bo's row has none of its own, and someone
+// who turned Bo off in an older app gets Bo back with AI. The function isn't there yet, so this stops at Me. The last
+// part needs staging's global AI switch, which is off outside AI windows: Me → AI isn't shown then.
+test("Me → AI is Bo's switch: Bo's row has none; turning AI on clears an older app's bo_off; off takes the journal switch", async ({ page }) => {
   const email = newEmail();
   const password = newPassword();
   try {
     await signedUpUnconfirmed(email, password);
     await confirmEmail(email);
     await grantAiConsent(email, password);
+    await turnBoOffInOlderApp(email, password);
+    expect(await boOff(email, password)).toBe(true);
     await page.goto("/sign-in");
     await page.locator("#email").fill(email);
     await page.locator("#password").fill(password);
@@ -3740,18 +3743,31 @@ test("Me → Use Bo off: bo_off is set, the switch goes, the conversation row st
     await expect(page).toHaveURL(RegExp("/app$"), { timeout: 20_000 });
     await expect(page.getByTestId("checkin-card")).toBeVisible({ timeout: 15_000 });
     await page.goto("/app/me");
-    const use = page.getByTestId("me-bo-use");
-    await expect(use).toBeChecked();
-    await expect(page.getByTestId("me-bo-journal-note")).toBeVisible();
-    expect(await boOff(email, password)).toBe(false);
-    await use.click();
-    await expect(page.getByTestId("me-bo-journal")).toHaveCount(0);
-    expect(await boOff(email, password)).toBe(true);
-    await page.reload();
-    await expect(page.getByTestId("me-bo")).toBeVisible();
-    await expect(page.getByTestId("me-bo-journal")).toHaveCount(0);
-    await grantAiConsent(email, password);
-    expect(await boOff(email, password)).toBe(false);
+    const row = page.getByTestId("me-bo");
+    await expect(row).toBeVisible();
+    await expect(row.getByTestId("me-bo-empty")).toBeVisible();
+    await expect(row.getByRole("switch")).toHaveCount(0);
+
+    if (await aiAvailable(email, password)) {
+      const ai = page.getByTestId("me-ai-on");
+      await expect(ai).not.toBeChecked();
+      await expect(page.getByTestId("me-ai-off")).toContainText("Bo");
+      await ai.click();
+      await page.getByTestId("me-ai-sheet-turn-on").click();
+      await expect(page.getByTestId("me-ai-bo-stop")).toBeVisible({ timeout: 15_000 });
+      // Bo's row follows on the same page, with its journal switch, off, and the line that goes with it.
+      await expect(page.getByTestId("me-bo-journal")).not.toBeChecked({ timeout: 15_000 });
+      await expect(page.getByTestId("me-bo-journal-note")).toBeVisible();
+      expect(await boOff(email, password)).toBe(false);
+      await expect(ai).not.toHaveAttribute("aria-disabled", "true");
+      await ai.click();
+      await expect(page.getByTestId("me-bo-journal")).toHaveCount(0, { timeout: 15_000 });
+      await expect(row).toBeVisible();
+    } else {
+      console.log("staging's AI switch is off: Me → AI isn't shown, so only the consent's side was checked");
+      await grantAiConsent(email, password);
+      expect(await boOff(email, password)).toBe(false);
+    }
   } finally {
     await cleanup(email);
   }
@@ -3801,6 +3817,13 @@ test("Bo's screen at large text: the header covers nothing, and help is reachabl
       // The box is in view on arriving, without anyone scrolling to it: a click would scroll.
       await page.goto("/app/bo");
       await expect(page.getByTestId("bo-send")).toBeInViewport({ ratio: 1 });
+      // And nothing lies over it: in the viewport is also true under the row at the bottom.
+      await expect
+        .poll(() => page.getByTestId("bo-send").evaluate((b) => {
+          const r = b.getBoundingClientRect();
+          return [r.top + 4, (r.top + r.bottom) / 2, r.bottom - 4].every((y) => b.contains(document.elementFromPoint((r.left + r.right) / 2, y)));
+        }), { message: `Send is clear on arriving, ${percent}%` })
+        .toBe(true);
 
       // Enough of a conversation to scroll under the header.
       for (let n = 0; n < 6; n++) {
