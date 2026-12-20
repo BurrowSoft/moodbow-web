@@ -9,7 +9,7 @@ es-draft: true
 Su cara sigue tu ánimo. En Hoy y en Cronología es un dibujo con frases fijas, no IA, así que se queda aunque desactives la IA. Chatear con ella es hablar con Bo, la IA de Moodbow: consulta **Hablar con Bo**.
 
 **Elegir otra mascota**
-**Yo → Elige tu mascota** muestra las 15 mascotas. En las versiones más recientes, **Cambiar de mascota** en Hoy también abre esa pantalla. Cualquiera puede echar un vistazo: toca una mascota para verla en grande, y toca los ánimos para ver cómo reacciona. Para hacerla tuya, toca el botón de debajo.
+**Yo → Elige tu mascota** muestra las 15 mascotas. En las versiones más recientes, también puedes tocar la huella que aparece sobre tu mascota en Hoy. Cualquiera puede echar un vistazo: toca una mascota para verla en grande, y toca los ánimos para ver cómo reacciona. Para hacerla tuya, toca el botón de debajo.
 
 Elegir una mascota distinta de Bo es parte de **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi y Arco. Sin Plus, el botón abre Moodbow Plus.
 
