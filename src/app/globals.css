@@ -546,6 +546,24 @@ input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], 
 .legal-prose th,
 .legal-prose td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
 .legal-prose th { color: var(--text); font-weight: 500; background: var(--surface); }
+/* Below 30rem each row stacks into a block, each cell under its column's name (UX: nothing sideways at
+   320 px, 100 % or 200 %). rem, so it follows the text size: 480 px at 100 %, 960 px at 200 % (UX: large
+   text on a 480-768 px screen gets the blocks too); wide screens at 100 % stay as they were. The name is
+   the cell's data-label (lib/legalContent labelledTables), drawn by CSS with empty alt text so screen
+   readers don't say it twice: they keep the table's header row, which is only visually hidden (still
+   rendered, so the page's words and text are unchanged). */
+@media (width < 30rem) {
+  .legal-prose table,
+  .legal-prose tbody,
+  .legal-prose tr,
+  .legal-prose td { display: block; }
+  .legal-prose thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .legal-prose tr { border: 1px solid var(--border); }
+  .legal-prose tr + tr { margin-top: 0.75rem; }
+  .legal-prose td { border: 0; }
+  .legal-prose td + td { border-top: 1px solid var(--border); }
+  .legal-prose td[data-label]::before { content: attr(data-label); content: attr(data-label) / ""; display: block; color: var(--text); font-weight: 500; }
+}
 /* Facts still to confirm (⏳, [VITOR]): visible on drafts only (a page can't go live with any). */
 .legal-prose mark.legal-todo { background: var(--draft-bg); color: var(--draft-text); padding: 0 0.2em; border-radius: 0.25rem; }
 /* Below the wide layout (rem-based, so large text counts as narrow), type stops growing at about

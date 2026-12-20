@@ -253,6 +253,42 @@ test.describe("language: the offered ones, and Italian as a draft", () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
+  // UX (mw320, Web Tester): at 320 px a row stacks into a block, each cell under its column's name, and
+  // nothing scrolls sideways inside the table's box. From 480 px (30rem) it's the table as before; with
+  // 200 % text the blocks go on up to 960 px (UX, #525).
+  test("/privacy at 320 px: table rows stack, each cell under its column's name; a table from 480 px", async ({ page, browserName }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    expect((await page.goto("/privacy"))?.status()).toBe(200);
+    const narrow = await page.evaluate(() => {
+      const cells = [...document.querySelectorAll<HTMLTableCellElement>(".legal-prose td")];
+      const header = (td: HTMLTableCellElement) => td.closest("table")!.querySelectorAll("thead th")[td.cellIndex]?.textContent?.trim();
+      return {
+        cells: cells.length,
+        blocks: cells.filter((td) => getComputedStyle(td).display === "block").length,
+        labelled: cells.filter((td) => td.dataset.label && td.dataset.label === header(td) && getComputedStyle(td, "::before").content !== "none").length,
+        sideways: [...document.querySelectorAll<HTMLElement>(".legal-prose .table-scroll")].filter((box) => box.scrollWidth > box.clientWidth).length,
+        past: cells.filter((td) => td.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5).length,
+      };
+    });
+    expect(narrow.cells).toBeGreaterThan(0);
+    expect(narrow).toEqual({ cells: narrow.cells, blocks: narrow.cells, labelled: narrow.cells, sideways: 0, past: 0 });
+    await page.setViewportSize({ width: 480, height: 800 });
+    expect(await page.evaluate(() => [...document.querySelectorAll(".legal-prose td")].every((td) => getComputedStyle(td).display === "table-cell" && getComputedStyle(td, "::before").content === "none"))).toBe(true);
+    if (browserName !== "chromium") return;
+    // 200 % text (Chrome's text size, Page.setFontSizes): blocks at 600 px, nothing sideways; a table at 960 px.
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32, fixed: 26 } });
+    await page.setViewportSize({ width: 600, height: 800 });
+    await page.reload();
+    const large = await page.evaluate(() => ({
+      table: [...document.querySelectorAll(".legal-prose td")].filter((td) => getComputedStyle(td).display !== "block").length,
+      sideways: [...document.querySelectorAll<HTMLElement>(".legal-prose .table-scroll")].filter((box) => box.scrollWidth > box.clientWidth).length,
+    }));
+    expect(large).toEqual({ table: 0, sideways: 0 });
+    await page.setViewportSize({ width: 960, height: 800 });
+    expect(await page.evaluate(() => [...document.querySelectorAll(".legal-prose td")].every((td) => getComputedStyle(td).display === "table-cell"))).toBe(true);
+  });
+
   // Vitor, UX & PM 2026-11-06: on phone widths only, every public page.
   test("Try the app: in the footer on a phone width, not on a desktop", async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 640 });
