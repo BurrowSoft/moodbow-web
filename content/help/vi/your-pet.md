@@ -10,15 +10,26 @@ Khuôn mặt của thú cưng thay đổi theo tâm trạng của bạn. Trên H
 **Chọn thú cưng khác**
 **Tôi → Chọn thú cưng của bạn** hiện cả 15 thú cưng. Trong các phiên bản mới hơn, bạn cũng có thể chạm vào dấu chân trên thú cưng của bạn ở Hôm nay. Ai cũng có thể xem: chạm vào một thú cưng để xem lớn, và chạm vào các tâm trạng để xem nó phản ứng thế nào. Để chọn một thú cưng làm của bạn, chạm vào nút bên dưới.
 
-Chọn thú cưng khác Bo là một phần của **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi và Arco. Nếu không có Plus, nút đó sẽ mở Moodbow Plus.
+{pending:!paws_live}Chọn thú cưng khác Bo là một phần của **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi và Arco. Nếu không có Plus, nút đó sẽ mở Moodbow Plus.{/pending}{pending:paws_live}**Nhận nuôi thú cưng bằng dấu chân**
+Bo luôn là thú cưng đầu tiên của bạn. Bạn có thể nhận nuôi những thú cưng khác bằng dấu chân.
 
-Khuôn mặt thú cưng của bạn hiện ở giữa thanh dưới cùng, còn tên hiện trong cuộc trò chuyện. Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với Bo cho đến khi chọn lại.
+Bạn nhận 1 dấu chân cho mỗi ngày bạn check-in. Những ngày trước khi Moodbow có dấu chân không được tính. Một lần check-in được dấu chân vào đúng ngày đó hoặc ngày hôm sau. Các lần check-in thêm sau này cho những ngày trước đó không được dấu chân.
+
+Một thú cưng có giá 3, 7 hoặc 14 dấu chân. Giá của mỗi thú cưng hiện trên thú cưng đó trong **Chọn thú cưng của bạn**. Khi bạn có đủ dấu chân, hãy chạm vào nút ở dưới cùng; nút đó ghi rõ giá.
+
+Cần có kết nối để nhận nuôi thú cưng. Thú cưng bạn đã nhận nuôi luôn là của bạn, và bạn có thể đổi giữa các thú cưng của mình bất cứ lúc nào.
+
+Với **Moodbow Plus**, bạn có tất cả thú cưng cùng lúc.
+
+Dấu chân và thú cưng của bạn thuộc về tài khoản của bạn. Để giữ chúng nếu bạn mất hoặc đổi điện thoại, hãy thêm email: xem **Sao lưu nhật ký**.{/pending}
+
+Khuôn mặt thú cưng của bạn hiện ở giữa thanh dưới cùng, còn tên hiện trong cuộc trò chuyện. {pending:!paws_live}Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với Bo cho đến khi chọn lại.{/pending}{pending:paws_live}Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với Bo. Những thú cưng bạn đã nhận nuôi bằng dấu chân vẫn là của bạn, nên bạn có thể chọn lại chúng mà không mất phí.{/pending}
 
 **Ẩn thú cưng của bạn**
 Trong các phiên bản mới hơn của ứng dụng, hãy bật **Ẩn …** trong **Tôi**, hoặc trong menu ở góc trên bên phải phòng của thú cưng. Chỉ hình biến mất. Phần chữ vẫn còn.
 
 **Nếu Plus kết thúc**
-Thú cưng của bạn trở lại là Bo. Nếu Plus quay lại, thú cưng bạn đã chọn cũng quay lại.
+{pending:!paws_live}Thú cưng của bạn trở lại là Bo. Nếu Plus quay lại, thú cưng bạn đã chọn cũng quay lại.{/pending}{pending:paws_live}Dấu chân của bạn và những thú cưng bạn đã nhận nuôi bằng dấu chân vẫn là của bạn. Nếu thú cưng của bạn không phải là một trong số đó, nó trở lại là Bo. Nếu Plus quay lại, thú cưng bạn đã chọn cũng quay lại.{/pending}
 
 Chúng tôi đếm, theo tổng số mỗi ngày, không liên kết với bạn hay điện thoại của bạn, những thú cưng được xem, được chọn và được hiển thị mỗi ngày, và những thú cưng nào dẫn đến Plus, cũng như số lần thú cưng bị ẩn hoặc được hiện lại.
 
