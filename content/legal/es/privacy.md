@@ -1,7 +1,7 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 30ab49a9e6cf1054e6dabb3749c072737699284ea2fbca8389bd4e46cd1ad1d2
+  en-sha256: 92a0722ca02a77d2ab35f8810994ceda7a0c12a3f6a9f25c7f5166eab3947143
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
@@ -34,6 +34,7 @@ Moodbow es un diario privado creado por Vitor Carvalho, que opera como BurrowSof
 {pending:safety_plan_live|app_safety_plan}**Tu plan de seguridad:** el plan que escribes. Puede incluir los nombres y los números de teléfono de las personas y los servicios que elijas anotar. Se guardan con tu diario, protegidos de la misma forma, se incluyen cuando exportas tus datos y se eliminan cuando los eliminas. Moodbow nunca los contacta: una llamada solo ocurre si tocas un número, a través del marcador de tu propio teléfono.{/pending}
 {pending:pictures_live|app_pictures}**Fotos en tus momentos (Moodbow Plus):** si añades fotos a un momento, se guardan con tu diario en el almacenamiento de nuestro proveedor de base de datos en la UE, solo tú puedes verlas y se incluyen cuando exportas tus datos. La ubicación y otros datos ocultos se quitan antes de subirlas. Cuando eliminas una foto, su entrada o tu cuenta, desaparece de Moodbow de inmediato; durante un minuto como máximo, una copia que hubieras abierto puede seguir siendo accesible desde tu propia cuenta, y nadie más puede acceder a ella. Los archivos eliminados se quitan de nuestro almacenamiento activo en el plazo de un día.{/pending}
 {pending:wear}**Reloj:** un estado de ánimo que tocas en el reloj se guarda como cualquier registro de un toque. El reloj no guarda nada y nunca se conecta a nuestros servidores.{/pending}
+**Mascotas y patitas:** las mascotas que conseguiste con patitas, y tus patitas: una por cada día en que haces un registro, y las que usaste. Se incluyen cuando exportas tus datos y se eliminan cuando eliminas tu cuenta.
 **Tus ajustes:** idioma, país, zona horaria, hora{pending:plus}s{/pending} del recordatorio y tus opciones de IA (activada o desactivada, tono, áreas de enfoque).
 **Contenido de IA (solo si la IA está activada):** las reflexiones y los informes que la IA escribe para ti{pending:ai_memory}, y los datos breves que Moodbow recuerda sobre ti, que puedes ver, editar y eliminar en Yo → Lo que Moodbow recuerda{/pending}.
 **Uso de la IA:** por cada solicitud a la IA, la función, el modelo, el número de tokens, el costo y los créditos usados. No el texto de tus entradas ni el de la respuesta de la IA. En Bo, solo registramos cuándo se envió cada mensaje y si tenía una foto, no el modelo, los tokens ni el costo.
@@ -113,7 +114,7 @@ Las funciones de IA son opcionales y siguen desactivadas hasta que las activas e
 
 ### 5. Cuánto tiempo lo conservamos
 - Todo se conserva hasta que lo elimines o elimines tu cuenta, salvo que esta política indique otra cosa.
-- **Eliminar tu cuenta** quita de inmediato tu diario, tus registros, tu contenido de IA, tus ajustes, tu historial de créditos y tus datos de acceso de nuestra base de datos activa.
+- **Eliminar tu cuenta** quita de inmediato tu diario, tus registros, tus mascotas y patitas, tu contenido de IA, tus ajustes, tu historial de créditos y tus datos de acceso de nuestra base de datos activa.
 - **Tu conversación con Bo** se conserva hasta que la borres o elimines tu cuenta. La copia de una respuesta que reportas se elimina 90 días después del reporte, salvo que debamos conservarla más tiempo según nuestro procedimiento para material ilegal, y se elimina con tu cuenta en cualquier caso. El registro de una detención se conserva hasta que la levantemos, y se elimina con tu cuenta. Cuando eliminas tu cuenta, también pedimos a Anthropic que elimine el identificador que creamos para ti; Anthropic puede conservar sus propios registros de seguridad.
 {pending:app_suggest}- **Las ideas que nos envías** y nuestras respuestas se conservan hasta que elimines tu cuenta, y entonces se eliminan con ella.{/pending}
 {pending:plus|app_plus}- Los registros de pago que guardan Stripe, Google Play o el App Store siguen sus propias reglas; eliminar tu cuenta de Moodbow cancela una suscripción web y quita nuestra copia. Una suscripción de Google Play o del App Store hay que cancelarla allí; eliminar tu cuenta no la detiene.{/pending}
