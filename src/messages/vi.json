@@ -653,7 +653,6 @@
     "meAi": "AI",
     "reflectAnswer": "Viết câu trả lời của bạn",
     "meAiOn": "Lời phản hồi từ AI và báo cáo",
-    "consentAiTitle": "Lời phản hồi từ AI và báo cáo (tùy chọn)",
     "consentAiBody": "Để viết lời phản hồi và báo cáo, Moodbow gửi các bài viết và dữ liệu bạn ghi lại đến nhà cung cấp AI của chúng tôi, Anthropic (Hoa Kỳ), chỉ khi cần. Dữ liệu này không được dùng để huấn luyện mô hình AI. Bạn có thể tắt tính năng này bất cứ lúc nào trong Tôi → AI.",
     "aiConfirmTitle": "Bật AI?",
     "aiConfirmTurnOn": "Bật AI",
