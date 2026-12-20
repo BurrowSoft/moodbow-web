@@ -6,7 +6,7 @@ it-draft: true
 ---
 {pending:app_bo_two}{pending:plus|app_plus}Nell'app Moodbow, una piccola mascotte ti fa compagnia in **Oggi**, in **Cronologia** e nella chat. Tutti iniziano con Bo, e Bo è gratis.
 
-Il suo viso segue il tuo umore. In Oggi e in Cronologia è un disegno con frasi fisse, non AI, quindi resta anche se disattivi l'AI. Chattare con lei è parlare con Bo, l'AI di Moodbow: vedi **Parlare con Bo**.
+Il suo viso segue il tuo umore. In Oggi e in Cronologia è un disegno con frasi fisse, non IA, quindi resta anche se disattivi l'IA. Chattare con lei è parlare con Bo, l'IA di Moodbow: vedi **Parlare con Bo**.
 
 **Scegliere un'altra mascotte**
 **Profilo → Scegli la tua mascotte** mostra tutte le 15 mascotte. Nelle versioni più recenti puoi anche toccare la zampa sulla tua mascotte in Oggi. Chiunque può dare un'occhiata: tocca una mascotte per vederla in grande e tocca gli umori per vedere come reagisce. Per farla tua, tocca il pulsante sotto.

@@ -4,7 +4,7 @@ summary: Registra umore, sonno, movimento e stress in pochi secondi.
 topic: Your journal
 it-draft: true
 ---
-In **Oggi**, tocca come ti senti. È l'unica parte obbligatoria.{pending:app_bo_two} Nell'app, la tua mascotte sta sulla card del check-in e reagisce all'umore che tocchi, ancora prima di salvare. Le sue parole lì sono frasi fisse, non AI, quindi compaiono anche con l'AI disattivata. Dove Bo è disponibile, tocca il pulsante al centro della barra in basso per aprire la chat.{/pending} Se vuoi, aggiungi:
+In **Oggi**, tocca come ti senti. È l'unica parte obbligatoria.{pending:app_bo_two} Nell'app, la tua mascotte sta sulla card del check-in e reagisce all'umore che tocchi, ancora prima di salvare. Le sue parole lì sono frasi fisse, non IA, quindi compaiono anche con l'IA disattivata. Dove Bo è disponibile, tocca il pulsante al centro della barra in basso per aprire la chat.{/pending} Se vuoi, aggiungi:
 - **Sonno:** le ore e come hai dormito
 - **Movimento:** quanti minuti di movimento hai fatto (anche una passeggiata conta; un giorno di riposo va benissimo)
 - **Stress:** da basso ad alto
