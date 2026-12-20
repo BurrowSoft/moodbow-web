@@ -31,10 +31,10 @@ Toque em "Quer conversar com alguém?". Ele mostra linhas de apoio e números de
 - Sua conversa não é usada para treinar modelos de IA.
 
 **Seu diário**
-O Bo não lê o seu diário, a menos que você ative "Deixar o Bo ler meus check-ins e anotações recentes" em Perfil. Se ativar, seus check-ins e anotações dos últimos 7 dias vão para a Anthropic com cada mensagem. Você pode desativar quando quiser.
+O Bo não lê o seu diário, a menos que você ative "Deixar Bo ler meus check-ins e anotações recentes" em Perfil. Se ativar, seus check-ins e anotações dos últimos 7 dias vão para a Anthropic com cada mensagem. Você pode desativar quando quiser.
 
 **Apagar, exportar ou parar**
-Em Perfil, em "Sua conversa com o Bo", você pode exportar ou apagar. Apagar remove a conversa do Moodbow e não dá para desfazer; o que a Anthropic já recebeu segue os prazos de exclusão dela, indicados acima.
+Em Perfil, em "Sua conversa com Bo", você pode exportar ou apagar. Apagar remove a conversa do Moodbow e não dá para desfazer; o que a Anthropic já recebeu segue os prazos de exclusão dela, indicados acima.
 
 Para desativar o Bo, desative a IA em **Perfil → IA**. Isso interrompe o Bo, as reflexões e os relatórios. Sua conversa fica até você apagá-la. Para ter o Bo de volta, ative a IA de novo em **Perfil → IA**.
 
