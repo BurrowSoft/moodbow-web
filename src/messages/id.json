@@ -653,7 +653,6 @@
     "meAi": "AI",
     "reflectAnswer": "Tulis jawabanmu",
     "meAiOn": "Refleksi AI dan laporan",
-    "consentAiTitle": "Refleksi AI dan laporan (opsional)",
     "consentAiBody": "Untuk menulis refleksi dan laporan, Moodbow mengirim catatan dan log-mu ke penyedia AI kami, Anthropic (AS), hanya saat diperlukan. Data ini tidak dipakai untuk melatih model AI. Kamu bisa mematikannya kapan saja di Saya → AI.",
     "aiConfirmTitle": "Nyalakan AI?",
     "aiConfirmTurnOn": "Nyalakan AI",

@@ -653,7 +653,6 @@
     "meAi": "IA",
     "reflectAnswer": "Écrire votre réponse",
     "meAiOn": "Réflexions et rapports IA",
-    "consentAiTitle": "Réflexions et rapports IA (facultatif)",
     "consentAiBody": "Pour écrire des réflexions et des rapports, Moodbow envoie vos notes et vos bilans d'humeur à notre fournisseur d'IA, Anthropic (États-Unis), uniquement quand c'est nécessaire. Ils ne servent pas à entraîner des modèles d'IA. Vous pouvez désactiver cette option à tout moment dans Moi → IA.",
     "aiConfirmTitle": "Activer l'IA ?",
     "aiConfirmTurnOn": "Activer l'IA",
