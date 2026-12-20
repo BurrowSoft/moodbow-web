@@ -9,7 +9,7 @@ fr-draft: true
 Son visage suit votre humeur. Dans Aujourd'hui et Chronologie, c'est un dessin avec des phrases fixes, pas de l'IA : il reste donc même si vous désactivez l'IA. Discuter avec lui, c'est parler à Bo, l'IA de Moodbow : voir **Parler avec Bo**.
 
 **Choisir un autre compagnon**
-**Moi → Choisissez votre compagnon** montre les 15 compagnons. Dans les versions plus récentes, **Changer de compagnon** dans Aujourd'hui ouvre aussi cet écran. Tout le monde peut les découvrir : appuyez sur un compagnon pour le voir en grand, et sur les humeurs pour voir comment il réagit. Pour en faire le vôtre, appuyez sur le bouton en dessous.
+**Moi → Choisissez votre compagnon** montre les 15 compagnons. Dans les versions plus récentes, vous pouvez aussi appuyer sur la patte affichée sur votre compagnon dans Aujourd'hui. Tout le monde peut les découvrir : appuyez sur un compagnon pour le voir en grand, et sur les humeurs pour voir comment il réagit. Pour en faire le vôtre, appuyez sur le bouton en dessous.
 
 Choisir un autre compagnon que Bo fait partie de **Moodbow Plus** : Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi et Arco. Sans Plus, le bouton ouvre Moodbow Plus.
 

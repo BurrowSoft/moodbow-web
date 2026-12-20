@@ -34,7 +34,9 @@ Chạm “Bạn muốn nói chuyện với ai đó?”. Nút này hiển thị c
 Bo không đọc nhật ký của bạn trừ khi bạn bật “Cho Bo đọc các check-in và bài viết gần đây của mình” trong Tôi. Nếu bạn bật, các check-in và bài viết của bạn trong 7 ngày qua sẽ được gửi đến Anthropic cùng mỗi tin nhắn. Bạn có thể tắt bất cứ lúc nào.
 
 **Xóa, xuất hoặc dừng**
-Trong Tôi, ở mục “Cuộc trò chuyện của bạn với Bo”, bạn có thể xuất cuộc trò chuyện, xóa cuộc trò chuyện, hoặc tắt “Dùng Bo”. Xóa sẽ xóa cuộc trò chuyện khỏi Moodbow và không thể hoàn tác; những gì Anthropic đã nhận sẽ theo thời hạn xóa của riêng họ, nêu ở trên. Tắt “Dùng Bo” sẽ dừng tin nhắn mới và tắt công tắc nhật ký; cuộc trò chuyện vẫn còn cho đến khi bạn xóa.{pending:app_bo_two} Trong ứng dụng, phòng của Bo vẫn còn, với thú cưng của bạn và nút **Bật lên**.{/pending}
+Trong Tôi, ở mục “Cuộc trò chuyện của bạn với Bo”, bạn có thể xuất cuộc trò chuyện hoặc xóa cuộc trò chuyện. Xóa sẽ xóa cuộc trò chuyện khỏi Moodbow và không thể hoàn tác; những gì Anthropic đã nhận sẽ theo thời hạn xóa của riêng họ, nêu ở trên.
+
+Để tắt Bo, hãy tắt AI trong **Tôi → AI**. Khi đó, Bo, lời phản hồi và báo cáo đều sẽ dừng lại. Cuộc trò chuyện vẫn còn cho đến khi bạn xóa. Để dùng lại Bo, hãy bật lại AI trong **Tôi → AI**.
 
 **Giới hạn**
 Bạn có thể gửi miễn phí 5 tin nhắn mỗi ngày. {pending:plus|app_plus}Với Plus thì không giới hạn mỗi ngày, nhưng sau rất nhiều tin nhắn, Bo có thể cần nghỉ một chút. {/pending}Nếu Bo hiện không khả dụng hoặc bạn đã đạt giới hạn, phần còn lại của Moodbow vẫn hoạt động bình thường, và sự hỗ trợ vẫn ở đó.

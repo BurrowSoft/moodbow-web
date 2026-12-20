@@ -34,7 +34,9 @@ Tap "Want to talk to someone?". It shows helplines and emergency numbers where w
 Bo doesn't read your journal unless you turn on "Let Bo read my recent check-ins and entries" in Me. If you do, your check-ins and entries from the last 7 days go to Anthropic with each message. You can turn it off at any time.
 
 **Clear, export or stop**
-In Me, under "Your conversation with Bo", you can export it, clear it, or turn off "Use Bo". Clearing deletes it from Moodbow and can't be undone; what Anthropic already received follows its own deletion times, above. Turning off "Use Bo" stops new messages and turns off the journal switch; your conversation stays until you clear it.{pending:app_bo_two} In the app, Bo's room stays, with your pet and **Turn it on**.{/pending}
+In Me, under "Your conversation with Bo", you can export it or clear it. Clearing deletes it from Moodbow and can't be undone; what Anthropic already received follows its own deletion times, above.
+
+To turn Bo off, turn AI off in **Me → AI**. That stops Bo, reflections and reports. Your conversation stays until you clear it. To bring Bo back, turn AI on again in **Me → AI**.
 
 **Limits**
 You can send 5 messages a day for free. {pending:plus|app_plus}With Plus there's no daily limit, but after a lot of messages Bo may need a short break. {/pending}If Bo isn't available right now or you've reached the limit, the rest of Moodbow works as usual, and help is still there.

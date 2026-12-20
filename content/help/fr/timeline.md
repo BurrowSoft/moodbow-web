@@ -8,7 +8,7 @@ fr-draft: true
 
 {pending:app_bo_two}Dans l'app, le haut de la Chronologie prend la couleur de votre dernière humeur, avec le mois et le nombre de bilans de ce mois.
 
-Sous le calendrier, une petite carte de votre compagnon, comme **Un mot de Bo**, peut montrer l'une de vos tendances, formulée comme dans Statistiques. Elle vient de vos bilans, pas de l'IA. Elle ne s'affiche que s'il y a une tendance à montrer{pending:plus|app_plus}, et une tendance réservée à Plus ne s'y affiche qu'avec Plus{/pending}.{/pending}
+Sous le calendrier, une petite carte de votre compagnon, comme **Un mot signé Bo**, peut montrer l'une de vos tendances, formulée comme dans Statistiques. Elle vient de vos bilans, pas de l'IA. Elle ne s'affiche que s'il y a une tendance à montrer{pending:plus|app_plus}, et une tendance réservée à Plus ne s'y affiche qu'avec Plus{/pending}.{/pending}
 
 Ouvrez un jour pour tout voir, le modifier, ou ajouter un bilan ou une note pour ce jour-là.
 

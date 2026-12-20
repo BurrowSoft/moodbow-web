@@ -9,7 +9,7 @@ de-draft: true
 Sein Gesicht folgt deiner Stimmung. Unter Heute und im Verlauf ist er eine Zeichnung mit festen Sätzen, keine KI, deshalb bleibt er auch, wenn du KI ausschaltest. Mit ihm zu chatten ist Bo, die KI von Moodbow: siehe **Mit Bo sprechen**.
 
 **Einen anderen Begleiter wählen**
-**Ich → Wähle deinen Begleiter** zeigt alle 15 Begleiter. In neueren Versionen öffnet auch **Begleiter wechseln** unter Heute diese Auswahl. Alle können sich umsehen: Tippe auf einen Begleiter, um ihn groß zu sehen, und tippe auf die Stimmungen, um zu sehen, wie er reagiert. Um einen zu deinem zu machen, tippe auf den Knopf darunter.
+**Ich → Wähle deinen Begleiter** zeigt alle 15 Begleiter. In neueren Versionen kannst du auch unter Heute auf die Pfote an deinem Begleiter tippen. Alle können sich umsehen: Tippe auf einen Begleiter, um ihn groß zu sehen, und tippe auf die Stimmungen, um zu sehen, wie er reagiert. Um einen zu deinem zu machen, tippe auf den Knopf darunter.
 
 Einen anderen Begleiter als Bo zu wählen gehört zu **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi und Arco. Ohne Plus öffnet der Knopf Moodbow Plus.
 
