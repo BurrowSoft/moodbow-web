@@ -158,7 +158,7 @@ export function renderLegal(source: string, met: (id: string) => boolean = isPen
   const html = marked.parse(body, { async: false, gfm: true }) as string;
   // Names never hyphenate (UX, 19 Nov), even where the large-text hyphen rule is on; the support address breaks only
   // after its "@" (UX, 20 Nov).
-  return { title, html: scrollableTables(supportAddressHtml(wholeNamesHtml(html))), hidden };
+  return { title, html: labelledTables(scrollableTables(supportAddressHtml(wholeNamesHtml(html)))), hidden };
 }
 
 // Stable anchors for a legal page's sections (App Review is pointed at
@@ -206,5 +206,33 @@ export function scrollableTables(html: string): string {
       return match;
     }
     return `<div class="table-scroll" role="region" tabindex="0" aria-label="${heading || "Table"}">${match}</div>`;
+  });
+}
+
+// On a narrow screen (below 480 px, globals.css) each row stacks into a
+// block and each cell shows its column's name above it (UX: "Column:
+// value"). The name comes from CSS (td::before, attr(data-label)), so the
+// page's words stay exactly the ones marked rendered: each <td> only gets
+// data-label, its column's <th> text (already escaped by marked).
+// display:block takes a table's meaning away in some browsers, so the parts
+// carry their roles explicitly: screen readers still get a table with its
+// header row. Markup only.
+export function labelledTables(html: string): string {
+  return html.replace(/<table>([\s\S]*?)<\/table>/g, (_match, inner: string) => {
+    const head = /<thead>([\s\S]*?)<\/thead>/.exec(inner)?.[1] ?? "";
+    const labels = [...head.matchAll(/<th(?:\s[^>]*)?>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+    let column = 0;
+    const body = inner
+      .replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">')
+      .replace(/<th(\s[^>]*)?>/g, (_tag, attrs: string | undefined) => `<th role="columnheader"${attrs ?? ""}>`)
+      .replace(/<tr>|<td(\s[^>]*)?>/g, (tag: string, attrs: string | undefined) => {
+        if (tag === "<tr>") {
+          column = 0;
+          return '<tr role="row">';
+        }
+        const label = labels[column++];
+        return `<td role="cell"${label ? ` data-label="${label}"` : ""}${attrs ?? ""}>`;
+      });
+    return `<table role="table">${body}</table>`;
   });
 }

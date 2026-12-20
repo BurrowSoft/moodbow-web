@@ -6,7 +6,7 @@ import { ALL_LOCALES, routing } from "@/i18n/routing";
 import messages from "@/messages/en.json";
 import thMessages from "@/messages/th.json";
 import { conditionMet, type ConditionId } from "./conditions";
-import { applyNoticeDate, applyPending, COMING_POLICY, comingPolicyMet, isPendingMet, legalDate, legalLocale, legalSource, needsNoticeDate, pendingIds, renderLegal, scrollableTables, SECTION_IDS, sectionIds, todos, type LegalSlug } from "./legalContent";
+import { applyNoticeDate, applyPending, COMING_POLICY, comingPolicyMet, isPendingMet, labelledTables, legalDate, legalLocale, legalSource, needsNoticeDate, pendingIds, renderLegal, scrollableTables, SECTION_IDS, sectionIds, todos, type LegalSlug } from "./legalContent";
 import { BACKUP_RETENTION_DAYS } from "./site";
 
 const PAGES: { slug: LegalSlug; gate: ConditionId }[] = [
@@ -190,9 +190,9 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
   });
 
   it("tables survive hidden rows: §2 keeps 4 body rows, §3 keeps 5, no literal '|' lines", () => {
-    const tables = page.html.split("<table>").slice(1).map((t) => t.split("</table>")[0]);
+    const tables = page.html.split("<table role=\"table\">").slice(1).map((t) => t.split("</table>")[0]);
     expect(tables).toHaveLength(2);
-    const bodyRows = (t: string) => (t.split("<tbody>")[1] ?? "").match(/<tr>/g)?.length ?? 0;
+    const bodyRows = (t: string) => (t.split("<tbody role=\"rowgroup\">")[1] ?? "").match(/<tr role="row">/g)?.length ?? 0;
     expect(bodyRows(tables[0])).toBe(4);
     expect(bodyRows(tables[1])).toBe(5);
     expect(page.html.split("\n").some((line) => line.startsWith("|") || line.startsWith("<p>|"))).toBe(false);
@@ -201,9 +201,9 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
   // axe scrollable-region-focusable at 390 px (Web Tester): each table's
   // sideways scroller is a focusable region named by its section.
   it("each table scrolls in a keyboard-reachable region named by its section", () => {
-    const regions = [...page.html.matchAll(/<div class="table-scroll" role="region" tabindex="0" aria-label="([^"]*)"><table>/g)].map((m) => m[1]);
+    const regions = [...page.html.matchAll(/<div class="table-scroll" role="region" tabindex="0" aria-label="([^"]*)"><table role="table">/g)].map((m) => m[1]);
     expect(regions).toEqual(["2. Why we use it, and on what legal basis", "3. Who processes your data for us"]);
-    expect(page.html.match(/<table>/g)).toHaveLength(2);
+    expect(page.html.match(/<table role="table">/g)).toHaveLength(2);
     expect(page.html.match(/<\/table><\/div>/g)).toHaveLength(2);
   });
 
@@ -216,8 +216,40 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
     expect(scrollableTables("<table></table>")).toBe('<div class="table-scroll" role="region" tabindex="0" aria-label="Table"><table></table></div>');
   });
 
+  // UX: below 480 px each row stacks, each cell under its column's name ("Column: value").
+  it("each body cell carries its column's name, and the parts their table roles", () => {
+    const labels = [...page.html.matchAll(/<td role="cell" data-label="([^"]*)">/g)].map((m) => m[1]);
+    expect(labels).toEqual([...Array(4).fill(["Purpose", "Legal basis"]), ...Array(5).fill(["Provider", "What for", "Where"])].flat());
+    expect(page.html.match(/<td[\s>]/g)).toHaveLength(labels.length);
+    expect(page.html.match(/<th role="columnheader">/g)).toHaveLength(5);
+    expect(page.html.match(/<th[\s>]/g)).toHaveLength(5);
+    expect(page.html.match(/<tr role="row">/g)).toHaveLength(11);
+    expect(page.html.match(/<tr[\s>]/g)).toHaveLength(11);
+  });
+
+  // UX: layout only, not one word changes. Without the tags, the text is exactly what it was.
+  it("the labels are markup only: the page's text is the same, in English and Spanish", () => {
+    const text = (html: string) => html.replace(/<[^>]+>/g, "");
+    for (const language of ["en", "es"] as const) {
+      const source = legalSource("privacy", language);
+      const before = renderLegal(source, () => false).html.replace(/<table role="table">/g, "<table>");
+      const unlabelled = before.replace(/ role="[a-z]+"| data-label="[^"]*"/g, (attr) => (attr.startsWith(' role="region"') ? attr : ""));
+      expect(text(before)).toBe(text(unlabelled));
+      expect(labelledTables(unlabelled)).toBe(renderLegal(source, () => false).html);
+    }
+  });
+
+  it("labelledTables: escaped header text, aligned cells, rows without a header", () => {
+    const html = '<table>\n<thead>\n<tr>\n<th align="left">A &amp; <em>b</em></th>\n<th>C</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align="left">x</td>\n<td><strong>y</strong></td>\n</tr>\n<tr>\n<td align="left">z</td>\n<td>w</td>\n</tr>\n</tbody></table>\n';
+    expect(labelledTables(html)).toBe(
+      '<table role="table">\n<thead role="rowgroup">\n<tr role="row">\n<th role="columnheader" align="left">A &amp; <em>b</em></th>\n<th role="columnheader">C</th>\n</tr>\n</thead>\n<tbody role="rowgroup"><tr role="row">\n<td role="cell" data-label="A &amp; b" align="left">x</td>\n<td role="cell" data-label="C"><strong>y</strong></td>\n</tr>\n<tr role="row">\n<td role="cell" data-label="A &amp; b" align="left">z</td>\n<td role="cell" data-label="C">w</td>\n</tr>\n</tbody></table>\n',
+    );
+    // No header row: roles only, no empty label.
+    expect(labelledTables("<table><tbody><tr><td>1</td></tr></tbody></table>")).toBe('<table role="table"><tbody role="rowgroup"><tr role="row"><td role="cell">1</td></tr></tbody></table>');
+  });
+
   it("renders the tables and strips the source comment", () => {
-    expect(page.html).toContain("<table>");
+    expect(page.html).toContain("<table role=\"table\">");
     // The processor's name wrapped whole (wholeNames: 8+ letters).
     expect(page.html).toContain('<span class="whole-name">Supabase</span> (on Amazon Web Services)');
     expect(page.html).not.toContain("Source: specs/");
