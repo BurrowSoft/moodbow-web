@@ -14,4 +14,4 @@ Guarda sempre gli ultimi 3 mesi, qualunque periodo tu stia visualizzando. Un con
 
 Quando le due medie sono vicine (meno di mezzo punto di differenza), Moodbow dice che il tuo umore è stato **più o meno lo stesso** e mostra entrambi i numeri.
 
-Sono i tuoi check-in messi uno accanto all'altro. Possono mostrare cosa tende ad andare insieme, non cosa causa cosa. Le tendenze vengono calcolate dai check-in che hai già salvato, senza AI e senza inviare niente altrove.{/pending}
+Sono i tuoi check-in messi uno accanto all'altro. Possono mostrare cosa tende ad andare insieme, non cosa causa cosa. Le tendenze vengono calcolate dai check-in che hai già salvato, senza IA e senza inviare niente altrove.{/pending}

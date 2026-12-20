@@ -12,7 +12,7 @@ it-draft: true
 
 {pending:app_bo_two}Bo, la mascotte con cui iniziano tutti, è gratis. Vedi **La tua mascotte**.{/pending}
 
-{pending:ai_plans_live}**Riflessioni AI:** 7 a settimana con il piano gratuito, 21 con Plus, e con Plus puoi scegliere risposte più approfondite. **La tua settimana**, il resoconto settimanale AI, è incluso in Plus e non conta nelle 21.
+{pending:ai_plans_live}**Riflessioni IA:** 7 a settimana con il piano gratuito, 21 con Plus, e con Plus puoi scegliere risposte più approfondite. **La tua settimana**, il resoconto settimanale IA, è incluso in Plus e non conta nelle 21.
 
 {/pending}**Più andamenti** può includere i tuoi tag, quando inizi a usarli.
 
