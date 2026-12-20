@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
-import { expect, test, type Frame, type Page, type Request } from "@playwright/test";
+import type { Frame, Page, Request } from "@playwright/test";
+import { expect, test } from "./noBo";
 import conditions from "../../content/conditions.json";
 import countries from "../../content/contracts/countries.json";
 import messages from "../../src/messages/en.json";
