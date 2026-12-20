@@ -546,12 +546,13 @@ input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], 
 .legal-prose th,
 .legal-prose td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
 .legal-prose th { color: var(--text); font-weight: 500; background: var(--surface); }
-/* Below 480 px each row stacks into a block, each cell under its column's name (UX: nothing sideways at
-   320 px, 100 % or 200 %). px, not rem: wider screens stay exactly as they were, at any text size. The
-   name is the cell's data-label (lib/legalContent labelledTables), drawn by CSS with empty alt text so
-   screen readers don't say it twice: they keep the table's header row, which is only visually hidden
-   (still rendered, so the page's words and text are unchanged). */
-@media (width < 480px) {
+/* Below 30rem each row stacks into a block, each cell under its column's name (UX: nothing sideways at
+   320 px, 100 % or 200 %). rem, so it follows the text size: 480 px at 100 %, 960 px at 200 % (UX: large
+   text on a 480-768 px screen gets the blocks too); wide screens at 100 % stay as they were. The name is
+   the cell's data-label (lib/legalContent labelledTables), drawn by CSS with empty alt text so screen
+   readers don't say it twice: they keep the table's header row, which is only visually hidden (still
+   rendered, so the page's words and text are unchanged). */
+@media (width < 30rem) {
   .legal-prose table,
   .legal-prose tbody,
   .legal-prose tr,

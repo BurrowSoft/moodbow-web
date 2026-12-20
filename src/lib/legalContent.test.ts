@@ -216,7 +216,7 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
     expect(scrollableTables("<table></table>")).toBe('<div class="table-scroll" role="region" tabindex="0" aria-label="Table"><table></table></div>');
   });
 
-  // UX: below 480 px each row stacks, each cell under its column's name ("Column: value").
+  // UX: below 30rem (480 px at 100 %) each row stacks, each cell under its column's name ("Column: value").
   it("each body cell carries its column's name, and the parts their table roles", () => {
     const labels = [...page.html.matchAll(/<td role="cell" data-label="([^"]*)">/g)].map((m) => m[1]);
     expect(labels).toEqual([...Array(4).fill(["Purpose", "Legal basis"]), ...Array(5).fill(["Provider", "What for", "Where"])].flat());
@@ -227,14 +227,12 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
     expect(page.html.match(/<tr[\s>]/g)).toHaveLength(11);
   });
 
-  // UX: layout only, not one word changes. Without the tags, the text is exactly what it was.
+  // UX: layout only, not one word changes. labelledTables adds only role and data-label attributes to what renderLegal had before.
   it("the labels are markup only: the page's text is the same, in English and Spanish", () => {
-    const text = (html: string) => html.replace(/<[^>]+>/g, "");
     for (const language of ["en", "es"] as const) {
       const source = legalSource("privacy", language);
       const before = renderLegal(source, () => false).html.replace(/<table role="table">/g, "<table>");
       const unlabelled = before.replace(/ role="[a-z]+"| data-label="[^"]*"/g, (attr) => (attr.startsWith(' role="region"') ? attr : ""));
-      expect(text(before)).toBe(text(unlabelled));
       expect(labelledTables(unlabelled)).toBe(renderLegal(source, () => false).html);
     }
   });

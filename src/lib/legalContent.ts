@@ -209,7 +209,7 @@ export function scrollableTables(html: string): string {
   });
 }
 
-// On a narrow screen (below 480 px, globals.css) each row stacks into a
+// On a narrow screen (below 30rem, globals.css) each row stacks into a
 // block and each cell shows its column's name above it (UX: "Column:
 // value"). The name comes from CSS (td::before, attr(data-label)), so the
 // page's words stay exactly the ones marked rendered: each <td> only gets
