@@ -103,7 +103,7 @@ AI features are optional and stay off until you turn them on in Me → AI and ag
 - You can withdraw your AI consent at any time in Me → AI.
 
 **Bo:** Bo is an AI you can talk to in the app. It isn't a person or a therapist. In the app, Bo has the name of the pet you choose. Bo needs your AI consent, which you give on the screen that explains it before your first message. If you talk to Bo:
-- **What is sent:** each message you send, with the recent part of your conversation, goes to Anthropic so Bo can reply, with an ID we create for you, never your name or email.
+- **What is sent:** each message you send, with the recent part of your conversation and the name of the pet you chose, goes to Anthropic so Bo can reply, with an ID we create for you, never your name or email.
 - **Your journal, only if you choose:** if you turn on "Let Bo read my recent check-ins and entries" in Me, your check-ins and entries from the last 7 days are sent with each message. It's off unless you turn it on.
 - **Pictures:** if you send Bo a picture, it goes to Anthropic for that reply only. We don't keep the picture; your conversation only shows that a message had one.
 - **Safety:** Bo checks your messages for signs of crisis, so it can show you where to find help. We don't keep a record of these checks. Anthropic's automated systems also check messages for safety and may report illegal material to the authorities.
