@@ -433,6 +433,6 @@
   },
   "comeback-count-live": {
     "met": false,
-    "what": "2.2 come-back count (plans/comeback-metric.md v4; moodbow-app #499, migration 068): the privacy policy's \"Counts of who comes back\" paragraph, its §2 row (legitimate interest), and the two lines it changes (the short version's database access, §6's limit on use). Met only with the owner's typed OK on the final words; the count never runs on Production before this text is live, and 068 reaches Production only on the owner's typed go."
+    "what": "Privacy text for a planned count, off until approved."
   }
 }
