@@ -107,5 +107,6 @@
   "late-note-live": false,
   "routine-live": false,
   "sounds-live": false,
+  "comeback-count-live": false,
   "app-two-two": false
 }

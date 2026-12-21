@@ -14,7 +14,7 @@ Last updated: 17 December 2026
 Moodbow is a private journal made by Vitor Carvalho, trading as BurrowSoft (297 Moo 1, Baan Sanian, Mueang Nan, Nan 55000, Thailand), "we" in this policy. We wrote this to be read, not skimmed past. If anything is unclear, email support@moodbow.com.
 
 ### The short version
-- Your journal is private to your account. BurrowSoft staff don't read journals; direct database access is limited to maintenance by Vitor Carvalho. We don't sell your data, show ads, or use your journal to train AI.
+- Your journal is private to your account. BurrowSoft staff don't read journals; direct database access is limited to maintenance{pending:comeback_count_live}, and to the totals-only count in §1,{/pending} by Vitor Carvalho. We don't sell your data, show ads, or use your journal to train AI.
 {pending:ai_live}- AI features are optional. If you turn them on, the parts of your journal needed for a reflection or report are sent to our AI provider, Anthropic, in the USA.{/pending}
 - You can export everything, or delete your account and everything in it, from the app{pending:web_journal_live} or the website{/pending}.
 
@@ -60,6 +60,8 @@ To show helplines near you when we don't know your country, we use the country y
 
 {pending:web_analytics}**Usage counts (website and web journal):** we count page views and button taps in aggregate, with a cookie-free tool from our host, Vercel, to see which parts of Moodbow are used: which page was opened or which button was tapped, from what kind of device and country, and which of our campaign links brought you there, if any. It uses no cookies and no lasting identifier (Vercel tells visitors apart with a code that changes every day and isn't kept), never sees what you write, how you feel or anything you enter, and can't tell who you are. If your browser sends Global Privacy Control or Do Not Track, nothing is counted.{/pending}
 
+{pending:comeback_count_live}**Counts of who comes back:** to see whether Moodbow helps people come back, we count how many new accounts used Moodbow again in their first days (a check-in, an entry or a message to your pet), in totals per country. We use only when your account was made, the dates of that use, and the country and time zone in your settings, never what you wrote or how you felt. We look only at totals, and countries with few new accounts are grouped together. You can ask us to leave your account out of these counts by writing to support@moodbow.com.{/pending}
+
 {pending:play_live}**Campaign links to Google Play:** if you came from one of our campaign links and follow our link to Google Play, the link tells Google Play which campaign it was, and Google sees that with your install. We only see totals for each campaign, never who.{/pending}
 
 ### 2. Why we use it, and on what legal basis
@@ -70,6 +72,7 @@ To show helplines near you when we don't know your country, we use the country y
 {pending:trusted_share_live|app_trusted_share}| Sharing a summary of your week with someone you choose | Your explicit consent, given when you make the link. You can withdraw it by stopping the link |{/pending}
 {pending:ai_live}| AI reflections, reports and Bo | Your separate, explicit AI consent. You can withdraw it at any time in Me → AI |{/pending}
 | Keeping the service secure and fixing crashes and errors | Our legitimate interest in a working, safe service |
+{pending:comeback_count_live}| Counting, in totals per country, how many new accounts come back in their first days | Our legitimate interest in improving Moodbow |{/pending}
 | Answering your emails | Our legitimate interest, or our contract with you |
 
 ### 3. Who processes your data for us
@@ -129,7 +132,7 @@ Wherever you live, you can:
 - **correct** it: edit any entry, check-in or setting;
 - **delete** it: delete any item, or your whole account in Me → Delete account{pending:anon_start_live} (without an email, this needs access to the app on your phone){/pending};
 {pending:ai_live}- **withdraw your AI consent** at any time in Me → AI. This stops new AI requests; past reflections stay until you delete them;{/pending}
-- **limit how we use it:** we use your journal only to run the service. You choose what you write, and you can edit or delete any of it. To limit anything else, write to us;
+- **limit how we use it:** we use your journal only to run the service{pending:comeback_count_live} and, in totals only, for the come-back count in §1{/pending}. You choose what you write, and you can edit or delete any of it. To limit anything else, write to us;
 - **object or ask questions**: email support@moodbow.com. We answer within 10 days.
 
 **How to make a request:** most of this is in Me, with no need to ask. Otherwise, email support@moodbow.com and say what you'd like done. Vitor Carvalho handles requests. We may ask you to write from your account's email so we know it's yours. Without an email on the account we can't confirm that, so use Me in the app.

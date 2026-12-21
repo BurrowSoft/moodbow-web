@@ -1,7 +1,7 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 30ab49a9e6cf1054e6dabb3749c072737699284ea2fbca8389bd4e46cd1ad1d2
+  en-sha256: 0d1ad3100ec09b3c137cacdf9b335b8dc1836b4b73b2e5c4f64f8dcc37917ba6
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
@@ -13,7 +13,7 @@
 Moodbow es un diario privado creado por Vitor Carvalho, que opera como BurrowSoft (297 Moo 1, Baan Sanian, Mueang Nan, Nan 55000, Tailandia), «nosotros» en esta política. La escribimos para que se lea, no para que se pase por alto. Si algo no queda claro, escribe a support@moodbow.com.
 
 ### En resumen
-- Tu diario es privado y está vinculado a tu cuenta. El personal de BurrowSoft no lee los diarios; el acceso directo a la base de datos se limita al mantenimiento a cargo de Vitor Carvalho. No vendemos tus datos, no mostramos anuncios y no usamos tu diario para entrenar modelos de IA.
+- Tu diario es privado y está vinculado a tu cuenta. El personal de BurrowSoft no lee los diarios; el acceso directo a la base de datos se limita al mantenimiento{pending:comeback_count_live}, y al recuento solo de totales del §1,{/pending} a cargo de Vitor Carvalho. No vendemos tus datos, no mostramos anuncios y no usamos tu diario para entrenar modelos de IA.
 {pending:ai_live}- Las funciones de IA son opcionales. Si las activas, las partes de tu diario necesarias para una reflexión o un informe se envían a nuestro proveedor de IA, Anthropic, en Estados Unidos.{/pending}
 - Puedes exportar todo, o eliminar tu cuenta y todo lo que contiene, desde la app{pending:web_journal_live} o el sitio web{/pending}.
 
@@ -59,6 +59,8 @@ Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos e
 
 {pending:web_analytics}**Recuento de uso (sitio web y diario web):** contamos en conjunto las vistas de página y los toques de botones, con una herramienta sin cookies de nuestro proveedor de alojamiento, Vercel, para ver qué partes de Moodbow se usan: qué página se abrió o qué botón se tocó, desde qué tipo de dispositivo y país, y cuál de nuestros enlaces de campaña te llevó ahí, si es el caso. No usa cookies ni ningún identificador duradero (Vercel distingue a los visitantes con un código que cambia cada día y no se guarda), nunca ve lo que escribes, cómo te sientes ni nada de lo que introduces, y no puede saber quién eres. Si tu navegador envía Global Privacy Control o Do Not Track, no se cuenta nada.{/pending}
 
+{pending:comeback_count_live}**Recuento de quién vuelve:** para saber si Moodbow ayuda a que la gente vuelva, contamos cuántas cuentas nuevas volvieron a usar Moodbow en sus primeros días (un registro, una entrada o un mensaje a tu mascota), en totales por país. Solo usamos cuándo se creó tu cuenta, las fechas de ese uso, y el país y la zona horaria de tus ajustes, nunca lo que escribiste ni cómo te sentías. Solo miramos totales, y los países con pocas cuentas nuevas se agrupan. Puedes pedirnos que dejemos tu cuenta fuera de estos recuentos escribiendo a support@moodbow.com.{/pending}
+
 {pending:play_live}**Enlaces de campaña a Google Play:** si llegaste desde uno de nuestros enlaces de campaña y sigues nuestro enlace a Google Play, el enlace le indica a Google Play qué campaña fue, y Google lo ve junto con tu instalación. Nosotros solo vemos totales por campaña, nunca quién.{/pending}
 
 ### 2. Para qué lo usamos y con qué base legal
@@ -69,6 +71,7 @@ Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos e
 {pending:trusted_share_live|app_trusted_share}| Compartir un resumen de tu semana con alguien que eliges | Tu consentimiento explícito, que das al crear el enlace. Puedes retirarlo deteniendo el enlace |{/pending}
 {pending:ai_live}| Reflexiones e informes con IA y Bo | Tu consentimiento explícito y separado para la IA. Puedes retirarlo en cualquier momento en Yo → IA |{/pending}
 | Mantener la seguridad del servicio y solucionar fallos y errores | Nuestro interés legítimo en un servicio seguro y que funcione |
+{pending:comeback_count_live}| Contar, en totales por país, cuántas cuentas nuevas vuelven en sus primeros días | Nuestro interés legítimo en mejorar Moodbow |{/pending}
 | Responder a tus correos | Nuestro interés legítimo o nuestro contrato contigo |
 
 ### 3. Quién trata tus datos para nosotros
@@ -128,7 +131,7 @@ Vivas donde vivas, puedes:
 - **corregirlo:** edita cualquier entrada, registro o ajuste;
 - **eliminarlo:** elimina cualquier elemento, o toda tu cuenta en Yo → Eliminar cuenta{pending:anon_start_live} (sin correo, esto requiere acceso a la app en tu teléfono){/pending};
 {pending:ai_live}- **retirar tu consentimiento para la IA** en cualquier momento en Yo → IA. Esto detiene las nuevas solicitudes a la IA; las reflexiones anteriores permanecen hasta que las elimines;{/pending}
-- **limitar cómo usamos tus datos:** usamos tu diario solo para hacer funcionar el servicio. Tú eliges qué escribes, y puedes editar o eliminar cualquier parte. Para limitar cualquier otra cosa, escríbenos;
+- **limitar cómo usamos tus datos:** usamos tu diario solo para hacer funcionar el servicio{pending:comeback_count_live} y, solo en totales, para el recuento de quién vuelve del §1{/pending}. Tú eliges qué escribes, y puedes editar o eliminar cualquier parte. Para limitar cualquier otra cosa, escríbenos;
 - **oponerte o hacer preguntas:** escribe a support@moodbow.com. Respondemos en un plazo de 10 días.
 
 **Cómo hacer una solicitud:** la mayor parte de esto está en la sección Yo, sin necesidad de pedirlo. Si no, escribe a support@moodbow.com y dinos qué quieres que hagamos. Vitor Carvalho se encarga de las solicitudes. Podemos pedirte que escribas desde el correo de tu cuenta para saber que es tuya. Sin un correo en la cuenta no podemos confirmarlo, así que usa la sección Yo de la app.
