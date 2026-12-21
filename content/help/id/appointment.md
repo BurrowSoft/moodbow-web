@@ -3,7 +3,7 @@ title: Untuk janji temuku
 summary: Ringkasan check-in-mu untuk dicetak atau ditunjukkan saat janji temu.
 topic: Your journal
 ---
-{pending:app_appointment|appointment_live}Di **Saya → Untuk janji temuku**, buat ringkasan untuk dicetak atau ditunjukkan saat janji temu. Di bagian **Tampilkan**, pilih **2 minggu terakhir**, **4 minggu terakhir**, atau **12 minggu terakhir**.
+{pending:app_appointment|appointment_live}Di **Saya → Untuk janji temuku**, buat ringkasan untuk dicetak atau ditunjukkan saat janji temu. Di bagian **Tampilkan**, pilih seberapa jauh ke belakang: 2, 4, atau 12 minggu.
 
 Ringkasan ini menampilkan:
 - berapa banyak check-in yang kamu buat dalam waktu itu;

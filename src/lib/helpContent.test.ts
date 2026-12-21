@@ -341,8 +341,8 @@ describe("Help with Plus off: no article names Plus", () => {
     for (const a of helpArticles(language)) {
       const text = renderArticle(a, (id) => !PLUS_ONLY.has(id));
       if (text.trim() === "") continue; // an article with nothing left is a 404
-      // French "Plus de…" / "Plus d'…" means "more", not the product.
-      expect(text, `${language}/${a.slug}`).not.toMatch(/\bPlus\b(?! de\b| d['’])/);
+      // French "Plus de…" / "Plus d'…" means "more", and "Plus tard" is the app's Later button: not the product.
+      expect(text, `${language}/${a.slug}`).not.toMatch(/\bPlus\b(?! de\b| d['’]| tard\b)/);
     }
   });
 });
@@ -360,7 +360,7 @@ describe("2.0 on, Plus off: no Plus, and no Your pet", () => {
     for (const a of helpArticles(language)) {
       const text = renderArticle(a, plusOff);
       expect(text, `${language}/${a.slug} names Your pet`).not.toContain(`<strong>${pet.title}</strong>`);
-      expect(text, `${language}/${a.slug} names Plus`).not.toMatch(/\bPlus\b(?! de\b| d['’])/);
+      expect(text, `${language}/${a.slug} names Plus`).not.toMatch(/\bPlus\b(?! de\b| d['’]| tard\b)/);
     }
     // The Limits line keeps its free allowance with Plus off.
     expect(renderArticle(findArticle(language, "bo")!, plusOff), `${language}: Limits`).toMatch(/\b5\b/);
