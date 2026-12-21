@@ -217,6 +217,17 @@ describe("Help is public, scoped to what's live (decision 212)", () => {
     }
   });
 
+  // The app's back-up card is in Me (app 1.3, 14 Nov), not on Today: step 1 names Me, never Today
+  // (UX & PM, 21 Dec), in every language, with that language's own tab names.
+  it("backing up's step 1 points to the card in Me, not Today", () => {
+    for (const locale of ALL_LOCALES) {
+      const { app } = JSON.parse(readFileSync(`src/messages/${locale}.json`, "utf8")) as { app: { tabToday: string; tabMe: string } };
+      const step1 = renderArticle(findArticle(locale, "backing-up")!).replace(/&#39;/g, "'").match(/<li>([\s\S]*?)<\/li>/)![1];
+      expect(step1, locale).toContain(`<strong>${app.tabMe}</strong>`);
+      expect(step1, locale).not.toContain(app.tabToday);
+    }
+  });
+
   // The web journal's lines follow web-journal-live (the web launch step
   // shows them), the AI line ai-live: these hold before and after each flip.
   it("the web journal's lines show only with the web journal, the AI line only with AI", () => {
