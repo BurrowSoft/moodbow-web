@@ -207,6 +207,13 @@ describe("Home page", () => {
       expect(svg, n).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="-?[\d.]+ -?[\d.]+ ([\d.]+) \1" width="100%" height="100%" aria-hidden="true" style="display: block">/);
     }
     expect(fs.readFileSync("public/pets/sunny.svg", "utf8") + messages.home.meetBoBodyTwoTwo).not.toMatch(/smiley/i);
+    // Sunny is adapted from Noto Emoji: its notice, the upstream Apache 2.0 notice and the full licence travel
+    // with the file, in one comment right after the opening tag (licence notice v1, the same words as the app's).
+    const sunny = fs.readFileSync("public/pets/sunny.svg", "utf8").replace(/\r\n/g, "\n");
+    expect(sunny).toMatch(/^<svg [^>]*><!--\nSunny is adapted from Noto Emoji by Google\.\nModified by BurrowSoft, 2026: colours, mood set and layout changed for Moodbow\.\n\nCopyright 2013 Google, Inc\. All Rights Reserved\.\n/);
+    expect(sunny).toContain("Licensed under the Apache License, Version 2.0");
+    expect(sunny).toContain("END OF TERMS AND CONDITIONS");
+    expect(sunny.match(/<!--/g)).toHaveLength(1);
   });
 
   it("Meet Bo: still on Good without the motion styles, with its glow in the one palette", async () => {
