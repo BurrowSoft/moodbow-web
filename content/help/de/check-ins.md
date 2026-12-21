@@ -11,4 +11,8 @@ Tippe unter **Heute** an, wie du dich fühlst. Nur das ist nötig.{pending:app_b
 
 Tippe auf **Speichern**. Du kannst den Check-in jederzeit wieder **Bearbeiten**, unter Heute oder im **Verlauf**.
 
+{pending:app_two_two}Bei einem neuen Konto sagt dein Begleiter nach dem allerersten Check-in (wenn er nicht schwer war): „Erzähl mir morgen, wie es gelaufen ist.“ Darunter:
+- bei eingeschalteter Erinnerung, wann sie morgen kommt: „Erinnerung morgen um“ und die Uhrzeit, mit **Ändern**, um eine andere zu wählen;
+- bei ausgeschalteter Erinnerung der Button **Morgen erinnern**, nur einmal.{/pending}
+
 Es gibt einen Check-in pro Tag. Um einen vergangenen Tag einzutragen, öffne ihn im **Verlauf** und wähle **Check-in hinzufügen**. Tage, die noch nicht waren, kannst du nicht eintragen.

@@ -7,7 +7,7 @@ pt-BR-draft: true
 Você pode começar a usar o Moodbow no app sem e-mail. Seu diário fica salvo em uma conta ligada a este celular. Adicionar um e-mail faz o backup: se você perder ou trocar de celular, é só entrar e tudo continua lá.
 
 **Como adicionar um e-mail**
-1. No app, abra **Perfil → Faça backup do seu diário** (ou toque em **Adicionar e-mail** no card em **Hoje**).
+1. No app, abra **Perfil** e toque em **Adicionar e-mail** no card **Faça backup do seu diário** (ou toque em **Faça backup do seu diário** mais abaixo).
 2. Digite seu e-mail e toque em **Enviar o link**.
 3. Abra o e-mail do Moodbow e toque no botão para confirmar. No celular, **Abrir o Moodbow** leva você de volta ao app.
 4. Crie uma senha. Pronto: o mesmo diário, nada muda de lugar.

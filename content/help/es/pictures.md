@@ -10,7 +10,7 @@ es-draft: true
 
 Antes de subir una foto, Moodbow la hace más pequeña y le quita los datos ocultos, como el lugar donde se tomó. Se guarda con tu diario y solo tú puedes verla. La IA de Moodbow nunca ve tus fotos, y nunca aparecen en las tarjetas para compartir, en el widget, en la pantalla de bloqueo ni en las notificaciones.
 
-Las fotos se ven en la entrada, como miniaturas en **Cronología** y como una pequeña cámara bajo ese día del calendario.
+Las fotos se ven en la entrada, como miniaturas en **Cronología** y como una pequeña cámara bajo ese día del calendario.{pending:app_two_two} En la app, si una foto no se puede cargar, la entrada lo dice: tócala para intentarlo de nuevo.{/pending}
 
 **Límites:** hasta 3 fotos por momento y una cantidad mensual por cuenta. Cuando llegas a ella, Moodbow te lo dice, y podrás añadir más el mes siguiente.
 

@@ -1,10 +1,49 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import conditions from "../../content/conditions.json";
+import { check, fragmentOf } from "../../scripts/check-bundle-notes.mjs";
+import { metFile } from "../../scripts/conditions-met.mjs";
 import { conditionMet, pageGate } from "./conditions";
+import conditionsMet from "./conditionsMet.json";
 import { liveFeatures } from "./liveFeatures";
 import { BACKUP_RETENTION_DAYS } from "./site";
 import { isHiddenPage, pagePath, sitemapPaths } from "./sitemapPages";
 import { needsSession } from "./supabase/proxy";
+
+// Only the id → met map reaches the site's code, so no note ("what") lands in a browser
+// bundle (UX & PM, 21 Dec: every note was shipping to every visitor).
+describe("conditionsMet.json (the only part of the registry the site's code reads)", () => {
+  it("is up to date with content/conditions.json (else: node scripts/conditions-met.mjs)", () => {
+    const file = readFileSync(join(process.cwd(), "src", "lib", "conditionsMet.json"), "utf8").replace(/\r\n/g, "\n");
+    expect(file).toBe(metFile(conditions));
+  });
+
+  it("holds ids and true/false only, no text", () => {
+    expect(Object.keys(conditionsMet)).toEqual(Object.keys(conditions));
+    for (const [id, met] of Object.entries(conditionsMet)) expect(typeof met, id).toBe("boolean");
+  });
+
+  it("no site module imports content/conditions.json (tests only)", () => {
+    const walk = (dir: string): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
+    const imports = /(?:from\s+|import\(\s*)["'][^"']*content\/conditions\.json["']/;
+    const importers = walk(join(process.cwd(), "src"))
+      .filter((f) => /\.(tsx?|mjs|js)$/.test(f) && !/\.test\.tsx?$/.test(f))
+      .filter((f) => imports.test(readFileSync(f, "utf8")));
+    expect(importers).toEqual([]);
+  });
+
+  // CI's check on the built output (scripts/check-bundle-notes.mjs, after next build).
+  it("the built-output check finds every note in the whole registry and none in the map", () => {
+    for (const [id, c] of Object.entries(conditions)) expect(fragmentOf(c.what), id).not.toBeNull();
+    const before = check(conditions, [`JSON.parse('${JSON.stringify(conditions)}')`]);
+    expect(before.hits).toHaveLength(Object.keys(conditions).length);
+    const after = check(conditions, [`JSON.parse('${JSON.stringify(conditionsMet)}')`]);
+    expect(after.hits).toEqual([]);
+    expect(after.idsSeen).toBe(Object.keys(conditions).length);
+  });
+});
 
 describe("conditions", () => {
   it("every entry has a boolean met and a description", () => {

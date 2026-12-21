@@ -691,7 +691,6 @@
     "reflectDeleteConfirmTitle": "¿Eliminar esta reflexión?",
     "reflectDeleteConfirmBody": "Tu entrada se queda. No se puede deshacer.",
     "reflectError": "Moodbow no pudo reflexionar ahora. Tu entrada está guardada.",
-    "reflectLiteBadge": "Lite",
     "dailyLimit": "Llegaste al límite de IA de hoy. Se renueva mañana. Tu diario sigue funcionando como siempre.",
     "errOffline": "No tienes conexión. Revísala e inténtalo de nuevo.",
     "errRateLimited": "Espera un minuto e inténtalo de nuevo.",

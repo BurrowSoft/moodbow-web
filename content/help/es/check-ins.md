@@ -11,4 +11,8 @@ En **Hoy**, toca cómo te sientes. Es lo único obligatorio.{pending:app_bo_two}
 
 Toca **Guardar**. Puedes volver y **Editar** el registro cuando quieras, desde Hoy o desde **Cronología**.
 
+{pending:app_two_two}En una cuenta nueva, después de su primer registro (si no fue uno difícil), tu mascota añade: «Mañana cuéntame qué tal te fue.» Debajo:
+- con el recordatorio activado, cuándo llega el de mañana: «Recordatorio mañana a las» y la hora, con **Cambiar** para elegir otra;
+- con el recordatorio desactivado, un botón **Recuérdamelo mañana**, que aparece una sola vez.{/pending}
+
 Hay un registro por día. Para registrar un día pasado, abre ese día en **Cronología** y elige **Añadir un registro**. No puedes registrar días que aún no han llegado.

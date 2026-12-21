@@ -691,7 +691,6 @@
     "reflectDeleteConfirmTitle": "Hapus refleksi ini?",
     "reflectDeleteConfirmBody": "Catatanmu tetap ada. Ini tidak bisa dibatalkan.",
     "reflectError": "Moodbow belum bisa membuat refleksi sekarang. Catatanmu sudah tersimpan.",
-    "reflectLiteBadge": "Lite",
     "dailyLimit": "Kamu sudah mencapai batas AI hari ini. Batasnya diatur ulang besok. Jurnalmu tetap berfungsi seperti biasa.",
     "errOffline": "Kamu sedang offline. Periksa koneksimu dan coba lagi.",
     "errRateLimited": "Tunggu sebentar, lalu coba lagi.",

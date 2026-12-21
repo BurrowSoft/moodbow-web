@@ -691,7 +691,6 @@
     "reflectDeleteConfirmTitle": "Delete this reflection?",
     "reflectDeleteConfirmBody": "Your entry stays. This can't be undone.",
     "reflectError": "Moodbow couldn't reflect right now. Your entry is saved.",
-    "reflectLiteBadge": "Lite",
     "dailyLimit": "You've reached today's AI limit. It resets tomorrow. Your journal still works as usual.",
     "errOffline": "You're offline. Check your connection and try again.",
     "errRateLimited": "Please wait a minute and try again.",

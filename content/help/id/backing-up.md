@@ -6,7 +6,7 @@ topic: Privacy & account
 Kamu bisa mulai memakai Moodbow di aplikasi tanpa email. Jurnalmu disimpan ke akun milik ponsel ini. Menambahkan email akan mencadangkannya: jika ponselmu hilang atau kamu ganti ponsel, kamu bisa masuk dan semuanya masih ada.
 
 **Cara menambahkan email**
-1. Di aplikasi, buka **Saya → Cadangkan jurnalmu** (atau ketuk **Tambahkan email** di kartu pada **Hari ini**).
+1. Di aplikasi, buka **Saya** lalu ketuk **Tambahkan email** di kartu **Cadangkan jurnalmu** (atau ketuk **Cadangkan jurnalmu** lebih ke bawah).
 2. Masukkan emailmu dan ketuk **Kirim tautan**.
 3. Buka email dari Moodbow dan ketuk tombol untuk mengonfirmasi. Di ponselmu, **Buka Moodbow** membawamu kembali ke aplikasi.
 4. Pilih kata sandi. Selesai: jurnalnya sama, tidak ada yang berpindah.
