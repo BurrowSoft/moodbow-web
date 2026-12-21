@@ -1,5 +1,5 @@
 ---
-title: Suara menenangkan
+title: Suara yang menenangkan
 summary: Hujan, ombak, derau cokelat, atau dengungan lembut, dengan pengatur waktu.
 topic: Your journal
 ---

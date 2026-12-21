@@ -12,4 +12,4 @@ Keduanya tidak mengganggu:
 - Dengan pembaca layar aktif, hanya ada getaran: suara tidak pernah menimpa apa yang sedang dibacakan.
 - Tidak ada apa-apa setelah check-in yang berat (sampai check-in berikutnya yang tidak berat), selama kartu bantuan tampil, dan saat Moodbow tidak ada di layarmu.
 
-Ini bukan **Suara yang menenangkan**: untuk hujan, ombak, dan lainnya, lihat **Saya → Hal yang membantuku**.{/pending}
+{pending:sounds_live|app_sounds}Ini bukan **Suara yang menenangkan**: untuk hujan, ombak, dan lainnya, lihat **Saya → Hal yang membantuku**.{/pending}{/pending}

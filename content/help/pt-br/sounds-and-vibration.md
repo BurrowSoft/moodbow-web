@@ -13,4 +13,4 @@ Eles não atrapalham:
 - Com um leitor de tela ligado, só tem a vibração: um som nunca fala por cima do que está sendo lido em voz alta.
 - Nada depois de um check-in difícil (até um check-in seguinte que não seja), nada enquanto o cartão de ajuda está na tela e nada quando o Moodbow não está na sua tela.
 
-Não são os **Sons calmantes**: para chuva, ondas e os outros, veja **Perfil → O que me ajuda**.{/pending}
+{pending:sounds_live|app_sounds}Não são os **Sons calmantes**: para chuva, ondas e os outros, veja **Perfil → O que me ajuda**.{/pending}{/pending}
