@@ -107,5 +107,5 @@
   "late-note-live": false,
   "routine-live": false,
   "sounds-live": false,
-  "comeback-count-live": false
+  "comeback-count-live": true
 }
