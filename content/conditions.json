@@ -430,5 +430,9 @@
   "sounds-live": {
     "met": false,
     "what": "1.4 B Calming sounds (specs/1.4-features.md §B, UX 19 Nov; as moodbow-app #253): Me → Things that help me → Calming sounds, /app/me/toolbox/sounds. Rain, waves, brown noise and a gentle hum made in the browser (src/lib/sounds/synth.ts, the app's generators and seeds; no audio files), each a seamless loop played natively, so it plays on with the tab hidden. Timer 15/30/45/60 min or Until I stop, with the app's fades; a pause of 30 min stops it; it stops at sign-out. The Media Session shows only the neutral \"Sound playing\". Counted: sounds_opened only. For everyone. Before it's met: the Reviewer's read, the Web Tester's row (on real speakers or headphones) and the translations' check."
+  },
+  "app-two-two": {
+    "met": false,
+    "what": "Help only: the Moodbow 2.2 app is in the first store (Play or App Store). Help lines for 2.2 (the first check-in ask and reminder time, the pet signing the reminder, Your first days, Sounds and vibration, the update offer, offline tags and ticks, picture retry, the new all-time labels in fr/id/vi) show from then; flipped with paws-live on the store day."
   }
 }

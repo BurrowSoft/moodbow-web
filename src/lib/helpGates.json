@@ -443,6 +443,14 @@
   ],
   "delete-account": true,
   "entries": true,
+  "first-days": [
+   {
+    "ids": [
+     "app_two_two"
+    ],
+    "then": true
+   }
+  ],
   "get-help-now": true,
   "getting-started": true,
   "import": [
@@ -618,6 +626,14 @@
    }
   ],
   "sign-in": true,
+  "sounds-and-vibration": [
+   {
+    "ids": [
+     "app_two_two"
+    ],
+    "then": true
+   }
+  ],
   "tags": [
    {
     "ids": [

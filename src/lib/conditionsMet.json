@@ -106,5 +106,6 @@
   "trusted-share-live": true,
   "late-note-live": false,
   "routine-live": false,
-  "sounds-live": false
+  "sounds-live": false,
+  "app-two-two": false
 }
