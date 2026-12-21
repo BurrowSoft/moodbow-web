@@ -1,13 +1,16 @@
-import conditions from "../../content/conditions.json";
+import met from "./conditionsMet.json";
 
-// The "is it true yet?" registry (content/conditions.json). Pages that make
+// The "is it true yet?" registry (content/conditions.json). The code reads
+// only its id → met map (conditionsMet.json, written by
+// scripts/conditions-met.mjs): the notes stay in the repo and never reach a
+// browser bundle (UX & PM, 21 Dec). Pages that make
 // a claim (legal text, account deletion steps, backup retention) read the
 // same flags, so text never goes live before the system enforces it.
 // Flipping one to met: true is its own small reviewed PR.
-export type ConditionId = keyof typeof conditions;
+export type ConditionId = keyof typeof met;
 
 export function conditionMet(id: ConditionId): boolean {
-  return conditions[id].met === true;
+  return met[id] === true;
 }
 
 // How a page that depends on a condition is served:
