@@ -30,7 +30,7 @@
   --pair-chip-ink: #8a4b2e;
   --draft-bg: #fff4d6;
   --draft-text: #5c4400;
-  /* Moodbow's voice (reflections, the Lite badge; decision 150): the brand
+  /* Moodbow's voice (reflections and weekly reports; decision 150): the brand
      accent on a light tint of it, never a mood colour and never following
      an entry's mood. */
   --voice: var(--accent);

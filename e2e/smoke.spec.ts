@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import conditions from "../content/conditions.json";
 import fr from "../src/messages/fr.json";
+import th from "../src/messages/th.json";
 
 // Smoke tests for the public site. They expect a test build, where gated
 // pages render as drafts: a Vercel Preview, or a local/CI build made with
@@ -398,7 +399,7 @@ test.describe("the live legal pages and account deletion (decision 164)", () => 
     await page.goto("/privacy");
     const article = page.locator('[data-content="article"]');
     await expect(article.getByRole("heading", { level: 2, name: "The short version" })).toBeVisible();
-    await expect(article.getByText("Last updated: 17 December 2026")).toBeVisible();
+    await expect(article.getByText("Last updated: 21 December 2026")).toBeVisible();
     // Cookie-free usage counts (web-analytics, Vitor approved the wording 12 Dec): the met block is live.
     if (conditions["web-analytics"].met) await expect(article).toContainText("Usage counts (website and web journal):");
     // Daily pet counts (Bo 2.0 spec §J): the Technical logs sentence covers pets too, which ones lead to Plus (the owner approved, 14 Dec), and how often the pet is hidden (15 Dec).
@@ -573,6 +574,22 @@ test.describe("404s are server-rendered (no JS)", () => {
       await expect(page.getByRole("link", { name: "Support" })).toHaveAttribute("href", "/support");
       await expect(page).toHaveTitle("Page not found · Moodbow");
       await expect(page.getByText("This page doesn't exist or has moved.")).toBeVisible();
+    });
+  }
+
+  // In the address's language (lib/pageLocale.ts; the Web Tester, 21 Dec): the text, lang and title, and links that
+  // keep the prefix. Every language is served on this build (drafts included).
+  for (const [locale, m] of [["fr", fr], ["th", th]] as const) {
+    test(`/${locale}/no-such-page: in ${locale}, links keeping /${locale}`, async ({ page }) => {
+      const res = await page.goto(`/${locale}/no-such-page`);
+      expect(res?.status()).toBe(404);
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(m.notFound.title);
+      await expect(page.getByText(m.notFound.body)).toBeVisible();
+      await expect(page.getByRole("link", { name: m.notFound.home, exact: true })).toHaveAttribute("href", `/${locale}`);
+      await expect(page.getByRole("link", { name: m.common.support, exact: true })).toHaveAttribute("href", `/${locale}/support`);
+      await expect(page.getByRole("link", { name: m.common.homeAria, exact: true })).toHaveAttribute("href", `/${locale}`);
+      await expect(page).toHaveTitle(m.meta.pageTitle.replace("{title}", m.notFound.title));
     });
   }
 

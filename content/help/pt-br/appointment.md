@@ -3,7 +3,7 @@ title: Para a minha consulta
 summary: Um resumo dos seus check-ins para imprimir ou mostrar numa consulta.
 topic: Your journal
 ---
-{pending:app_appointment|appointment_live}Em **Perfil → Para a minha consulta**, monte um resumo para imprimir ou mostrar numa consulta. Em **Mostrar**, escolha **Últimas 2 semanas**, **Últimas 4 semanas** ou **Últimas 12 semanas**.
+{pending:app_appointment|appointment_live}Em **Perfil → Para a minha consulta**, monte um resumo para imprimir ou mostrar numa consulta. Em **Mostrar**, escolha até quando voltar: 2, 4 ou 12 semanas.
 
 O resumo mostra:
 - quantos check-ins você fez nesse período;

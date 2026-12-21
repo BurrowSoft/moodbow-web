@@ -691,7 +691,6 @@
     "reflectDeleteConfirmTitle": "Diese Reflexion löschen?",
     "reflectDeleteConfirmBody": "Dein Eintrag bleibt. Das lässt sich nicht rückgängig machen.",
     "reflectError": "Moodbow konnte gerade nicht reflektieren. Dein Eintrag ist gespeichert.",
-    "reflectLiteBadge": "Lite",
     "dailyLimit": "Du hast das heutige KI-Limit erreicht. Es wird morgen zurückgesetzt. Dein Tagebuch funktioniert wie gewohnt.",
     "errOffline": "Du bist offline. Prüfe deine Verbindung und versuch es noch einmal.",
     "errRateLimited": "Bitte warte eine Minute und versuch es dann noch einmal.",

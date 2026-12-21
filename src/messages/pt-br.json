@@ -691,7 +691,6 @@
     "reflectDeleteConfirmTitle": "Apagar esta reflexão?",
     "reflectDeleteConfirmBody": "Sua anotação continua. Não dá para desfazer.",
     "reflectError": "O Moodbow não conseguiu refletir agora. Sua anotação está salva.",
-    "reflectLiteBadge": "Lite",
     "dailyLimit": "Você chegou ao limite de IA de hoje. Ele volta amanhã. Seu diário continua funcionando normalmente.",
     "errOffline": "Você está sem conexão. Verifique a internet e tente de novo.",
     "errRateLimited": "Espere um minuto e tente de novo.",

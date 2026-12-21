@@ -3,7 +3,7 @@ title: Cho buổi hẹn khám
 summary: Bản tóm tắt các check-in để in hoặc đưa xem tại buổi hẹn.
 topic: Your journal
 ---
-{pending:app_appointment|appointment_live}Trong **Tôi → Cho buổi hẹn khám**, hãy tạo một bản tóm tắt để in hoặc đưa xem tại buổi hẹn. Trong **Hiển thị**, chọn **2 tuần qua**, **4 tuần qua** hoặc **12 tuần qua**.
+{pending:app_appointment|appointment_live}Trong **Tôi → Cho buổi hẹn khám**, hãy tạo một bản tóm tắt để in hoặc đưa xem tại buổi hẹn. Trong **Hiển thị**, chọn khoảng thời gian muốn xem lại: 2, 4 hoặc 12 tuần.
 
 Bản tóm tắt cho thấy:
 - số check-in bạn đã làm trong khoảng thời gian đó;

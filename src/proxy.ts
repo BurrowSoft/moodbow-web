@@ -5,6 +5,7 @@ import { conditionMet } from "./lib/conditions";
 import { buildCsp, newNonce, NONCE_HEADER } from "./lib/csp";
 import { canonicalEmailConfirmedSearch } from "./lib/authLink";
 import { helpArticlePublished } from "./lib/helpGates";
+import { addressLocale, PAGE_LOCALE_HEADER } from "./lib/pageLocale";
 import { isHiddenPage, pagePath } from "./lib/sitemapPages";
 import { AUTH_OUTAGE_HEADER } from "./lib/supabase/deadline";
 import { actionWithoutSession, authCookieNames, authCookieUid, needsSession, refreshSession, signedInOnly, WIPE_COOKIE, WIPE_COOKIE_OPTIONS } from "./lib/supabase/proxy";
@@ -42,6 +43,9 @@ export default async function proxy(req: NextRequest) {
   const csp = buildCsp(nonce, { supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL, sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN, vercelEnv: process.env.VERCEL_ENV });
   req.headers.set(NONCE_HEADER, nonce);
   req.headers.set(CSP_HEADER, csp);
+  // The address's language, for app/not-found.tsx (lib/pageLocale.ts): always this proxy's, never one the browser sent.
+  const requestLocale = addressLocale(req.nextUrl.pathname, routing.locales, routing.defaultLocale);
+  req.headers.set(PAGE_LOCALE_HEADER, requestLocale);
   const withCsp = (res: NextResponse) => {
     res.headers.set(CSP_HEADER, csp);
     return res;
@@ -78,8 +82,6 @@ export default async function proxy(req: NextRequest) {
   // same routing-level 404, so the not-found page renders with its title and h1 (the Web Tester,
   // 15 Nov). The page's own notFound() would get the bare error shell.
   const helpSlug = path.match(/^\/help\/([^/]+)\/?$/)?.[1];
-  const firstSegment = req.nextUrl.pathname.split("/")[1]?.toLowerCase() ?? "";
-  const requestLocale = (routing.locales as readonly string[]).find((l) => l.toLowerCase() === firstSegment) ?? routing.defaultLocale;
   if (isHiddenPage(path) || (helpSlug !== undefined && !helpArticlePublished(requestLocale, helpSlug))) {
     const url = req.nextUrl.clone();
     url.pathname = NOT_FOUND_PATH;

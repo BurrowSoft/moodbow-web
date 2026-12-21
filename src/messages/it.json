@@ -691,7 +691,6 @@
     "reflectDeleteConfirmTitle": "Eliminare questa riflessione?",
     "reflectDeleteConfirmBody": "La tua pagina resta. Non si può annullare.",
     "reflectError": "Moodbow non è riuscito a riflettere adesso. La tua pagina è salvata.",
-    "reflectLiteBadge": "Lite",
     "dailyLimit": "Hai raggiunto il limite di IA di oggi. Si azzera domani. Il tuo diario funziona come sempre.",
     "errOffline": "Sei offline. Controlla la connessione e riprova.",
     "errRateLimited": "Aspetta un minuto e riprova.",

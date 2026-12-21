@@ -10,7 +10,7 @@ fr-draft: true
 
 Avant l'envoi d'une photo, Moodbow la réduit et retire ses informations cachées, comme le lieu où elle a été prise. Elle est enregistrée avec votre journal, visible par vous seul·e. L'IA de Moodbow ne voit jamais vos photos, et elles n'apparaissent jamais dans les cartes à partager, dans le widget, sur l'écran de verrouillage ni dans les notifications.
 
-Les photos s'affichent dans la note, en petites miniatures dans la **Chronologie**, et par un petit appareil photo sous ce jour dans le calendrier.
+Les photos s'affichent dans la note, en petites miniatures dans la **Chronologie**, et par un petit appareil photo sous ce jour dans le calendrier.{pending:app_two_two} Dans l'app, si une photo ne peut pas être chargée, l'entrée le signale : touchez-la pour réessayer.{/pending}
 
 **Limites :** jusqu'à 3 photos par moment fort, et une quantité mensuelle par compte. Quand vous l'atteignez, Moodbow vous le dit, et vous pourrez en ajouter le mois suivant.
 

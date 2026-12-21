@@ -7,7 +7,7 @@ es-draft: true
 Puedes empezar a usar Moodbow en la app sin correo. Tu diario se guarda en una cuenta que pertenece a este teléfono. Al añadir un correo guardas una copia: si pierdes o cambias de teléfono, puedes iniciar sesión y todo sigue ahí.
 
 **Cómo añadir un correo**
-1. En la app, abre **Yo → Guarda una copia de tu diario** (o toca **Añadir un correo** en la tarjeta de **Hoy**).
+1. En la app, abre **Yo** y toca **Añadir un correo** en la tarjeta **Guarda una copia de tu diario** (o toca **Guarda una copia de tu diario** más abajo).
 2. Escribe tu correo y toca **Enviar el enlace**.
 3. Abre el correo de Moodbow y toca el botón para confirmar. En tu teléfono, **Abrir Moodbow** te lleva de vuelta a la app.
 4. Elige una contraseña. Eso es todo: el mismo diario, nada se mueve.

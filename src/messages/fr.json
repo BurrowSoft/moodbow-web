@@ -691,7 +691,6 @@
     "reflectDeleteConfirmTitle": "Supprimer cette réflexion ?",
     "reflectDeleteConfirmBody": "Votre note est conservée. Cette action est irréversible.",
     "reflectError": "Moodbow n'a pas pu réfléchir pour le moment. Votre note est enregistrée.",
-    "reflectLiteBadge": "Lite",
     "dailyLimit": "Vous avez atteint la limite IA du jour. Elle repart à zéro demain. Votre journal fonctionne toujours normalement.",
     "errOffline": "Vous êtes hors ligne. Vérifiez votre connexion et réessayez.",
     "errRateLimited": "Patientez une minute, puis réessayez.",

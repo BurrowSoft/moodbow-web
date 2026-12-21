@@ -160,7 +160,7 @@ describe("ReflectPanel", () => {
     expect(screen.queryByTestId("reflect-panel")).toBeNull();
   });
 
-  it("one-shot: no Reflect while a reflection exists (UX); Lite gets its badge; creditsOut once, when they run out", async () => {
+  it("one-shot: no Reflect while a reflection exists (UX); a Lite reply has no badge (2.2); creditsOut once, when they run out", async () => {
     renderIt(reflection({ body: "Old one." }));
     expect(screen.getByTestId("reflect-body")).toHaveTextContent("Old one.");
     expect(screen.queryByTestId("reflect-lite")).toBeNull();
@@ -172,7 +172,8 @@ describe("ReflectPanel", () => {
     fireEvent.click(screen.getByTestId("reflect-button"));
     await settle();
     expect(screen.getByTestId("reflect-body")).toHaveTextContent("New one.");
-    expect(screen.getByTestId("reflect-lite")).toHaveTextContent(m.reflectLiteBadge);
+    expect(screen.queryByTestId("reflect-lite")).toBeNull();
+    expect(screen.queryByText("Lite")).toBeNull();
     expect(screen.getByTestId("reflect-credits-out")).toHaveTextContent(m.creditsOut);
     expect(screen.queryByTestId("reflect-button")).toBeNull();
   });
@@ -325,23 +326,23 @@ describe("ReflectPanel: focus with one-shot Reflect (reviewer #51)", () => {
 });
 
 describe("ReflectPanel: Moodbow's voice colours (decision 150)", () => {
-  it("the reflection sits on the voice surface with the voice rule; the Lite badge is the voice colour; nothing follows the mood", () => {
+  it("the reflection sits on the voice surface with the voice rule; nothing follows the mood", () => {
     renderIt(reflection({ tier: "lite" }));
     const card = screen.getByTestId("reflect-result");
     expect(card.className).toMatch(/\bbg-voice-surface\b/);
     expect(card.className).toMatch(/\bborder-voice\b/);
-    expect(screen.getByTestId("reflect-lite").className).toMatch(/\btext-voice\b/);
     expect(card.className).not.toMatch(/accent|#[0-9a-f]{6}/i);
   });
 });
 
 describe("ReflectPanel: the mockups' voice card (decision 161)", () => {
-  it("the reflection says who's speaking, Moodbow, in the voice colour, with Lite beside it", () => {
+  it("the reflection says who's speaking, Moodbow, in the voice colour, and nothing else, also for a Lite reply (2.2)", () => {
     renderIt(reflection({ tier: "lite" }));
     const voice = screen.getByTestId("reflect-voice");
     expect(voice).toHaveTextContent(messages.app.appName);
     expect(voice.classList.contains("text-voice")).toBe(true);
-    expect(voice).toContainElement(screen.getByTestId("reflect-lite"));
+    expect(voice).toHaveTextContent(new RegExp(`^${messages.app.appName}$`));
+    expect(screen.queryByTestId("reflect-lite")).toBeNull();
   });
 
   it("while it reads: the voice card with Reading your entry… (visual); the status says it for screen readers", async () => {
