@@ -9,7 +9,7 @@ Moodbow is a private journal for your story. Each day you can log how you feel i
 - In the app, write a few words about your day, or tap **Skip for now**. Signing up is optional: your journal is saved to an account for this phone.{pending:web_journal_live} On the web, sign in with an email.{/pending}
 - When you're ready, add an email in **Me → Back up your journal**, so you can sign in on another phone{pending:web_journal_live} or on the web{/pending}.
 {pending:ai_live}- Pick what you'd like Moodbow to pay attention to, and how it should talk to you.{/pending}
-{pending:app_reminders}- Choose a daily reminder time on your phone, or turn reminders off.{pending:app_two_two} For a new account, if you don't choose one, your first check-in sets it.{/pending}{/pending}
+{pending:app_reminders}- Choose a daily reminder time on your phone, or turn reminders off.{pending:app_two_two} For a new account, if you leave the reminder on without choosing a time, your first check-in sets it.{/pending}{/pending}
 - Do your first check-in on **Today**.
 {pending:app_two_two}- For a new account, a small card under the check-in gives you a first look at your first days: see **Your first days**.{/pending}
 
