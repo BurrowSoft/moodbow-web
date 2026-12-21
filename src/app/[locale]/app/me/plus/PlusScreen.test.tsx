@@ -19,10 +19,10 @@ vi.mock("@/i18n/navigation", () => ({
 const { PlusScreen } = await import("./PlusScreen");
 const m = messages.plus;
 
-const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans, pets, price = "US$59.99" }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean; price?: string | null } = {}) =>
+const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans, pets, paws, price = "US$59.99" }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean; paws?: boolean; price?: string | null } = {}) =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <PlusScreen view={view} price={price} started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} pets={pets} />
+      <PlusScreen view={view} price={price} started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} pets={pets} paws={paws} />
     </NextIntlClientProvider>,
   );
 const fetchMock = vi.fn();
@@ -476,5 +476,16 @@ describe("the 2.0 pet rows", () => {
     // The web has no pets: both rows say so.
     expect(m.rowBoPet).toMatch(/in the app$/);
     expect(m.rowPets).toMatch(/in the app$/);
+  });
+
+  it("with paws live (paws-live): the pets row's Free cell says Get with paws, not the lock; Plus still ticked", () => {
+    show({ kind: "free", trial: true }, { pets: true, paws: true });
+    const [free, plus] = within(screen.getByTestId("plus-row-rowPets")).getAllByRole("cell");
+    expect(within(free).getByTestId("plus-pets-free-paws")).toHaveTextContent(m.rowPetsFreePaws);
+    expect(within(free).queryByRole("img", { name: m.plusOnly })).toBeNull();
+    expect(within(plus).getByRole("img", { name: m.included })).toBeInTheDocument();
+    expect(m.rowPetsFreePaws).toBe("Get with paws");
+    // Only the pets row changes: Bo's row and the Plus-only rows keep their cells.
+    expect(within(within(screen.getByTestId("plus-row-rowThemes")).getAllByRole("cell")[0]).getByRole("img", { name: m.plusOnly })).toBeInTheDocument();
   });
 });

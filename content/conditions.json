@@ -97,7 +97,7 @@
   },
   "paws-live": {
     "met": false,
-    "what": "Help only (decision 212 pattern, UX 2026-12-21; plans/comeback-2.2-spec.md section 1): paws, 2.2's way to get pets, is in the app build people have from a store AND the app's pet_paws switch is on in Production. Gates the paws lines in the Your pet article (and the Plus-only lines they replace). The web has no pets."
+    "what": "Help only (decision 212 pattern, UX 2026-12-21; plans/comeback-2.2-spec.md section 1): paws, 2.2's way to get pets, is in the app build people have from a store AND the app's pet_paws switch is on in Production. Gates the paws lines in the Your pet article (and the Plus-only lines they replace), and the Plus page's Free cell for pets (Get with paws). The web has no pets."
   },
   "ai-memory": {
     "met": false,
