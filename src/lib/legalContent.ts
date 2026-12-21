@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
-import conditions from "../../content/conditions.json";
+import conditionsMet from "./conditionsMet.json";
 import { pageGate, type ConditionId, type PageGate } from "./conditions";
 import { supportAddressHtml, wholeNamesHtml } from "./wholeNames";
 
@@ -42,9 +42,9 @@ export function pendingIds(source: string): string[] {
 const alternativeMet = (one: string, met: (id: string) => boolean) => (one.startsWith("!") ? !met(one.slice(1)) : met(one));
 
 export function isPendingMet(id: string): boolean {
-  const entry = (conditions as Record<string, { met: boolean }>)[conditionForPending(id)];
-  if (!entry) throw new Error(`Unknown pending condition "${id}" (add ${conditionForPending(id)} to content/conditions.json)`);
-  return entry.met === true;
+  const key = conditionForPending(id);
+  if (!Object.hasOwn(conditionsMet, key)) throw new Error(`Unknown pending condition "${id}" (add ${key} to content/conditions.json, then run node scripts/conditions-met.mjs)`);
+  return (conditionsMet as Record<string, boolean>)[key] === true;
 }
 
 export function applyPending(source: string, met: (id: string) => boolean = isPendingMet): { text: string; hidden: HiddenBlock[] } {
@@ -71,7 +71,7 @@ export function applyPending(source: string, met: (id: string) => boolean = isPe
 // about two days before they apply. Change it with the next noticed change.
 export const COMING_POLICY: readonly string[] = ["ai_live"];
 export const comingPolicyMet = (id: string) => COMING_POLICY.includes(id) || (pendingKnown(id) && isPendingMet(id));
-const pendingKnown = (id: string) => conditionForPending(id) in (conditions as Record<string, unknown>);
+const pendingKnown = (id: string) => conditionForPending(id) in (conditionsMet as Record<string, unknown>);
 
 // The What changed block's date (#378): the day the noticed change applies, read from the same
 // notice id as Today's card (app_config.policy_notice_v2_id, "YYYY-MM-DD-<slug>"),

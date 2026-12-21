@@ -79,7 +79,7 @@ the env vars every link fails closed.
 
 ### Text = enforcement: conditions and flags
 
-- `content/conditions.json`: "is it true yet?" facts, read through `conditionMet(id)`.
+- `content/conditions.json`: "is it true yet?" facts, read through `conditionMet(id)`. The site reads only `src/lib/conditionsMet.json` (id → true/false), so the notes never reach a browser: after any change to `content/conditions.json`, run `node scripts/conditions-met.mjs` (a test fails while the map is stale).
   A page gated on an unmet condition is a **404** unless the build is explicitly a test build (Vercel
   Preview, `next dev`, or `NEXT_PUBLIC_SHOW_DRAFTS=1` as in CI), where it is a **draft** (banner + noindex)
   so it can be reviewed. It fails closed: an unset environment hides it (`pageGate` in `src/lib/conditions.ts`). Gated pages
