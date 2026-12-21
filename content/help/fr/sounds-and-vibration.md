@@ -9,7 +9,7 @@ fr-draft: true
 Pour les désactiver, ouvrez **Moi** : **Sons et vibrations** a sa propre carte, juste sous **Rappel quotidien**. Un seul bouton règle les deux, et il est activé au départ.
 
 Ils restent discrets :
-- Pas de son quand votre téléphone est en mode silencieux ou vibreur, ou (sur Android) quand **Ne pas déranger** est activé.
+- Pas de son quand votre téléphone est en mode silencieux ou vibreur, ou (sur Android) quand « Ne pas déranger » est activé.
 - Avec un lecteur d'écran activé, il n'y a que la vibration : un son ne couvre jamais ce qui est lu à voix haute.
 - Rien après un bilan difficile (jusqu'à un bilan suivant qui ne l'est pas), rien tant que la carte d'aide est affichée, et rien quand Moodbow n'est pas à l'écran.
 

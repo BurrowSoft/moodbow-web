@@ -9,7 +9,7 @@ it-draft: true
 Per disattivarli, apri **Profilo**: **Suoni e vibrazione** ha una sua scheda, subito sotto **Promemoria giornaliero**. Un solo interruttore vale per entrambi, ed è attivo all'inizio.
 
 Non disturbano:
-- Nessun suono quando il telefono è in silenzioso o in vibrazione, o (su Android) quando **Non disturbare** è attivo.
+- Nessun suono quando il telefono è in silenzioso o in vibrazione, o (su Android) quando «Non disturbare» è attivo.
 - Con uno screen reader attivo c'è solo la vibrazione: un suono non copre mai quello che viene letto ad alta voce.
 - Niente dopo un check-in difficile (fino a uno successivo che non lo sia), niente mentre è visibile la scheda di aiuto e niente quando Moodbow non è sullo schermo.
 

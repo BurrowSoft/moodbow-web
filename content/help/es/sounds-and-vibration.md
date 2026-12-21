@@ -9,7 +9,7 @@ es-draft: true
 Para desactivarlos, abre **Yo**: **Sonidos y vibración** tiene su propia tarjeta, justo debajo de **Recordatorio diario**. Un solo interruptor controla los dos, y al principio está activado.
 
 No molestan:
-- No hay sonido si tu teléfono está en silencio o en vibración, o (en Android) si **No molestar** está activado.
+- No hay sonido si tu teléfono está en silencio o en vibración, o (en Android) si «No molestar» está activado.
 - Con un lector de pantalla activado, solo hay vibración: un sonido nunca se superpone a lo que se lee en voz alta.
 - No hay nada después de un registro difícil (hasta uno posterior que no lo sea), mientras se ve la tarjeta de ayuda, ni cuando Moodbow no está en tu pantalla.
 
