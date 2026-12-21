@@ -10,8 +10,8 @@ import { MeetBoFigure } from "./MeetBoFigure";
 
 export const PLUS_PETS = ["Mochi", "Fen", "Miso", "Tama", "Kuma", "Biscuit", "Momo", "Pico", "Truffle", "Sage", "Pip", "Sprout", "Lumi", "Arco"] as const;
 // Moodbow 2.2's 11 new pets (UX, 21 Dec; plans/new-pets-2.2), after the 14 in the picker's order: made the
-// same way from each pet's Good drawing, still, with glow off (Wisp's and Tsuki's halos too). Names are
-// proposed until the owner approves them; the file is the name in lower case.
+// same way from each pet's Good drawing, still, with glow off (Wisp's and Tsuki's halos too). Names
+// approved by the owner, 21 Dec; the file is the name in lower case.
 export const NEW_PETS = ["Yuzu", "Wisp", "Sunny", "Tsuki", "Hazel", "Otto", "Kiki", "Rosie", "Suki", "Mango", "Hachi"] as const;
 
 // hat: the Christmas look (lib/christmas.ts). more: 2.2's pets too (app-two-two), with the body to match.
