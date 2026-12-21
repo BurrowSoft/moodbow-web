@@ -23,6 +23,7 @@
   "app-today-help": true,
   "app-share-cards": true,
   "app-bo-two": true,
+  "paws-live": false,
   "ai-memory": false,
   "purchases": false,
   "app-lock": true,

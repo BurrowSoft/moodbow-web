@@ -8,17 +8,28 @@ topic: Settings
 Wajahnya mengikuti suasana hatimu. Di Hari ini dan Linimasa, peliharaan adalah gambar dengan kalimat tetap, bukan AI, jadi tetap ada walaupun kamu mematikan AI. Mengobrol dengannya berarti mengobrol dengan Bo, AI Moodbow: lihat **Mengobrol dengan Bo**.
 
 **Memilih peliharaan lain**
-**Saya → Pilih peliharaanmu** menampilkan ke-15 peliharaan. Di versi yang lebih baru, kamu juga bisa mengetuk ikon tapak kaki hewan pada peliharaanmu di Hari ini. Siapa pun bisa melihat-lihat: ketuk peliharaan untuk melihatnya dalam ukuran besar, dan ketuk suasana hati untuk melihat reaksinya. Untuk menjadikannya milikmu, ketuk tombol di bawahnya.
+**Saya → Pilih peliharaanmu** menampilkan ke-{pending:app_two_two}26{/pending}{pending:!app_two_two}15{/pending} peliharaan. Di versi yang lebih baru, kamu juga bisa mengetuk ikon tapak kaki hewan pada peliharaanmu di Hari ini. Siapa pun bisa melihat-lihat: ketuk peliharaan untuk melihatnya dalam ukuran besar, dan ketuk suasana hati untuk melihat reaksinya. Untuk menjadikannya milikmu, ketuk tombol di bawahnya.
 
-Memilih peliharaan selain Bo adalah bagian dari **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi, dan Arco. Tanpa Plus, tombol itu membuka Moodbow Plus.
+{pending:!paws_live}Memilih peliharaan selain Bo adalah bagian dari **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi{pending:app_two_two}, Arco, Yuzu, Wisp, Sunny, Tsuki, Hazel, Otto, Kiki, Rosie, Suki, Mango, dan Hachi{/pending}{pending:!app_two_two}, dan Arco{/pending}. Tanpa Plus, tombol itu membuka Moodbow Plus.{/pending}{pending:paws_live}**Mengadopsi peliharaan dengan tapak**
+Bo selalu menjadi peliharaan pertamamu. Peliharaan lainnya bisa kamu adopsi dengan tapak.
 
-Wajah peliharaanmu muncul di tengah bilah bawah, dan namanya muncul di obrolan. Pilihanmu disimpan untuk akunmu di ponsel ini. Di ponsel baru, kamu mulai dengan Bo sampai kamu memilih lagi.
+Kamu mendapat 1 tapak untuk setiap hari kamu check-in. Hari-hari sebelum tapak hadir di Moodbow tidak dihitung. Check-in mendapat tapaknya pada harinya atau keesokan harinya. Check-in yang ditambahkan belakangan untuk hari-hari sebelumnya tidak mendapat tapak.
+
+Satu peliharaan harganya 3, 7, atau 14 tapak. Harga tiap peliharaan tertera padanya di **Pilih peliharaanmu**. Jika tapakmu sudah cukup, ketuk tombol di bagian bawah; tombol itu menyebutkan harganya.
+
+Untuk mengadopsi peliharaan, kamu butuh koneksi. Peliharaan yang sudah kamu adopsi tetap milikmu, dan kamu bisa berganti di antara peliharaanmu kapan saja.
+
+Dengan **Moodbow Plus**, kamu langsung punya semua peliharaan.
+
+Tapak dan peliharaanmu tersimpan di akunmu. Agar tidak hilang jika ponselmu hilang atau kamu ganti ponsel, tambahkan email: lihat **Mencadangkan jurnalmu**.{/pending}
+
+Wajah peliharaanmu muncul di tengah bilah bawah, dan namanya muncul di obrolan. {pending:!paws_live}Pilihanmu disimpan untuk akunmu di ponsel ini. Di ponsel baru, kamu mulai dengan Bo sampai kamu memilih lagi.{/pending}{pending:paws_live}Pilihanmu disimpan untuk akunmu di ponsel ini. Di ponsel baru, kamu mulai dengan Bo. Peliharaan yang kamu adopsi dengan tapak tetap milikmu, jadi kamu bisa memilihnya lagi tanpa biaya.{/pending}
 
 **Menyembunyikan peliharaanmu**
 Di aplikasi versi yang lebih baru, aktifkan **Sembunyikan …** di **Saya**, atau di menu kanan atas ruangnya. Hanya gambarnya yang hilang. Teksnya tetap ada.
 
 **Jika Plus berakhir**
-Peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.
+{pending:!paws_live}Peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.{/pending}{pending:paws_live}Tapakmu dan peliharaan yang kamu adopsi dengannya tetap milikmu. Jika peliharaanmu bukan salah satunya, ia kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.{/pending}
 
 Kami menghitung, dalam total harian tanpa kaitan dengan kamu atau ponselmu, peliharaan mana yang dilihat, dipilih, dan ditampilkan setiap hari, serta mana yang mengarah ke Plus, dan berapa kali peliharaan disembunyikan atau ditampilkan lagi.
 
