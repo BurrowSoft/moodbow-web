@@ -430,5 +430,9 @@
   "sounds-live": {
     "met": false,
     "what": "1.4 B Calming sounds (specs/1.4-features.md §B, UX 19 Nov; as moodbow-app #253): Me → Things that help me → Calming sounds, /app/me/toolbox/sounds. Rain, waves, brown noise and a gentle hum made in the browser (src/lib/sounds/synth.ts, the app's generators and seeds; no audio files), each a seamless loop played natively, so it plays on with the tab hidden. Timer 15/30/45/60 min or Until I stop, with the app's fades; a pause of 30 min stops it; it stops at sign-out. The Media Session shows only the neutral \"Sound playing\". Counted: sounds_opened only. For everyone. Before it's met: the Reviewer's read, the Web Tester's row (on real speakers or headphones) and the translations' check."
+  },
+  "comeback-count-live": {
+    "met": false,
+    "what": "2.2 come-back count (plans/comeback-metric.md v4; moodbow-app #499, migration 068): the privacy policy's \"Counts of who comes back\" paragraph, its §2 row (legitimate interest), and the two lines it changes (the short version's database access, §6's limit on use). Met only with the owner's typed OK on the final words; the count never runs on Production before this text is live, and 068 reaches Production only on the owner's typed go."
   }
 }
