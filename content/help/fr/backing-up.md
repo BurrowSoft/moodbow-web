@@ -7,7 +7,7 @@ fr-draft: true
 Vous pouvez commencer Moodbow dans l'app sans e-mail. Votre journal est enregistré dans un compte lié à ce téléphone. Ajouter un e-mail le sauvegarde : si vous perdez ou changez de téléphone, vous pouvez vous connecter et tout est toujours là.
 
 **Comment ajouter un e-mail**
-1. Dans l'app, ouvrez **Moi → Sauvegarder votre journal** (ou appuyez sur **Ajouter un e-mail** sur la carte de l'écran **Aujourd'hui**).
+1. Dans l'app, ouvrez **Moi** et appuyez sur **Ajouter un e-mail** sur la carte **Sauvegarder votre journal** (ou sur **Sauvegarder votre journal** plus bas).
 2. Saisissez votre e-mail et appuyez sur **Envoyer le lien**.
 3. Ouvrez l'e-mail de Moodbow et appuyez sur le bouton pour confirmer. Sur votre téléphone, **Ouvrir Moodbow** vous ramène dans l'app.
 4. Choisissez un mot de passe. C'est tout : même journal, rien ne bouge.

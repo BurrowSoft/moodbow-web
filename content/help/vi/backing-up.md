@@ -6,7 +6,7 @@ topic: Privacy & account
 Bạn có thể bắt đầu dùng Moodbow trong ứng dụng mà không cần email. Nhật ký của bạn được lưu vào một tài khoản gắn với điện thoại này. Thêm email sẽ sao lưu nhật ký: nếu bạn mất hoặc đổi điện thoại, bạn có thể đăng nhập và mọi thứ vẫn còn đó.
 
 **Cách thêm email**
-1. Trong ứng dụng, mở **Tôi → Sao lưu nhật ký** (hoặc chạm **Thêm email** trên thẻ ở **Hôm nay**).
+1. Trong ứng dụng, mở **Tôi** và chạm **Thêm email** trên thẻ **Sao lưu nhật ký của bạn** (hoặc chạm **Sao lưu nhật ký của bạn** ở phía dưới).
 2. Nhập email và chạm **Gửi liên kết**.
 3. Mở email từ Moodbow và chạm nút để xác nhận. Trên điện thoại, **Mở Moodbow** sẽ đưa bạn trở lại ứng dụng.
 4. Chọn mật khẩu. Vậy là xong: vẫn là nhật ký đó, không có gì bị di chuyển.
