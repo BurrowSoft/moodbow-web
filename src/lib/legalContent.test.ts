@@ -347,9 +347,18 @@ describe("the What changed block's date", () => {
     expect(undated).toContain("<strong>What changed:</strong> Moodbow now offers optional AI features: reflections on your entries and a weekly report.");
     expect(dated).not.toMatch(markers);
     expect(undated).not.toMatch(markers);
-    // Plus's What changed is gone: the AI one is the only one.
+    // Plus's What changed is gone. With the come-back count off, the AI one is the only one; with it
+    // on (UX, 21 Dec), the come-back one comes first, newest first, with its own day written in the
+    // text, and the AI one keeps the notice's day.
     expect(dated).not.toContain("you can now subscribe to Moodbow Plus");
-    expect(dated.split("What changed")).toHaveLength(2);
+    const at = (met: (id: string) => boolean) => words(renderLegal(source, met, legalDate("2026-12-01", "en")).html);
+    const aiOnly = at((id) => id !== "comeback_count_live" && aiMet(id));
+    const both = at((id) => id === "comeback_count_live" || aiMet(id));
+    expect(aiOnly.split("What changed")).toHaveLength(2);
+    expect(both.split("What changed")).toHaveLength(3);
+    expect(both).toMatch(/<strong>What changed on \d{1,2} [A-Z][a-z]+ \d{4}:<\/strong> we added counts of who comes back \(§1\)\./);
+    expect(both).toContain("<strong>What changed on 1 December 2026:</strong> Moodbow now offers optional AI features");
+    expect(both.indexOf("we added counts of who comes back")).toBeLessThan(both.indexOf("Moodbow now offers optional AI features"));
   });
 
   it("is looked up only where the block shows, and can't render without its date", () => {
@@ -357,7 +366,10 @@ describe("the What changed block's date", () => {
     expect(needsNoticeDate(source, aiUnmet)).toBe(false);
     expect(needsNoticeDate(source)).toBe(conditionMet("ai-live"));
     expect(() => renderLegal(source, aiMet)).toThrow(/notice date/);
-    expect(words(renderLegal(source, aiUnmet).html)).not.toContain("What changed");
+    expect(words(renderLegal(source, aiUnmet).html)).not.toContain("Moodbow now offers optional AI features");
+    // The come-back block has its day in the text, so it never needs the notice's date.
+    expect(needsNoticeDate(source, (id) => id === "comeback_count_live" || aiUnmet(id))).toBe(false);
+    expect(words(renderLegal(source, (id) => id !== "comeback_count_live" && aiUnmet(id)).html)).not.toContain("What changed");
   });
 
   it("writes the day as the legal text writes dates, in the text's own language", () => {
