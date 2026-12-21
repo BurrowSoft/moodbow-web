@@ -85,6 +85,10 @@ describe("WeeklyReport (1.1 D)", () => {
     expect(screen.queryByText(m.reportIdea)).toBeNull();
     expect(screen.queryByTestId("weekly-report-lite")).toBeNull();
     expect(screen.queryByText("Lite")).toBeNull();
+    // The voice line still says who's speaking, and only that.
+    const voice = screen.getByTestId("weekly-report-voice");
+    expect(voice).toHaveTextContent(new RegExp(`^${messages.app.appName}$`));
+    expect(voice.classList.contains("text-voice")).toBe(true);
   });
 
   it("a crisis week: only the text and the Get help button, no headings (decisions 124, 157)", () => {

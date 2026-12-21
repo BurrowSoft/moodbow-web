@@ -192,7 +192,7 @@ export function WeeklyReport({ initial, weekStart, weekLabel, dateLocaleTag, bal
 
       {report && (
         <div ref={resultBox} tabIndex={-1} data-testid="weekly-report-result" className="mt-4 rounded-2xl border-l-4 border-voice bg-voice-surface p-[16px] focus:outline-none">
-          <p className="mb-2 flex flex-wrap items-center gap-2 text-sm font-medium text-voice">
+          <p className="mb-2 flex flex-wrap items-center gap-2 text-sm font-medium text-voice" data-testid="weekly-report-voice">
             <span>{ta("appName")}</span>
           </p>
           {isCrisis(report.body) ? (
