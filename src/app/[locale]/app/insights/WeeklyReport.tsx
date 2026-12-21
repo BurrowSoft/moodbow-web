@@ -194,11 +194,6 @@ export function WeeklyReport({ initial, weekStart, weekLabel, dateLocaleTag, bal
         <div ref={resultBox} tabIndex={-1} data-testid="weekly-report-result" className="mt-4 rounded-2xl border-l-4 border-voice bg-voice-surface p-[16px] focus:outline-none">
           <p className="mb-2 flex flex-wrap items-center gap-2 text-sm font-medium text-voice">
             <span>{ta("appName")}</span>
-            {report.tier === "lite" && (
-              <span data-testid="weekly-report-lite" className="inline-block rounded-full border border-voice px-[12px] py-0.5 text-xs font-medium text-voice">
-                {t("reflectLiteBadge")}
-              </span>
-            )}
           </p>
           {isCrisis(report.body) ? (
             <>
