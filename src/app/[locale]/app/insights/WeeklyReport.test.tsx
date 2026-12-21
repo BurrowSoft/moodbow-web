@@ -77,13 +77,18 @@ describe("WeeklyReport (1.1 D)", () => {
     expect(keys()).toHaveLength(1);
   });
 
-  it("no idea: no 'One small idea'; Lite: the badge", () => {
+  it("no idea: no 'One small idea'; Lite: no badge (2.2)", () => {
     const { idea: _idea, ...three } = SECTIONS;
     void _idea;
     renderIt(report({ body: { sections: three }, tier: "lite" }));
     expect(screen.queryByTestId("weekly-report-idea")).toBeNull();
     expect(screen.queryByText(m.reportIdea)).toBeNull();
-    expect(screen.getByTestId("weekly-report-lite")).toHaveTextContent(m.reflectLiteBadge);
+    expect(screen.queryByTestId("weekly-report-lite")).toBeNull();
+    expect(screen.queryByText("Lite")).toBeNull();
+    // The voice line still says who's speaking, and only that.
+    const voice = screen.getByTestId("weekly-report-voice");
+    expect(voice).toHaveTextContent(new RegExp(`^${messages.app.appName}$`));
+    expect(voice.classList.contains("text-voice")).toBe(true);
   });
 
   it("a crisis week: only the text and the Get help button, no headings (decisions 124, 157)", () => {

@@ -214,11 +214,6 @@ export function ReflectPanel({ entryId, initial, balance, plan = null, plusOn = 
           {/* Who's speaking (the mockups, decision 161), in the voice colour. */}
           <p className="mb-2 flex flex-wrap items-center gap-2 text-sm font-medium text-voice" data-testid="reflect-voice">
             <span>{ta("appName")}</span>
-            {reflection.tier === "lite" && (
-              <span data-testid="reflect-lite" className="inline-block rounded-full border border-voice px-[12px] py-0.5 text-xs font-medium text-voice">
-                {t("reflectLiteBadge")}
-              </span>
-            )}
           </p>
           <p data-testid="reflect-body" className="whitespace-pre-line text-text">
             {reflection.body}
