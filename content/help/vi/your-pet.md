@@ -8,9 +8,9 @@ topic: Settings
 Khuôn mặt của thú cưng thay đổi theo tâm trạng của bạn. Trên Hôm nay và Dòng thời gian, thú cưng là một hình vẽ với các câu cố định, không phải AI, nên vẫn ở đó kể cả khi bạn tắt AI. Trò chuyện với thú cưng là trò chuyện với Bo, AI của Moodbow: xem **Trò chuyện với Bo**.
 
 **Chọn thú cưng khác**
-**Tôi → Chọn thú cưng của bạn** hiện cả 15 thú cưng. Trong các phiên bản mới hơn, bạn cũng có thể chạm vào dấu chân trên thú cưng của bạn ở Hôm nay. Ai cũng có thể xem: chạm vào một thú cưng để xem lớn, và chạm vào các tâm trạng để xem nó phản ứng thế nào. Để chọn một thú cưng làm của bạn, chạm vào nút bên dưới.
+**Tôi → Chọn thú cưng của bạn** hiện cả {pending:app_two_two}26{/pending}{pending:!app_two_two}15{/pending} thú cưng. Trong các phiên bản mới hơn, bạn cũng có thể chạm vào dấu chân trên thú cưng của bạn ở Hôm nay. Ai cũng có thể xem: chạm vào một thú cưng để xem lớn, và chạm vào các tâm trạng để xem nó phản ứng thế nào. Để chọn một thú cưng làm của bạn, chạm vào nút bên dưới.
 
-Chọn thú cưng khác Bo là một phần của **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi và Arco. Nếu không có Plus, nút đó sẽ mở Moodbow Plus.
+Chọn thú cưng khác Bo là một phần của **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi{pending:app_two_two}, Arco, Yuzu, Wisp, Sunny, Tsuki, Hazel, Otto, Kiki, Rosie, Suki, Mango và Hachi{/pending}{pending:!app_two_two} và Arco{/pending}. Nếu không có Plus, nút đó sẽ mở Moodbow Plus.
 
 Khuôn mặt thú cưng của bạn hiện ở giữa thanh dưới cùng, còn tên hiện trong cuộc trò chuyện. Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với Bo cho đến khi chọn lại.
 

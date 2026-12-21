@@ -45,6 +45,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   // Moodbow 2.0's line under the store badges (UX, 14 Dec): only once 2.0 is in both stores and AI is on, since it's
   // about Bo, the AI. Either one off: the page as before.
   const bo2 = conditionMet("app-bo-two") && ai;
+  // Moodbow 2.2 adds 11 pets (UX, 21 Dec): Meet Bo shows all 25 with the body that counts them, once 2.2 is out.
+  const twoTwo = conditionMet("app-two-two");
   // schema.org SoftwareApplication, once a platform is live (launch SEO).
   // A JSON data block isn't executed, so the CSP doesn't apply to it.
   const tm = await getTranslations("meta");
@@ -163,7 +165,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* Meet Bo (UX, 14 Dec): with 2.0's line under the badges, so on the same gates, for the ad traffic that lands here. */}
-      {bo2 && stores.appStore && <MeetBo title={t("meetBoTitle")} body={t("meetBoBody")} alt={t("meetBoAlt")} pause={t("meetBoPause")} play={t("meetBoPlay")} hat={christmas} />}
+      {bo2 && stores.appStore && <MeetBo title={t("meetBoTitle")} body={t(twoTwo ? "meetBoBodyTwoTwo" : "meetBoBody")} alt={t("meetBoAlt")} pause={t("meetBoPause")} play={t("meetBoPlay")} hat={christmas} more={twoTwo} />}
 
       <ul className="grid w-full max-w-4xl grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-3">
         {features.map(({ key, title, body, icon }) => (

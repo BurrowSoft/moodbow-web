@@ -7,7 +7,7 @@ topic: Privacy & account
 
 **Gratis:** check-in dan jurnalmu tanpa batas, Linimasa, kalender dan pencarian, bantuan{pending:safety_plan_live} dan rencana keselamatanmu{/pending}, Hal yang membantuku beserta latihannya (5-4-3-2-1, Pindai tubuh, Namai), ringkasan janji temu, ekspor, impor, dan hapus.
 
-**Plus menambahkan:** Wawasan (minggu, bulan, 3 bulan, tahun, dan sepanjang waktu), pola dan Yang membuatku lebih baik, Kilas balik tahunan, surat untuk diriku nanti, lebih banyak tema (dan ikon aplikasi{pending:app_bo_two} serta pilihan 14 peliharaan{/pending} di aplikasi), PDF jurnalmu dengan desain khusus, dan pustaka pemantik untuk menulis. Pemantik Hari berat di pustaka pemantik gratis untuk semua orang.{pending:plus} Di web, Plus juga menambahkan lebih banyak cara bernapas di menu **Hal yang membantuku**, dan lebih banyak pengingat.{/pending}
+**Plus menambahkan:** Wawasan (minggu, bulan, 3 bulan, tahun, dan sepanjang waktu), pola dan Yang membuatku lebih baik, Kilas balik tahunan, surat untuk diriku nanti, lebih banyak tema (dan ikon aplikasi{pending:app_bo_two} serta pilihan {pending:app_two_two}25{/pending}{pending:!app_two_two}14{/pending} peliharaan{/pending} di aplikasi), PDF jurnalmu dengan desain khusus, dan pustaka pemantik untuk menulis. Pemantik Hari berat di pustaka pemantik gratis untuk semua orang.{pending:plus} Di web, Plus juga menambahkan lebih banyak cara bernapas di menu **Hal yang membantuku**, dan lebih banyak pengingat.{/pending}
 
 {pending:app_bo_two}Bo, peliharaan yang dimiliki semua orang sejak awal, gratis. Lihat **Peliharaanmu**.{/pending}
 

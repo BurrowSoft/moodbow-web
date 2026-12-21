@@ -61,8 +61,8 @@ function Lock({ label }: { label: string }) {
 // UX, 26 Nov: a claim never goes live before the feature). Without it, the same row without the plan (its test id
 // unchanged).
 // yourWeek: whether the Your week row shows (decision 265): weekly-report-live met and aiShown(me), from the page.
-// Left out, no AI row. aiPlans: the AI plans' two rows (above). Left out, neither. pets: the 2.0 pet rows (above).
-export function PlusScreen({ view, price, offer = null, started, safetyPlan = false, yourWeek = false, aiPlans = false, pets = false }: { view: PlusView; price: string | null; offer?: PlusOfferPrices | null; started: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean }) {
+// Left out, no AI row. aiPlans: the AI plans' two rows (above). Left out, neither. pets: the 2.0 pet rows (above). morePets: the pets row counts 2.2's 25 (app-two-two).
+export function PlusScreen({ view, price, offer = null, started, safetyPlan = false, yourWeek = false, aiPlans = false, pets = false, morePets = false }: { view: PlusView; price: string | null; offer?: PlusOfferPrices | null; started: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean; morePets?: boolean }) {
   const t = useTranslations("plus");
   const tt = useTranslations("today");
   const locale = useLocale();
@@ -452,7 +452,7 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
             {[...rows, ...plusRows].map(({ k, free }) => (
               <tr key={k} role="row" data-testid={`plus-row-${k}`} className="border-t border-border">
                 <th scope="row" role="rowheader" className="px-[12px] py-2 text-left font-normal [overflow-wrap:anywhere]">
-                  {t(k === "rowHelp" && !safetyPlan ? "rowHelpNoPlan" : k)}
+                  {t(k === "rowHelp" && !safetyPlan ? "rowHelpNoPlan" : k === "rowPets" && morePets ? "rowPetsTwoTwo" : k)}
                 </th>
                 <td role="cell" data-label={t("colFree")} className="px-1 py-2">
                   {VALUES[k] ? <span className="block text-center font-medium tabular-nums">{VALUES[k][0]}</span> : free ? <Tick label={t("included")} /> : <Lock label={t("plusOnly")} />}

@@ -9,9 +9,9 @@ fr-draft: true
 Son visage suit votre humeur. Dans Aujourd'hui et Chronologie, c'est un dessin avec des phrases fixes, pas de l'IA : il reste donc même si vous désactivez l'IA. Discuter avec lui, c'est parler à Bo, l'IA de Moodbow : voir **Parler avec Bo**.
 
 **Choisir un autre compagnon**
-**Moi → Choisissez votre compagnon** montre les 15 compagnons. Dans les versions plus récentes, vous pouvez aussi appuyer sur la patte affichée sur votre compagnon dans Aujourd'hui. Tout le monde peut les découvrir : appuyez sur un compagnon pour le voir en grand, et sur les humeurs pour voir comment il réagit. Pour en faire le vôtre, appuyez sur le bouton en dessous.
+**Moi → Choisissez votre compagnon** montre les {pending:app_two_two}26{/pending}{pending:!app_two_two}15{/pending} compagnons. Dans les versions plus récentes, vous pouvez aussi appuyer sur la patte affichée sur votre compagnon dans Aujourd'hui. Tout le monde peut les découvrir : appuyez sur un compagnon pour le voir en grand, et sur les humeurs pour voir comment il réagit. Pour en faire le vôtre, appuyez sur le bouton en dessous.
 
-Choisir un autre compagnon que Bo fait partie de **Moodbow Plus** : Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi et Arco. Sans Plus, le bouton ouvre Moodbow Plus.
+Choisir un autre compagnon que Bo fait partie de **Moodbow Plus** : Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi{pending:app_two_two}, Arco, Yuzu, Wisp, Sunny, Tsuki, Hazel, Otto, Kiki, Rosie, Suki, Mango et Hachi{/pending}{pending:!app_two_two} et Arco{/pending}. Sans Plus, le bouton ouvre Moodbow Plus.
 
 Le visage de votre compagnon s'affiche au milieu de la barre du bas, et son nom dans la discussion. Votre choix est gardé pour votre compte sur ce téléphone. Sur un nouveau téléphone, vous commencez avec Bo jusqu'à ce que vous choisissiez à nouveau.
 
