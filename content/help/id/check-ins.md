@@ -10,4 +10,8 @@ Di **Hari ini**, ketuk perasaanmu. Hanya itu yang wajib.{pending:app_bo_two} Di 
 
 Ketuk **Simpan**. Kamu bisa kembali dan **Ubah** check-in itu kapan saja, dari Hari ini atau dari menu **Linimasa**.
 
+{pending:app_two_two}Untuk akun baru, setelah check-in pertamanya (kalau bukan check-in yang berat), peliharaanmu menambahkan: "Besok ceritakan padaku bagaimana harimu." Di bawahnya:
+- kalau pengingat aktif, kapan pengingat besok datang: "Pengingat besok pukul" dan jamnya, dengan **Ubah** untuk memilih jam lain;
+- kalau pengingat nonaktif, tombol **Ingatkan aku besok**, yang muncul sekali saja.{/pending}
+
 Ada satu check-in per hari. Untuk mencatat hari yang sudah lewat, buka hari itu di menu **Linimasa** dan pilih **Tambah check-in**. Kamu tidak bisa mencatat hari yang belum terjadi.

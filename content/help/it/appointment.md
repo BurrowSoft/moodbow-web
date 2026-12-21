@@ -3,7 +3,7 @@ title: Per il mio appuntamento
 summary: Un riepilogo dei tuoi check-in da stampare o mostrare a un appuntamento.
 topic: Your journal
 ---
-{pending:app_appointment|appointment_live}In **Profilo → Per il mio appuntamento**, prepara un riepilogo da stampare o mostrare a un appuntamento. In **Mostra**, scegli **Ultime 2 settimane**, **Ultime 4 settimane** o **Ultime 12 settimane**.
+{pending:app_appointment|appointment_live}In **Profilo → Per il mio appuntamento**, prepara un riepilogo da stampare o mostrare a un appuntamento. In **Mostra**, scegli quanto andare indietro: 2, 4 o 12 settimane.
 
 Il riepilogo mostra:
 - quanti check-in hai fatto in quel periodo;

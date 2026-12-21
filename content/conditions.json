@@ -434,5 +434,9 @@
   "comeback-count-live": {
     "met": true,
     "what": "Privacy text for the come-back count is live: the owner's OK on the text (v3) and on What changed (v1), 21 Dec, via UX."
+  },
+  "app-two-two": {
+    "met": false,
+    "what": "Help only: the Moodbow 2.2 app is in the first store (Play or App Store). Help lines for 2.2 (the first check-in ask and reminder time, the pet signing the reminder, Your first days, Sounds and vibration, the update offer, offline tags and ticks, picture retry, the new all-time labels in fr/id/vi) show from then; flipped with paws-live on the store day."
   }
 }
