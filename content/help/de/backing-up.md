@@ -7,7 +7,7 @@ de-draft: true
 Du kannst Moodbow in der App ohne E-Mail starten. Dein Tagebuch wird in einem Konto gespeichert, das zu diesem Handy gehört. Mit einer E-Mail sicherst du es: Wenn du dein Handy verlierst oder wechselst, meldest du dich an, und alles ist noch da.
 
 **So fügst du eine E-Mail hinzu**
-1. Öffne in der App **Ich → Tagebuch sichern** (oder tippe auf der Karte unter **Heute** auf **E-Mail hinzufügen**).
+1. Öffne in der App **Ich** und tippe auf der Karte **Tagebuch sichern** auf **E-Mail hinzufügen** (oder weiter unten auf **Tagebuch sichern**).
 2. Gib deine E-Mail-Adresse ein und tippe auf **Link senden**.
 3. Öffne die E-Mail von Moodbow und tippe auf den Button, um zu bestätigen. Auf deinem Handy bringt dich **Moodbow öffnen** zurück in die App.
 4. Wähle ein Passwort. Fertig: dasselbe Tagebuch, nichts zieht um.

@@ -7,7 +7,7 @@ it-draft: true
 Puoi iniziare a usare Moodbow nell'app senza un'email. Il tuo diario viene salvato in un account legato a questo telefono. Aggiungere un'email ne fa il backup: se perdi o cambi telefono, puoi accedere e ritrovare tutto.
 
 **Come aggiungere un'email**
-1. Nell'app, apri **Profilo → Fai il backup del diario** (oppure tocca **Aggiungi un'email** nella scheda su **Oggi**).
+1. Nell'app, apri **Profilo** e tocca **Aggiungi un'email** nella scheda **Fai il backup del diario** (oppure tocca **Fai il backup del diario** più in basso).
 2. Inserisci la tua email e tocca **Invia il link**.
 3. Apri l'email di Moodbow e tocca il pulsante per confermare. Sul telefono, **Apri Moodbow** ti riporta all'app.
 4. Scegli una password. Fatto: stesso diario, non si sposta niente.
