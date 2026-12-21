@@ -7,7 +7,9 @@
   (src/lib/legalContent.test.ts).
 -->
 ## Moodbow Privacy Policy
-Last updated: 17 December 2026
+Last updated: 21 December 2026
+
+{pending:comeback_count_live}**What changed on 21 December 2026:** we added counts of who comes back (§1). We count, in totals per country, how many new accounts used Moodbow again in their first days, never what you wrote or how you felt. You can ask us to leave your account out by writing to support@moodbow.com.{/pending}
 
 {pending:ai_live}**What changed{dated} on {notice_date}{/dated}:** Moodbow now offers optional AI features: reflections on your entries and a weekly report. They stay off unless you turn them on, with your separate, explicit AI consent (§2). If you do, the parts of your journal needed for a reflection or report are sent to our AI provider, Anthropic, in the USA (§3). You can withdraw your AI consent at any time in Me → AI (§6). Our Terms also gain a short section on these features. Nothing else about how we use your journal has changed.{/pending}
 
