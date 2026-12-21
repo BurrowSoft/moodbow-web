@@ -108,5 +108,5 @@
   "routine-live": false,
   "sounds-live": false,
   "comeback-count-live": true,
-  "app-two-two": false
+  "app-two-two": true
 }

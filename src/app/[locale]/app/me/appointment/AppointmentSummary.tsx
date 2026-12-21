@@ -9,6 +9,9 @@ import { segment } from "@/lib/ui/journalLayout";
 import { Chart } from "../../insights/Chart";
 
 const RANGE_KEY: Record<Weeks, "range2" | "range4" | "range12"> = { 2: "range2", 4: "range4", 12: "range12" };
+// The buttons' labels: the range without "last", as in the app since 2.2 (#497). The heading
+// keeps RANGE_KEY's long label.
+const SHORT_KEY: Record<Weeks, "rangeShort2" | "rangeShort4" | "rangeShort12"> = { 2: "rangeShort2", 4: "rangeShort4", 12: "rangeShort12" };
 
 // For my appointment (1.2; content/contracts/appointment.json): what will print is what's on screen.
 // The count, averages and charts, starred entries as date and first line, full text only
@@ -56,7 +59,7 @@ export function AppointmentSummary({
         <div className="flex flex-wrap gap-2">
           {(APPOINTMENT_RULES.rangeWeeks as Weeks[]).map((w) => (
             <button key={w} type="button" data-testid={`appointment-range-${w}`} aria-pressed={weeks === w} onClick={() => setWeeks(w)} className={segment(weeks === w)}>
-              {t(RANGE_KEY[w])}
+              {t(SHORT_KEY[w])}
             </button>
           ))}
         </div>

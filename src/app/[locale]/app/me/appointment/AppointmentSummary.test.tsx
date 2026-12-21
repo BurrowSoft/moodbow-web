@@ -31,6 +31,24 @@ describe("AppointmentSummary", () => {
     expect(screen.getByTestId("appointment-count").textContent).not.toMatch(/\bof\b/);
   });
 
+  it("the buttons say the range without 'last' (2.2, as the app); the heading keeps the long label", () => {
+    summary();
+    const title = () => document.getElementById("appointment-range-title");
+    for (const [w, short, long] of [
+      [2, a.rangeShort2, a.range2],
+      [4, a.rangeShort4, a.range4],
+      [12, a.rangeShort12, a.range12],
+    ] as const) {
+      const button = screen.getByTestId(`appointment-range-${w}`);
+      expect(button).toHaveTextContent(short);
+      expect(button.textContent).not.toBe(long);
+      fireEvent.click(button);
+      expect(title()).toHaveTextContent(long);
+    }
+    expect(a.rangeShort2).toBe("2 weeks");
+    expect(a.range2).toBe("Last 2 weeks");
+  });
+
   it("12 weeks takes in more; and an average with its chart where there are 3 or more", () => {
     summary();
     fireEvent.click(screen.getByTestId("appointment-range-12"));
