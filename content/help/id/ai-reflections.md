@@ -3,7 +3,7 @@ title: Refleksi AI
 summary: Cara kerja "Refleksikan dengan Moodbow".
 topic: AI
 ---
-{pending:ai_live}Di catatan yang sudah disimpan, ketuk **Refleksikan dengan Moodbow** untuk mendapat refleksi singkat dan hangat tentang apa yang kamu tulis, serta satu pertanyaan lembut untuk direnungkan. Ketuk **Tulis jawabanmu** untuk menambahkan pertanyaan itu ke catatanmu dan menjawabnya dengan kata-katamu sendiri. Setiap catatan punya satu refleksi; hapus jika kamu ingin yang baru.
+{pending:ai_live}Di catatan yang sudah disimpan, ketuk **Refleksikan dengan Moodbow** untuk mendapat refleksi singkat dan hangat tentang apa yang kamu tulis, serta satu pertanyaan lembut untuk direnungkan. Ketuk **Tulis jawabanmu** untuk menambahkan pertanyaan itu ke catatanmu dan menjawabnya dengan kata-katamu sendiri. Setiap catatan punya satu refleksi; hapus jika kamu ingin yang baru.{pending:app_two_two} Setelah menyimpan jawabanmu, kamu bisa mengetuk **Refleksikan jawabanku** untuk mendapat satu refleksi lagi, sekali per catatan. Ini opsional, dan memakai salah satu refleksimu (tertulis di tombolnya).{/pending}
 
 {pending:ai_plans_live}**Refleksi setiap minggu:** kamu mendapat 7 refleksi AI per minggu secara gratis, dan 21 dengan Moodbow Plus. Jatahnya terisi lagi setiap Senin, sesuai zona waktumu. Yang tidak kamu pakai tidak terbawa ke minggu berikutnya.
 

@@ -4,7 +4,7 @@ summary: Como funciona "Refletir com o Moodbow".
 topic: AI
 pt-BR-draft: true
 ---
-{pending:ai_live}Em uma anotação salva, toque em **Refletir com o Moodbow** para receber uma reflexão curta e gentil sobre o que você escreveu, e uma pergunta para pensar com calma. Toque em **Escrever sua resposta** para adicionar a pergunta à sua anotação e responder com as suas palavras. Cada anotação tem uma reflexão; apague-a se quiser uma nova.
+{pending:ai_live}Em uma anotação salva, toque em **Refletir com o Moodbow** para receber uma reflexão curta e gentil sobre o que você escreveu, e uma pergunta para pensar com calma. Toque em **Escrever sua resposta** para adicionar a pergunta à sua anotação e responder com as suas palavras. Cada anotação tem uma reflexão; apague-a se quiser uma nova.{pending:app_two_two} Depois de salvar sua resposta, você pode tocar em **Refletir sobre minha resposta** para receber mais uma reflexão, uma vez por anotação. É opcional e usa uma das suas reflexões (o botão avisa).{/pending}
 
 {pending:ai_plans_live}**Reflexões a cada semana:** você tem 7 reflexões com IA por semana de graça, e 21 com o Moodbow Plus. Elas se renovam toda segunda-feira, no seu fuso horário. As que você não usar não acumulam.
 
