@@ -10,12 +10,13 @@ Bo es la IA de Moodbow. Puedes hablarle de tu día o de lo que tengas en mente. 
 {pending:!app_bo_two}Toca «Hablar con Bo» en Hoy, Cronología, Resumen o Yo.{/pending}{pending:app_bo_two}En la app, toca el botón central de la barra inferior para abrir el espacio de Bo.{pending:bo_live} En la web, toca «Hablar con Bo» en Hoy, Cronología, Resumen o Yo.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Tu mascota**
-Con Plus, puedes elegir otra mascota en la app (consulta **Tu mascota**). Su cara aparece entonces en el centro de la barra inferior, y su nombre en el chat. Es la misma IA, y todo lo de esta página sigue valiendo.
+Con Plus{pending:paws_live}, o con patitas{/pending}, puedes elegir otra mascota en la app (consulta **Tu mascota**). Su cara aparece entonces en el centro de la barra inferior, y su nombre en el chat. Es la misma IA, y todo lo de esta página sigue valiendo.
 
 {/pending}En el chat, toca a tu mascota para moverla a la esquina y dejar más espacio a tus mensajes. Tócala otra vez para volver a subirla. Su cara y el color de su espacio siguen el ánimo de la conversación.
 
 En las versiones más recientes de la app:
-- El botón redondo de arriba a la derecha, en el espacio de tu mascota, abre sus opciones: **Ver sus emociones**, **Mantener a … arriba**, **Ocultar a …** y **Cambiar de mascota**.{pending:app_save_chat} También tiene **Guardar el chat de hoy**.{/pending}
+- El botón redondo de arriba a la derecha, en el espacio de tu mascota, abre sus opciones: **Ver sus emociones**, **Mantener a … arriba**, **Ocultar a …** y **Cambiar de mascota**.{pending:app_save_chat} También tiene **Guardar el chat de hoy**.{/pending}{pending:app_two_two} Ahí también puedes activar o desactivar **Dejar que … lea mis registros y entradas recientes**.{/pending}
+{pending:app_two_two}- Toca un mensaje para ver su día y su hora.{/pending}
 - Toca dos veces un mensaje para ponerle un corazón, y otras dos para quitarlo. Los corazones se quedan solo en este teléfono y no forman parte de tu exportación. Si cierras sesión, se borran.{/pending}
 
 **Qué es Bo y qué no**
@@ -32,12 +33,12 @@ Toca «¿Quieres hablar con alguien?». Muestra líneas de ayuda y números de e
 - Tu conversación no se usa para entrenar modelos de IA.
 
 **Tu diario**
-Bo no lee tu diario, salvo que actives «Dejar que Bo lea mis registros y entradas recientes» en Yo. Si lo haces, tus registros y entradas de los últimos 7 días van a Anthropic con cada mensaje. Puedes desactivarlo cuando quieras.
+Bo no lee tu diario, salvo que actives «Dejar que Bo lea mis registros y entradas recientes» en Yo{pending:app_two_two}, o en las opciones del botón redondo del espacio de tu mascota{/pending}. Si lo haces, tus registros y entradas de los últimos 7 días van a Anthropic con cada mensaje. Puedes desactivarlo cuando quieras.
 
 **Borrar, exportar o parar**
 En Yo, en «Tu conversación con Bo», puedes exportarla o borrarla. Borrarla la elimina de Moodbow y no se puede deshacer; lo que Anthropic ya recibió sigue sus propios plazos de eliminación, indicados arriba.{pending:app_save_chat} Borrar la conversación no elimina los días que guardaste con **Guardar el chat de hoy**. Para quitar un día guardado, elimínalo desde ese día en tu diario, o desactiva **Guardar el chat de hoy** ese mismo día. Los días guardados también están en Exportar mis datos.{/pending}
 
-Para desactivar Bo, desactiva la IA en **Yo → IA**. Así se detienen Bo, las reflexiones y los informes. Tu conversación se queda hasta que la borres. Para volver a usar Bo, activa de nuevo la IA en **Yo → IA**.
+Para desactivar Bo, desactiva la IA en **Yo → IA**. Así se detienen Bo, las reflexiones y los informes.{pending:ai_off_stops_bo_reads} Al desactivar la IA, también se desactiva «Dejar que Bo lea mis registros y entradas recientes».{/pending} Tu conversación se queda hasta que la borres. Para volver a usar Bo, activa de nuevo la IA en **Yo → IA**.
 
 **Límites**
 Puedes enviar 5 mensajes al día gratis. {pending:plus|app_plus}Con Plus no hay límite diario, pero después de muchos mensajes Bo puede necesitar un breve descanso. {/pending}Si Bo no está disponible en este momento o llegaste al límite, el resto de Moodbow funciona como siempre, y la ayuda sigue ahí.

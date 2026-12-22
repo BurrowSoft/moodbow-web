@@ -10,12 +10,13 @@ Bo là AI của Moodbow. Bạn có thể trò chuyện với Bo về ngày của
 {pending:!app_bo_two}Chạm “Trò chuyện với Bo” trên Hôm nay, Dòng thời gian, Thống kê hoặc Tôi.{/pending}{pending:app_bo_two}Trong ứng dụng, chạm vào nút ở giữa thanh dưới cùng để mở phòng của Bo.{pending:bo_live} Trên web, chạm “Trò chuyện với Bo” trên Hôm nay, Dòng thời gian, Thống kê hoặc Tôi.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Thú cưng của bạn**
-Với Plus, bạn có thể chọn một thú cưng khác trong ứng dụng (xem **Thú cưng của bạn**). Khi đó khuôn mặt của thú cưng sẽ hiện ở giữa thanh dưới cùng, và tên sẽ hiện trong cuộc trò chuyện. Đó vẫn là cùng một AI, và mọi điều trên trang này vẫn áp dụng.
+Với Plus{pending:paws_live} hoặc bằng dấu chân{/pending}, bạn có thể chọn một thú cưng khác trong ứng dụng (xem **Thú cưng của bạn**). Khi đó khuôn mặt của thú cưng sẽ hiện ở giữa thanh dưới cùng, và tên sẽ hiện trong cuộc trò chuyện. Đó vẫn là cùng một AI, và mọi điều trên trang này vẫn áp dụng.
 
 {/pending}Trong cuộc trò chuyện, chạm vào thú cưng để chuyển nó xuống góc và dành thêm chỗ cho tin nhắn. Chạm lần nữa để đưa nó trở lại. Khuôn mặt của thú cưng và màu của căn phòng thay đổi theo tâm trạng của cuộc trò chuyện.
 
 Trong các phiên bản mới hơn của ứng dụng:
-- Nút tròn ở góc trên bên phải phòng của thú cưng mở các tùy chọn: **Cảm xúc thú cưng**, **Giữ … ở trên**, **Ẩn …** và **Đổi thú cưng**.{pending:app_save_chat} Trong đó cũng có **Lưu cuộc trò chuyện hôm nay**.{/pending}
+- Nút tròn ở góc trên bên phải phòng của thú cưng mở các tùy chọn: **Cảm xúc thú cưng**, **Giữ … ở trên**, **Ẩn …** và **Đổi thú cưng**.{pending:app_save_chat} Trong đó cũng có **Lưu cuộc trò chuyện hôm nay**.{/pending}{pending:app_two_two} Ở đó bạn cũng có thể bật hoặc tắt **Cho … đọc các check-in và bài viết gần đây của mình**.{/pending}
+{pending:app_two_two}- Chạm vào một tin nhắn để xem ngày và giờ của tin nhắn đó.{/pending}
 - Chạm hai lần vào một tin nhắn để thêm trái tim, và chạm hai lần nữa để xóa. Trái tim chỉ có trên điện thoại này và không nằm trong bản xuất dữ liệu của bạn. Nếu bạn đăng xuất, trái tim sẽ bị xóa.{/pending}
 
 **Bo là gì, và không phải là gì**
@@ -32,12 +33,12 @@ Chạm “Bạn muốn nói chuyện với ai đó?”. Nút này hiển thị c
 - Cuộc trò chuyện của bạn không được dùng để huấn luyện các mô hình AI.
 
 **Nhật ký của bạn**
-Bo không đọc nhật ký của bạn trừ khi bạn bật “Cho Bo đọc các check-in và bài viết gần đây của mình” trong Tôi. Nếu bạn bật, các check-in và bài viết của bạn trong 7 ngày qua sẽ được gửi đến Anthropic cùng mỗi tin nhắn. Bạn có thể tắt bất cứ lúc nào.
+Bo không đọc nhật ký của bạn trừ khi bạn bật “Cho Bo đọc các check-in và bài viết gần đây của mình” trong Tôi{pending:app_two_two}, hoặc trong các tùy chọn của nút tròn trong phòng của thú cưng{/pending}. Nếu bạn bật, các check-in và bài viết của bạn trong 7 ngày qua sẽ được gửi đến Anthropic cùng mỗi tin nhắn. Bạn có thể tắt bất cứ lúc nào.
 
 **Xóa, xuất hoặc dừng**
 Trong Tôi, ở mục “Cuộc trò chuyện của bạn với Bo”, bạn có thể xuất cuộc trò chuyện hoặc xóa cuộc trò chuyện. Xóa sẽ xóa cuộc trò chuyện khỏi Moodbow và không thể hoàn tác; những gì Anthropic đã nhận sẽ theo thời hạn xóa của riêng họ, nêu ở trên.{pending:app_save_chat} Khi bạn xóa cuộc trò chuyện, những ngày bạn đã lưu bằng **Lưu cuộc trò chuyện hôm nay** vẫn còn. Để xóa một ngày đã lưu, hãy xóa nó ở ngày đó trong nhật ký của bạn, hoặc tắt **Lưu cuộc trò chuyện hôm nay** ngay trong ngày đó. Các ngày đã lưu cũng có trong “Xuất dữ liệu của mình”.{/pending}
 
-Để tắt Bo, hãy tắt AI trong **Tôi → AI**. Khi đó, Bo, lời phản hồi và báo cáo đều sẽ dừng lại. Cuộc trò chuyện vẫn còn cho đến khi bạn xóa. Để dùng lại Bo, hãy bật lại AI trong **Tôi → AI**.
+Để tắt Bo, hãy tắt AI trong **Tôi → AI**. Khi đó, Bo, lời phản hồi và báo cáo đều sẽ dừng lại.{pending:ai_off_stops_bo_reads} Tắt AI cũng tắt “Cho Bo đọc các check-in và bài viết gần đây của mình”.{/pending} Cuộc trò chuyện vẫn còn cho đến khi bạn xóa. Để dùng lại Bo, hãy bật lại AI trong **Tôi → AI**.
 
 **Giới hạn**
 Bạn có thể gửi miễn phí 5 tin nhắn mỗi ngày. {pending:plus|app_plus}Với Plus thì không giới hạn mỗi ngày, nhưng sau rất nhiều tin nhắn, Bo có thể cần nghỉ một chút. {/pending}Nếu Bo hiện không khả dụng hoặc bạn đã đạt giới hạn, phần còn lại của Moodbow vẫn hoạt động bình thường, và sự hỗ trợ vẫn ở đó.

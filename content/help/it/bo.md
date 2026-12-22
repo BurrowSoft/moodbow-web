@@ -10,12 +10,13 @@ Bo è l'IA di Moodbow. Puoi parlargli della tua giornata o di ciò che hai in me
 {pending:!app_bo_two}Tocca «Parla con Bo» in Oggi, Cronologia, Andamento o Profilo.{/pending}{pending:app_bo_two}Nell'app, tocca il pulsante al centro della barra in basso per aprire la stanza di Bo.{pending:bo_live} Sul web, tocca «Parla con Bo» in Oggi, Cronologia, Andamento o Profilo.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**La tua mascotte**
-Con Plus puoi scegliere un'altra mascotte nell'app (vedi **La tua mascotte**). Il suo viso compare allora al centro della barra in basso, e il suo nome nella chat. È la stessa IA, e tutto ciò che c'è in questa pagina resta valido.
+Con Plus{pending:paws_live} o con le zampette{/pending} puoi scegliere un'altra mascotte nell'app (vedi **La tua mascotte**). Il suo viso compare allora al centro della barra in basso, e il suo nome nella chat. È la stessa IA, e tutto ciò che c'è in questa pagina resta valido.
 
 {/pending}Nella chat, tocca la tua mascotte per spostarla nell'angolo e lasciare più spazio ai tuoi messaggi. Toccala di nuovo per riportarla su. Il suo viso e il colore della stanza seguono l'umore della conversazione.
 
 Nelle versioni più recenti dell'app:
-- Il pulsante rotondo in alto a destra nella stanza della tua mascotte apre le sue opzioni: **Vedi le sue emozioni**, **Tieni … in alto**, **Nascondi …** e **Cambia mascotte**.{pending:app_save_chat} Ha anche **Salva la chat di oggi**.{/pending}
+- Il pulsante rotondo in alto a destra nella stanza della tua mascotte apre le sue opzioni: **Vedi le sue emozioni**, **Tieni … in alto**, **Nascondi …** e **Cambia mascotte**.{pending:app_save_chat} Ha anche **Salva la chat di oggi**.{/pending}{pending:app_two_two} Lì puoi anche attivare o disattivare **Lascia che … legga i miei check-in e le mie pagine recenti**.{/pending}
+{pending:app_two_two}- Tocca un messaggio per vedere il giorno e l'ora.{/pending}
 - Tocca due volte un messaggio per metterci un cuore, e altre due per toglierlo. I cuori restano solo su questo telefono e non fanno parte della tua esportazione. Se esci dall'account, vengono rimossi.{/pending}
 
 **Che cos'è Bo e che cosa non è**
@@ -32,12 +33,12 @@ Tocca "Vuoi parlare con qualcuno?". Mostra linee di ascolto e numeri di emergenz
 - La tua conversazione non viene usata per addestrare modelli di IA.
 
 **Il tuo diario**
-Bo non legge il tuo diario, a meno che tu non attivi «Lascia che Bo legga i miei check-in e le mie pagine recenti» in Profilo. In quel caso, i check-in e le pagine degli ultimi 7 giorni vanno ad Anthropic con ogni messaggio. Puoi disattivarlo quando vuoi.
+Bo non legge il tuo diario, a meno che tu non attivi «Lascia che Bo legga i miei check-in e le mie pagine recenti» in Profilo{pending:app_two_two}, o nelle opzioni del pulsante rotondo nella stanza della tua mascotte{/pending}. In quel caso, i check-in e le pagine degli ultimi 7 giorni vanno ad Anthropic con ogni messaggio. Puoi disattivarlo quando vuoi.
 
 **Cancellare, esportare o smettere**
 In Profilo, in «La tua conversazione con Bo», puoi esportarla o cancellarla. Cancellarla la rimuove da Moodbow e non si può annullare; ciò che Anthropic ha già ricevuto segue i suoi tempi di eliminazione, indicati sopra.{pending:app_save_chat} Cancellare la conversazione non rimuove i giorni che hai salvato con **Salva la chat di oggi**. Per rimuovere un giorno salvato, eliminalo da quel giorno nel tuo diario, oppure disattiva **Salva la chat di oggi** lo stesso giorno. I giorni salvati sono anche in Esporta i miei dati.{/pending}
 
-Per disattivare Bo, disattiva l'IA in **Profilo → IA**. Così si fermano Bo, le riflessioni e i resoconti. La conversazione resta finché non la cancelli. Per riavere Bo, riattiva l'IA in **Profilo → IA**.
+Per disattivare Bo, disattiva l'IA in **Profilo → IA**. Così si fermano Bo, le riflessioni e i resoconti.{pending:ai_off_stops_bo_reads} Disattivare l'IA disattiva anche «Lascia che Bo legga i miei check-in e le mie pagine recenti».{/pending} La conversazione resta finché non la cancelli. Per riavere Bo, riattiva l'IA in **Profilo → IA**.
 
 **Limiti**
 Puoi inviare 5 messaggi al giorno gratis. {pending:plus|app_plus}Con Plus non c'è un limite giornaliero, ma dopo moltissimi messaggi Bo potrebbe aver bisogno di una breve pausa. {/pending}Se Bo non è disponibile al momento o hai raggiunto il limite, il resto di Moodbow funziona come sempre, e l'aiuto resta disponibile.

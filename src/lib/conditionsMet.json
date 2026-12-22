@@ -110,5 +110,6 @@
   "sounds-live": false,
   "comeback-count-live": true,
   "app-two-two": false,
-  "app-save-chat": false
+  "app-save-chat": false,
+  "ai-off-stops-bo-reads": false
 }

@@ -9,7 +9,7 @@ de-draft: true
 Sein Gesicht folgt deiner Stimmung. Unter Heute und im Verlauf ist er eine Zeichnung mit festen Sätzen, keine KI, deshalb bleibt er auch, wenn du KI ausschaltest. Mit ihm zu chatten ist Bo, die KI von Moodbow: siehe **Mit Bo sprechen**.
 
 **Einen anderen Begleiter wählen**
-**Ich → Wähle deinen Begleiter** zeigt alle 15 Begleiter. In neueren Versionen kannst du auch unter Heute auf die Pfote an deinem Begleiter tippen. Alle können sich umsehen: Tippe auf einen Begleiter, um ihn groß zu sehen, und tippe auf die Stimmungen, um zu sehen, wie er reagiert. Um einen zu deinem zu machen, tippe auf den Knopf darunter.
+**Ich → Wähle deinen Begleiter** zeigt alle 15 Begleiter. In neueren Versionen kannst du auch unter Heute auf die Pfote an deinem Begleiter tippen. Alle können sich umsehen: Tippe auf einen Begleiter, um ihn groß zu sehen, und tippe auf die Stimmungen, um zu sehen, wie er reagiert. Um einen zu deinem zu machen, tippe auf den Knopf darunter.{pending:paws_live} Oben stehen **Alle Begleiter** und **Meine Begleiter** (Bo und die, die du geholt hast) neben einem Menü zum Sortieren: **Beliebtheit**, **Preis** oder **Name**. Begleiter, die neu in Moodbow sind, tragen das Schild **Neu**. Unter **Meine Begleiter** und mit Plus (ohne Tabs) sortierst du nach **Beliebtheit** oder **Name**.{/pending}
 
 {pending:!paws_live}Einen anderen Begleiter als Bo zu wählen gehört zu **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi und Arco. Ohne Plus öffnet der Knopf Moodbow Plus.{/pending}{pending:paws_live}**Begleiter mit Pfoten holen**
 Bo ist immer dein erster Begleiter. Die anderen kannst du mit Pfoten holen.

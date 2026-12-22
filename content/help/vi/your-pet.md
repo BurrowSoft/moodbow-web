@@ -8,7 +8,7 @@ topic: Settings
 Khuôn mặt của thú cưng thay đổi theo tâm trạng của bạn. Trên Hôm nay và Dòng thời gian, thú cưng là một hình vẽ với các câu cố định, không phải AI, nên vẫn ở đó kể cả khi bạn tắt AI. Trò chuyện với thú cưng là trò chuyện với Bo, AI của Moodbow: xem **Trò chuyện với Bo**.
 
 **Chọn thú cưng khác**
-**Tôi → Chọn thú cưng của bạn** hiện cả 15 thú cưng. Trong các phiên bản mới hơn, bạn cũng có thể chạm vào dấu chân trên thú cưng của bạn ở Hôm nay. Ai cũng có thể xem: chạm vào một thú cưng để xem lớn, và chạm vào các tâm trạng để xem nó phản ứng thế nào. Để chọn một thú cưng làm của bạn, chạm vào nút bên dưới.
+**Tôi → Chọn thú cưng của bạn** hiện cả 15 thú cưng. Trong các phiên bản mới hơn, bạn cũng có thể chạm vào dấu chân trên thú cưng của bạn ở Hôm nay. Ai cũng có thể xem: chạm vào một thú cưng để xem lớn, và chạm vào các tâm trạng để xem nó phản ứng thế nào. Để chọn một thú cưng làm của bạn, chạm vào nút bên dưới.{pending:paws_live} Ở trên cùng, **Tất cả thú cưng** và **Thú cưng của tôi** (Bo và những thú cưng bạn đã nhận nuôi) nằm cạnh một menu sắp xếp: **Phổ biến**, **Giá** hoặc **Tên**. Những thú cưng mới trong Moodbow có nhãn **Mới**. Trong **Thú cưng của tôi**, và với Plus (không có tab), bạn có thể sắp xếp theo **Phổ biến** hoặc **Tên**.{/pending}
 
 {pending:!paws_live}Chọn thú cưng khác Bo là một phần của **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi và Arco. Nếu không có Plus, nút đó sẽ mở Moodbow Plus.{/pending}{pending:paws_live}**Nhận nuôi thú cưng bằng dấu chân**
 Bo luôn là thú cưng đầu tiên của bạn. Bạn có thể nhận nuôi những thú cưng khác bằng dấu chân.
