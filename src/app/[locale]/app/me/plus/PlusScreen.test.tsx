@@ -19,10 +19,10 @@ vi.mock("@/i18n/navigation", () => ({
 const { PlusScreen } = await import("./PlusScreen");
 const m = messages.plus;
 
-const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans, pets, paws, price = "US$59.99" }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean; paws?: boolean; price?: string | null } = {}) =>
+const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans, pets, morePets, paws, price = "US$59.99" }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean; morePets?: boolean; paws?: boolean; price?: string | null } = {}) =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <PlusScreen view={view} price={price} started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} pets={pets} paws={paws} />
+      <PlusScreen view={view} price={price} started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} pets={pets} morePets={morePets} paws={paws} />
     </NextIntlClientProvider>,
   );
 const fetchMock = vi.fn();
@@ -476,6 +476,13 @@ describe("the 2.0 pet rows", () => {
     // The web has no pets: both rows say so.
     expect(m.rowBoPet).toMatch(/in the app$/);
     expect(m.rowPets).toMatch(/in the app$/);
+  });
+
+  it("with 2.2 out (morePets, app-two-two): the same row counts 26", () => {
+    show({ kind: "free", trial: true }, { pets: true, morePets: true });
+    const pets = screen.getByTestId("plus-row-rowPets");
+    expect(within(pets).getByRole("rowheader")).toHaveTextContent(m.rowPetsTwoTwo);
+    expect(m.rowPetsTwoTwo).toBe(m.rowPets.replace("14", "26"));
   });
 
   it("with paws live (paws-live): the pets row's Free cell says Get with paws, not the lock; Plus still ticked", () => {
