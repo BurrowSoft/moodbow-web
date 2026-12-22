@@ -110,8 +110,9 @@ describe("th.json", () => {
   });
 
   // Thai "today" and "tomorrow" (app #523 rule, UX 22 Dec): the word joiner holds each one whole in text the
-  // page draws. Plain on purpose: today.checkinTitle (plain in the app, which it twins), help frontmatter
-  // (titles and summaries leave the page), and two help lines that quote an app label that is plain in the app.
+  // page draws. Plain on purpose: today.checkinTitle (plain in the app, which it twins), the day words in help
+  // frontmatter (titles and summaries leave the page), and two help lines that quote an app label that is
+  // plain in the app.
   it("keeps today and tomorrow whole with a word joiner on screen", () => {
     const WJ = String.fromCharCode(0x2060);
     const APPT = "\u0E19\u0E31\u0E14" + WJ + "\u0E2B\u0E21\u0E32\u0E22";
@@ -127,7 +128,9 @@ describe("th.json", () => {
       const fmEnd = lines[0]?.replace(/\r$/, "") === "---" ? lines.findIndex((l, i) => i > 0 && l.replace(/\r$/, "") === "---") : -1;
       const front = lines.slice(0, fmEnd + 1).join("\n");
       const body = lines.slice(fmEnd + 1).join("\n");
-      expect(front, `${file} frontmatter`).not.toContain(WJ);
+      // Frontmatter keeps the day words plain (the appointment joiner in a title is older and allowed).
+      for (const w of DAY_WORDS) expect(front, `${file} frontmatter`).not.toContain(w.joined);
+      expect(strip(front), `${file} frontmatter`).not.toContain(WJ);
       expect(strip(body), file).not.toContain(WJ);
       const n = DAY_WORDS.reduce((sum, w) => sum + count(body, w.bare), 0);
       if (n) bareBody[file] = n;
