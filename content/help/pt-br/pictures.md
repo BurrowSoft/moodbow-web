@@ -10,7 +10,7 @@ pt-BR-draft: true
 
 Antes de enviar uma foto, o Moodbow a deixa menor e remove os dados ocultos, como o lugar onde foi tirada. Ela fica guardada com o seu diário, visível só para você. A IA do Moodbow nunca vê suas fotos, e elas nunca aparecem nos cards para compartilhar, no widget, na tela de bloqueio nem nas notificações.
 
-As fotos aparecem na anotação, como miniaturas na **Linha do tempo** e como uma pequena câmera sob aquele dia do calendário.{pending:app_two_two} No app, se uma foto não puder ser carregada, o registro avisa: toque nela para tentar de novo.{/pending}
+As fotos aparecem na anotação, como miniaturas na **Linha do tempo** e como uma pequena câmera sob aquele dia do calendário.{pending:app_two_two} No app, a página do dia também mostra uma foto pequena na linha da anotação.{/pending}{pending:app_two_two} No app, se uma foto não puder ser carregada, o registro avisa: toque nela para tentar de novo.{/pending}
 
 **Limites:** até 3 fotos por momento e uma quantidade mensal por conta. Quando você chega nela, o Moodbow avisa, e no mês seguinte você pode adicionar mais.
 

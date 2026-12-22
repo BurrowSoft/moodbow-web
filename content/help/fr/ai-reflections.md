@@ -4,7 +4,7 @@ summary: Comment fonctionne « Réfléchir avec Moodbow ».
 topic: AI
 fr-draft: true
 ---
-{pending:ai_live}Sur une note enregistrée, appuyez sur **Réfléchir avec Moodbow** pour recevoir une courte réflexion bienveillante sur ce que vous avez écrit, et une question douce à laquelle penser. Appuyez sur **Écrire votre réponse** pour ajouter la question à votre note et y répondre avec vos propres mots. Chaque note a une seule réflexion ; supprimez-la si vous en voulez une nouvelle.
+{pending:ai_live}Sur une note enregistrée, appuyez sur **Réfléchir avec Moodbow** pour recevoir une courte réflexion bienveillante sur ce que vous avez écrit, et une question douce à laquelle penser. Appuyez sur **Écrire votre réponse** pour ajouter la question à votre note et y répondre avec vos propres mots. Chaque note a une seule réflexion ; supprimez-la si vous en voulez une nouvelle.{pending:app_two_two} Après avoir enregistré votre réponse, vous pouvez appuyer sur **Réfléchir à ma réponse** pour recevoir une réflexion de plus, une fois par note. C'est facultatif, et cela utilise une de vos réflexions (le bouton l'indique).{/pending}
 
 {pending:ai_plans_live}**Réflexions chaque semaine :** vous avez 7 réflexions IA par semaine gratuitement, et 21 avec Moodbow Plus. Elles se renouvellent chaque lundi, selon votre fuseau horaire. Celles que vous n'utilisez pas ne sont pas reportées.
 

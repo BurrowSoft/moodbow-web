@@ -48,6 +48,24 @@ describe("Plus in the app before the web's (app_plus alone)", () => {
     }
   });
 
+  // The monthly plan (2.2, the Terms change OK'd 22 Dec): the yearly-only sentences stay until app_two_two (2.2 live in both
+  // stores, with the monthly product), then the monthly-or-yearly ones replace them.
+  it("the Terms with app_two_two: the monthly-or-yearly section in place of the yearly-only one", () => {
+    const CASES = {
+      en: { old: "Moodbow Plus is an optional yearly subscription", now: "Moodbow Plus is an optional subscription that adds features for going deeper. In Google Play and the App Store you can choose a monthly or a yearly plan" },
+      es: { old: "Moodbow Plus es una suscripción anual opcional", now: "Moodbow Plus es una suscripción opcional que añade funciones para profundizar. En Google Play y el App Store puedes elegir un plan mensual o uno anual" },
+    };
+    // Both sides named, so this holds before and after the flip.
+    const pre = (id: string) => id !== "app_two_two" && web(id), twoTwo = (id: string) => id === "app_two_two" || web(id);
+    for (const [locale, c] of Object.entries(CASES)) {
+      const before = legal(locale, "terms", pre), after = legal(locale, "terms", twoTwo);
+      expect(before, `${locale} before 2.2`).toContain(c.old);
+      expect(before, `${locale} before 2.2`).not.toContain(c.now);
+      expect(after, `${locale} with 2.2`).toContain(c.now);
+      expect(after, `${locale} with 2.2`).not.toContain(c.old);
+    }
+  });
+
   // Plus's What changed went with the AI notice (UX, 23 Nov): the AI one replaces it (legalContent.test).
   it("the privacy policy: the purchases, Stripe's row, the Google Play services line and the payment records", () => {
     const CASES = {
