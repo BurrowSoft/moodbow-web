@@ -478,7 +478,7 @@ describe("the 2.0 pet rows", () => {
     expect(m.rowPets).toMatch(/in the app$/);
   });
 
-  it("with 2.2 out (morePets, app-two-two): the same row counts 25", () => {
+  it("with 2.2 out (morePets, app-two-two): the same row counts 26", () => {
     show({ kind: "free", trial: true }, { pets: true, morePets: true });
     const pets = screen.getByTestId("plus-row-rowPets");
     expect(within(pets).getByRole("rowheader")).toHaveTextContent(m.rowPetsTwoTwo);
