@@ -4,7 +4,7 @@ summary: Cómo funciona "Reflexionar con Moodbow".
 topic: AI
 es-draft: true
 ---
-{pending:ai_live}En una entrada guardada, toca **Reflexionar con Moodbow** para recibir una reflexión breve y amable sobre lo que escribiste y una pregunta suave para pensar. Toca **Escribe tu respuesta** para añadir la pregunta a tu entrada y responderla con tus propias palabras. Cada entrada tiene una reflexión; elimínala si quieres una nueva.
+{pending:ai_live}En una entrada guardada, toca **Reflexionar con Moodbow** para recibir una reflexión breve y amable sobre lo que escribiste y una pregunta suave para pensar. Toca **Escribe tu respuesta** para añadir la pregunta a tu entrada y responderla con tus propias palabras. Cada entrada tiene una reflexión; elimínala si quieres una nueva.{pending:app_two_two} Después de guardar tu respuesta, puedes tocar **Reflexionar sobre mi respuesta** para recibir una reflexión más, una vez por entrada. Es opcional y usa una de tus reflexiones (el botón lo indica).{/pending}
 
 {pending:ai_plans_live}**Reflexiones cada semana:** tienes 7 reflexiones con IA a la semana gratis, y 21 con Moodbow Plus. Se renuevan cada lunes, en tu zona horaria. Las que no uses no se acumulan.
 
