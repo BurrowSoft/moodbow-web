@@ -13,6 +13,6 @@ Moodbow makes the sounds as they play, on your phone or in your browser, so ther
 
 {pending:sounds_live}**On the web:** it keeps playing when you switch tabs, and your device's media controls say only **Sound playing**. Leaving the page or signing out stops it.{/pending}
 
-If your phone or browser can't make the sounds, Moodbow says so. Moodbow doesn't record which sound you play or for how long.{pending:app_two_two} The soft sound when you check in is something else: see **Sounds and vibration**.{/pending} **Want to talk to someone?** is on this screen too.
+If your phone or browser can't make the sounds, Moodbow says so. Moodbow doesn't record which sound you play or for how long.{pending:app_two_two} The soft sound when you check in is something else: see **Sounds and vibration**.{/pending}{pending:!app_two_two} **Want to talk to someone?** is on this screen too.{/pending}{pending:app_two_two}{pending:sounds_live} On the web, **Want to talk to someone?** is on this screen too.{/pending}{/pending}
 
 Calming sounds are for everyone{pending:plus|app_plus}, Plus or not{/pending}.{/pending}

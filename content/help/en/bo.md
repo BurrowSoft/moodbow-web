@@ -23,7 +23,7 @@ In newer versions of the app:
 Bo is an AI, not a person or a therapist. It isn't there to diagnose anything or give medical advice, and it can't call anyone for you. It can be wrong. Nobody at Moodbow reads your conversation. If you report a reply, we read that reply and any note you add. Moodbow is for people aged 18 and older, and so is Bo.
 
 **If you need someone now**
-Tap "Want to talk to someone?". It shows helplines and emergency numbers where we have them.{pending:bo_live} On the web, it's always on Bo's screen.{/pending}{pending:app_bo_two} In the app, it's always at the top of **Me** and behind the lifebuoy on **Today**. In Bo's chat, it also shows under the message box when your pet looks very sad, or when something in the conversation suggests you might need it.{/pending} If you're in danger right now, call your local emergency number.
+Tap "Want to talk to someone?". It shows helplines and emergency numbers where we have them.{pending:bo_live} On the web, it's always on Bo's screen.{/pending}{pending:app_bo_two} In the app, it's always at the top of **Me**{pending:!app_two_two} and behind the lifebuoy on **Today**{/pending}. In Bo's chat, it also shows under the message box when your pet looks very sad, or when something in the conversation suggests you might need it.{/pending} If you're in danger right now, call your local emergency number.
 
 **How your conversation is handled**
 - Your messages go to Anthropic, the company whose AI writes Bo's replies, with an ID we create for you, not your name or email. Anthropic normally deletes them within 30 days and may keep them longer if its safety systems flag them. Those systems may report illegal material to the authorities.

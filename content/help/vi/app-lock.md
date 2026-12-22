@@ -3,7 +3,7 @@ title: Khóa ứng dụng
 summary: Giữ nhật ký của bạn sau mã PIN, vân tay hoặc khuôn mặt.
 topic: Settings
 ---
-{pending:app_app_lock}Trong ứng dụng, mở **Tôi → Khóa ứng dụng** để chọn mã PIN 4–6 chữ số, và bật mở khóa bằng vân tay hoặc khuôn mặt nếu điện thoại của bạn hỗ trợ. Bạn cũng có thể chọn khi nào ứng dụng khóa: ngay lập tức, sau 1 phút hoặc sau 5 phút.
+{pending:app_app_lock}Trong ứng dụng, mở **Tôi → Khóa ứng dụng** để chọn mã PIN 4–6 chữ số, và bật mở khóa bằng vân tay hoặc khuôn mặt nếu điện thoại của bạn hỗ trợ. Bạn cũng có thể chọn khi nào ứng dụng khóa: ngay lập tức, sau 1 phút hoặc sau 5 phút.{pending:app_two_two} Để khóa ngay, chạm vào ổ khóa ở đầu **Hôm nay**. Nếu Khóa ứng dụng đang tắt, nút này sẽ đề nghị bạn bật nó.{/pending}
 
 Mã PIN của bạn chỉ ở trên điện thoại và không bao giờ được gửi cho chúng tôi. Khi ứng dụng bị khóa, bản xem trước của nó trong trình chuyển ứng dụng được che đi{pending:widget_live}, và trên Android, tiện ích màn hình chính không hiển thị gì riêng tư{/pending}.
 
