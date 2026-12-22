@@ -15,7 +15,7 @@ Con Plus puoi scegliere un'altra mascotte nell'app (vedi **La tua mascotte**). I
 {/pending}Nella chat, tocca la tua mascotte per spostarla nell'angolo e lasciare più spazio ai tuoi messaggi. Toccala di nuovo per riportarla su. Il suo viso e il colore della stanza seguono l'umore della conversazione.
 
 Nelle versioni più recenti dell'app:
-- Il pulsante rotondo in alto a destra nella stanza della tua mascotte apre le sue opzioni: **Vedi le sue emozioni**, **Tieni … in alto**, **Nascondi …** e **Cambia mascotte**.
+- Il pulsante rotondo in alto a destra nella stanza della tua mascotte apre le sue opzioni: **Vedi le sue emozioni**, **Tieni … in alto**, **Nascondi …** e **Cambia mascotte**.{pending:app_save_chat} Ha anche **Salva la chat di oggi**.{/pending}
 - Tocca due volte un messaggio per metterci un cuore, e altre due per toglierlo. I cuori restano solo su questo telefono e non fanno parte della tua esportazione. Se esci dall'account, vengono rimossi.{/pending}
 
 **Che cos'è Bo e che cosa non è**
@@ -27,6 +27,7 @@ Tocca "Vuoi parlare con qualcuno?". Mostra linee di ascolto e numeri di emergenz
 **Come viene trattata la tua conversazione**
 - I tuoi messaggi vanno ad Anthropic, l'azienda la cui IA scrive le risposte di Bo, con un identificativo che creiamo per te, non con il tuo nome o la tua email. Anthropic normalmente li elimina entro 30 giorni e può conservarli più a lungo se i suoi sistemi di sicurezza li segnalano. Questi sistemi possono segnalare materiale illegale alle autorità.
 - La tua conversazione è conservata nel tuo account perché tu possa tornarci, finché non la cancelli o elimini l'account.
+{pending:app_save_chat}- Nell'app, se attivi **Salva la chat di oggi** (nelle opzioni del pulsante rotondo in alto a destra nella stanza della tua mascotte), la conversazione di quel giorno viene conservata anche come copia di sola lettura in quel giorno del tuo diario. Salva solo quel giorno, e il giorno dopo è di nuovo disattivato. La copia salvata non viene mai inviata all'IA, nemmeno quando Bo legge il tuo diario.{/pending}
 - Bo controlla i tuoi messaggi e le sue risposte per individuare segni di crisi, sul tuo dispositivo e sui nostri server, per poterti indirizzare verso un aiuto. Non conserviamo traccia di questi controlli, e nessuno in Moodbow viene avvisato.
 - La tua conversazione non viene usata per addestrare modelli di IA.
 
@@ -34,7 +35,7 @@ Tocca "Vuoi parlare con qualcuno?". Mostra linee di ascolto e numeri di emergenz
 Bo non legge il tuo diario, a meno che tu non attivi «Lascia che Bo legga i miei check-in e le mie pagine recenti» in Profilo. In quel caso, i check-in e le pagine degli ultimi 7 giorni vanno ad Anthropic con ogni messaggio. Puoi disattivarlo quando vuoi.
 
 **Cancellare, esportare o smettere**
-In Profilo, in «La tua conversazione con Bo», puoi esportarla o cancellarla. Cancellarla la rimuove da Moodbow e non si può annullare; ciò che Anthropic ha già ricevuto segue i suoi tempi di eliminazione, indicati sopra.
+In Profilo, in «La tua conversazione con Bo», puoi esportarla o cancellarla. Cancellarla la rimuove da Moodbow e non si può annullare; ciò che Anthropic ha già ricevuto segue i suoi tempi di eliminazione, indicati sopra.{pending:app_save_chat} Cancellare la conversazione non rimuove i giorni che hai salvato con **Salva la chat di oggi**. Per rimuovere un giorno salvato, eliminalo da quel giorno nel tuo diario, oppure disattiva **Salva la chat di oggi** lo stesso giorno. I giorni salvati sono anche in Esporta i miei dati.{/pending}
 
 Per disattivare Bo, disattiva l'IA in **Profilo → IA**. Così si fermano Bo, le riflessioni e i resoconti. La conversazione resta finché non la cancelli. Per riavere Bo, riattiva l'IA in **Profilo → IA**.
 

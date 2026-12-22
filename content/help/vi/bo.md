@@ -15,7 +15,7 @@ Với Plus, bạn có thể chọn một thú cưng khác trong ứng dụng (xe
 {/pending}Trong cuộc trò chuyện, chạm vào thú cưng để chuyển nó xuống góc và dành thêm chỗ cho tin nhắn. Chạm lần nữa để đưa nó trở lại. Khuôn mặt của thú cưng và màu của căn phòng thay đổi theo tâm trạng của cuộc trò chuyện.
 
 Trong các phiên bản mới hơn của ứng dụng:
-- Nút tròn ở góc trên bên phải phòng của thú cưng mở các tùy chọn: **Cảm xúc thú cưng**, **Giữ … ở trên**, **Ẩn …** và **Đổi thú cưng**.
+- Nút tròn ở góc trên bên phải phòng của thú cưng mở các tùy chọn: **Cảm xúc thú cưng**, **Giữ … ở trên**, **Ẩn …** và **Đổi thú cưng**.{pending:app_save_chat} Trong đó cũng có **Lưu cuộc trò chuyện hôm nay**.{/pending}
 - Chạm hai lần vào một tin nhắn để thêm trái tim, và chạm hai lần nữa để xóa. Trái tim chỉ có trên điện thoại này và không nằm trong bản xuất dữ liệu của bạn. Nếu bạn đăng xuất, trái tim sẽ bị xóa.{/pending}
 
 **Bo là gì, và không phải là gì**
@@ -27,6 +27,7 @@ Chạm “Bạn muốn nói chuyện với ai đó?”. Nút này hiển thị c
 **Cuộc trò chuyện của bạn được xử lý thế nào**
 - Tin nhắn của bạn được gửi đến Anthropic, công ty có AI viết câu trả lời của Bo, kèm một mã định danh do chúng tôi tạo cho bạn, không phải tên hay email của bạn. Anthropic thường xóa chúng trong vòng 30 ngày và có thể giữ lâu hơn nếu hệ thống an toàn của họ gắn cờ chúng. Các hệ thống đó có thể báo cáo nội dung bất hợp pháp cho cơ quan chức năng.
 - Cuộc trò chuyện được lưu trong tài khoản để bạn có thể quay lại, cho đến khi bạn xóa cuộc trò chuyện hoặc xóa tài khoản.
+{pending:app_save_chat}- Trong ứng dụng, nếu bạn bật **Lưu cuộc trò chuyện hôm nay** (trong các tùy chọn của nút tròn ở góc trên bên phải phòng của thú cưng), cuộc trò chuyện của ngày đó cũng được lưu thành một bản sao chỉ đọc vào ngày đó trong nhật ký của bạn. Tính năng này chỉ lưu ngày đó, và sẽ tự tắt vào ngày hôm sau. Bản sao đã lưu không bao giờ được gửi đến AI, kể cả khi Bo đọc nhật ký của bạn.{/pending}
 - Bo kiểm tra tin nhắn của bạn và câu trả lời của chính Bo để tìm dấu hiệu khủng hoảng, trên thiết bị của bạn và trên máy chủ của chúng tôi, để có thể chỉ cho bạn nơi được giúp đỡ. Chúng tôi không lưu lại các lần kiểm tra đó, và không ai ở Moodbow được thông báo.
 - Cuộc trò chuyện của bạn không được dùng để huấn luyện các mô hình AI.
 
@@ -34,7 +35,7 @@ Chạm “Bạn muốn nói chuyện với ai đó?”. Nút này hiển thị c
 Bo không đọc nhật ký của bạn trừ khi bạn bật “Cho Bo đọc các check-in và bài viết gần đây của mình” trong Tôi. Nếu bạn bật, các check-in và bài viết của bạn trong 7 ngày qua sẽ được gửi đến Anthropic cùng mỗi tin nhắn. Bạn có thể tắt bất cứ lúc nào.
 
 **Xóa, xuất hoặc dừng**
-Trong Tôi, ở mục “Cuộc trò chuyện của bạn với Bo”, bạn có thể xuất cuộc trò chuyện hoặc xóa cuộc trò chuyện. Xóa sẽ xóa cuộc trò chuyện khỏi Moodbow và không thể hoàn tác; những gì Anthropic đã nhận sẽ theo thời hạn xóa của riêng họ, nêu ở trên.
+Trong Tôi, ở mục “Cuộc trò chuyện của bạn với Bo”, bạn có thể xuất cuộc trò chuyện hoặc xóa cuộc trò chuyện. Xóa sẽ xóa cuộc trò chuyện khỏi Moodbow và không thể hoàn tác; những gì Anthropic đã nhận sẽ theo thời hạn xóa của riêng họ, nêu ở trên.{pending:app_save_chat} Khi bạn xóa cuộc trò chuyện, những ngày bạn đã lưu bằng **Lưu cuộc trò chuyện hôm nay** vẫn còn. Để xóa một ngày đã lưu, hãy xóa nó ở ngày đó trong nhật ký của bạn, hoặc tắt **Lưu cuộc trò chuyện hôm nay** ngay trong ngày đó. Các ngày đã lưu cũng có trong “Xuất dữ liệu của mình”.{/pending}
 
 Để tắt Bo, hãy tắt AI trong **Tôi → AI**. Khi đó, Bo, lời phản hồi và báo cáo đều sẽ dừng lại. Cuộc trò chuyện vẫn còn cho đến khi bạn xóa. Để dùng lại Bo, hãy bật lại AI trong **Tôi → AI**.
 

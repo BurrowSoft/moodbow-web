@@ -15,7 +15,7 @@ Dengan Plus, kamu bisa memilih peliharaan lain di aplikasi (lihat **Peliharaanmu
 {/pending}Di obrolan, ketuk peliharaanmu untuk memindahkannya ke pojok dan memberi lebih banyak ruang untuk pesanmu. Ketuk lagi untuk mengembalikannya. Wajahnya dan warna ruangan mengikuti suasana hati obrolan.
 
 Di aplikasi versi yang lebih baru:
-- Tombol bulat di kanan atas ruang peliharaanmu membuka opsinya: **Lihat perasaannya**, **Biarkan … di atas**, **Sembunyikan …**, dan **Ganti peliharaan**.
+- Tombol bulat di kanan atas ruang peliharaanmu membuka opsinya: **Lihat perasaannya**, **Biarkan … di atas**, **Sembunyikan …**, dan **Ganti peliharaan**.{pending:app_save_chat} Ada juga **Simpan obrolan hari ini**.{/pending}
 - Ketuk pesan dua kali untuk memberinya tanda hati, dan dua kali lagi untuk menghapusnya. Tanda hati hanya ada di ponsel ini dan tidak ikut dalam ekspormu. Jika kamu keluar dari akunmu, tanda hati akan dihapus.{/pending}
 
 **Apa Bo itu, dan apa yang bukan**
@@ -27,6 +27,7 @@ Ketuk "Ingin bicara dengan seseorang?". Tombol ini menampilkan layanan bantuan d
 **Bagaimana percakapanmu ditangani**
 - Pesanmu dikirim ke Anthropic, perusahaan yang AI-nya menulis balasan Bo, dengan ID yang kami buat untukmu, bukan nama atau emailmu. Anthropic biasanya menghapusnya dalam 30 hari dan mungkin menyimpannya lebih lama jika sistem keamanannya menandainya. Sistem itu mungkin melaporkan materi ilegal kepada pihak berwenang.
 - Percakapanmu disimpan di akunmu agar kamu bisa kembali ke sana, sampai kamu membersihkannya atau menghapus akunmu.
+{pending:app_save_chat}- Di aplikasi, jika kamu menyalakan **Simpan obrolan hari ini** (di opsi tombol bulat di kanan atas ruang peliharaanmu), percakapan hari itu juga disimpan sebagai salinan hanya-baca pada hari itu di jurnalmu. Ini hanya menyimpan hari itu, dan besoknya mati lagi. Salinan yang disimpan tidak pernah dikirim ke AI, bahkan saat Bo membaca jurnalmu.{/pending}
 - Bo memeriksa pesanmu dan balasannya untuk mencari tanda-tanda krisis, di perangkatmu dan di server kami, agar Bo bisa mengarahkanmu ke bantuan. Kami tidak menyimpan riwayat pemeriksaan itu, dan tidak ada seorang pun di Moodbow yang diberi tahu.
 - Percakapanmu tidak dipakai untuk melatih model AI.
 
@@ -34,7 +35,7 @@ Ketuk "Ingin bicara dengan seseorang?". Tombol ini menampilkan layanan bantuan d
 Bo tidak membaca jurnalmu kecuali kamu menyalakan "Izinkan Bo membaca check-in dan catatan terbaruku" di Saya. Jika kamu menyalakannya, check-in dan catatanmu dari 7 hari terakhir dikirim ke Anthropic bersama setiap pesan. Kamu bisa mematikannya kapan saja.
 
 **Bersihkan, ekspor, atau berhenti**
-Di Saya, di bagian "Percakapanmu dengan Bo", kamu bisa mengekspornya atau membersihkannya. Membersihkan percakapan berarti menghapusnya dari Moodbow dan tidak bisa dibatalkan; apa yang sudah diterima Anthropic mengikuti waktu penghapusannya sendiri, seperti di atas.
+Di Saya, di bagian "Percakapanmu dengan Bo", kamu bisa mengekspornya atau membersihkannya. Membersihkan percakapan berarti menghapusnya dari Moodbow dan tidak bisa dibatalkan; apa yang sudah diterima Anthropic mengikuti waktu penghapusannya sendiri, seperti di atas.{pending:app_save_chat} Membersihkan percakapan tidak menghapus hari yang kamu simpan dengan **Simpan obrolan hari ini**. Untuk menghapus hari yang disimpan, hapus dari hari itu di jurnalmu, atau matikan **Simpan obrolan hari ini** pada hari yang sama. Hari yang disimpan juga ada di Ekspor dataku.{/pending}
 
 Untuk mematikan Bo, matikan AI di **Saya → AI**. Bo, refleksi, dan laporan akan berhenti. Percakapanmu tetap ada sampai kamu membersihkannya. Untuk mengaktifkan Bo lagi, nyalakan AI kembali di **Saya → AI**.
 

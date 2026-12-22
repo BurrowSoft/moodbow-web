@@ -15,7 +15,7 @@ With Plus, you can choose another pet in the app (see **Your pet**). Its face th
 {/pending}In the chat, tap your pet to move it to the corner and give your messages more room. Tap it again to move it back. Its face, and the colour of the room, follow the mood of the conversation.
 
 In newer versions of the app:
-- The round button at the top right of your pet's room has its options: **Show feelings**, **Keep … at the top**, **Hide …** and **Change pet**.
+- The round button at the top right of your pet's room has its options: **Show feelings**, **Keep … at the top**, **Hide …** and **Change pet**.{pending:app_save_chat} It also has **Save today's chat**.{/pending}
 - Double-tap a message to put a heart on it, and again to remove it. Hearts stay on this phone only and aren't part of your export. If you sign out, they're removed.{/pending}
 
 **What Bo is, and isn't**
@@ -27,6 +27,7 @@ Tap "Want to talk to someone?". It shows helplines and emergency numbers where w
 **How your conversation is handled**
 - Your messages go to Anthropic, the company whose AI writes Bo's replies, with an ID we create for you, not your name or email. Anthropic normally deletes them within 30 days and may keep them longer if its safety systems flag them. Those systems may report illegal material to the authorities.
 - Your conversation is stored in your account so you can come back to it, until you clear it or delete your account.
+{pending:app_save_chat}- In the app, if you turn on **Save today's chat** (in the options behind the round button at the top right of your pet's room), that day's conversation is also kept as a read-only copy on that day in your journal. It saves only that day, and it's off again the next day. The saved copy is never sent to the AI, not even when Bo reads your journal.{/pending}
 - Bo checks your messages and its replies for signs of crisis, on your device and on our servers, so it can point you to help. We don't keep a record of those checks, and nobody at Moodbow is told.
 - Your conversation isn't used to train AI models.
 
@@ -34,7 +35,7 @@ Tap "Want to talk to someone?". It shows helplines and emergency numbers where w
 Bo doesn't read your journal unless you turn on "Let Bo read my recent check-ins and entries" in Me. If you do, your check-ins and entries from the last 7 days go to Anthropic with each message. You can turn it off at any time.
 
 **Clear, export or stop**
-In Me, under "Your conversation with Bo", you can export it or clear it. Clearing deletes it from Moodbow and can't be undone; what Anthropic already received follows its own deletion times, above.
+In Me, under "Your conversation with Bo", you can export it or clear it. Clearing deletes it from Moodbow and can't be undone; what Anthropic already received follows its own deletion times, above.{pending:app_save_chat} Clearing doesn't remove days you saved with **Save today's chat**. To remove a saved day, delete it from that day in your journal, or turn **Save today's chat** off on the same day. Saved days are also in Export my data.{/pending}
 
 To turn Bo off, turn AI off in **Me → AI**. That stops Bo, reflections and reports. Your conversation stays until you clear it. To bring Bo back, turn AI on again in **Me → AI**.
 

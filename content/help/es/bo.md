@@ -15,7 +15,7 @@ Con Plus, puedes elegir otra mascota en la app (consulta **Tu mascota**). Su car
 {/pending}En el chat, toca a tu mascota para moverla a la esquina y dejar más espacio a tus mensajes. Tócala otra vez para volver a subirla. Su cara y el color de su espacio siguen el ánimo de la conversación.
 
 En las versiones más recientes de la app:
-- El botón redondo de arriba a la derecha, en el espacio de tu mascota, abre sus opciones: **Ver sus emociones**, **Mantener a … arriba**, **Ocultar a …** y **Cambiar de mascota**.
+- El botón redondo de arriba a la derecha, en el espacio de tu mascota, abre sus opciones: **Ver sus emociones**, **Mantener a … arriba**, **Ocultar a …** y **Cambiar de mascota**.{pending:app_save_chat} También tiene **Guardar el chat de hoy**.{/pending}
 - Toca dos veces un mensaje para ponerle un corazón, y otras dos para quitarlo. Los corazones se quedan solo en este teléfono y no forman parte de tu exportación. Si cierras sesión, se borran.{/pending}
 
 **Qué es Bo y qué no**
@@ -27,6 +27,7 @@ Toca «¿Quieres hablar con alguien?». Muestra líneas de ayuda y números de e
 **Cómo se trata tu conversación**
 - Tus mensajes van a Anthropic, la empresa cuya IA escribe las respuestas de Bo, con un identificador que creamos para ti, no con tu nombre ni tu correo. Anthropic normalmente los elimina en 30 días y puede conservarlos más tiempo si sus sistemas de seguridad los marcan. Esos sistemas pueden denunciar material ilegal a las autoridades.
 - Tu conversación se guarda en tu cuenta para que puedas volver a ella, hasta que la borres o elimines tu cuenta.
+{pending:app_save_chat}- En la app, si activas **Guardar el chat de hoy** (en las opciones del botón redondo de arriba a la derecha, en el espacio de tu mascota), la conversación de ese día también se guarda como una copia de solo lectura en ese día de tu diario. Solo guarda ese día, y al día siguiente vuelve a estar desactivado. La copia guardada nunca se envía a la IA, ni siquiera cuando Bo lee tu diario.{/pending}
 - Bo revisa tus mensajes y sus respuestas en busca de señales de crisis, en tu dispositivo y en nuestros servidores, para poder orientarte hacia ayuda. No guardamos registro de esas revisiones, y nadie en Moodbow recibe aviso.
 - Tu conversación no se usa para entrenar modelos de IA.
 
@@ -34,7 +35,7 @@ Toca «¿Quieres hablar con alguien?». Muestra líneas de ayuda y números de e
 Bo no lee tu diario, salvo que actives «Dejar que Bo lea mis registros y entradas recientes» en Yo. Si lo haces, tus registros y entradas de los últimos 7 días van a Anthropic con cada mensaje. Puedes desactivarlo cuando quieras.
 
 **Borrar, exportar o parar**
-En Yo, en «Tu conversación con Bo», puedes exportarla o borrarla. Borrarla la elimina de Moodbow y no se puede deshacer; lo que Anthropic ya recibió sigue sus propios plazos de eliminación, indicados arriba.
+En Yo, en «Tu conversación con Bo», puedes exportarla o borrarla. Borrarla la elimina de Moodbow y no se puede deshacer; lo que Anthropic ya recibió sigue sus propios plazos de eliminación, indicados arriba.{pending:app_save_chat} Borrar la conversación no elimina los días que guardaste con **Guardar el chat de hoy**. Para quitar un día guardado, elimínalo desde ese día en tu diario, o desactiva **Guardar el chat de hoy** ese mismo día. Los días guardados también están en Exportar mis datos.{/pending}
 
 Para desactivar Bo, desactiva la IA en **Yo → IA**. Así se detienen Bo, las reflexiones y los informes. Tu conversación se queda hasta que la borres. Para volver a usar Bo, activa de nuevo la IA en **Yo → IA**.
 
