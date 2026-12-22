@@ -9,7 +9,7 @@ it-draft: true
 Il suo viso segue il tuo umore. In Oggi e in Cronologia è un disegno con frasi fisse, non IA, quindi resta anche se disattivi l'IA. Chattare con lei è parlare con Bo, l'IA di Moodbow: vedi **Parlare con Bo**.
 
 **Scegliere un'altra mascotte**
-**Profilo → Scegli la tua mascotte** mostra tutte le 15 mascotte. Nelle versioni più recenti puoi anche toccare la zampa sulla tua mascotte in Oggi. Chiunque può dare un'occhiata: tocca una mascotte per vederla in grande e tocca gli umori per vedere come reagisce. Per farla tua, tocca il pulsante sotto.
+**Profilo → Scegli la tua mascotte** mostra tutte le 15 mascotte. Nelle versioni più recenti puoi anche toccare la zampa sulla tua mascotte in Oggi. Chiunque può dare un'occhiata: tocca una mascotte per vederla in grande e tocca gli umori per vedere come reagisce. Per farla tua, tocca il pulsante sotto.{pending:paws_live} In alto, **Tutte le mascotte** e **Le mie mascotte** (Bo e quelle che hai adottato) stanno accanto a un menu per ordinare: **Popolarità**, **Prezzo** o **Nome**. Le mascotte nuove su Moodbow hanno l'etichetta **Nuova**. In **Le mie mascotte**, e con Plus (senza schede), puoi ordinare per **Popolarità** o **Nome**.{/pending}
 
 {pending:!paws_live}Scegliere una mascotte diversa da Bo fa parte di **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi e Arco. Senza Plus, il pulsante apre Moodbow Plus.{/pending}{pending:paws_live}**Adottare mascotte con le zampette**
 Bo è sempre la tua prima mascotte. Le altre puoi adottarle con le zampette.
