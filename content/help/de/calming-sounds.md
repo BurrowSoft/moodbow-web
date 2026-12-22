@@ -13,6 +13,6 @@ Moodbow erzeugt die Klänge beim Abspielen, auf deinem Handy oder in deinem Brow
 
 {pending:sounds_live}**Im Web:** Der Klang läuft weiter, wenn du den Tab wechselst, und die Mediensteuerung deines Geräts zeigt nur **Klang läuft**. Wenn du die Seite verlässt oder dich abmeldest, stoppt er.{/pending}
 
-Wenn dein Handy oder Browser die Klänge nicht erzeugen kann, sagt Moodbow dir das. Moodbow speichert nicht, welchen Klang du abspielst oder wie lange.{pending:app_two_two} Der leise Ton beim Check-in ist etwas anderes: siehe **Töne und Vibration**.{/pending} **Möchtest du mit jemandem reden?** ist auch auf diesem Bildschirm.
+Wenn dein Handy oder Browser die Klänge nicht erzeugen kann, sagt Moodbow dir das. Moodbow speichert nicht, welchen Klang du abspielst oder wie lange.{pending:app_two_two} Der leise Ton beim Check-in ist etwas anderes: siehe **Töne und Vibration**.{/pending}{pending:!app_two_two} **Möchtest du mit jemandem reden?** ist auch auf diesem Bildschirm.{/pending}{pending:app_two_two}{pending:sounds_live} Im Web ist **Möchtest du mit jemandem reden?** auch auf diesem Bildschirm.{/pending}{/pending}
 
 Beruhigende Klänge sind für alle da{pending:plus|app_plus}, mit oder ohne Plus{/pending}.{/pending}

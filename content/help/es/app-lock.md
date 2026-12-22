@@ -4,7 +4,7 @@ summary: Protege tu diario con un PIN, tu huella o tu rostro.
 topic: Settings
 es-draft: true
 ---
-{pending:app_app_lock}En la app, abre **Yo → Bloqueo de la app** para elegir un PIN de 4 a 6 dígitos y activa el desbloqueo con huella o rostro si tu teléfono lo tiene. También puedes elegir cuándo se bloquea: al instante, después de 1 minuto o después de 5 minutos.
+{pending:app_app_lock}En la app, abre **Yo → Bloqueo de la app** para elegir un PIN de 4 a 6 dígitos y activa el desbloqueo con huella o rostro si tu teléfono lo tiene. También puedes elegir cuándo se bloquea: al instante, después de 1 minuto o después de 5 minutos.{pending:app_two_two} Para bloquearla al instante, toca el candado en la parte superior de **Hoy**. Si el bloqueo de la app está desactivado, el candado te ofrece activarlo.{/pending}
 
 Tu PIN se queda en tu teléfono y nunca nos llega. Mientras la app está bloqueada, su vista previa en el selector de apps del teléfono queda tapada{pending:widget_live}, y en Android el widget de la pantalla de inicio no muestra nada personal{/pending}.
 
