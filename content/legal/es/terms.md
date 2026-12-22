@@ -1,7 +1,7 @@
 <!--
   Spanish of content/legal/en/terms.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 5fb423a00e5fbc9652c5eaad04b1825b818fcc480f70e14db5c7decc29a3421a
+  en-sha256: 43b5ce5417f1bba6b717038e3f300fc5c2520a93886b9a9e62c71f1bade3f759
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
@@ -34,15 +34,15 @@ El diario (escribir, registros, la cronología, la ayuda y la exportación) es g
 
 {pending:plus|app_plus}
 ### Moodbow Plus
-Moodbow Plus es una suscripción anual opcional que añade funciones para profundizar. Lo que incluye se indica en la app y en moodbow.com, y puede cambiar con el tiempo. El diario en sí, la ayuda y el control de tus datos siguen siendo gratis.
+{pending:!app_two_two}Moodbow Plus es una suscripción anual opcional que añade funciones para profundizar.{/pending}{pending:app_two_two}Moodbow Plus es una suscripción opcional que añade funciones para profundizar. En Google Play y el App Store puedes elegir un plan mensual o uno anual; en moodbow.com es anual.{/pending} Lo que incluye se indica en la app y en moodbow.com, y puede cambiar con el tiempo. El diario en sí, la ayuda y el control de tus datos siguen siendo gratis.
 
-**El precio.** Antes de suscribirte, ves el precio anual en tu moneda. Incluye el IVA u otros impuestos sobre las ventas cuando la ley lo exige.
+**El precio.** {pending:!app_two_two}Antes de suscribirte, ves el precio anual en tu moneda.{/pending}{pending:app_two_two}Antes de suscribirte, ves el precio del plan que elijas en tu moneda.{/pending} Incluye el IVA u otros impuestos sobre las ventas cuando la ley lo exige.
 
-**La semana gratis.** Plus empieza con 7 días gratis, una vez por persona en moodbow.com; en Google Play o el App Store, la tienda decide quién recibe una prueba gratis. La empiezas tú, después de ver el precio anual. Si no cancelas antes de que terminen los 7 días, tu primer año se cobra cuando termina la semana gratis.
+**La semana gratis.** {pending:!app_two_two}Plus empieza{/pending}{pending:app_two_two}El plan anual empieza{/pending} con 7 días gratis, una vez por persona en moodbow.com; en Google Play o el App Store, la tienda decide quién recibe una prueba gratis. La empiezas tú, después de ver el precio anual. Si no cancelas antes de que terminen los 7 días, tu primer año se cobra cuando termina la semana gratis.{pending:app_two_two} El plan mensual no tiene semana gratis: tu primer mes se cobra al suscribirte.{/pending}
 
 {pending:offer_live}**La oferta de Navidad.** Del 1 de diciembre de 2026 al 1 de enero de 2027 a las 00:00 UTC, si se te muestra la oferta, puedes tener tu primer año al precio reducido que ves, en lugar de la semana gratis. Se cobra al suscribirte. Después de ese primer año, Plus se renueva al precio anual normal que se te muestre en ese momento, salvo que canceles. En moodbow.com: para quienes nunca han tenido Plus ni su semana gratis. En Google Play o el App Store, la tienda decide quién puede recibir la oferta, según sus propias normas.{/pending}
 
-**Renovación automática.** Plus se renueva automáticamente cada año hasta que canceles. Antes de cada renovación anual de una suscripción comprada en moodbow.com, te enviamos un recordatorio por correo.
+**Renovación automática.** {pending:!app_two_two}Plus se renueva automáticamente cada año hasta que canceles.{/pending}{pending:app_two_two}Plus se renueva automáticamente al final de cada periodo, cada mes o cada año según tu plan, hasta que canceles.{/pending} Antes de cada renovación anual de una suscripción comprada en moodbow.com, te enviamos un recordatorio por correo.
 
 **Cancelar.** Puedes cancelar en cualquier momento y conservas Plus hasta el final del periodo que has pagado. Si cancelas durante la semana gratis, nunca se te cobra.
 {pending:plus}- Comprada en moodbow.com: Yo → Moodbow Plus → Gestionar Plus, que abre la página de nuestro proveedor de pagos (Stripe).{/pending}
@@ -56,7 +56,7 @@ Moodbow Plus es una suscripción anual opcional que añade funciones para profun
 
 **Eliminar tu cuenta.** Eliminar tu cuenta cancela al momento una suscripción comprada en moodbow.com; el reembolso de 14 días de arriba sigue aplicándose. No cancela una suscripción comprada en Google Play o el App Store: cancélala también allí.
 
-**Cambios de precio.** Podemos cambiar el precio anual. Un precio nuevo se aplica desde tu próxima renovación, nunca a un año que ya has pagado, y te avisaremos al menos 30 días antes, para que puedas cancelar primero. En Google Play y el App Store se aplican las normas de la tienda sobre cambios de precio.
+**Cambios de precio.** {pending:!app_two_two}Podemos cambiar el precio anual. Un precio nuevo se aplica desde tu próxima renovación, nunca a un año que ya has pagado,{/pending}{pending:app_two_two}Podemos cambiar el precio de un plan. Un precio nuevo se aplica desde tu próxima renovación, nunca a un periodo que ya has pagado,{/pending} y te avisaremos al menos 30 días antes, para que puedas cancelar primero. En Google Play y el App Store se aplican las normas de la tienda sobre cambios de precio.
 
 **Compras en las tiendas.** Si te suscribes en Google Play o el App Store, esa tienda también gestiona el cobro, la renovación y la cancelación según sus propias condiciones.
 
