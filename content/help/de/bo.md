@@ -10,12 +10,13 @@ Bo ist die KI von Moodbow. Du kannst mit Bo über deinen Tag sprechen oder über
 {pending:!app_bo_two}Tippe auf „Sprich mit Bo“ unter Heute, Verlauf, Einblicke oder Ich.{/pending}{pending:app_bo_two}In der App tippst du auf den mittleren Knopf in der unteren Leiste, um Bos Raum zu öffnen.{pending:bo_live} Im Web tippst du auf „Sprich mit Bo“ unter Heute, Verlauf, Einblicke oder Ich.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Dein Begleiter**
-Mit Plus kannst du in der App einen anderen Begleiter wählen (siehe **Dein Begleiter**). Sein Gesicht siehst du dann in der Mitte der unteren Leiste und seinen Namen im Chat. Es ist dieselbe KI, und alles auf dieser Seite gilt weiter.
+Mit Plus{pending:paws_live} oder mit Pfoten{/pending} kannst du in der App einen anderen Begleiter wählen (siehe **Dein Begleiter**). Sein Gesicht siehst du dann in der Mitte der unteren Leiste und seinen Namen im Chat. Es ist dieselbe KI, und alles auf dieser Seite gilt weiter.
 
 {/pending}Tippe im Chat auf deinen Begleiter, um ihn in die Ecke zu schieben und deinen Nachrichten mehr Platz zu geben. Tippe noch einmal, um ihn zurückzuholen. Sein Gesicht und die Farbe des Raums folgen der Stimmung der Unterhaltung.
 
 In neueren Versionen der App:
-- Der runde Knopf oben rechts im Raum deines Begleiters öffnet seine Optionen: **Seine Gefühle zeigen**, **… oben behalten**, **… ausblenden** und **Begleiter wechseln**.
+- Der runde Knopf oben rechts im Raum deines Begleiters öffnet seine Optionen: **Seine Gefühle zeigen**, **… oben behalten**, **… ausblenden** und **Begleiter wechseln**.{pending:app_save_chat} Dort findest du auch **Heutigen Chat speichern**.{/pending}{pending:app_two_two} Dort kannst du auch **… meine letzten Check-ins und Einträge lesen lassen** ein- oder ausschalten.{/pending}
+{pending:app_two_two}- Tippe auf eine Nachricht, um ihren Tag und ihre Uhrzeit zu sehen.{/pending}
 - Tippe doppelt auf eine Nachricht, um ihr ein Herz zu geben, und noch einmal doppelt, um es zu entfernen. Herzen bleiben nur auf diesem Handy und sind nicht in deinem Export. Wenn du dich abmeldest, werden sie entfernt.{/pending}
 
 **Was Bo ist und was nicht**
@@ -27,16 +28,17 @@ Tippe auf "Möchtest du mit jemandem reden?". Er zeigt Krisentelefone und Notruf
 **Wie deine Unterhaltung behandelt wird**
 - Deine Nachrichten gehen an Anthropic, das Unternehmen, dessen KI Bos Antworten schreibt, mit einer ID, die wir für dich erstellen, nicht mit deinem Namen oder deiner E-Mail. Anthropic löscht sie normalerweise innerhalb von 30 Tagen und kann sie länger behalten, wenn die Sicherheitssysteme sie markieren. Diese Systeme können illegale Inhalte den Behörden melden.
 - Deine Unterhaltung wird in deinem Konto gespeichert, damit du zu ihr zurückkehren kannst, bis du sie löschst oder dein Konto löschst.
+{pending:app_save_chat}- Wenn du in der App **Heutigen Chat speichern** einschaltest (in den Optionen hinter dem runden Knopf oben rechts im Raum deines Begleiters), wird die Unterhaltung dieses Tages außerdem als schreibgeschützte Kopie an diesem Tag in deinem Tagebuch gespeichert. Das gilt nur für diesen Tag, und am nächsten Tag ist es wieder aus. Die gespeicherte Kopie wird nie an die KI gesendet, auch nicht, wenn Bo dein Tagebuch liest.{/pending}
 - Bo prüft deine Nachrichten und seine Antworten auf Anzeichen einer Krise, auf deinem Gerät und auf unseren Servern, um dich zu Hilfe führen zu können. Wir speichern diese Prüfungen nicht, und niemand bei Moodbow wird benachrichtigt.
 - Deine Unterhaltung wird nicht zum Trainieren von KI-Modellen verwendet.
 
 **Dein Tagebuch**
-Bo liest dein Tagebuch nur, wenn du unter Ich „Bo meine letzten Check-ins und Einträge lesen lassen“ einschaltest. Dann gehen deine Check-ins und Einträge der letzten 7 Tage mit jeder Nachricht an Anthropic. Du kannst das jederzeit ausschalten.
+Bo liest dein Tagebuch nur, wenn du unter Ich{pending:app_two_two} oder in den Optionen des runden Knopfs im Raum deines Begleiters{/pending} „Bo meine letzten Check-ins und Einträge lesen lassen“ einschaltest. Dann gehen deine Check-ins und Einträge der letzten 7 Tage mit jeder Nachricht an Anthropic. Du kannst das jederzeit ausschalten.
 
 **Löschen, exportieren oder aufhören**
-Unter Ich kannst du bei „Deine Unterhaltung mit Bo“ sie exportieren oder löschen. Das Löschen entfernt sie aus Moodbow und lässt sich nicht rückgängig machen; was Anthropic schon erhalten hat, folgt den oben genannten Löschfristen.
+Unter Ich kannst du bei „Deine Unterhaltung mit Bo“ sie exportieren oder löschen. Das Löschen entfernt sie aus Moodbow und lässt sich nicht rückgängig machen; was Anthropic schon erhalten hat, folgt den oben genannten Löschfristen.{pending:app_save_chat} Das Löschen der Unterhaltung entfernt keine Tage, die du mit **Heutigen Chat speichern** gespeichert hast. Um einen gespeicherten Tag zu entfernen, lösche ihn an diesem Tag in deinem Tagebuch oder schalte **Heutigen Chat speichern** am selben Tag aus. Gespeicherte Tage sind auch in Meine Daten exportieren enthalten.{/pending}
 
-Um Bo auszuschalten, schalte die KI unter **Ich → KI** aus. Dann sind Bo, Reflexionen und Berichte aus. Deine Unterhaltung bleibt, bis du sie löschst. Um Bo zurückzuholen, schalte die KI unter **Ich → KI** wieder ein.
+Um Bo auszuschalten, schalte die KI unter **Ich → KI** aus. Dann sind Bo, Reflexionen und Berichte aus.{pending:ai_off_stops_bo_reads} Wenn du die KI ausschaltest, wird auch „Bo meine letzten Check-ins und Einträge lesen lassen“ ausgeschaltet.{/pending} Deine Unterhaltung bleibt, bis du sie löschst. Um Bo zurückzuholen, schalte die KI unter **Ich → KI** wieder ein.
 
 **Grenzen**
 Du kannst kostenlos 5 Nachrichten am Tag senden. {pending:plus|app_plus}Mit Plus gibt es kein Tageslimit, aber nach sehr vielen Nachrichten braucht Bo vielleicht eine kurze Pause. {/pending}Wenn Bo gerade nicht verfügbar ist oder du das Limit erreicht hast, funktioniert der Rest von Moodbow wie gewohnt, und Hilfe bleibt da.

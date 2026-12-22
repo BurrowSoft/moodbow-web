@@ -9,7 +9,7 @@ topic: Your journal
 
 Sebelum gambar diunggah, Moodbow mengecilkannya dan menghapus detail tersembunyinya, seperti tempat foto itu diambil. Gambar disimpan bersama jurnalmu dan hanya terlihat olehmu. AI Moodbow tidak pernah melihat gambarmu, dan gambar tidak pernah ada di kartu berbagi, widget, layar kunci, atau notifikasi.
 
-Gambar tampil di catatan, sebagai gambar mini di menu **Linimasa**, dan sebagai kamera kecil di bawah hari itu di kalender.{pending:app_two_two} Di aplikasi, kalau gambar tidak bisa dimuat, entrinya memberi tahu: ketuk gambarnya untuk mencoba lagi.{/pending}
+Gambar tampil di catatan, sebagai gambar mini di menu **Linimasa**, dan sebagai kamera kecil di bawah hari itu di kalender.{pending:app_two_two} Di aplikasi, halaman hari itu juga menampilkan gambar kecil di baris catatannya.{/pending}{pending:app_two_two} Di aplikasi, kalau gambar tidak bisa dimuat, entrinya memberi tahu: ketuk gambarnya untuk mencoba lagi.{/pending}
 
 **Batas:** hingga 3 gambar per momen, dan jumlah bulanan untuk setiap akun. Saat kamu mencapainya, Moodbow akan memberi tahu, dan kamu bisa menambahkan lagi bulan depan.
 

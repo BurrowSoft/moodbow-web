@@ -442,5 +442,13 @@
   "app-two-two": {
     "met": true,
     "what": "Help only: the Moodbow 2.2 app is in the first store (Play or App Store). Help lines for 2.2 (the first check-in ask and reminder time, the pet signing the reminder, Your first days, Sounds and vibration, the update offer, offline tags and ticks, picture retry, the new all-time labels in fr/id/vi) show from then; flipped with paws-live on the store day."
+  },
+  "app-save-chat": {
+    "met": false,
+    "what": "Privacy and Help: \"Save today's chat\" is live. That means the 2.2 app with the switch is in the first store, migration 071 (bo_saved_days, bo_saved_lines) is on Production, and the owner has given a typed OK on the privacy lines (a)-(d) and their Spanish. The privacy lines (§4 What we keep and Your choices, §5, the dated note) and the Help bo.md lines (the room's options, how the conversation is handled, Clear) show from then. Flipped on the same day as 071 on Production, never before."
+  },
+  "ai-off-stops-bo-reads": {
+    "met": false,
+    "what": "Help only: turning AI off also turns off \"Let Bo read my recent check-ins and entries\" (bo.md, after the stop sentence). The app does it through bo_turn_off (migration 018); the web's AI-off writes an AI consent withdrawal, and migration 065's trigger turns the switch off on that row. Flipped in its own small PR, only after the owner's typed \"go: 065 on prod\" has run."
   }
 }
