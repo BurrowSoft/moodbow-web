@@ -482,7 +482,7 @@ describe("the 2.0 pet rows", () => {
     show({ kind: "free", trial: true }, { pets: true, morePets: true });
     const pets = screen.getByTestId("plus-row-rowPets");
     expect(within(pets).getByRole("rowheader")).toHaveTextContent(m.rowPetsTwoTwo);
-    expect(m.rowPetsTwoTwo).toBe(m.rowPets.replace("14", "25"));
+    expect(m.rowPetsTwoTwo).toBe(m.rowPets.replace("14", "26"));
   });
 
   it("with paws live (paws-live): the pets row's Free cell says Get with paws, not the lock; Plus still ticked", () => {

@@ -9,10 +9,11 @@ import { MeetBoFigure } from "./MeetBoFigure";
 // fitted to its own drawing, UX 14 Dec): the pictures are decorative and the names are text. Pet names are proper names, the same in every language.
 
 export const PLUS_PETS = ["Mochi", "Fen", "Miso", "Tama", "Kuma", "Biscuit", "Momo", "Pico", "Truffle", "Sage", "Pip", "Sprout", "Lumi", "Arco"] as const;
-// Moodbow 2.2's 11 new pets (UX, 21 Dec; plans/new-pets-2.2), after the 14 in the picker's order: made the
+// Moodbow 2.2's 12 new pets (UX, 21 Dec; plans/new-pets-2.2), after the 14 in the picker's order: made the
 // same way from each pet's Good drawing, still, with glow off (Wisp's and Tsuki's halos too). Names
-// approved by the owner, 21 Dec; the file is the name in lower case.
-export const NEW_PETS = ["Yuzu", "Wisp", "Sunny", "Tsuki", "Hazel", "Otto", "Kiki", "Rosie", "Suki", "Mango", "Hachi"] as const;
+// approved by the owner, 21 Dec; the file is the name in lower case. Juni, the mango tree (22 Dec,
+// plans/kiri-pet-2.2-spec.md), sits right after Rosie, as in the app; its file is the sketch's try A on Good.
+export const NEW_PETS = ["Yuzu", "Wisp", "Sunny", "Tsuki", "Hazel", "Otto", "Kiki", "Rosie", "Juni", "Suki", "Mango", "Hachi"] as const;
 
 // hat: the Christmas look (lib/christmas.ts). more: 2.2's pets too (app-two-two), with the body to match.
 type MeetBoProps = { title: string; body: string; alt: string; pause: string; play: string; hat?: boolean; more?: boolean };

@@ -189,14 +189,14 @@ describe("Home page", () => {
     for (const span of pets.querySelectorAll("span")) expect(span).toHaveAttribute("translate", "no");
   });
 
-  it("Meet Bo with 2.2 out (app-two-two): the 25 pets, the 11 new ones after the 14, and the body that counts them", async () => {
+  it("Meet Bo with 2.2 out (app-two-two): the 26 pets, the 12 new ones after the 14, and the body that counts them", async () => {
     met = ["web-journal-live", "play-live", "appstore-live", "app-bo-two", "ai-live", "app-two-two"];
     await renderHome();
     const section = screen.getByTestId("home-meet-bo");
     expect(section).toHaveTextContent(h.meetBoBodyTwoTwo);
     expect(section).not.toHaveTextContent(h.meetBoBody);
-    expect(h.meetBoBodyTwoTwo).toBe(h.meetBoBody.replace("14", "25"));
-    const names = ["Mochi", "Fen", "Miso", "Tama", "Kuma", "Biscuit", "Momo", "Pico", "Truffle", "Sage", "Pip", "Sprout", "Lumi", "Arco", "Yuzu", "Wisp", "Sunny", "Tsuki", "Hazel", "Otto", "Kiki", "Rosie", "Suki", "Mango", "Hachi"];
+    expect(h.meetBoBodyTwoTwo).toBe(h.meetBoBody.replace("14", "26"));
+    const names = ["Mochi", "Fen", "Miso", "Tama", "Kuma", "Biscuit", "Momo", "Pico", "Truffle", "Sage", "Pip", "Sprout", "Lumi", "Arco", "Yuzu", "Wisp", "Sunny", "Tsuki", "Hazel", "Otto", "Kiki", "Rosie", "Juni", "Suki", "Mango", "Hachi"];
     const pets = screen.getByTestId("home-meet-bo-pets");
     expect([...pets.querySelectorAll("li")].map((li) => li.textContent)).toEqual(names);
     expect([...pets.querySelectorAll("img")].map((i) => i.getAttribute("src"))).toEqual(names.map((n) => `/pets/${n.toLowerCase()}.svg`));
