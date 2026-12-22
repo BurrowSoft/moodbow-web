@@ -13,6 +13,6 @@ O Moodbow cria os sons enquanto eles tocam, no seu celular ou no seu navegador, 
 
 {pending:sounds_live}**Na web:** o som continua tocando quando você troca de aba, e os controles de mídia do seu aparelho mostram só **Som tocando**. Sair da página ou sair da conta para o som.{/pending}
 
-Se o seu celular ou navegador não conseguir criar os sons, o Moodbow avisa. O Moodbow não registra qual som você toca nem por quanto tempo.{pending:app_two_two} O som suave quando você faz o check-in é outra coisa: veja **Sons e vibração**.{/pending} **Quer conversar com alguém?** também está nesta tela.
+Se o seu celular ou navegador não conseguir criar os sons, o Moodbow avisa. O Moodbow não registra qual som você toca nem por quanto tempo.{pending:app_two_two} O som suave quando você faz o check-in é outra coisa: veja **Sons e vibração**.{/pending}{pending:!app_two_two} **Quer conversar com alguém?** também está nesta tela.{/pending}{pending:app_two_two}{pending:sounds_live} Na web, **Quer conversar com alguém?** também está nesta tela.{/pending}{/pending}
 
 Os sons calmantes são para todo mundo{pending:plus|app_plus}, com ou sem Plus{/pending}.{/pending}

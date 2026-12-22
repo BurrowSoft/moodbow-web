@@ -97,7 +97,10 @@ describe("Help → Things that help me: grounding", () => {
       const names = [t.groundingSenses, t.groundingBodyScan, t.groundingNameIt, t.groundingNext, t.groundingBack, t.pause, t.stop, m.me.meGetHelpNow, `${m.app.tabMe} → ${t.meRow.replace(/­/g, "")}`]; // a soft hyphen (id) only says where it may break
       for (const [app, web] of [[true, false], [false, true]] as const) {
         const shown = render(l, app, web);
-        for (const name of names) expect(shown, `${l} ${app ? "app" : "web"}: ${name}`).toContain(`<strong>${name}</strong>`);
+        // The lock button (2.2, plans/lock-button-2.2-spec.md §4): from app_two_two on, the app's grounding screens
+        // have no standing help button, so the help label is only claimed for the web's.
+        const want = web || !isPendingMet("app_two_two") ? names : names.filter((n) => n !== m.me.meGetHelpNow);
+        for (const name of want) expect(shown, `${l} ${app ? "app" : "web"}: ${name}`).toContain(`<strong>${name}</strong>`);
       }
       const neither = render(l, false, false);
       expect(neither).not.toContain(`<strong>${t.groundingBodyScan}</strong>`);

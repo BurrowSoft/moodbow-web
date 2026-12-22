@@ -3,7 +3,7 @@ title: App lock
 summary: Keep your journal behind a PIN or your fingerprint or face.
 topic: Settings
 ---
-{pending:app_app_lock}In the app, open **Me → App lock** to choose a 4–6 digit PIN, and turn on fingerprint or face unlock if your phone has it. You can also choose when it locks: immediately, after 1 minute or after 5 minutes.
+{pending:app_app_lock}In the app, open **Me → App lock** to choose a 4–6 digit PIN, and turn on fingerprint or face unlock if your phone has it. You can also choose when it locks: immediately, after 1 minute or after 5 minutes.{pending:app_two_two} To lock it right away, tap the lock at the top of **Today**. If App lock is off, it offers to turn it on.{/pending}
 
 Your PIN stays on your phone and is never sent to us. While the app is locked, its preview in your phone's app switcher is covered{pending:widget_live}, and on Android the home-screen widget shows nothing personal{/pending}.
 

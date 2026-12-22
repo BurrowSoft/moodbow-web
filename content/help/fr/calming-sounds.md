@@ -13,6 +13,6 @@ Moodbow crée les sons pendant la lecture, sur votre téléphone ou dans votre n
 
 {pending:sounds_live}**Sur le web :** le son continue quand vous changez d'onglet, et les commandes multimédias de votre appareil affichent seulement **Son en cours**. Quitter la page ou vous déconnecter l'arrête.{/pending}
 
-Si votre téléphone ou votre navigateur ne peut pas créer les sons, Moodbow vous le dit. Moodbow n'enregistre pas quel son vous écoutez ni combien de temps.{pending:app_two_two} Le son léger quand vous faites votre bilan, c'est autre chose : voir **Sons et vibrations**.{/pending} **Envie de parler à quelqu'un ?** est aussi sur cet écran.
+Si votre téléphone ou votre navigateur ne peut pas créer les sons, Moodbow vous le dit. Moodbow n'enregistre pas quel son vous écoutez ni combien de temps.{pending:app_two_two} Le son léger quand vous faites votre bilan, c'est autre chose : voir **Sons et vibrations**.{/pending}{pending:!app_two_two} **Envie de parler à quelqu'un ?** est aussi sur cet écran.{/pending}{pending:app_two_two}{pending:sounds_live} Sur le web, **Envie de parler à quelqu'un ?** est aussi sur cet écran.{/pending}{/pending}
 
 Les sons apaisants sont pour tout le monde{pending:plus|app_plus}, avec ou sans Plus{/pending}.{/pending}
