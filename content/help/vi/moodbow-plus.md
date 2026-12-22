@@ -17,7 +17,9 @@ topic: Privacy & account
 
 {pending:lifts_live}**Điều nâng đỡ mình** so sánh tâm trạng của bạn vào những ngày có một thẻ với những ngày không có, khi thẻ đó đã được dùng ít nhất 5 ngày. Tính năng này cho thấy xu hướng, không phải nguyên nhân, và không bao giờ hiển thị một số thẻ, chẳng hạn những thẻ về rượu bia hoặc bỏ bữa.{/pending}
 
-**Tuần miễn phí:** Plus có thể bắt đầu với 7 ngày miễn phí, mỗi người một lần, khi tuần miễn phí được đưa ra cho bạn. Bạn tự bắt đầu, từ **Tôi → Moodbow Plus**, sau khi thấy giá hằng năm. Nếu bạn đăng ký qua Google Play hoặc App Store, cửa hàng sẽ quyết định ai được tuần miễn phí. Sau tuần miễn phí, Plus trở thành gói đăng ký hằng năm và gia hạn mỗi năm cho đến khi bạn hủy. Trong tuần miễn phí, Tôi hiển thị số ngày còn lại.
+{pending:!app_two_two}**Tuần miễn phí:** Plus có thể bắt đầu với 7 ngày miễn phí, mỗi người một lần, khi tuần miễn phí được đưa ra cho bạn. Bạn tự bắt đầu, từ **Tôi → Moodbow Plus**, sau khi thấy giá hằng năm. Nếu bạn đăng ký qua Google Play hoặc App Store, cửa hàng sẽ quyết định ai được tuần miễn phí. Sau tuần miễn phí, Plus trở thành gói đăng ký hằng năm và gia hạn mỗi năm cho đến khi bạn hủy. Trong tuần miễn phí, Tôi hiển thị số ngày còn lại.{/pending}{pending:app_two_two}**Tuần miễn phí:** gói hằng năm có thể bắt đầu với 7 ngày miễn phí, mỗi người một lần, khi tuần miễn phí được đưa ra cho bạn. Bạn tự bắt đầu, từ **Tôi → Moodbow Plus**, sau khi thấy giá hằng năm. Nếu bạn đăng ký qua Google Play hoặc App Store, cửa hàng sẽ quyết định ai được tuần miễn phí. Sau tuần miễn phí, gói hằng năm gia hạn mỗi năm cho đến khi bạn hủy. Trong tuần miễn phí, Tôi hiển thị số ngày còn lại.
+
+**Hằng tháng hay hằng năm:** trong ứng dụng, bạn cũng có thể chọn gói hằng tháng. Gói này không có tuần miễn phí: tháng đầu tiên được tính phí khi bạn đăng ký, và gói này gia hạn mỗi tháng cho đến khi bạn hủy. Trên web, Plus là gói hằng năm.{/pending}
 
 **Hủy:** bạn có thể hủy bất cứ lúc nào, và vẫn giữ Plus đến hết khoảng thời gian bạn đã trả tiền. Nếu hủy trong tuần miễn phí, bạn sẽ không bị tính phí.
 {pending:plus}- Mua trên web: **Tôi → Moodbow Plus → Quản lý Plus**.{/pending}
