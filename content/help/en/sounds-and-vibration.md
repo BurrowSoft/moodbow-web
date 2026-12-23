@@ -12,4 +12,4 @@ They stay out of the way:
 - With a screen reader on, you get only the vibration: a sound never talks over what's being read aloud.
 - There's nothing after a hard check-in (until a later check-in that isn't), nothing while the help card is showing, and nothing when Moodbow isn't on your screen.
 
-These aren't **Calming sounds**: for rain, waves and the rest, see **Me → Things that help me**.{/pending}
+{pending:sounds_live|app_sounds}These aren't **Calming sounds**: for rain, waves and the rest, see **Me → Things that help me**.{/pending}{/pending}

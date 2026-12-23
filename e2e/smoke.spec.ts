@@ -399,7 +399,7 @@ test.describe("the live legal pages and account deletion (decision 164)", () => 
     await page.goto("/privacy");
     const article = page.locator('[data-content="article"]');
     await expect(article.getByRole("heading", { level: 2, name: "The short version" })).toBeVisible();
-    await expect(article.getByText("Last updated: 21 December 2026")).toBeVisible();
+    await expect(article.getByText("Last updated: 24 December 2026")).toBeVisible();
     // Cookie-free usage counts (web-analytics, Vitor approved the wording 12 Dec): the met block is live.
     if (conditions["web-analytics"].met) await expect(article).toContainText("Usage counts (website and web journal):");
     // Daily pet counts (Bo 2.0 spec §J): the Technical logs sentence covers pets too, which ones lead to Plus (the owner approved, 14 Dec), and how often the pet is hidden (15 Dec).

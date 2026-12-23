@@ -45,7 +45,7 @@ export default async function PlusPage({ params, searchParams }: PageProps<"/[lo
   // The 2.0 pet rows (UX, 14 Dec): once 2.0 is in both stores and AI is on (conditions, never a Preview's draft).
   return (
     <section className="space-y-2">
-      <PlusScreen view={plus.view} price={plus.price} offer={plus.offer} started={started} safetyPlan={conditionMet("safety-plan-live")} yourWeek={conditionMet("weekly-report-live") && aiShown(me)} aiPlans={aiPlans} pets={conditionMet("app-bo-two") && conditionMet("ai-live")} paws={conditionMet("paws-live")} />
+      <PlusScreen view={plus.view} price={plus.price} offer={plus.offer} started={started} safetyPlan={conditionMet("safety-plan-live")} yourWeek={conditionMet("weekly-report-live") && aiShown(me)} aiPlans={aiPlans} pets={conditionMet("app-bo-two") && conditionMet("ai-live")} morePets={conditionMet("app-two-two")} paws={conditionMet("paws-live")} />
     </section>
   );
 }
