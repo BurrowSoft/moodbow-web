@@ -7,9 +7,9 @@
   (src/lib/legalContent.test.ts).
 -->
 ## Moodbow Privacy Policy
-Last updated: 21 December 2026
+Last updated: 24 December 2026
 
-{pending:app_save_chat}**What changed on ⏳(day 2.2 goes live):** you can now save a day's chat with your pet to your journal (§4). A day is saved only if you turn on "Save today's chat" that day. The saved copy is never sent to the AI, and it stays until you delete it or your account, even if you clear your conversation.{/pending}
+{pending:app_save_chat}**What changed on 24 December 2026:** you can now save a day's chat with your pet to your journal (§4). A day is saved only if you turn on "Save today's chat" that day. The saved copy is never sent to the AI, and it stays until you delete it or your account, even if you clear your conversation.{/pending}
 
 {pending:comeback_count_live}**What changed on 21 December 2026:** we added counts of who comes back (§1). We count, in totals per country, how many new accounts used Moodbow again in their first days, never what you wrote or how you felt. You can ask us to leave your account out by writing to support@moodbow.com.{/pending}
 

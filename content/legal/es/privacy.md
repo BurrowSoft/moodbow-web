@@ -1,14 +1,14 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 3468751033daed0f264e4b64b9425e2ea3e34f2dbcf60226ebeeffac5566b164
+  en-sha256: 055eabc082e0c55a42180622db5f3eb2ecaeeaf4b3b8b00bd87d87dbf0530b2d
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
 ## Política de privacidad de Moodbow
-Última actualización: 21 de diciembre de 2026
+Última actualización: 24 de diciembre de 2026
 
-{pending:app_save_chat}**Qué ha cambiado el ⏳(día en que se publica 2.2):** ahora puedes guardar en tu diario el chat de un día con tu mascota (§4). Un día solo se guarda si activas «Guardar el chat de hoy» ese día. La copia guardada nunca se envía a la IA, y se conserva hasta que la elimines o elimines tu cuenta, aunque borres tu conversación.{/pending}
+{pending:app_save_chat}**Qué ha cambiado el 24 de diciembre de 2026:** ahora puedes guardar en tu diario el chat de un día con tu mascota (§4). Un día solo se guarda si activas «Guardar el chat de hoy» ese día. La copia guardada nunca se envía a la IA, y se conserva hasta que la elimines o elimines tu cuenta, aunque borres tu conversación.{/pending}
 
 {pending:comeback_count_live}**Qué ha cambiado el 21 de diciembre de 2026:** añadimos recuentos de quién vuelve (§1). Contamos, en totales por país, cuántas cuentas nuevas volvieron a usar Moodbow en sus primeros días, nunca lo que escribiste ni cómo te sentías. Puedes pedirnos que dejemos tu cuenta fuera escribiendo a support@moodbow.com.{/pending}
 
