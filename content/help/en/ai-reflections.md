@@ -3,7 +3,7 @@ title: AI reflections
 summary: How "Reflect with Moodbow" works.
 topic: AI
 ---
-{pending:ai_live}On a saved entry, tap **Reflect with Moodbow** for a short, kind reflection on what you wrote and one gentle question to think about. Tap **Write your answer** to add the question to your entry and answer it in your own words. Each entry has one reflection; delete it if you'd like a new one.{pending:app_two_two} After you save your answer, you can tap **Reflect on my answer** for one more reflection, once per entry. It's optional, and it uses one of your reflections (the button says so).{/pending}
+{pending:ai_live}On a saved entry, tap **Reflect with Moodbow** for a short, kind reflection on what you wrote and one gentle question to think about. Tap **Write your answer** to add the question to your entry and answer it in your own words. Each entry has one reflection; delete it if you'd like a new one.{pending:app_two_two} After you save your answer, you can tap **Reflect on my answer** for one more reflection, once per entry. It's optional, and it uses one of your reflections.{/pending}
 
 {pending:ai_plans_live}**Reflections each week:** you get 7 AI reflections a week for free, and 21 with Moodbow Plus. They refill every Monday, in your own time zone. Ones you don't use don't carry over.
 

@@ -9,7 +9,7 @@ topic: Privacy & account
 
 **Plus thêm:** Thống kê (tuần, tháng, 3 tháng, năm và toàn bộ), các xu hướng và Điều nâng đỡ mình, Nhìn lại năm, thư gửi mình của tương lai, thêm giao diện màu (và biểu tượng ứng dụng{pending:app_bo_two} cùng 14 thú cưng để chọn{/pending} trong ứng dụng), bản PDF nhật ký được thiết kế và thư viện gợi ý để viết. Các gợi ý Ngày khó khăn trong thư viện gợi ý miễn phí cho mọi người.{pending:plus} Trên web, Plus còn thêm nhiều cách thở hơn trong mục **Điều giúp mình dễ chịu hơn**, và thêm lời nhắc.{/pending}
 
-{pending:app_bo_two}Bo, thú cưng mà ai cũng có lúc đầu, là miễn phí. Xem **Thú cưng của bạn**.{/pending}
+{pending:app_bo_two}{pending:!app_two_two|!paws_live}Bo, thú cưng mà ai cũng có lúc đầu, là miễn phí.{/pending}{pending:app_two_two}{pending:paws_live}Khi bắt đầu, bạn nhận 3 dấu chân và chọn thú cưng đầu tiên của bạn. Nếu bạn đã dùng Moodbow trước đây, Bo đã là của bạn.{/pending}{/pending} Xem **Thú cưng của bạn**.{/pending}
 
 {pending:ai_plans_live}**Lời phản hồi từ AI:** 7 mỗi tuần với gói miễn phí, 21 với Plus, và với Plus bạn có thể chọn câu trả lời sâu hơn. **Tuần của bạn**, bản báo cáo AI hằng tuần, đi kèm Plus và không tính vào 21 lượt.
 
@@ -25,6 +25,6 @@ topic: Privacy & account
 {pending:plus}- Mua trên web: **Tôi → Moodbow Plus → Quản lý Plus**.{/pending}
 - Nếu bạn có Plus qua Google Play hoặc App Store, hãy hủy ở đó, trong mục gói đăng ký của bạn. Xóa ứng dụng không hủy gói đăng ký.
 
-**Nếu Plus kết thúc:** mọi thứ bạn đã viết vẫn còn, và mọi tính năng miễn phí vẫn hoạt động. Các phần xem của Plus sẽ khóa lại, và giao diện màu trở về mặc định.{pending:app_bo_two} Trong ứng dụng, thú cưng của bạn trở lại là Bo. Nếu Plus quay lại, thú cưng bạn đã chọn cũng quay lại.{/pending} Không có gì bị xóa.
+**Nếu Plus kết thúc:** mọi thứ bạn đã viết vẫn còn, và mọi tính năng miễn phí vẫn hoạt động. Các phần xem của Plus sẽ khóa lại, và giao diện màu trở về mặc định.{pending:app_bo_two}{pending:!paws_live} Trong ứng dụng, thú cưng của bạn trở lại là Bo. Nếu Plus quay lại, thú cưng bạn đã chọn cũng quay lại.{/pending}{pending:paws_live} Dấu chân của bạn và những thú cưng bạn đã nhận nuôi bằng dấu chân vẫn là của bạn. Nếu thú cưng của bạn không phải là một trong số đó, nó trở lại là {pending:!app_two_two}Bo{/pending}{pending:app_two_two}thú cưng đầu tiên của bạn{/pending}. Nếu Plus quay lại, thú cưng bạn đã chọn cũng quay lại.{/pending}{/pending} Không có gì bị xóa.
 
 **Xóa tài khoản** sẽ hủy ngay Plus mua trên web. Nếu bạn có Plus qua Google Play hoặc App Store, hãy hủy cả ở đó: xóa tài khoản không dừng gói đăng ký của cửa hàng.{/pending}
