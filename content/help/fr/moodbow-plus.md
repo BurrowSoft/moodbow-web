@@ -10,7 +10,7 @@ fr-draft: true
 
 **Plus ajoute :** les Statistiques (semaine, mois, 3 mois, année et tout l'historique), les tendances et Ce qui me fait du bien, le bilan de l'année, les lettres à mon futur moi, plus de thèmes (et d'icônes{pending:app_bo_two}, et le choix parmi {pending:app_two_two}26{/pending}{pending:!app_two_two}14{/pending} compagnons{/pending} dans l'app), un PDF soigné de votre journal et une bibliothèque de questions pour écrire. Les questions « Jours difficiles » de la bibliothèque de questions sont gratuites pour tous.{pending:plus} Sur le web, Plus ajoute aussi plus de façons de respirer dans **Ce qui m'aide** et plus de rappels.{/pending}
 
-{pending:app_bo_two}Bo, le compagnon de départ de tout le monde, est gratuit. Voir **Votre compagnon**.{/pending}
+{pending:app_bo_two}{pending:!app_two_two|!paws_live}Bo, le compagnon de départ de tout le monde, est gratuit.{/pending}{pending:app_two_two}{pending:paws_live}Au début, vous recevez 3 pattes et vous choisissez votre premier compagnon. Si vous utilisiez déjà Moodbow, Bo est déjà à vous.{/pending}{/pending} Voir **Votre compagnon**.{/pending}
 
 {pending:ai_plans_live}**Réflexions IA :** 7 par semaine avec l'offre gratuite, 21 avec Plus, et avec Plus vous pouvez choisir des réponses plus approfondies. **Votre semaine**, le bilan IA de la semaine, est inclus dans Plus et ne compte pas dans les 21.
 
@@ -26,6 +26,6 @@ fr-draft: true
 {pending:plus}- Acheté sur le web : **Moi → Moodbow Plus → Gérer Plus**.{/pending}
 - Si vous avez Plus via Google Play ou l'App Store, annulez-le là-bas, dans vos abonnements. Supprimer l'app ne l'annule pas.
 
-**Si Plus se termine :** tout ce que vous avez écrit reste, et toutes les fonctions gratuites continuent de marcher. Les vues Plus se verrouillent à nouveau, et votre thème revient à celui par défaut.{pending:app_bo_two} Dans l'app, votre compagnon redevient Bo. Si Plus revient, le compagnon que vous aviez choisi revient aussi.{/pending} Rien n'est supprimé.
+**Si Plus se termine :** tout ce que vous avez écrit reste, et toutes les fonctions gratuites continuent de marcher. Les vues Plus se verrouillent à nouveau, et votre thème revient à celui par défaut.{pending:app_bo_two}{pending:!paws_live} Dans l'app, votre compagnon redevient Bo. Si Plus revient, le compagnon que vous aviez choisi revient aussi.{/pending}{pending:paws_live} Vos pattes et les compagnons adoptés avec elles restent à vous. Si votre compagnon n'en fait pas partie, il redevient {pending:!app_two_two}Bo{/pending}{pending:app_two_two}votre premier compagnon{/pending}. Si Plus revient, le compagnon que vous aviez choisi revient aussi.{/pending}{/pending} Rien n'est supprimé.
 
 **Supprimer votre compte** annule tout de suite Plus acheté sur le web. Si vous avez Plus via Google Play ou l'App Store, annulez-le aussi là-bas : supprimer votre compte n'arrête pas l'abonnement de la boutique.{/pending}

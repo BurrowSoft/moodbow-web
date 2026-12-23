@@ -10,7 +10,7 @@ es-draft: true
 
 **Plus añade:** el Resumen (semana, mes, 3 meses, año y todo el historial), los patrones y Lo que me levanta el ánimo, el resumen del año, las cartas para mi yo del futuro, más temas (e iconos{pending:app_bo_two} y la opción de elegir entre {pending:app_two_two}26{/pending}{pending:!app_two_two}14{/pending} mascotas{/pending} en la app), un PDF cuidado de tu diario y una biblioteca de preguntas para escribir. Las preguntas de «Días difíciles» de la biblioteca de preguntas son gratis para todos.{pending:plus} En la web, Plus también añade más formas de respirar en **Lo que me ayuda** y más recordatorios.{/pending}
 
-{pending:app_bo_two}Bo, la mascota con la que empieza todo el mundo, es gratis. Consulta **Tu mascota**.{/pending}
+{pending:app_bo_two}{pending:!app_two_two|!paws_live}Bo, la mascota con la que empieza todo el mundo, es gratis.{/pending}{pending:app_two_two}{pending:paws_live}Al empezar, recibes 3 patitas y eliges tu primera mascota. Si ya usabas Moodbow, ya tienes a Bo.{/pending}{/pending} Consulta **Tu mascota**.{/pending}
 
 {pending:ai_plans_live}**Reflexiones con IA:** 7 a la semana con el plan gratis, 21 con Plus, y con Plus puedes elegir respuestas más profundas. **Tu semana**, el informe semanal con IA, viene con Plus y no cuenta para las 21.
 
@@ -26,6 +26,6 @@ es-draft: true
 {pending:plus}- Comprado en la web: **Yo → Moodbow Plus → Gestionar Plus**.{/pending}
 - Si tienes Plus a través de Google Play o el App Store, cancélalo allí, en tus suscripciones. Borrar la app no lo cancela.
 
-**Si Plus termina:** todo lo que escribiste se queda, y todas las funciones gratis siguen funcionando. Las vistas de Plus se bloquean de nuevo y tu tema vuelve al predeterminado.{pending:app_bo_two} En la app, tu mascota vuelve a ser Bo. Si Plus vuelve, también vuelve la mascota que elegiste.{/pending} No se borra nada.
+**Si Plus termina:** todo lo que escribiste se queda, y todas las funciones gratis siguen funcionando. Las vistas de Plus se bloquean de nuevo y tu tema vuelve al predeterminado.{pending:app_bo_two}{pending:!paws_live} En la app, tu mascota vuelve a ser Bo. Si Plus vuelve, también vuelve la mascota que elegiste.{/pending}{pending:paws_live} Tus patitas y las mascotas que adoptaste con ellas siguen siendo tuyas. Si tu mascota no es una de ellas, vuelve a ser {pending:!app_two_two}Bo{/pending}{pending:app_two_two}tu primera mascota{/pending}. Si Plus vuelve, también vuelve la mascota que elegiste.{/pending}{/pending} No se borra nada.
 
 **Eliminar tu cuenta** cancela al instante Plus comprado en la web. Si tienes Plus a través de Google Play o el App Store, cancélalo también allí: eliminar tu cuenta no detiene la suscripción de la tienda.{/pending}

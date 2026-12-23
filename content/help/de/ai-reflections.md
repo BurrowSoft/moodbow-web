@@ -4,7 +4,7 @@ summary: So funktioniert „Mit Moodbow reflektieren“.
 topic: AI
 de-draft: true
 ---
-{pending:ai_live}Tippe bei einem gespeicherten Eintrag auf **Mit Moodbow reflektieren**, um eine kurze, freundliche Reflexion zu dem zu bekommen, was du geschrieben hast, und eine behutsame Frage zum Nachdenken. Tippe auf **Deine Antwort schreiben**, um die Frage an deinen Eintrag anzuhängen und sie in deinen eigenen Worten zu beantworten. Jeder Eintrag hat eine Reflexion; lösche sie, wenn du eine neue möchtest.{pending:app_two_two} Nachdem du deine Antwort gespeichert hast, kannst du auf **Über meine Antwort reflektieren** tippen, um eine weitere Reflexion zu bekommen, einmal pro Eintrag. Das ist freiwillig und verbraucht eine deiner Reflexionen (das steht auch auf dem Knopf).{/pending}
+{pending:ai_live}Tippe bei einem gespeicherten Eintrag auf **Mit Moodbow reflektieren**, um eine kurze, freundliche Reflexion zu dem zu bekommen, was du geschrieben hast, und eine behutsame Frage zum Nachdenken. Tippe auf **Deine Antwort schreiben**, um die Frage an deinen Eintrag anzuhängen und sie in deinen eigenen Worten zu beantworten. Jeder Eintrag hat eine Reflexion; lösche sie, wenn du eine neue möchtest.{pending:app_two_two} Nachdem du deine Antwort gespeichert hast, kannst du auf **Über meine Antwort reflektieren** tippen, um eine weitere Reflexion zu bekommen, einmal pro Eintrag. Das ist freiwillig und verbraucht eine deiner Reflexionen.{/pending}
 
 {pending:ai_plans_live}**Reflexionen pro Woche:** Du bekommst kostenlos 7 KI-Reflexionen pro Woche, mit Moodbow Plus 21. Sie werden jeden Montag aufgefüllt, in deiner eigenen Zeitzone. Was du nicht nutzt, verfällt.
 
