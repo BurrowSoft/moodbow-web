@@ -4,15 +4,15 @@ summary: La pequeña compañía de Hoy, la Cronología y el chat.
 topic: Settings
 es-draft: true
 ---
-{pending:app_bo_two}{pending:plus|app_plus}En la app de Moodbow, una pequeña mascota te acompaña en **Hoy**, en **Cronología** y en el chat. Todo el mundo empieza con Bo, y Bo es gratis.
+{pending:app_bo_two}{pending:plus|app_plus}En la app de Moodbow, una pequeña mascota te acompaña en **Hoy**, en **Cronología** y en el chat. {pending:!app_two_two|!paws_live}Todo el mundo empieza con Bo, y Bo es gratis.{/pending}{pending:app_two_two}{pending:paws_live}Al empezar, recibes 3 patitas y eliges tu primera mascota. Si ya usabas Moodbow, ya tienes a Bo.{/pending}{/pending}
 
 Su cara sigue tu ánimo. En Hoy y en Cronología es un dibujo con frases fijas, no IA, así que se queda aunque desactives la IA. Chatear con ella es hablar con Bo, la IA de Moodbow: consulta **Hablar con Bo**.
 
 **Elegir otra mascota**
-**Yo → Elige tu mascota** muestra las 15 mascotas. En las versiones más recientes, también puedes tocar la huella que aparece sobre tu mascota en Hoy. Cualquiera puede echar un vistazo: toca una mascota para verla en grande, y toca los ánimos para ver cómo reacciona. Para hacerla tuya, toca el botón de debajo.{pending:paws_live} Arriba, **Todas las mascotas** y **Mis mascotas** (Bo y las que adoptaste) están junto a un menú para ordenar: **Popularidad**, **Precio** o **Nombre**. Las mascotas nuevas en Moodbow llevan la etiqueta **Nueva**. En **Mis mascotas**, y con Plus (que no tiene pestañas), puedes ordenar por **Popularidad** o **Nombre**.{/pending}
+**Yo → Elige tu mascota** muestra las {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} mascotas. En las versiones más recientes, también puedes tocar la huella que aparece sobre tu mascota en Hoy. Cualquiera puede echar un vistazo: toca una mascota para verla en grande, y toca los ánimos para ver cómo reacciona. Para hacerla tuya, toca el botón de debajo.{pending:paws_live} Arriba, **Todas las mascotas** y **Mis mascotas** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}tu primera mascota{/pending} y las que adoptaste) están junto a un menú para ordenar: **Popularidad**, **Precio** o **Nombre**. Las mascotas nuevas en Moodbow llevan la etiqueta **Nueva**. En **Mis mascotas**, y con Plus (que no tiene pestañas), puedes ordenar por **Popularidad** o **Nombre**.{/pending}
 
-{pending:!paws_live}Elegir una mascota distinta de Bo es parte de **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi y Arco. Sin Plus, el botón abre Moodbow Plus.{/pending}{pending:paws_live}**Adoptar mascotas con patitas**
-Bo es siempre tu primera mascota. A las demás puedes adoptarlas con patitas.
+{pending:!paws_live}Elegir una mascota distinta de Bo es parte de **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi{pending:app_two_two}, Arco, Yuzu, Wisp, Sunny, Tsuki, Hazel, Otto, Kiki, Rosie, Juni, Suki, Mango y Hachi{/pending}{pending:!app_two_two} y Arco{/pending}. Sin Plus, el botón abre Moodbow Plus.{/pending}{pending:paws_live}**Adoptar mascotas con patitas**
+{pending:!app_two_two}Bo es siempre tu primera mascota. A las demás puedes adoptarlas con patitas.{/pending}{pending:app_two_two}Tu primera mascota siempre es tuya. A las demás puedes adoptarlas con patitas. Si ya usabas Moodbow, recibes 3 patitas de regalo al actualizar.{/pending}
 
 Recibes 1 patita por cada día que haces tu registro. Los días antes de que las patitas llegaran a Moodbow no cuentan. Un registro gana su patita ese mismo día o el siguiente. Los registros que añades más tarde para días anteriores no ganan ninguna.
 
@@ -24,13 +24,13 @@ Con **Moodbow Plus** tienes todas las mascotas a la vez.
 
 Tus patitas y tus mascotas pertenecen a tu cuenta. Para no perderlas si pierdes o cambias de teléfono, añade un correo: consulta **Guardar una copia de tu diario**.{/pending}
 
-La cara de tu mascota aparece en el centro de la barra inferior, y su nombre aparece en el chat. {pending:!paws_live}Tu elección se guarda para tu cuenta en este teléfono. En un teléfono nuevo empiezas con Bo hasta que vuelvas a elegir.{/pending}{pending:paws_live}Tu elección se guarda para tu cuenta en este teléfono. En un teléfono nuevo empiezas con Bo. Las mascotas que adoptaste con patitas siguen siendo tuyas, así que puedes volver a elegirlas sin coste.{/pending}
+La cara de tu mascota aparece en el centro de la barra inferior, y su nombre aparece en el chat. {pending:!paws_live}Tu elección se guarda para tu cuenta en este teléfono. En un teléfono nuevo empiezas con Bo hasta que vuelvas a elegir.{/pending}{pending:paws_live}Tu elección se guarda para tu cuenta en este teléfono. En un teléfono nuevo empiezas con {pending:!app_two_two}Bo{/pending}{pending:app_two_two}tu primera mascota{/pending}. Las mascotas que adoptaste con patitas siguen siendo tuyas, así que puedes volver a elegirlas sin coste.{/pending}
 
 **Ocultar a tu mascota**
 En las versiones más recientes de la app, activa **Ocultar a …** en **Yo** o en el menú de arriba a la derecha de su espacio. Solo desaparece la imagen. Los textos se quedan.
 
 **Si Plus termina**
-{pending:!paws_live}Tu mascota vuelve a ser Bo. Si Plus vuelve, también vuelve la mascota que elegiste.{/pending}{pending:paws_live}Tus patitas y las mascotas que adoptaste con ellas siguen siendo tuyas. Si tu mascota no es una de ellas, vuelve a ser Bo. Si Plus vuelve, también vuelve la mascota que elegiste.{/pending}
+{pending:!paws_live}Tu mascota vuelve a ser Bo. Si Plus vuelve, también vuelve la mascota que elegiste.{/pending}{pending:paws_live}Tus patitas y las mascotas que adoptaste con ellas siguen siendo tuyas. Si tu mascota no es una de ellas, vuelve a ser {pending:!app_two_two}Bo{/pending}{pending:app_two_two}tu primera mascota{/pending}. Si Plus vuelve, también vuelve la mascota que elegiste.{/pending}
 
 Contamos, en totales diarios sin ningún vínculo contigo ni con tu teléfono, qué mascotas se miran, se eligen y se muestran cada día, y cuáles llevan a Plus, y cuántas veces se oculta la mascota o se vuelve a mostrar.
 

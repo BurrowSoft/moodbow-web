@@ -8,7 +8,7 @@ pt-BR-draft: true
 
 **Grátis:** check-ins e seu diário sem limite, a Linha do tempo, o calendário e a busca, a ajuda{pending:safety_plan_live} e seu plano de segurança{/pending}, O que me ajuda e seus exercícios (5-4-3-2-1, Escaneamento corporal, Dê um nome), o resumo para a consulta, exportar, importar e apagar.
 
-**O Plus acrescenta:** os Insights (semana, mês, 3 meses, ano e todo o histórico), os padrões e O que me faz bem, a retrospectiva do ano, as cartas para o meu eu do futuro, mais temas (e ícones{pending:app_bo_two} e a escolha entre 14 pets{/pending} no app), um PDF caprichado do seu diário e uma biblioteca de perguntas para escrever. As perguntas de "Dias difíceis" da biblioteca de perguntas são grátis para todos.{pending:plus} Na web, o Plus também acrescenta mais formas de respirar em **O que me ajuda** e mais lembretes.{/pending}
+**O Plus acrescenta:** os Insights (semana, mês, 3 meses, ano e todo o histórico), os padrões e O que me faz bem, a retrospectiva do ano, as cartas para o meu eu do futuro, mais temas (e ícones{pending:app_bo_two} e a escolha entre {pending:app_two_two}26{/pending}{pending:!app_two_two}14{/pending} pets{/pending} no app), um PDF caprichado do seu diário e uma biblioteca de perguntas para escrever. As perguntas de "Dias difíceis" da biblioteca de perguntas são grátis para todos.{pending:plus} Na web, o Plus também acrescenta mais formas de respirar em **O que me ajuda** e mais lembretes.{/pending}
 
 {pending:app_bo_two}{pending:!app_two_two|!paws_live}O Bo, o pet com que todo mundo começa, é grátis.{/pending}{pending:app_two_two}{pending:paws_live}Ao começar, você ganha 3 patinhas e escolhe seu primeiro pet. Se você já usava o Moodbow, o Bo já é seu.{/pending}{/pending} Veja **Seu pet**.{/pending}
 

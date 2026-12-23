@@ -352,8 +352,9 @@ describe("the What changed block's date", () => {
     // text, and the AI one keeps the notice's day.
     expect(dated).not.toContain("you can now subscribe to Moodbow Plus");
     const at = (met: (id: string) => boolean) => words(renderLegal(source, met, legalDate("2026-12-01", "en")).html);
-    const aiOnly = at((id) => id !== "comeback_count_live" && aiMet(id));
-    const both = at((id) => id === "comeback_count_live" || aiMet(id));
+    // The 2.2 save-chat block is left out here (its own test is below).
+    const aiOnly = at((id) => id !== "comeback_count_live" && id !== "app_save_chat" && aiMet(id));
+    const both = at((id) => id !== "app_save_chat" && (id === "comeback_count_live" || aiMet(id)));
     expect(aiOnly.split("What changed")).toHaveLength(2);
     expect(both.split("What changed")).toHaveLength(3);
     expect(both).toMatch(/<strong>What changed on \d{1,2} [A-Z][a-z]+ \d{4}:<\/strong> we added counts of who comes back \(§1\)\./);
@@ -369,7 +370,28 @@ describe("the What changed block's date", () => {
     expect(words(renderLegal(source, aiUnmet).html)).not.toContain("Moodbow now offers optional AI features");
     // The come-back block has its day in the text, so it never needs the notice's date.
     expect(needsNoticeDate(source, (id) => id === "comeback_count_live" || aiUnmet(id))).toBe(false);
-    expect(words(renderLegal(source, (id) => id !== "comeback_count_live" && aiUnmet(id)).html)).not.toContain("What changed");
+    expect(words(renderLegal(source, (id) => id !== "comeback_count_live" && id !== "app_save_chat" && aiUnmet(id)).html)).not.toContain("What changed");
+  });
+
+  // 2.2 (d): the save-chat block has its own day in its text, written on store day, never the
+  // notice's {notice_date} (that is the AI notice's day, one per page).
+  it("the save-chat block shows exactly when app_save_chat is met, with its own day, never the notice's", () => {
+    const line = "chat with your pet to your journal (§4).";
+    const others = (id: string) => id !== "comeback_count_live" && aiUnmet(id);
+    const saveOn = (id: string) => id === "app_save_chat" || others(id);
+    const saveOff = (id: string) => id !== "app_save_chat" && others(id);
+    const on = words(renderLegal(source, saveOn).html);
+    const off = words(renderLegal(source, saveOff).html);
+    expect(on.split("What changed")).toHaveLength(2);
+    expect(on).toMatch(/<strong>What changed on (?:\d{1,2} [A-Z][a-z]+ \d{4}|<mark class="legal-todo">⏳\(day 2\.2 goes live\)<\/mark>):<\/strong> you can now save a day/);
+    expect(on).toContain(line);
+    expect(off).not.toContain(line);
+    expect(off).not.toContain("What changed");
+    // Its day is in the source line itself: no notice date is looked up for it, and no marker.
+    expect(needsNoticeDate(source, saveOn)).toBe(false);
+    const block = source.split(/\r?\n/).filter((l) => l.startsWith("{pending:app_save_chat}**What changed"));
+    expect(block).toHaveLength(1);
+    expect(block[0]).not.toMatch(markers);
   });
 
   it("writes the day as the legal text writes dates, in the text's own language", () => {

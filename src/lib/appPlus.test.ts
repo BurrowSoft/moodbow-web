@@ -33,9 +33,11 @@ describe("Plus in the app before the web's (app_plus alone)", () => {
   });
 
   it("the Terms: the Plus section and the stores' parts, without Manage Plus via Stripe, the failed-payment retry or the offer", () => {
+    // section: how the Plus section starts in both its versions (yearly-only before app_two_two, monthly-or-yearly
+    // with it), so this holds before and after the flip; which version shows is the next test's job.
     const CASES = {
-      en: { section: "Moodbow Plus is an optional yearly subscription", store: "Bought in the app:", webOnly: ["Bought on moodbow.com:", "A payment that fails."], offer: "The Christmas offer." },
-      es: { section: "Moodbow Plus es una suscripción anual opcional", store: "Comprada en la app:", webOnly: ["Comprada en moodbow.com:", "Un pago que falla."], offer: "La oferta de Navidad." },
+      en: { section: "Moodbow Plus is an optional ", store: "Bought in the app:", webOnly: ["Bought on moodbow.com:", "A payment that fails."], offer: "The Christmas offer." },
+      es: { section: "Moodbow Plus es una suscripción ", store: "Comprada en la app:", webOnly: ["Comprada en moodbow.com:", "Un pago que falla."], offer: "La oferta de Navidad." },
     };
     for (const [locale, c] of Object.entries(CASES)) {
       const now = legal(locale, "terms", today), app = legal(locale, "terms", appOnly), all = legal(locale, "terms", web);
