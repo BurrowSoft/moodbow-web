@@ -13,4 +13,4 @@ Sie halten sich zurück:
 - Mit einem Screenreader gibt es nur die Vibration: Ein Ton spricht nie über das, was vorgelesen wird.
 - Nichts nach einem schweren Check-in (bis zu einem späteren, der es nicht ist), nichts, solange die Hilfekarte zu sehen ist, und nichts, wenn Moodbow nicht auf deinem Bildschirm ist.
 
-Das ist etwas anderes als **Beruhigende Klänge**: Für Regen, Wellen und mehr siehe **Ich → Was mir hilft**.{/pending}
+{pending:sounds_live|app_sounds}Das ist etwas anderes als **Beruhigende Klänge**: Für Regen, Wellen und mehr siehe **Ich → Was mir hilft**.{/pending}{/pending}

@@ -23,7 +23,7 @@
   "app-today-help": true,
   "app-share-cards": true,
   "app-bo-two": true,
-  "paws-live": false,
+  "paws-live": true,
   "ai-memory": false,
   "purchases": false,
   "app-lock": true,
@@ -109,7 +109,7 @@
   "routine-live": false,
   "sounds-live": false,
   "comeback-count-live": true,
-  "app-two-two": false,
-  "app-save-chat": false,
+  "app-two-two": true,
+  "app-save-chat": true,
   "ai-off-stops-bo-reads": false
 }

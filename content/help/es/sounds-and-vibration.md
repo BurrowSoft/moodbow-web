@@ -13,4 +13,4 @@ No molestan:
 - Con un lector de pantalla activado, solo hay vibración: un sonido nunca se superpone a lo que se lee en voz alta.
 - No hay nada después de un registro difícil (hasta uno posterior que no lo sea), mientras se ve la tarjeta de ayuda, ni cuando Moodbow no está en tu pantalla.
 
-No son los **Sonidos relajantes**: para la lluvia, las olas y los demás, consulta **Yo → Lo que me ayuda**.{/pending}
+{pending:sounds_live|app_sounds}No son los **Sonidos relajantes**: para la lluvia, las olas y los demás, consulta **Yo → Lo que me ayuda**.{/pending}{/pending}

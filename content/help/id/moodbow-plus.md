@@ -7,9 +7,9 @@ topic: Privacy & account
 
 **Gratis:** check-in dan jurnalmu tanpa batas, Linimasa, kalender dan pencarian, bantuan{pending:safety_plan_live} dan rencana keselamatanmu{/pending}, Hal yang membantuku beserta latihannya (5-4-3-2-1, Pindai tubuh, Namai), ringkasan janji temu, ekspor, impor, dan hapus.
 
-**Plus menambahkan:** Wawasan (minggu, bulan, 3 bulan, tahun, dan sepanjang waktu), pola dan Yang membuatku lebih baik, Kilas balik tahunan, surat untuk diriku nanti, lebih banyak tema (dan ikon aplikasi{pending:app_bo_two} serta pilihan 14 peliharaan{/pending} di aplikasi), PDF jurnalmu dengan desain khusus, dan pustaka pemantik untuk menulis. Pemantik Hari berat di pustaka pemantik gratis untuk semua orang.{pending:plus} Di web, Plus juga menambahkan lebih banyak cara bernapas di menu **Hal yang membantuku**, dan lebih banyak pengingat.{/pending}
+**Plus menambahkan:** Wawasan (minggu, bulan, 3 bulan, tahun, dan sepanjang waktu), pola dan Yang membuatku lebih baik, Kilas balik tahunan, surat untuk diriku nanti, lebih banyak tema (dan ikon aplikasi{pending:app_bo_two} serta pilihan {pending:app_two_two}26{/pending}{pending:!app_two_two}14{/pending} peliharaan{/pending} di aplikasi), PDF jurnalmu dengan desain khusus, dan pustaka pemantik untuk menulis. Pemantik Hari berat di pustaka pemantik gratis untuk semua orang.{pending:plus} Di web, Plus juga menambahkan lebih banyak cara bernapas di menu **Hal yang membantuku**, dan lebih banyak pengingat.{/pending}
 
-{pending:app_bo_two}Bo, peliharaan yang dimiliki semua orang sejak awal, gratis. Lihat **Peliharaanmu**.{/pending}
+{pending:app_bo_two}{pending:!app_two_two|!paws_live}Bo, peliharaan yang dimiliki semua orang sejak awal, gratis.{/pending}{pending:app_two_two}{pending:paws_live}Saat mulai, kamu mendapat 3 tapak dan memilih peliharaan pertamamu. Jika kamu sudah memakai Moodbow sebelumnya, Bo sudah jadi milikmu.{/pending}{/pending} Lihat **Peliharaanmu**.{/pending}
 
 {pending:ai_plans_live}**Refleksi AI:** 7 per minggu di paket gratis, 21 dengan Plus, dan dengan Plus kamu bisa memilih balasan yang lebih dalam. **Mingguanmu**, laporan AI mingguan, hadir bersama Plus dan tidak dihitung dalam jatah 21.
 
@@ -25,6 +25,6 @@ topic: Privacy & account
 {pending:plus}- Dibeli di web: **Saya → Moodbow Plus → Kelola Plus**.{/pending}
 - Jika kamu punya Plus melalui Google Play atau App Store, batalkan di sana, di bagian langgananmu. Menghapus aplikasi tidak membatalkannya.
 
-**Jika Plus berakhir:** semua yang kamu tulis tetap ada, dan setiap fitur gratis tetap berfungsi. Tampilan Plus terkunci lagi, dan temamu kembali ke bawaan.{pending:app_bo_two} Di aplikasi, peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.{/pending} Tidak ada yang dihapus.
+**Jika Plus berakhir:** semua yang kamu tulis tetap ada, dan setiap fitur gratis tetap berfungsi. Tampilan Plus terkunci lagi, dan temamu kembali ke bawaan.{pending:app_bo_two}{pending:!paws_live} Di aplikasi, peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.{/pending}{pending:paws_live} Tapakmu dan peliharaan yang kamu adopsi dengannya tetap milikmu. Jika peliharaanmu bukan salah satunya, ia kembali menjadi {pending:!app_two_two}Bo{/pending}{pending:app_two_two}peliharaan pertamamu{/pending}. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.{/pending}{/pending} Tidak ada yang dihapus.
 
 **Menghapus akunmu** langsung membatalkan Plus yang dibeli di web. Jika kamu punya Plus melalui Google Play atau App Store, batalkan juga di sana: menghapus akunmu tidak menghentikan langganan di toko.{/pending}
