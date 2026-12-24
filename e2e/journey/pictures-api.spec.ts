@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./noBo";
 import { addPicture, cleanup, configured, confirmEmail, grantPlusTrial, journalToday, newEmail, newPassword, notConfigured, picturesOnStaging, secondsUntilRefused, seedMoment, signedUpUnconfirmed, storageStatus, userSession } from "./staging";
 
 // Pictures (035/036) at the Storage API itself, against staging (UX and the Reviewer, 14 Nov, after

@@ -4,7 +4,7 @@ summary: O que acontece quando você está sem internet.
 topic: Your journal
 pt-BR-draft: true
 ---
-Você pode fazer check-in e escrever sem conexão. Os check-ins salvos sem conexão ficam guardados no seu aparelho{pending:web_journal_live} (no app) ou no seu navegador (na web){/pending} e sincronizam sozinhos quando a conexão volta. Uma anotação escrita sem conexão fica como rascunho: salve de novo quando estiver on-line.
+Você pode fazer check-in e escrever sem conexão. Os check-ins salvos sem conexão ficam guardados no seu aparelho{pending:web_journal_live} (no app) ou no seu navegador (na web){/pending} e sincronizam sozinhos quando a conexão volta.{pending:app_two_two} No app, as tags que você adiciona e os itens da rotina que você marca sem conexão também esperam no seu celular e sincronizam do mesmo jeito.{/pending} Uma anotação escrita sem conexão fica como rascunho: salve de novo quando estiver on-line.
 
 {pending:app_offline_start}No app, se você já entrou na sua conta antes, o Moodbow também abre sem conexão. Suas anotações anteriores aparecem de novo assim que a conexão voltar.{/pending}
 

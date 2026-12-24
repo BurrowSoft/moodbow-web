@@ -3,7 +3,7 @@ title: For my appointment
 summary: A summary of your check-ins to print or show at an appointment.
 topic: Your journal
 ---
-{pending:app_appointment|appointment_live}In **Me → For my appointment**, make a summary to print or show at an appointment. Under **Show**, choose **Last 2 weeks**, **Last 4 weeks** or **Last 12 weeks**.
+{pending:app_appointment|appointment_live}In **Me → For my appointment**, make a summary to print or show at an appointment. Under **Show**, choose how far back it goes: 2, 4 or 12 weeks.
 
 The summary shows:
 - how many check-ins you made in that time;

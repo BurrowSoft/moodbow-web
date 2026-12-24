@@ -6,7 +6,7 @@ topic: Privacy & account
 You can start Moodbow in the app without an email. Your journal is saved to an account that belongs to this phone. Adding an email backs it up: if you lose or change your phone, you can sign in and everything is still there.
 
 **How to add an email**
-1. In the app, open **Me → Back up your journal** (or tap **Add an email** on the card on **Today**).
+1. In the app, open **Me** and tap **Add an email** on the **Back up your journal** card (or tap **Back up your journal** further down).
 2. Enter your email and tap **Send the link**.
 3. Open the email from Moodbow and tap the button to confirm. On your phone, **Open Moodbow** takes you back to the app.
 4. Choose a password. That's it: same journal, nothing moves.

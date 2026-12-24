@@ -9,7 +9,7 @@ topic: Your journal
 
 Before a picture is uploaded, Moodbow makes it smaller and removes its hidden details, such as where it was taken. It's stored with your journal, visible only to you. Moodbow's AI never sees your pictures, and they're never in share cards, the widget, the lock screen or notifications.
 
-Pictures show in the entry, as small thumbnails on **Timeline**, and as a small camera under that day in the calendar.
+Pictures show in the entry, as small thumbnails on **Timeline**, and as a small camera under that day in the calendar.{pending:app_two_two} In the app, the day page also shows a small picture in the entry's row.{/pending}{pending:app_two_two} In the app, if a picture can't be loaded, the entry says so: tap it to try again.{/pending}
 
 **Limits:** up to 3 pictures on a moment, and a monthly amount for each account. When you reach it, Moodbow says so, and you can add more next month.
 

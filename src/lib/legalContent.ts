@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
-import conditions from "../../content/conditions.json";
+import conditionsMet from "./conditionsMet.json";
 import { pageGate, type ConditionId, type PageGate } from "./conditions";
 import { supportAddressHtml, wholeNamesHtml } from "./wholeNames";
 
@@ -42,9 +42,9 @@ export function pendingIds(source: string): string[] {
 const alternativeMet = (one: string, met: (id: string) => boolean) => (one.startsWith("!") ? !met(one.slice(1)) : met(one));
 
 export function isPendingMet(id: string): boolean {
-  const entry = (conditions as Record<string, { met: boolean }>)[conditionForPending(id)];
-  if (!entry) throw new Error(`Unknown pending condition "${id}" (add ${conditionForPending(id)} to content/conditions.json)`);
-  return entry.met === true;
+  const key = conditionForPending(id);
+  if (!Object.hasOwn(conditionsMet, key)) throw new Error(`Unknown pending condition "${id}" (add ${key} to content/conditions.json, then run node scripts/conditions-met.mjs)`);
+  return (conditionsMet as Record<string, boolean>)[key] === true;
 }
 
 export function applyPending(source: string, met: (id: string) => boolean = isPendingMet): { text: string; hidden: HiddenBlock[] } {
@@ -71,7 +71,7 @@ export function applyPending(source: string, met: (id: string) => boolean = isPe
 // about two days before they apply. Change it with the next noticed change.
 export const COMING_POLICY: readonly string[] = ["ai_live"];
 export const comingPolicyMet = (id: string) => COMING_POLICY.includes(id) || (pendingKnown(id) && isPendingMet(id));
-const pendingKnown = (id: string) => conditionForPending(id) in (conditions as Record<string, unknown>);
+const pendingKnown = (id: string) => conditionForPending(id) in (conditionsMet as Record<string, unknown>);
 
 // The What changed block's date (#378): the day the noticed change applies, read from the same
 // notice id as Today's card (app_config.policy_notice_v2_id, "YYYY-MM-DD-<slug>"),
@@ -158,7 +158,7 @@ export function renderLegal(source: string, met: (id: string) => boolean = isPen
   const html = marked.parse(body, { async: false, gfm: true }) as string;
   // Names never hyphenate (UX, 19 Nov), even where the large-text hyphen rule is on; the support address breaks only
   // after its "@" (UX, 20 Nov).
-  return { title, html: scrollableTables(supportAddressHtml(wholeNamesHtml(html))), hidden };
+  return { title, html: labelledTables(scrollableTables(supportAddressHtml(wholeNamesHtml(html)))), hidden };
 }
 
 // Stable anchors for a legal page's sections (App Review is pointed at
@@ -206,5 +206,33 @@ export function scrollableTables(html: string): string {
       return match;
     }
     return `<div class="table-scroll" role="region" tabindex="0" aria-label="${heading || "Table"}">${match}</div>`;
+  });
+}
+
+// On a narrow screen (below 30rem, globals.css) each row stacks into a
+// block and each cell shows its column's name above it (UX: "Column:
+// value"). The name comes from CSS (td::before, attr(data-label)), so the
+// page's words stay exactly the ones marked rendered: each <td> only gets
+// data-label, its column's <th> text (already escaped by marked).
+// display:block takes a table's meaning away in some browsers, so the parts
+// carry their roles explicitly: screen readers still get a table with its
+// header row. Markup only.
+export function labelledTables(html: string): string {
+  return html.replace(/<table>([\s\S]*?)<\/table>/g, (_match, inner: string) => {
+    const head = /<thead>([\s\S]*?)<\/thead>/.exec(inner)?.[1] ?? "";
+    const labels = [...head.matchAll(/<th(?:\s[^>]*)?>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+    let column = 0;
+    const body = inner
+      .replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">')
+      .replace(/<th(\s[^>]*)?>/g, (_tag, attrs: string | undefined) => `<th role="columnheader"${attrs ?? ""}>`)
+      .replace(/<tr>|<td(\s[^>]*)?>/g, (tag: string, attrs: string | undefined) => {
+        if (tag === "<tr>") {
+          column = 0;
+          return '<tr role="row">';
+        }
+        const label = labels[column++];
+        return `<td role="cell"${label ? ` data-label="${label}"` : ""}${attrs ?? ""}>`;
+      });
+    return `<table role="table">${body}</table>`;
   });
 }

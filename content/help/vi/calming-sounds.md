@@ -13,6 +13,6 @@ Moodbow tạo âm thanh ngay khi phát, trên điện thoại hoặc trong trìn
 
 {pending:sounds_live}**Trên web:** âm thanh vẫn phát khi bạn chuyển tab, và các nút điều khiển phương tiện của thiết bị chỉ hiện **Đang phát âm thanh**. Rời trang hoặc đăng xuất sẽ dừng âm thanh.{/pending}
 
-Nếu điện thoại hoặc trình duyệt không tạo được âm thanh, Moodbow sẽ cho bạn biết. Moodbow không ghi lại bạn phát âm thanh nào hay trong bao lâu. **Bạn muốn nói chuyện với ai đó?** cũng có trên màn hình này.
+Nếu điện thoại hoặc trình duyệt không tạo được âm thanh, Moodbow sẽ cho bạn biết. Moodbow không ghi lại bạn phát âm thanh nào hay trong bao lâu.{pending:app_two_two} Âm thanh nhẹ khi bạn check-in là chuyện khác: xem **Âm thanh và rung**.{/pending}{pending:!app_two_two} **Bạn muốn nói chuyện với ai đó?** cũng có trên màn hình này.{/pending}{pending:app_two_two}{pending:sounds_live} Trên web, **Bạn muốn nói chuyện với ai đó?** cũng có trên màn hình này.{/pending}{/pending}
 
 Âm thanh thư giãn dành cho mọi người{pending:plus|app_plus}, dù có Plus hay không{/pending}.{/pending}

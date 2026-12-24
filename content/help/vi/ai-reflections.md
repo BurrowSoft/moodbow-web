@@ -3,7 +3,7 @@ title: Lời phản hồi từ AI
 summary: Cách “Nhận phản hồi từ Moodbow” hoạt động.
 topic: AI
 ---
-{pending:ai_live}Trên một bài viết đã lưu, chạm **Nhận phản hồi từ Moodbow** để nhận một lời phản hồi ngắn, tử tế về những gì bạn viết và một câu hỏi nhẹ nhàng để bạn suy nghĩ. Chạm **Viết câu trả lời của bạn** để thêm câu hỏi vào bài viết và trả lời bằng lời của chính bạn. Mỗi bài viết có một lời phản hồi; hãy xóa nó nếu bạn muốn nhận lời phản hồi mới.
+{pending:ai_live}Trên một bài viết đã lưu, chạm **Nhận phản hồi từ Moodbow** để nhận một lời phản hồi ngắn, tử tế về những gì bạn viết và một câu hỏi nhẹ nhàng để bạn suy nghĩ. Chạm **Viết câu trả lời của bạn** để thêm câu hỏi vào bài viết và trả lời bằng lời của chính bạn. Mỗi bài viết có một lời phản hồi; hãy xóa nó nếu bạn muốn nhận lời phản hồi mới.{pending:app_two_two} Sau khi lưu câu trả lời, bạn có thể chạm **Nhận phản hồi về câu trả lời của tôi** để nhận thêm một lời phản hồi, mỗi bài viết một lần. Việc này không bắt buộc và dùng một lượt phản hồi của bạn.{/pending}
 
 {pending:ai_plans_live}**Lời phản hồi mỗi tuần:** bạn được 7 lời phản hồi từ AI mỗi tuần miễn phí, và 21 với Moodbow Plus. Số lượt được làm mới vào mỗi thứ Hai, theo múi giờ của bạn. Lượt không dùng sẽ không được cộng dồn.
 

@@ -7,7 +7,7 @@
   (src/lib/legalContent.test.ts).
 -->
 ## Moodbow Terms of Use
-Last updated: 25 November 2026
+Last updated: 24 December 2026
 
 These terms are an agreement between you and Vitor Carvalho, trading as BurrowSoft (297 Moo 1, Baan Sanian, Mueang Nan, Nan 55000, Thailand) about using Moodbow, the app and the website moodbow.com. By creating an account you agree to them.
 
@@ -35,15 +35,15 @@ The journal (writing, check-ins, the timeline, help and export) is free. We may 
 
 {pending:plus|app_plus}
 ### Moodbow Plus
-Moodbow Plus is an optional yearly subscription that adds features for going deeper. What it includes is listed in the app and on moodbow.com, and it may change over time. The journal itself, help and control of your data stay free.
+{pending:!app_two_two}Moodbow Plus is an optional yearly subscription that adds features for going deeper.{/pending}{pending:app_two_two}Moodbow Plus is an optional subscription that adds features for going deeper. In Google Play and the App Store you can choose a monthly or a yearly plan; on moodbow.com it's yearly.{/pending} What it includes is listed in the app and on moodbow.com, and it may change over time. The journal itself, help and control of your data stay free.
 
-**The price.** You see the yearly price, in your currency, before you subscribe. It includes VAT, GST or sales tax where the law requires it.
+**The price.** {pending:!app_two_two}You see the yearly price, in your currency, before you subscribe.{/pending}{pending:app_two_two}You see the price of the plan you choose, in your currency, before you subscribe.{/pending} It includes VAT, GST or sales tax where the law requires it.
 
-**The free week.** Plus starts with 7 days free, once per person on moodbow.com; in Google Play or the App Store, the store decides who gets a free trial. You start it yourself, after seeing the yearly price. Unless you cancel before the 7 days end, your first year is charged when the free week ends.
+**The free week.** {pending:!app_two_two}Plus starts{/pending}{pending:app_two_two}The yearly plan starts{/pending} with 7 days free, once per person on moodbow.com; in Google Play or the App Store, the store decides who gets a free trial. You start it yourself, after seeing the yearly price. Unless you cancel before the 7 days end, your first year is charged when the free week ends.{pending:app_two_two} The monthly plan has no free week: your first month is charged when you subscribe.{/pending}
 
 {pending:offer_live}**The Christmas offer.** From 1 December 2026 until 1 January 2027 at 00:00 UTC, if the offer is shown to you, you can have your first year at the lower price shown, instead of the free week. It's charged when you subscribe. After that first year, Plus renews at the normal yearly price shown to you at the time, unless you cancel. On moodbow.com: for people who have never had Plus or its free week. In Google Play or the App Store, the store decides who can get the offer, by its own rules.{/pending}
 
-**Automatic renewal.** Plus renews automatically every year until you cancel. Before each yearly renewal of a subscription bought on moodbow.com, we email you a reminder.
+**Automatic renewal.** {pending:!app_two_two}Plus renews automatically every year until you cancel.{/pending}{pending:app_two_two}Plus renews automatically at the end of each period, every month or every year depending on your plan, until you cancel.{/pending} Before each yearly renewal of a subscription bought on moodbow.com, we email you a reminder.
 
 **Cancelling.** You can cancel at any time, and you keep Plus until the end of the period you've paid for. If you cancel during the free week, you're never charged.
 {pending:plus}- Bought on moodbow.com: Me → Moodbow Plus → Manage Plus, which opens our payment provider's page (Stripe).{/pending}
@@ -57,7 +57,7 @@ Moodbow Plus is an optional yearly subscription that adds features for going dee
 
 **Deleting your account.** Deleting your account cancels a subscription bought on moodbow.com straight away; the 14-day refund above still applies. It doesn't cancel a subscription bought in Google Play or the App Store: cancel it there too.
 
-**Price changes.** We may change the yearly price. A new price applies from your next renewal, never to a year you've already paid for, and we'll tell you at least 30 days before, so you can cancel first. In Google Play and the App Store, the store's rules on price changes apply.
+**Price changes.** {pending:!app_two_two}We may change the yearly price. A new price applies from your next renewal, never to a year you've already paid for,{/pending}{pending:app_two_two}We may change the price of a plan. A new price applies from your next renewal, never to a period you've already paid for,{/pending} and we'll tell you at least 30 days before, so you can cancel first. In Google Play and the App Store, the store's rules on price changes apply.
 
 **Store purchases.** If you subscribe in Google Play or the App Store, that store also handles billing, renewal and cancellation under its own terms.
 

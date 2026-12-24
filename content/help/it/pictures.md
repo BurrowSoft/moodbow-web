@@ -10,7 +10,7 @@ it-draft: true
 
 Prima di caricare una foto, Moodbow la rimpicciolisce e toglie i dati nascosti, come il luogo in cui è stata scattata. Viene salvata con il tuo diario ed è visibile solo a te. L'IA di Moodbow non vede mai le tue foto, e non compaiono mai nelle card da condividere, nel widget, nella schermata di blocco né nelle notifiche.
 
-Le foto si vedono nella pagina, come miniature nella **Cronologia** e come una piccola fotocamera sotto quel giorno del calendario.
+Le foto si vedono nella pagina, come miniature nella **Cronologia** e come una piccola fotocamera sotto quel giorno del calendario.{pending:app_two_two} Nell'app, la pagina del giorno mostra anche una piccola foto nella riga della voce.{/pending}{pending:app_two_two} Nell'app, se una foto non si riesce a caricare, la voce lo dice: toccala per riprovare.{/pending}
 
 **Limiti:** fino a 3 foto per momento e una quantità mensile per account. Quando la raggiungi, Moodbow te lo dice, e il mese dopo potrai aggiungerne altre.
 

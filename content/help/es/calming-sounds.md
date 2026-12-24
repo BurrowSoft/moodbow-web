@@ -13,6 +13,6 @@ Moodbow crea los sonidos mientras suenan, en tu teléfono o en tu navegador, as�
 
 {pending:sounds_live}**En la web:** sigue sonando cuando cambias de pestaña, y los controles multimedia de tu dispositivo solo dicen **Sonido en reproducción**. Salir de la página o cerrar sesión lo detiene.{/pending}
 
-Si tu teléfono o tu navegador no puede crear los sonidos, Moodbow te lo dice. Moodbow no registra qué sonido pones ni durante cuánto tiempo. **¿Quieres hablar con alguien?** también está en esta pantalla.
+Si tu teléfono o tu navegador no puede crear los sonidos, Moodbow te lo dice. Moodbow no registra qué sonido pones ni durante cuánto tiempo.{pending:app_two_two} El sonido suave al hacer un registro es otra cosa: consulta **Sonidos y vibración**.{/pending}{pending:!app_two_two} **¿Quieres hablar con alguien?** también está en esta pantalla.{/pending}{pending:app_two_two}{pending:sounds_live} En la web, **¿Quieres hablar con alguien?** también está en esta pantalla.{/pending}{/pending}
 
 Los sonidos relajantes son para todo el mundo{pending:plus|app_plus}, con Plus o sin él{/pending}.{/pending}

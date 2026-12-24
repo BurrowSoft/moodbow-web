@@ -3,7 +3,7 @@ title: Para mi cita
 summary: Un resumen de tus registros para imprimir o enseñar en una cita.
 topic: Your journal
 ---
-{pending:app_appointment|appointment_live}En **Yo → Para mi cita**, prepara un resumen para imprimir o enseñar en una cita. En **Mostrar**, elige **Últimas 2 semanas**, **Últimas 4 semanas** o **Últimas 12 semanas**.
+{pending:app_appointment|appointment_live}En **Yo → Para mi cita**, prepara un resumen para imprimir o enseñar en una cita. En **Mostrar**, elige hasta cuándo atrás: 2, 4 o 12 semanas.
 
 El resumen muestra:
 - cuántos registros hiciste en ese tiempo;

@@ -3,7 +3,7 @@ title: Für meinen Termin
 summary: Eine Zusammenfassung deiner Check-ins zum Drucken oder Zeigen bei einem Termin.
 topic: Your journal
 ---
-{pending:app_appointment|appointment_live}Unter **Ich → Für meinen Termin** erstellst du eine Zusammenfassung zum Drucken oder Zeigen bei einem Termin. Wähle unter **Zeigen** **Letzte 2 Wochen**, **Letzte 4 Wochen** oder **Letzte 12 Wochen**.
+{pending:app_appointment|appointment_live}Unter **Ich → Für meinen Termin** erstellst du eine Zusammenfassung zum Drucken oder Zeigen bei einem Termin. Wähle unter **Zeigen**, wie weit es zurückgeht: 2, 4 oder 12 Wochen.
 
 Die Zusammenfassung zeigt:
 - wie viele Check-ins du in dieser Zeit gemacht hast;

@@ -3,7 +3,7 @@ title: Dùng Moodbow khi ngoại tuyến
 summary: Điều gì xảy ra khi bạn không có kết nối.
 topic: Your journal
 ---
-Bạn có thể check-in và viết khi ngoại tuyến. Check-in bạn lưu khi ngoại tuyến được giữ trên thiết bị{pending:web_journal_live} (trong ứng dụng) hoặc trong trình duyệt (trên web){/pending} và tự động đồng bộ khi bạn có mạng trở lại. Bài viết bạn viết khi ngoại tuyến được giữ làm bản nháp: hãy lưu lại khi bạn có mạng trở lại.
+Bạn có thể check-in và viết khi ngoại tuyến. Check-in bạn lưu khi ngoại tuyến được giữ trên thiết bị{pending:web_journal_live} (trong ứng dụng) hoặc trong trình duyệt (trên web){/pending} và tự động đồng bộ khi bạn có mạng trở lại.{pending:app_two_two} Trong ứng dụng, thẻ bạn thêm và mục thói quen bạn đánh dấu khi ngoại tuyến cũng chờ trên điện thoại, rồi đồng bộ theo cùng cách.{/pending} Bài viết bạn viết khi ngoại tuyến được giữ làm bản nháp: hãy lưu lại khi bạn có mạng trở lại.
 
 {pending:app_offline_start}Trong ứng dụng, nếu bạn đã từng đăng nhập, Moodbow cũng mở được khi không có kết nối. Các bài viết trước đó sẽ hiện lại khi bạn có kết nối.{/pending}
 
