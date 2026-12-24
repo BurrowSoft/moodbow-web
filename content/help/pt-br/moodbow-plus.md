@@ -8,9 +8,9 @@ pt-BR-draft: true
 
 **Grátis:** check-ins e seu diário sem limite, a Linha do tempo, o calendário e a busca, a ajuda{pending:safety_plan_live} e seu plano de segurança{/pending}, O que me ajuda e seus exercícios (5-4-3-2-1, Escaneamento corporal, Dê um nome), o resumo para a consulta, exportar, importar e apagar.
 
-**O Plus acrescenta:** os Insights (semana, mês, 3 meses, ano e todo o histórico), os padrões e O que me faz bem, a retrospectiva do ano, as cartas para o meu eu do futuro, mais temas (e ícones{pending:app_bo_two} e a escolha entre 14 pets{/pending} no app), um PDF caprichado do seu diário e uma biblioteca de perguntas para escrever. As perguntas de "Dias difíceis" da biblioteca de perguntas são grátis para todos.{pending:plus} Na web, o Plus também acrescenta mais formas de respirar em **O que me ajuda** e mais lembretes.{/pending}
+**O Plus acrescenta:** os Insights (semana, mês, 3 meses, ano e todo o histórico), os padrões e O que me faz bem, a retrospectiva do ano, as cartas para o meu eu do futuro, mais temas (e ícones{pending:app_bo_two} e a escolha entre {pending:app_two_two}26{/pending}{pending:!app_two_two}14{/pending} pets{/pending} no app), um PDF caprichado do seu diário e uma biblioteca de perguntas para escrever. As perguntas de "Dias difíceis" da biblioteca de perguntas são grátis para todos.{pending:plus} Na web, o Plus também acrescenta mais formas de respirar em **O que me ajuda** e mais lembretes.{/pending}
 
-{pending:app_bo_two}O Bo, o pet com que todo mundo começa, é grátis. Veja **Seu pet**.{/pending}
+{pending:app_bo_two}{pending:!app_two_two|!paws_live}O Bo, o pet com que todo mundo começa, é grátis.{/pending}{pending:app_two_two}{pending:paws_live}Ao começar, você ganha 3 patinhas e escolhe seu primeiro pet. Se você já usava o Moodbow, o Bo já é seu.{/pending}{/pending} Veja **Seu pet**.{/pending}
 
 {pending:ai_plans_live}**Reflexões com IA:** 7 por semana no plano grátis, 21 com o Plus, e com o Plus você pode escolher respostas mais profundas. **Sua semana**, o relatório semanal com IA, vem com o Plus e não conta nas 21.
 
@@ -26,6 +26,6 @@ pt-BR-draft: true
 {pending:plus}- Comprado na web: **Perfil → Moodbow Plus → Gerenciar o Plus**.{/pending}
 - Se você tem o Plus pelo Google Play ou pela App Store, cancele lá, nas suas assinaturas. Apagar o app não cancela.
 
-**Se o Plus terminar:** tudo o que você escreveu continua, e todos os recursos grátis seguem funcionando. As telas do Plus ficam bloqueadas de novo e seu tema volta ao padrão.{pending:app_bo_two} No app, seu pet volta a ser o Bo. Se o Plus voltar, o pet que você escolheu volta também.{/pending} Nada é apagado.
+**Se o Plus terminar:** tudo o que você escreveu continua, e todos os recursos grátis seguem funcionando. As telas do Plus ficam bloqueadas de novo e seu tema volta ao padrão.{pending:app_bo_two}{pending:!paws_live} No app, seu pet volta a ser o Bo. Se o Plus voltar, o pet que você escolheu volta também.{/pending}{pending:paws_live} Suas patinhas e os pets que você adotou com elas continuam seus. Se o seu pet não for um deles, ele volta a ser {pending:!app_two_two}o Bo{/pending}{pending:app_two_two}seu primeiro pet{/pending}. Se o Plus voltar, o pet que você escolheu volta também.{/pending}{/pending} Nada é apagado.
 
 **Apagar sua conta** cancela na hora o Plus comprado na web. Se você tem o Plus pelo Google Play ou pela App Store, cancele lá também: apagar sua conta não interrompe a assinatura da loja.{/pending}

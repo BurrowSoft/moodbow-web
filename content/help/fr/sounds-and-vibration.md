@@ -13,4 +13,4 @@ Ils restent discrets :
 - Avec un lecteur d'écran activé, il n'y a que la vibration : un son ne couvre jamais ce qui est lu à voix haute.
 - Rien après un bilan difficile (jusqu'à un bilan suivant qui ne l'est pas), rien tant que la carte d'aide est affichée, et rien quand Moodbow n'est pas à l'écran.
 
-Ce ne sont pas les **Sons apaisants** : pour la pluie, les vagues et les autres, voir **Moi → Ce qui m'aide**.{/pending}
+{pending:sounds_live|app_sounds}Ce ne sont pas les **Sons apaisants** : pour la pluie, les vagues et les autres, voir **Moi → Ce qui m'aide**.{/pending}{/pending}

@@ -4,7 +4,7 @@ summary: Come funziona "Rifletti con Moodbow".
 topic: AI
 it-draft: true
 ---
-{pending:ai_live}Su una pagina salvata, tocca **Rifletti con Moodbow** per ricevere una breve riflessione gentile su ciò che hai scritto e una domanda delicata su cui pensare. Tocca **Scrivi la tua risposta** per aggiungere la domanda alla tua pagina e rispondere con parole tue. Ogni pagina ha una sola riflessione; eliminala se ne vuoi una nuova.{pending:app_two_two} Dopo aver salvato la tua risposta, puoi toccare **Rifletti sulla mia risposta** per ricevere un'altra riflessione, una volta per pagina. È facoltativo e usa una delle tue riflessioni (lo dice il pulsante).{/pending}
+{pending:ai_live}Su una pagina salvata, tocca **Rifletti con Moodbow** per ricevere una breve riflessione gentile su ciò che hai scritto e una domanda delicata su cui pensare. Tocca **Scrivi la tua risposta** per aggiungere la domanda alla tua pagina e rispondere con parole tue. Ogni pagina ha una sola riflessione; eliminala se ne vuoi una nuova.{pending:app_two_two} Dopo aver salvato la tua risposta, puoi toccare **Rifletti sulla mia risposta** per ricevere un'altra riflessione, una volta per pagina. È facoltativo e usa una delle tue riflessioni.{/pending}
 
 {pending:ai_plans_live}**Riflessioni ogni settimana:** hai 7 riflessioni IA a settimana gratis, e 21 con Moodbow Plus. Si rinnovano ogni lunedì, nel tuo fuso orario. Quelle che non usi non si accumulano.
 

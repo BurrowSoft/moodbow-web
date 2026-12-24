@@ -12,4 +12,4 @@ Chúng không làm phiền bạn:
 - Khi bật trình đọc màn hình, chỉ có rung: âm thanh không bao giờ đè lên nội dung đang được đọc to.
 - Không có gì sau một lần check-in khó khăn (cho đến một lần check-in sau không khó khăn), trong lúc thẻ hỗ trợ đang hiện, và khi Moodbow không ở trên màn hình.
 
-Đây không phải **Âm thanh thư giãn**: để nghe mưa, sóng biển và các âm thanh khác, xem **Tôi → Điều giúp mình dễ chịu hơn**.{/pending}
+{pending:sounds_live|app_sounds}Đây không phải **Âm thanh thư giãn**: để nghe mưa, sóng biển và các âm thanh khác, xem **Tôi → Điều giúp mình dễ chịu hơn**.{/pending}{/pending}

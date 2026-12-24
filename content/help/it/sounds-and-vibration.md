@@ -13,4 +13,4 @@ Non disturbano:
 - Con uno screen reader attivo c'è solo la vibrazione: un suono non copre mai quello che viene letto ad alta voce.
 - Niente dopo un check-in difficile (fino a uno successivo che non lo sia), niente mentre è visibile la scheda di aiuto e niente quando Moodbow non è sullo schermo.
 
-Non sono i **Suoni rilassanti**: per pioggia, onde e gli altri, vedi **Profilo → Cose che mi aiutano**.{/pending}
+{pending:sounds_live|app_sounds}Non sono i **Suoni rilassanti**: per pioggia, onde e gli altri, vedi **Profilo → Cose che mi aiutano**.{/pending}{/pending}
