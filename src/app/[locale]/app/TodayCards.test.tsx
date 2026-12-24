@@ -23,8 +23,8 @@ describe("TodayPlusCard (1.3 §6)", () => {
   it("compact (board 21): the tag, the title to the Plus screen, 7 days free over the price, and Close", () => {
     wrap(<TodayPlusCard trial price="US$59.99" date="2026-12-10" />);
     expect(screen.getByTestId("today-plus-card")).toHaveTextContent(messages.plus.label);
-    // The title (Vitor 13 Dec): "Get to know yourself deeper with AI" in en, from plans/today-plus-title-copy.json.
-    expect(messages.plus.todayCardTitle).toBe("Get to know yourself deeper with AI");
+    // The title (2.2): the app's plusBannerTitle (app #542); en "See the bigger picture".
+    expect(messages.plus.todayCardTitle).toBe("See the bigger picture");
     expect(screen.getByTestId("today-plus-try")).toHaveTextContent(messages.plus.todayCardTitle);
     // Trial first (Vitor 13 Dec; priceFirst.ts): "7 days free", bold, in the card's main ink, then "then … a year" on its
     // own smaller line.

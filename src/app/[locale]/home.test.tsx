@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { cleanup, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -186,6 +187,33 @@ describe("Home page", () => {
       expect(img).toHaveAttribute("height", "56");
     }
     for (const span of pets.querySelectorAll("span")) expect(span).toHaveAttribute("translate", "no");
+  });
+
+  it("Meet Bo with 2.2 out (app-two-two): the 26 pets, the 12 new ones after the 14, and the body that counts them", async () => {
+    met = ["web-journal-live", "play-live", "appstore-live", "app-bo-two", "ai-live", "app-two-two"];
+    await renderHome();
+    const section = screen.getByTestId("home-meet-bo");
+    expect(section).toHaveTextContent(h.meetBoBodyTwoTwo);
+    expect(section).not.toHaveTextContent(h.meetBoBody);
+    expect(h.meetBoBodyTwoTwo).toBe(h.meetBoBody.replace("14", "26"));
+    const names = ["Mochi", "Fen", "Miso", "Tama", "Kuma", "Biscuit", "Momo", "Pico", "Truffle", "Sage", "Pip", "Sprout", "Lumi", "Arco", "Yuzu", "Wisp", "Sunny", "Tsuki", "Hazel", "Otto", "Kiki", "Rosie", "Juni", "Suki", "Mango", "Hachi"];
+    const pets = screen.getByTestId("home-meet-bo-pets");
+    expect([...pets.querySelectorAll("li")].map((li) => li.textContent)).toEqual(names);
+    expect([...pets.querySelectorAll("img")].map((i) => i.getAttribute("src"))).toEqual(names.map((n) => `/pets/${n.toLowerCase()}.svg`));
+    for (const n of names) {
+      const svg = fs.readFileSync(`public/pets/${n.toLowerCase()}.svg`, "utf8");
+      // Still, decorative, glow off, and a square box, like the 14.
+      expect(svg, n).not.toMatch(/<(animate|animateTransform|animateMotion|set)\b|role="img"|aria-label=/);
+      expect(svg, n).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="-?[\d.]+ -?[\d.]+ ([\d.]+) \1" width="100%" height="100%" aria-hidden="true" style="display: block">/);
+    }
+    expect(fs.readFileSync("public/pets/sunny.svg", "utf8") + messages.home.meetBoBodyTwoTwo).not.toMatch(/smiley/i);
+    // Sunny is adapted from Noto Emoji: its notice, the upstream Apache 2.0 notice and the full licence travel
+    // with the file, in one comment right after the opening tag (licence notice v1, the same words as the app's).
+    const sunny = fs.readFileSync("public/pets/sunny.svg", "utf8").replace(/\r\n/g, "\n");
+    expect(sunny).toMatch(/^<svg [^>]*><!--\nSunny is adapted from Noto Emoji by Google\.\nModified by BurrowSoft, 2026: colours, mood set and layout changed for Moodbow\.\n\nCopyright 2013 Google, Inc\. All Rights Reserved\.\n/);
+    expect(sunny).toContain("Licensed under the Apache License, Version 2.0");
+    expect(sunny).toContain("END OF TERMS AND CONDITIONS");
+    expect(sunny.match(/<!--/g)).toHaveLength(1);
   });
 
   it("Meet Bo: still on Good without the motion styles, with its glow in the one palette", async () => {

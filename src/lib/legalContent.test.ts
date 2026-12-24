@@ -6,7 +6,7 @@ import { ALL_LOCALES, routing } from "@/i18n/routing";
 import messages from "@/messages/en.json";
 import thMessages from "@/messages/th.json";
 import { conditionMet, type ConditionId } from "./conditions";
-import { applyNoticeDate, applyPending, COMING_POLICY, comingPolicyMet, isPendingMet, legalDate, legalLocale, legalSource, needsNoticeDate, pendingIds, renderLegal, scrollableTables, SECTION_IDS, sectionIds, todos, type LegalSlug } from "./legalContent";
+import { applyNoticeDate, applyPending, COMING_POLICY, comingPolicyMet, isPendingMet, labelledTables, legalDate, legalLocale, legalSource, needsNoticeDate, pendingIds, renderLegal, scrollableTables, SECTION_IDS, sectionIds, todos, type LegalSlug } from "./legalContent";
 import { BACKUP_RETENTION_DAYS } from "./site";
 
 const PAGES: { slug: LegalSlug; gate: ConditionId }[] = [
@@ -190,9 +190,9 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
   });
 
   it("tables survive hidden rows: §2 keeps 4 body rows, §3 keeps 5, no literal '|' lines", () => {
-    const tables = page.html.split("<table>").slice(1).map((t) => t.split("</table>")[0]);
+    const tables = page.html.split("<table role=\"table\">").slice(1).map((t) => t.split("</table>")[0]);
     expect(tables).toHaveLength(2);
-    const bodyRows = (t: string) => (t.split("<tbody>")[1] ?? "").match(/<tr>/g)?.length ?? 0;
+    const bodyRows = (t: string) => (t.split("<tbody role=\"rowgroup\">")[1] ?? "").match(/<tr role="row">/g)?.length ?? 0;
     expect(bodyRows(tables[0])).toBe(4);
     expect(bodyRows(tables[1])).toBe(5);
     expect(page.html.split("\n").some((line) => line.startsWith("|") || line.startsWith("<p>|"))).toBe(false);
@@ -201,9 +201,9 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
   // axe scrollable-region-focusable at 390 px (Web Tester): each table's
   // sideways scroller is a focusable region named by its section.
   it("each table scrolls in a keyboard-reachable region named by its section", () => {
-    const regions = [...page.html.matchAll(/<div class="table-scroll" role="region" tabindex="0" aria-label="([^"]*)"><table>/g)].map((m) => m[1]);
+    const regions = [...page.html.matchAll(/<div class="table-scroll" role="region" tabindex="0" aria-label="([^"]*)"><table role="table">/g)].map((m) => m[1]);
     expect(regions).toEqual(["2. Why we use it, and on what legal basis", "3. Who processes your data for us"]);
-    expect(page.html.match(/<table>/g)).toHaveLength(2);
+    expect(page.html.match(/<table role="table">/g)).toHaveLength(2);
     expect(page.html.match(/<\/table><\/div>/g)).toHaveLength(2);
   });
 
@@ -216,8 +216,38 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
     expect(scrollableTables("<table></table>")).toBe('<div class="table-scroll" role="region" tabindex="0" aria-label="Table"><table></table></div>');
   });
 
+  // UX: below 30rem (480 px at 100 %) each row stacks, each cell under its column's name ("Column: value").
+  it("each body cell carries its column's name, and the parts their table roles", () => {
+    const labels = [...page.html.matchAll(/<td role="cell" data-label="([^"]*)">/g)].map((m) => m[1]);
+    expect(labels).toEqual([...Array(4).fill(["Purpose", "Legal basis"]), ...Array(5).fill(["Provider", "What for", "Where"])].flat());
+    expect(page.html.match(/<td[\s>]/g)).toHaveLength(labels.length);
+    expect(page.html.match(/<th role="columnheader">/g)).toHaveLength(5);
+    expect(page.html.match(/<th[\s>]/g)).toHaveLength(5);
+    expect(page.html.match(/<tr role="row">/g)).toHaveLength(11);
+    expect(page.html.match(/<tr[\s>]/g)).toHaveLength(11);
+  });
+
+  // UX: layout only, not one word changes. labelledTables adds only role and data-label attributes to what renderLegal had before.
+  it("the labels are markup only: the page's text is the same, in English and Spanish", () => {
+    for (const language of ["en", "es"] as const) {
+      const source = legalSource("privacy", language);
+      const before = renderLegal(source, () => false).html.replace(/<table role="table">/g, "<table>");
+      const unlabelled = before.replace(/ role="[a-z]+"| data-label="[^"]*"/g, (attr) => (attr.startsWith(' role="region"') ? attr : ""));
+      expect(labelledTables(unlabelled)).toBe(renderLegal(source, () => false).html);
+    }
+  });
+
+  it("labelledTables: escaped header text, aligned cells, rows without a header", () => {
+    const html = '<table>\n<thead>\n<tr>\n<th align="left">A &amp; <em>b</em></th>\n<th>C</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align="left">x</td>\n<td><strong>y</strong></td>\n</tr>\n<tr>\n<td align="left">z</td>\n<td>w</td>\n</tr>\n</tbody></table>\n';
+    expect(labelledTables(html)).toBe(
+      '<table role="table">\n<thead role="rowgroup">\n<tr role="row">\n<th role="columnheader" align="left">A &amp; <em>b</em></th>\n<th role="columnheader">C</th>\n</tr>\n</thead>\n<tbody role="rowgroup"><tr role="row">\n<td role="cell" data-label="A &amp; b" align="left">x</td>\n<td role="cell" data-label="C"><strong>y</strong></td>\n</tr>\n<tr role="row">\n<td role="cell" data-label="A &amp; b" align="left">z</td>\n<td role="cell" data-label="C">w</td>\n</tr>\n</tbody></table>\n',
+    );
+    // No header row: roles only, no empty label.
+    expect(labelledTables("<table><tbody><tr><td>1</td></tr></tbody></table>")).toBe('<table role="table"><tbody role="rowgroup"><tr role="row"><td role="cell">1</td></tr></tbody></table>');
+  });
+
   it("renders the tables and strips the source comment", () => {
-    expect(page.html).toContain("<table>");
+    expect(page.html).toContain("<table role=\"table\">");
     // The processor's name wrapped whole (wholeNames: 8+ letters).
     expect(page.html).toContain('<span class="whole-name">Supabase</span> (on Amazon Web Services)');
     expect(page.html).not.toContain("Source: specs/");
@@ -317,9 +347,19 @@ describe("the What changed block's date", () => {
     expect(undated).toContain("<strong>What changed:</strong> Moodbow now offers optional AI features: reflections on your entries and a weekly report.");
     expect(dated).not.toMatch(markers);
     expect(undated).not.toMatch(markers);
-    // Plus's What changed is gone: the AI one is the only one.
+    // Plus's What changed is gone. With the come-back count off, the AI one is the only one; with it
+    // on (UX, 21 Dec), the come-back one comes first, newest first, with its own day written in the
+    // text, and the AI one keeps the notice's day.
     expect(dated).not.toContain("you can now subscribe to Moodbow Plus");
-    expect(dated.split("What changed")).toHaveLength(2);
+    const at = (met: (id: string) => boolean) => words(renderLegal(source, met, legalDate("2026-12-01", "en")).html);
+    // The 2.2 save-chat block is left out here (its own test is below).
+    const aiOnly = at((id) => id !== "comeback_count_live" && id !== "app_save_chat" && aiMet(id));
+    const both = at((id) => id !== "app_save_chat" && (id === "comeback_count_live" || aiMet(id)));
+    expect(aiOnly.split("What changed")).toHaveLength(2);
+    expect(both.split("What changed")).toHaveLength(3);
+    expect(both).toMatch(/<strong>What changed on \d{1,2} [A-Z][a-z]+ \d{4}:<\/strong> we added counts of who comes back \(§1\)\./);
+    expect(both).toContain("<strong>What changed on 1 December 2026:</strong> Moodbow now offers optional AI features");
+    expect(both.indexOf("we added counts of who comes back")).toBeLessThan(both.indexOf("Moodbow now offers optional AI features"));
   });
 
   it("is looked up only where the block shows, and can't render without its date", () => {
@@ -327,7 +367,31 @@ describe("the What changed block's date", () => {
     expect(needsNoticeDate(source, aiUnmet)).toBe(false);
     expect(needsNoticeDate(source)).toBe(conditionMet("ai-live"));
     expect(() => renderLegal(source, aiMet)).toThrow(/notice date/);
-    expect(words(renderLegal(source, aiUnmet).html)).not.toContain("What changed");
+    expect(words(renderLegal(source, aiUnmet).html)).not.toContain("Moodbow now offers optional AI features");
+    // The come-back block has its day in the text, so it never needs the notice's date.
+    expect(needsNoticeDate(source, (id) => id === "comeback_count_live" || aiUnmet(id))).toBe(false);
+    expect(words(renderLegal(source, (id) => id !== "comeback_count_live" && id !== "app_save_chat" && aiUnmet(id)).html)).not.toContain("What changed");
+  });
+
+  // 2.2 (d): the save-chat block has its own day in its text, written on store day, never the
+  // notice's {notice_date} (that is the AI notice's day, one per page).
+  it("the save-chat block shows exactly when app_save_chat is met, with its own day, never the notice's", () => {
+    const line = "chat with your pet to your journal (§4).";
+    const others = (id: string) => id !== "comeback_count_live" && aiUnmet(id);
+    const saveOn = (id: string) => id === "app_save_chat" || others(id);
+    const saveOff = (id: string) => id !== "app_save_chat" && others(id);
+    const on = words(renderLegal(source, saveOn).html);
+    const off = words(renderLegal(source, saveOff).html);
+    expect(on.split("What changed")).toHaveLength(2);
+    expect(on).toMatch(/<strong>What changed on (?:\d{1,2} [A-Z][a-z]+ \d{4}|<mark class="legal-todo">⏳\(day 2\.2 goes live\)<\/mark>):<\/strong> you can now save a day/);
+    expect(on).toContain(line);
+    expect(off).not.toContain(line);
+    expect(off).not.toContain("What changed");
+    // Its day is in the source line itself: no notice date is looked up for it, and no marker.
+    expect(needsNoticeDate(source, saveOn)).toBe(false);
+    const block = source.split(/\r?\n/).filter((l) => l.startsWith("{pending:app_save_chat}**What changed"));
+    expect(block).toHaveLength(1);
+    expect(block[0]).not.toMatch(markers);
   });
 
   it("writes the day as the legal text writes dates, in the text's own language", () => {

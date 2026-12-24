@@ -11,4 +11,8 @@ Em **Hoje**, toque em como você está. Só essa parte é obrigatória.{pending:
 
 Toque em **Salvar**. Você pode voltar e **Editar** o check-in quando quiser, em Hoje ou na **Linha do tempo**.
 
+{pending:app_two_two}Em uma conta nova, depois do primeiro check-in (se não foi um difícil), seu pet acrescenta: "Amanhã me conta como foi." Embaixo:
+- com o lembrete ligado, quando chega o de amanhã: "Lembrete amanhã às" e o horário, com **Alterar** para escolher outro;
+- com o lembrete desligado, um botão **Me lembre amanhã**, que aparece só uma vez.{/pending}
+
 Há um check-in por dia. Para registrar um dia que já passou, abra esse dia na **Linha do tempo** e escolha **Adicionar check-in**. Não dá para registrar dias que ainda não aconteceram.

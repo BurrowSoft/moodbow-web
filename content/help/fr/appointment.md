@@ -3,7 +3,7 @@ title: Pour mon rendez-vous
 summary: Un résumé de vos bilans à imprimer ou à montrer lors d'un rendez-vous.
 topic: Your journal
 ---
-{pending:app_appointment|appointment_live}Dans **Moi → Pour mon rendez-vous**, préparez un résumé à imprimer ou à montrer lors d'un rendez-vous. Sous **Afficher**, choisissez **Les 2 dernières semaines**, **Les 4 dernières semaines** ou **Les 12 dernières semaines**.
+{pending:app_appointment|appointment_live}Dans **Moi → Pour mon rendez-vous**, préparez un résumé à imprimer ou à montrer lors d'un rendez-vous. Sous **Afficher**, choisissez jusqu'où remonter : 2, 4 ou 12 semaines.
 
 Le résumé montre :
 - combien de bilans vous avez faits pendant cette période ;

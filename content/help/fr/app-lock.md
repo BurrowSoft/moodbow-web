@@ -4,7 +4,7 @@ summary: Protégez votre journal par un code PIN, votre empreinte ou votre visag
 topic: Settings
 fr-draft: true
 ---
-{pending:app_app_lock}Dans l'app, ouvrez **Moi → Verrouillage de l'app** pour choisir un code PIN de 4 à 6 chiffres, et activez le déverrouillage par empreinte ou par visage si votre téléphone le permet. Vous pouvez aussi choisir quand l'app se verrouille : immédiatement, après 1 minute ou après 5 minutes.
+{pending:app_app_lock}Dans l'app, ouvrez **Moi → Verrouillage de l'app** pour choisir un code PIN de 4 à 6 chiffres, et activez le déverrouillage par empreinte ou par visage si votre téléphone le permet. Vous pouvez aussi choisir quand l'app se verrouille : immédiatement, après 1 minute ou après 5 minutes.{pending:app_two_two} Pour la verrouiller tout de suite, touchez le cadenas en haut d'**Aujourd'hui**. Si le verrouillage de l'app est désactivé, le cadenas vous propose de l'activer.{/pending}
 
 Votre code PIN reste sur votre téléphone et ne nous est jamais envoyé. Quand l'app est verrouillée, son aperçu dans le sélecteur d'apps de votre téléphone est masqué{pending:widget_live}, et sur Android le widget de l'écran d'accueil n'affiche rien de personnel{/pending}.
 

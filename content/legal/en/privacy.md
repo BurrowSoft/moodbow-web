@@ -7,14 +7,18 @@
   (src/lib/legalContent.test.ts).
 -->
 ## Moodbow Privacy Policy
-Last updated: 17 December 2026
+Last updated: 24 December 2026
+
+{pending:app_save_chat}**What changed on 24 December 2026:** you can now save a day's chat with your pet to your journal (§4). A day is saved only if you turn on "Save today's chat" that day. The saved copy is never sent to the AI, and it stays until you delete it or your account, even if you clear your conversation.{/pending}
+
+{pending:comeback_count_live}**What changed on 21 December 2026:** we added counts of who comes back (§1). We count, in totals per country, how many new accounts used Moodbow again in their first days, never what you wrote or how you felt. You can ask us to leave your account out by writing to support@moodbow.com.{/pending}
 
 {pending:ai_live}**What changed{dated} on {notice_date}{/dated}:** Moodbow now offers optional AI features: reflections on your entries and a weekly report. They stay off unless you turn them on, with your separate, explicit AI consent (§2). If you do, the parts of your journal needed for a reflection or report are sent to our AI provider, Anthropic, in the USA (§3). You can withdraw your AI consent at any time in Me → AI (§6). Our Terms also gain a short section on these features. Nothing else about how we use your journal has changed.{/pending}
 
 Moodbow is a private journal made by Vitor Carvalho, trading as BurrowSoft (297 Moo 1, Baan Sanian, Mueang Nan, Nan 55000, Thailand), "we" in this policy. We wrote this to be read, not skimmed past. If anything is unclear, email support@moodbow.com.
 
 ### The short version
-- Your journal is private to your account. BurrowSoft staff don't read journals; direct database access is limited to maintenance by Vitor Carvalho. We don't sell your data, show ads, or use your journal to train AI.
+- Your journal is private to your account. BurrowSoft staff don't read journals; direct database access is limited to maintenance{pending:comeback_count_live}, and to the totals-only count in §1,{/pending} by Vitor Carvalho. We don't sell your data, show ads, or use your journal to train AI.
 {pending:ai_live}- AI features are optional. If you turn them on, the parts of your journal needed for a reflection or report are sent to our AI provider, Anthropic, in the USA.{/pending}
 - You can export everything, or delete your account and everything in it, from the app{pending:web_journal_live} or the website{/pending}.
 
@@ -60,6 +64,8 @@ To show helplines near you when we don't know your country, we use the country y
 
 {pending:web_analytics}**Usage counts (website and web journal):** we count page views and button taps in aggregate, with a cookie-free tool from our host, Vercel, to see which parts of Moodbow are used: which page was opened or which button was tapped, from what kind of device and country, and which of our campaign links brought you there, if any. It uses no cookies and no lasting identifier (Vercel tells visitors apart with a code that changes every day and isn't kept), never sees what you write, how you feel or anything you enter, and can't tell who you are. If your browser sends Global Privacy Control or Do Not Track, nothing is counted.{/pending}
 
+{pending:comeback_count_live}**Counts of who comes back:** to see whether Moodbow helps people come back, we count how many new accounts used Moodbow again in their first days (a check-in, an entry or a message to your pet), in totals per country. We use only when your account was made, the dates of that use, and the country and time zone in your settings, never what you wrote or how you felt. We look only at totals, and countries with few new accounts are grouped together. You can ask us to leave your account out of these counts by writing to support@moodbow.com.{/pending}
+
 {pending:play_live}**Campaign links to Google Play:** if you came from one of our campaign links and follow our link to Google Play, the link tells Google Play which campaign it was, and Google sees that with your install. We only see totals for each campaign, never who.{/pending}
 
 ### 2. Why we use it, and on what legal basis
@@ -70,6 +76,7 @@ To show helplines near you when we don't know your country, we use the country y
 {pending:trusted_share_live|app_trusted_share}| Sharing a summary of your week with someone you choose | Your explicit consent, given when you make the link. You can withdraw it by stopping the link |{/pending}
 {pending:ai_live}| AI reflections, reports and Bo | Your separate, explicit AI consent. You can withdraw it at any time in Me → AI |{/pending}
 | Keeping the service secure and fixing crashes and errors | Our legitimate interest in a working, safe service |
+{pending:comeback_count_live}| Counting, in totals per country, how many new accounts come back in their first days | Our legitimate interest in improving Moodbow |{/pending}
 | Answering your emails | Our legitimate interest, or our contract with you |
 
 ### 3. Who processes your data for us
@@ -108,14 +115,15 @@ AI features are optional and stay off until you turn them on in Me → AI and ag
 - **Pictures:** if you send Bo a picture, it goes to Anthropic for that reply only. We don't keep the picture; your conversation only shows that a message had one.
 - **Safety:** Bo checks your messages for signs of crisis, so it can show you where to find help. We don't keep a record of these checks. Anthropic's automated systems also check messages for safety and may report illegal material to the authorities.
 - **Limits:** Bo has daily message limits, shown in the app. To apply them, we record when each message was sent and whether it had a picture, not its text.
-- **What we keep:** your conversation (your messages and Bo's replies) is saved to your account so you can read it again. Nobody at Moodbow reads it unless you report a reply. If you report one, we keep a copy of that reply and any note you add, so we can look into it. If we have to stop Bo, or pictures, for an account under our procedure for illegal material, we keep a record of that stop: the account, what was stopped and when.
-- **Your choices:** in Me you can export your conversation (it's also in Export my data) or clear it. To turn Bo off, turn off AI in Me → AI. That withdraws your AI consent and also stops reflections and reports. While AI is off, Bo can't read your journal; your conversation stays until you clear it.
+- **What we keep:** your conversation (your messages and Bo's replies) is saved to your account so you can read it again. Nobody at Moodbow reads it unless you report a reply. If you report one, we keep a copy of that reply and any note you add, so we can look into it. If we have to stop Bo, or pictures, for an account under our procedure for illegal material, we keep a record of that stop: the account, what was stopped and when.{pending:app_save_chat} If you turn on "Save today's chat", that day's conversation is also kept as a read-only copy on that day in your journal, named after your pet. It saves only that day, and it's off again the next day. To remove a saved day, turn "Save today's chat" off that same day or delete it from the day page. Clearing your conversation doesn't remove saved days. The saved copy is never sent to the AI: not for reflections or reports, and not when Bo reads your journal.{/pending}
+- **Your choices:** in Me you can export your conversation (it's also in Export my data) or clear it.{pending:app_save_chat} Chats you saved to a day are in Export my data too.{/pending} To turn Bo off, turn off AI in Me → AI. That withdraws your AI consent and also stops reflections and reports. While AI is off, Bo can't read your journal; your conversation stays until you clear it.
 - **Protection:** the same as for reflections and reports above. Anthropic doesn't use your messages to train its models, and normally deletes them within 30 days; content flagged for safety may be kept longer.
 
 ### 5. How long we keep it
 - Everything is kept until you delete it or delete your account, except as this policy says.
 - **Deleting your account** removes your journal, check-ins, AI content, settings, credits history and login from our live database immediately.
 - **Your conversation with Bo** is kept until you clear it or delete your account. A copy of a reply you report is deleted 90 days after the report, unless we have to keep it longer under our procedure for illegal material, and is deleted with your account either way. A record of a stop is kept until we lift the stop, and is deleted with your account. When you delete your account, we also ask Anthropic to delete the ID we created for you; Anthropic may keep its own safety records.
+{pending:app_save_chat}- **Chats you save to a day** are kept until you delete them or delete your account, even if you clear your conversation.{/pending}
 {pending:app_suggest}- **Ideas you send us** and our replies are kept until you delete your account, and are then deleted with it.{/pending}
 {pending:plus|app_plus}- Payment records kept by Stripe, Google Play or the App Store follow their own rules; deleting your Moodbow account cancels a web subscription and removes our copy. A Google Play or App Store subscription has to be cancelled there; deleting your account doesn't stop it.{/pending}
 - Copies in our encrypted backups disappear automatically within {pending:backup_retention}8{/pending} days.
@@ -129,7 +137,7 @@ Wherever you live, you can:
 - **correct** it: edit any entry, check-in or setting;
 - **delete** it: delete any item, or your whole account in Me → Delete account{pending:anon_start_live} (without an email, this needs access to the app on your phone){/pending};
 {pending:ai_live}- **withdraw your AI consent** at any time in Me → AI. This stops new AI requests; past reflections stay until you delete them;{/pending}
-- **limit how we use it:** we use your journal only to run the service. You choose what you write, and you can edit or delete any of it. To limit anything else, write to us;
+- **limit how we use it:** we use your journal only to run the service{pending:comeback_count_live} and, in totals only, for the come-back count in §1{/pending}. You choose what you write, and you can edit or delete any of it. To limit anything else, write to us;
 - **object or ask questions**: email support@moodbow.com. We answer within 10 days.
 
 **How to make a request:** most of this is in Me, with no need to ask. Otherwise, email support@moodbow.com and say what you'd like done. Vitor Carvalho handles requests. We may ask you to write from your account's email so we know it's yours. Without an email on the account we can't confirm that, so use Me in the app.

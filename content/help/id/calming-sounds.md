@@ -1,5 +1,5 @@
 ---
-title: Suara menenangkan
+title: Suara yang menenangkan
 summary: Hujan, ombak, derau cokelat, atau dengungan lembut, dengan pengatur waktu.
 topic: Your journal
 ---
@@ -13,6 +13,6 @@ Moodbow membuat suaranya saat diputar, di ponsel atau browsermu, jadi tidak ada 
 
 {pending:sounds_live}**Di web:** suara tetap diputar saat kamu berpindah tab, dan kontrol media perangkatmu hanya menampilkan **Suara diputar**. Meninggalkan halaman atau keluar akan menghentikannya.{/pending}
 
-Jika ponsel atau browsermu tidak bisa membuat suaranya, Moodbow akan memberi tahu. Moodbow tidak mencatat suara mana yang kamu putar atau berapa lama. **Ingin bicara dengan seseorang?** juga ada di layar ini.
+Jika ponsel atau browsermu tidak bisa membuat suaranya, Moodbow akan memberi tahu. Moodbow tidak mencatat suara mana yang kamu putar atau berapa lama.{pending:app_two_two} Suara lembut saat kamu check-in itu hal lain: lihat **Suara dan getaran**.{/pending}{pending:!app_two_two} **Ingin bicara dengan seseorang?** juga ada di layar ini.{/pending}{pending:app_two_two}{pending:sounds_live} Di web, **Ingin bicara dengan seseorang?** juga ada di layar ini.{/pending}{/pending}
 
 Suara menenangkan untuk semua orang{pending:plus|app_plus}, dengan atau tanpa Plus{/pending}.{/pending}

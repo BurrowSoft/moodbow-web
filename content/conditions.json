@@ -95,6 +95,10 @@
     "met": true,
     "what": "Decision 212 pattern, UX 2026-12-14; plans/bo2-web-help-draft.md v2: Moodbow 2.0 is in the app build people have in both stores: Bo's tab, the pet on Today and Timeline, the new calendar cells, the Timeline band and From Bo card, and choosing a pet with Plus. Gates Help, the home page line and the Plus rows: the app-only 2.0 lines in Help and the Your pet article; with ai-live, the home page's line under the store badges and the pet rows on Me → Moodbow Plus (both say \"in the app\"). The web has no pets and keeps its own calendar and Talk to Bo buttons."
   },
+  "paws-live": {
+    "met": true,
+    "what": "Help only (decision 212 pattern, UX 2026-12-21; plans/comeback-2.2-spec.md section 1): paws, 2.2's way to get pets, is in the app build people have from a store AND the app's pet_paws switch is on in Production. Gates the paws lines in the Your pet article (and the Plus-only lines they replace), and the Plus page's Free cell for pets (Get with paws). The web has no pets."
+  },
   "ai-memory": {
     "met": false,
     "what": "The AI memory screen (Me → What Moodbow remembers: see, edit, delete facts) is live on the app and the web (R2)."
@@ -430,5 +434,21 @@
   "sounds-live": {
     "met": false,
     "what": "1.4 B Calming sounds (specs/1.4-features.md §B, UX 19 Nov; as moodbow-app #253): Me → Things that help me → Calming sounds, /app/me/toolbox/sounds. Rain, waves, brown noise and a gentle hum made in the browser (src/lib/sounds/synth.ts, the app's generators and seeds; no audio files), each a seamless loop played natively, so it plays on with the tab hidden. Timer 15/30/45/60 min or Until I stop, with the app's fades; a pause of 30 min stops it; it stops at sign-out. The Media Session shows only the neutral \"Sound playing\". Counted: sounds_opened only. For everyone. Before it's met: the Reviewer's read, the Web Tester's row (on real speakers or headphones) and the translations' check."
+  },
+  "comeback-count-live": {
+    "met": true,
+    "what": "Privacy text for the come-back count is live: the owner's OK on the text (v3) and on What changed (v1), 21 Dec, via UX."
+  },
+  "app-two-two": {
+    "met": true,
+    "what": "Help only: the Moodbow 2.2 app is in the first store (Play or App Store). Help lines for 2.2 (the first check-in ask and reminder time, the pet signing the reminder, Your first days, Sounds and vibration, the update offer, offline tags and ticks, picture retry, the new all-time labels in fr/id/vi) show from then; flipped with paws-live on the store day."
+  },
+  "app-save-chat": {
+    "met": true,
+    "what": "Privacy and Help: \"Save today's chat\" is live. That means the 2.2 app with the switch is in the first store, migration 071 (bo_saved_days, bo_saved_lines) is on Production, and the owner has given a typed OK on the privacy lines (a)-(d) and their Spanish. The privacy lines (§4 What we keep and Your choices, §5, the dated note) and the Help bo.md lines (the room's options, how the conversation is handled, Clear) show from then. Flipped on the same day as 071 on Production, never before."
+  },
+  "ai-off-stops-bo-reads": {
+    "met": false,
+    "what": "Help only: turning AI off also turns off \"Let Bo read my recent check-ins and entries\" (bo.md, after the stop sentence). The app does it through bo_turn_off (migration 018); the web's AI-off writes an AI consent withdrawal, and migration 065's trigger turns the switch off on that row. Flipped in its own small PR, only after the owner's typed \"go: 065 on prod\" has run."
   }
 }

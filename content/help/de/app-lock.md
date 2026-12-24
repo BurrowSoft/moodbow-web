@@ -4,7 +4,7 @@ summary: Schütze dein Tagebuch mit einer PIN, deinem Fingerabdruck oder deinem 
 topic: Settings
 de-draft: true
 ---
-{pending:app_app_lock}Öffne in der App **Ich → App-Sperre**, um eine PIN mit 4–6 Ziffern zu wählen, und schalte das Entsperren per Fingerabdruck oder Gesicht ein, wenn dein Handy das kann. Du kannst auch wählen, wann gesperrt wird: sofort, nach 1 Minute oder nach 5 Minuten.
+{pending:app_app_lock}Öffne in der App **Ich → App-Sperre**, um eine PIN mit 4–6 Ziffern zu wählen, und schalte das Entsperren per Fingerabdruck oder Gesicht ein, wenn dein Handy das kann. Du kannst auch wählen, wann gesperrt wird: sofort, nach 1 Minute oder nach 5 Minuten.{pending:app_two_two} Um die App sofort zu sperren, tippe oben auf **Heute** auf das Schloss. Ist die App-Sperre aus, bietet das Schloss an, sie einzuschalten.{/pending}
 
 Deine PIN bleibt auf deinem Handy und wird nie an uns gesendet. Solange die App gesperrt ist, wird ihre Vorschau in der App-Übersicht deines Handys verdeckt{pending:widget_live}, und unter Android zeigt das Widget auf dem Startbildschirm nichts Persönliches{/pending}.
 
