@@ -1,7 +1,7 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 055eabc082e0c55a42180622db5f3eb2ecaeeaf4b3b8b00bd87d87dbf0530b2d
+  en-sha256: fb2511d7f1c4f5039d5477b10c4dd423821fa0df2049a6853668fefbcfbfc524
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
@@ -109,7 +109,7 @@ Las funciones de IA son opcionales y siguen desactivadas hasta que las activas e
 - Puedes retirar tu consentimiento de IA en cualquier momento en Yo → IA.
 
 **Bo:** Bo es una IA con la que puedes hablar en la app. No es una persona ni un terapeuta. En la app, Bo lleva el nombre de la mascota que elijas. Bo necesita tu consentimiento de IA, que das en la pantalla que lo explica antes de tu primer mensaje. Si hablas con Bo:
-- **Qué se envía:** cada mensaje que envías, con la parte reciente de tu conversación, va a Anthropic para que Bo pueda responder, con un identificador que creamos para ti, nunca con tu nombre ni tu correo.
+- **Qué se envía:** cada mensaje que envías, con la parte reciente de tu conversación y el nombre de la mascota que elegiste, va a Anthropic para que Bo pueda responder, con un identificador que creamos para ti, nunca con tu nombre ni tu correo.
 - **Tu diario, solo si lo eliges:** si activas «Dejar que Bo lea mis registros y entradas recientes» en Yo, tus registros y entradas de los últimos 7 días se envían con cada mensaje. Está desactivado a menos que lo actives.
 - **Fotos:** si envías una foto a Bo, va a Anthropic solo para esa respuesta. No guardamos la foto; tu conversación solo muestra que un mensaje tenía una.
 - **Seguridad:** Bo revisa tus mensajes en busca de señales de crisis, para poder mostrarte dónde encontrar ayuda. No guardamos ningún registro de estas revisiones. Los sistemas automáticos de Anthropic también revisan los mensajes por seguridad y pueden denunciar material ilegal a las autoridades.
