@@ -32,13 +32,14 @@ const h = messages.home;
 const renderHome = async () => render(await HomePage({ params: Promise.resolve({ locale: "en" }) } as PageProps<"/[locale]">));
 
 describe("Home page", () => {
-  it("before launch: Coming soon and Get notified; no AI claim; text-only store line", async () => {
+  it("before launch: Coming soon and Get notified; no AI claim; Google Play's line is text only", async () => {
     met = [];
     await renderHome();
     expect(screen.getByTestId("home-coming-soon")).toHaveTextContent(h.comingSoon);
     expect(screen.getByTestId("home-notify")).toHaveAttribute("href", expect.stringMatching(/^mailto:/));
     expect(screen.queryByTestId("home-start")).toBeNull();
     expect(screen.getByTestId("home-feature-write")).toHaveTextContent(h.featureWriteNoAiTitle);
+    expect(screen.getByTestId("home-stores")).toHaveTextContent(h.storeSoonPlay);
     expect(screen.getByTestId("home-stores").querySelector("a")).toBeNull();
   });
 
@@ -54,23 +55,13 @@ describe("Home page", () => {
     expect(screen.getByTestId("home-jsonld")).toHaveAttribute("type", "application/ld+json");
   });
 
-  it("store line (decision 185): Play live alone gives its link and the App Store's coming soon", async () => {
+  it("Google Play's badge once its listing is public (decision 185), and nothing coming soon", async () => {
     met = ["play-live"];
     await renderHome();
-    const stores = screen.getByTestId("home-stores");
-    expect(stores).toHaveTextContent(h.storeGetApp);
-    expect(screen.getByTestId("home-store-play")).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.burrowsoft.moodbow");
-    expect(screen.getByTestId("home-store-play")).toHaveTextContent(h.storeGooglePlay);
-    expect(stores).toHaveTextContent(h.storeSoonAppStore);
-    expect(stores).not.toHaveTextContent(h.storeSoon);
-  });
-
-  // The id is set now (iPhone 1.4.6 live, 12 Dec 2026), so appstore-live gives the real listing; the
-  // no-dead-link guard (appstore-live met without an id) lives in lib/stores.test.ts.
-  it("store line: appstore-live gives the App Store listing, no country in the link", async () => {
-    met = ["appstore-live"];
-    await renderHome();
-    expect(screen.getByTestId("home-store-appstore")).toHaveAttribute("href", "https://apps.apple.com/app/id6824469255");
+    const play = screen.getByTestId("home-store-play");
+    expect(play).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.burrowsoft.moodbow");
+    expect(play.querySelector("img")).toHaveAttribute("alt", h.storeBadgePlay);
+    expect(screen.getByTestId("home-stores")).not.toHaveTextContent(h.storeSoonPlay);
   });
 
   it("once the web journal is live: Start your journal and I already have an account; no Coming soon", async () => {
@@ -89,7 +80,8 @@ describe("Home page", () => {
     met = [];
     await renderHome();
     expect(screen.queryByTestId("home-free")).toBeNull();
-    // The web journal live, or only a store: the line, after the buttons and before the store line.
+    // The web journal live, or only Google Play: the line, after the buttons. Google Play's badge is above them; the
+    // line that it's coming is under this one.
     for (const live of [["web-journal-live"], ["play-live"]]) {
       cleanup();
       met = live;
@@ -101,12 +93,14 @@ describe("Home page", () => {
       expect(free.className.split(/\s+/)).toContain("text-balance");
       const before = screen.queryByTestId("home-sign-in") ?? screen.getByTestId("home-notify");
       expect(before.compareDocumentPosition(free) & Node.DOCUMENT_POSITION_FOLLOWING, live.join()).toBeTruthy();
-      expect(free.compareDocumentPosition(screen.getByTestId("home-stores")) & Node.DOCUMENT_POSITION_FOLLOWING, live.join()).toBeTruthy();
+      const stores = screen.getByTestId("home-stores");
+      const [first, second] = live.includes("play-live") ? [stores, free] : [free, stores];
+      expect(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING, live.join()).toBeTruthy();
     }
   });
 
   it("never next to a Plus price: the page shows no price at all (store rule, decision 274)", async () => {
-    met = ["web-journal-live", "ai-live", "play-live", "appstore-live"];
+    met = ["web-journal-live", "ai-live", "play-live"];
     await renderHome();
     expect(screen.getByTestId("home-free")).toBeTruthy();
     // The visible page, without the JSON-LD block (its price 0 is the app's, for search engines).
@@ -126,22 +120,22 @@ describe("Home page", () => {
     expect(screen.getByTestId("home-feature-write")).toHaveTextContent(h.featureWriteBody);
   });
 
-  // Moodbow 2.0 (UX, 14 Dec): one muted line under the store badges, only with app-bo-two and ai-live both met
-  // (and so only where the badges show); either one off, the page as before.
-  it("2.0: New in the app under the store badges, only with app-bo-two and ai-live", async () => {
-    const launched = ["web-journal-live", "play-live", "appstore-live"];
+  // Moodbow 2.0 (UX, 14 Dec): one muted line under the store badge, only with app-bo-two and ai-live both met
+  // (and so only where the badge shows); either one off, the page as before.
+  it("2.0: New in the app under the store badge, only with app-bo-two and ai-live", async () => {
+    const launched = ["web-journal-live", "play-live"];
     for (const [ids, shown] of [
       [[...launched, "app-bo-two", "ai-live"], true],
       [[...launched, "ai-live"], false],
       [[...launched, "app-bo-two"], false],
-      [["app-bo-two", "ai-live"], false], // coming soon: no badges, so no line
+      [["app-bo-two", "ai-live"], false], // coming soon: no badge, so no line
     ] as const) {
       met = [...ids];
       await renderHome();
       const line = screen.queryByTestId("home-new-bo2");
       if (shown) {
         expect(line, ids.join()).toHaveTextContent(h.newBo2);
-        expect(screen.getByTestId("home-stores").contains(line), "under the badges").toBe(true);
+        expect(screen.getByTestId("home-stores").contains(line), "under the badge").toBe(true);
         expect(line!.className.split(/\s+/)).toContain("text-muted");
       } else expect(line, ids.join()).toBeNull();
       cleanup();
@@ -150,7 +144,7 @@ describe("Home page", () => {
 
   // Meet Bo (UX, 14 Dec): on the same gates as 2.0's line, between the hero and the feature blocks.
   it("Meet Bo: only with 2.0's line, after the hero and before the features", async () => {
-    const launched = ["web-journal-live", "play-live", "appstore-live"];
+    const launched = ["web-journal-live", "play-live"];
     for (const [ids, shown] of [
       [[...launched, "app-bo-two", "ai-live"], true],
       [[...launched, "ai-live"], false],
@@ -171,7 +165,7 @@ describe("Home page", () => {
   });
 
   it("Meet Bo: the title, the body, Bo named, and 14 pets as decorative pictures with their names as text", async () => {
-    met = ["web-journal-live", "play-live", "appstore-live", "app-bo-two", "ai-live"];
+    met = ["web-journal-live", "play-live", "app-bo-two", "ai-live"];
     await renderHome();
     expect(screen.getByRole("heading", { level: 2, name: h.meetBoTitle })).toBeVisible();
     expect(screen.getByTestId("home-meet-bo")).toHaveTextContent(h.meetBoBody);
@@ -190,7 +184,7 @@ describe("Home page", () => {
   });
 
   it("Meet Bo with 2.2 out (app-two-two): the 26 pets, the 12 new ones after the 14, and the body that counts them", async () => {
-    met = ["web-journal-live", "play-live", "appstore-live", "app-bo-two", "ai-live", "app-two-two"];
+    met = ["web-journal-live", "play-live", "app-bo-two", "ai-live", "app-two-two"];
     await renderHome();
     const section = screen.getByTestId("home-meet-bo");
     expect(section).toHaveTextContent(h.meetBoBodyTwoTwo);
@@ -217,7 +211,7 @@ describe("Home page", () => {
   });
 
   it("Meet Bo: still on Good without the motion styles, with its glow in the one palette", async () => {
-    met = ["web-journal-live", "play-live", "appstore-live", "app-bo-two", "ai-live"];
+    met = ["web-journal-live", "play-live", "app-bo-two", "ai-live"];
     await renderHome();
     const bo = screen.getByTestId("meet-bo-figure");
     expect(bo).toHaveAttribute("width", "160");

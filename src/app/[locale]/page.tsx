@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { ArcLights, LogoHat, Snowflakes } from "@/components/Christmas";
+import { DeviceOnly } from "@/components/DeviceOnly";
 import { Logo } from "@/components/Logo";
 import { MeetBo } from "@/components/MeetBo";
 import { MoodbowArc } from "@/components/MoodbowArc";
@@ -10,8 +11,7 @@ import { isChristmas } from "@/lib/christmas";
 import { conditionMet } from "@/lib/conditions";
 import { pageMetadata } from "@/lib/metadata";
 import { notifyMailto } from "@/lib/site";
-import { APP_STORE_URL, liveStores } from "@/lib/stores";
-import { PlayStoreLink } from "@/components/PlayStoreLink";
+import { liveStores } from "@/lib/stores";
 import { StartLink } from "@/components/StartLink";
 import { HERO_SCALE, StoreBadges } from "@/components/StoreBadges";
 import { hasSecurityUpdate } from "@/lib/securityUpdate";
@@ -26,10 +26,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 // moodbow arc, "Your month, as a rainbow", three feature blocks (the frames'
 // titles and lines), then Private by design. Before the web journal is live:
 // "Coming soon" and Get notified (a mailto: nothing is stored); after it:
-// Start your journal and I already have an account. Store badges are text
-// only until the real listings exist. Block 2 claims AI replies only once AI
-// is live. Icons in the accent: colour means mood (decision 150); the arc is
-// the brand motif, as on the store frames.
+// Start your journal and I already have an account. Google Play's badge shows
+// once its listing is public. Block 2 claims AI replies only once AI is live.
+// Icons in the accent: colour means mood (decision 150); the arc is the brand
+// motif, as on the store frames.
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
@@ -42,15 +42,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const ai = conditionMet("ai-live");
   // The Christmas look, never beside a security notice.
   const christmas = isChristmas() && !hasSecurityUpdate();
-  // Moodbow 2.0's line under the store badges (UX, 14 Dec): only once 2.0 is in both stores and AI is on, since it's
-  // about Bo, the AI. Either one off: the page as before.
+  // Moodbow 2.0's line under the store badge (UX, 14 Dec): only once 2.0 is out and AI is on, since it's about Bo, the
+  // AI. Either one off: the page as before.
   const bo2 = conditionMet("app-bo-two") && ai;
   // Moodbow 2.2 adds 12 pets (UX, 21 Dec; Juni 22 Dec): Meet Bo shows all 26 with the body that counts them, once 2.2 is out.
   const twoTwo = conditionMet("app-two-two");
   // schema.org SoftwareApplication, once a platform is live (launch SEO).
   // A JSON data block isn't executed, so the CSP doesn't apply to it.
   const tm = await getTranslations("meta");
-  const ld = softwareApplication({ web: live, play: stores.play, appStore: stores.appStore }, { name: tm("siteName"), description: tm("descriptionLaunch") });
+  const ld = softwareApplication({ web: live, play: stores.play }, { name: tm("siteName"), description: tm("descriptionLaunch") });
 
   const features = [
     { key: "checkIn", title: t("featureCheckInTitle"), body: t("featureCheckInBody"), icon: <FaceIcon /> },
@@ -89,18 +89,20 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         )}
         <h1 className="mt-5 text-balance [overflow-wrap:anywhere] [font-size:min(1.875rem,max(12vw,32px))] font-medium leading-tight tracking-tight sm:text-[2.75rem]">{t("heroTitle")}</h1>
         <p className="mt-4 max-w-[30rem] [font-size:min(1rem,max(10vw,32px))] leading-relaxed text-muted sm:text-[1.125rem]">{t("heroSub")}</p>
-        {/* From the App Store launch, the store badges are the hero's main buttons, big and first (Vitor, 12 Dec:
-            ads land here, and the download must be the first thing seen). The web journal follows. */}
-        {stores.appStore && (
-          <div className="mt-8" data-testid="home-stores">
-            <StoreBadges stores={stores} locale={locale as Locale} labels={{ play: t("storeBadgePlay"), appStore: t("storeBadgeAppStore") }} testId="home" scale={HERO_SCALE} perDevice />
-            {!stores.play && <p className="mt-1 leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))] text-muted">{t("storeSoonPlay")}</p>}
-            {bo2 && (
-              <p className="mt-1 text-balance leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))] text-muted" data-testid="home-new-bo2">
-                {t("newBo2")}
-              </p>
-            )}
-          </div>
+        {/* Google Play's badge is the hero's main button, big and first (UX, 12 Dec: ads land here, and the download
+            must be the first thing seen). The web journal follows. An iPhone or iPad gets neither the badge nor the
+            line about the app, and no space where they'd be (UX, 25 Dec). */}
+        {stores.play && (
+          <DeviceOnly hideOn="ios">
+            <div className="mt-8" data-testid="home-stores">
+              <StoreBadges locale={locale as Locale} label={t("storeBadgePlay")} testId="home" scale={HERO_SCALE} />
+              {bo2 && (
+                <p className="mt-1 text-balance leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))] text-muted" data-testid="home-new-bo2">
+                  {t("newBo2")}
+                </p>
+              )}
+            </div>
+          </DeviceOnly>
         )}
         {live ? (
           <div className="mt-9 flex w-full flex-col items-center gap-4 sm:w-auto">
@@ -128,44 +130,25 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         {/* Decision 274: what it costs, at the button, only where you can start (the web journal or a store is live;
             never in the coming-soon state). Never next to a Plus price: this page shows none (page.test guards it).
             Balanced, so no last word sits alone (vi "mãi." at 390 px / 200 %, the #472 row). */}
-        {(live || stores.play || stores.appStore) && (
+        {(live || stores.play) && (
           <p className="mt-4 text-balance [font-size:min(0.8125rem,max(8.125vw,26px))] text-muted" data-testid="home-free">
             {t("freeNoAds")}
           </p>
         )}
-        {/* Per store, once its listing is live (decision 185): neutral text
-            links, the other store's "coming soon"; neither live, the joint
-            line. From the App Store launch (appstore-live), the official
-            badges for both stores (UX & PM, 17 Nov; components/StoreBadges). */}
-        {!stores.appStore && (
-        <div className="mt-6 leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))] text-muted" data-testid="home-stores">
-          {stores.play ? (
-            <>
-              <p>
-                {t("storeGetApp")}{" "}
-                {stores.play && (
-                  <PlayStoreLink testId="home-store-play" className={storeLink}>
-                    {t("storeGooglePlay")}
-                  </PlayStoreLink>
-                )}
-                {stores.play && stores.appStore && <span aria-hidden="true"> · </span>}
-                {stores.appStore && (
-                  <a href={APP_STORE_URL!} data-testid="home-store-appstore" data-count="cta_store_appstore" className={storeLink}>
-                    {t("storeAppStore")}
-                  </a>
-                )}
-              </p>
-              {!(stores.play && stores.appStore) && <p className="mt-1">{t(stores.play ? "storeSoonAppStore" : "storeSoonPlay")}</p>}
-            </>
-          ) : (
-            <p>{t("storeSoon")}</p>
-          )}
-        </div>
+        {/* Before Google Play's listing is public (decision 185): a line that it's coming, and no badge. */}
+        {!stores.play && (
+          <p className="mt-6 leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))] text-muted" data-testid="home-stores">
+            {t("storeSoonPlay")}
+          </p>
         )}
       </section>
 
-      {/* Meet Bo (UX, 14 Dec): with 2.0's line under the badges, so on the same gates, for the ad traffic that lands here. */}
-      {bo2 && stores.appStore && <MeetBo title={t("meetBoTitle")} body={t(twoTwo ? "meetBoBodyTwoTwo" : "meetBoBody")} alt={t("meetBoAlt")} pause={t("meetBoPause")} play={t("meetBoPlay")} hat={christmas} more={twoTwo} />}
+      {/* Meet Bo (UX, 14 Dec): with 2.0's line under the badge, so on the same gates and devices, for the ad traffic that lands here. */}
+      {bo2 && stores.play && (
+        <DeviceOnly hideOn="ios">
+          <MeetBo title={t("meetBoTitle")} body={t(twoTwo ? "meetBoBodyTwoTwo" : "meetBoBody")} alt={t("meetBoAlt")} pause={t("meetBoPause")} play={t("meetBoPlay")} hat={christmas} more={twoTwo} />
+        </DeviceOnly>
+      )}
 
       <ul className="grid w-full max-w-4xl grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-3">
         {features.map(({ key, title, body, icon }) => (

@@ -58,5 +58,3 @@ export function playLink(base: string, campaign: Campaign | null): string {
   if (!campaign) return base;
   return `${base}${base.includes("?") ? "&" : "?"}referrer=${encodeURIComponent(campaignQuery(campaign))}`;
 }
-// TODO(appstore-live): the App Store's campaign link needs the provider
-// token (pt) from App Store Connect (Vitor): `${APP_STORE_URL}?pt=<token>&ct=<utm_campaign>&mt=8`.

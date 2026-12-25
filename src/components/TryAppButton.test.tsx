@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
 
 let path = "/";
-let appStoreUrl: string | null = "https://apps.apple.com/app/id1";
 vi.mock("@/i18n/navigation", () => ({
   usePathname: () => path,
   Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
@@ -13,16 +12,10 @@ vi.mock("@/i18n/navigation", () => ({
     </a>
   ),
 }));
-vi.mock("@/lib/stores", async (orig) => ({
-  ...(await orig<typeof import("@/lib/stores")>()),
-  get APP_STORE_URL() {
-    return appStoreUrl;
-  },
-}));
 const { TryAppButton } = await import("./TryAppButton");
 
-const OFF = { play: false, appStore: false };
-const ON = { play: true, appStore: true };
+const OFF = { play: false };
+const ON = { play: true };
 const ANDROID = "Mozilla/5.0 (Linux; Android 14; Pixel 8) Mobile";
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile";
 
@@ -38,7 +31,6 @@ const setup = (ua: string, stores = OFF, journal = true) => {
 
 beforeEach(() => {
   path = "/";
-  appStoreUrl = "https://apps.apple.com/app/id1";
 });
 afterEach(() => {
   cleanup();
@@ -46,7 +38,7 @@ afterEach(() => {
 });
 
 describe("TryAppButton", () => {
-  it("before any store is public: the web journal's start, on any phone; only below the phone breakpoint", () => {
+  it("before Google Play is public: the web journal's start, on any phone; only below the phone breakpoint", () => {
     for (const ua of [ANDROID, IPHONE]) {
       const button = setup(ua);
       expect(button).toHaveAttribute("href", "/welcome");
@@ -56,16 +48,10 @@ describe("TryAppButton", () => {
     }
   });
 
-  it("each phone goes to its own store once that store is public", () => {
+  it("Google Play public: an Android phone goes there, an iPhone keeps the web journal's start", () => {
     expect(setup(ANDROID, ON)?.getAttribute("href")).toContain("play.google.com");
     cleanup();
-    expect(setup(IPHONE, ON)).toHaveAttribute("href", "https://apps.apple.com/app/id1");
-  });
-
-  it("only one store public: the other phone keeps the journal's start", () => {
-    expect(setup(IPHONE, { play: true, appStore: false })).toHaveAttribute("href", "/welcome");
-    cleanup();
-    expect(setup(ANDROID, { play: false, appStore: true })).toHaveAttribute("href", "/welcome");
+    expect(setup(IPHONE, ON)).toHaveAttribute("href", "/welcome");
   });
 
   it("never the Android-only intent link", () => {
@@ -83,7 +69,7 @@ describe("TryAppButton", () => {
   });
 
   it("the journal off and no store for this phone: nothing, so it can't lead to a 404", () => {
-    expect(setup(IPHONE, { play: true, appStore: false }, false)).toBeNull();
+    expect(setup(IPHONE, ON, false)).toBeNull();
     cleanup();
     expect(setup(ANDROID, ON, false)?.getAttribute("href")).toContain("play.google.com");
   });

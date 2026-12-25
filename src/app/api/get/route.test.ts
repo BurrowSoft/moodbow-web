@@ -17,9 +17,15 @@ describe("/api/get, the video smart link", () => {
     expect(go("?c=th-wide&s=instagram").to).toBe(`${PLAY}&hl=th&referrer=utm_source%3Dinstagram%26utm_campaign%3Dth-wide`);
   });
 
-  it("iPhone and iPad: the App Store, with no country", () => {
-    expect(go("?c=en-portrait", IPHONE).to).toBe("https://apps.apple.com/app/id6824469255");
-    expect(go("", IPHONE.replace("iPhone; CPU iPhone", "iPad; CPU")).to).toBe("https://apps.apple.com/app/id6824469255");
+  it("iPhone and iPad: the home page in the label's language, with the label as the visit's campaign", () => {
+    expect(go("?c=en-portrait", IPHONE)).toEqual({ status: 302, to: "/en?utm_source=youtube&utm_campaign=en-portrait", cache: "no-store" });
+    expect(go("?c=pt-BR-wide&s=instagram", IPHONE).to).toBe("/pt-br?utm_source=instagram&utm_campaign=pt-BR-wide");
+    expect(go("?c=de", IPHONE).to).toBe("/de?utm_source=youtube&utm_campaign=de");
+    expect(go("?c=pilot-1", IPHONE).to).toBe("/?utm_source=youtube&utm_campaign=pilot-1");
+    expect(go("", IPHONE.replace("iPhone; CPU iPhone", "iPad; CPU")).to).toBe("/");
+    // A label that isn't one is dropped, never echoed.
+    expect(go("?c=a%20b%26x%3Dy", IPHONE).to).toBe("/");
+    expect(go("?c=en-wide&s=bad%20source", IPHONE).to).toBe("/en?utm_source=youtube&utm_campaign=en-wide");
   });
 
   it("no label, or a label that isn't one: the plain listing, nothing echoed", () => {

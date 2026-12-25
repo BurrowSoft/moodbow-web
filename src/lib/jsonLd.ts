@@ -4,10 +4,10 @@ import { SITE_URL } from "./site";
 // Only the platforms that are really live are named, and nothing at all is
 // said before one is (a listing for an app nobody can install yet would be
 // false). Free; no ratings.
-export type LivePlatforms = { web: boolean; play: boolean; appStore: boolean };
+export type LivePlatforms = { web: boolean; play: boolean };
 
 export function softwareApplication(live: LivePlatforms, { name, description }: { name: string; description: string }): Record<string, unknown> | null {
-  const os = [live.play && "Android", live.appStore && "iOS", live.web && "Web"].filter(Boolean) as string[];
+  const os = [live.play && "Android", live.web && "Web"].filter(Boolean) as string[];
   if (os.length === 0) return null;
   return {
     "@context": "https://schema.org",
