@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
 import type { CheckIn } from "@/lib/journal/checkIn";
 import type { Entry } from "@/lib/journal/entry";
+import { helpCardOpened, takeHelpCardMark } from "@/lib/safety/helpCardShown";
 
 // The entry view (decision 151) against mocked actions.
 const saveEntry = vi.fn();
@@ -357,6 +358,21 @@ describe("EntryScreen: unstarring a moment with pictures", () => {
     expect(deletePicture).toHaveBeenCalledWith("p1");
     expect(sent().is_moment).toBe("false");
     expect(screen.queryByTestId("entry-picture")).toBeNull();
+  });
+
+  it("Delete them, and the session has ended, under an open help card: the card goes on at sign-in (UX, 25 Dec)", async () => {
+    deletePicture.mockRejectedValueOnce(Object.assign(new Error("NEXT_REDIRECT"), { digest: "NEXT_REDIRECT;replace;/sign-in?signed_out=session;307;" }));
+    show();
+    fireEvent.click(screen.getByTestId("entry-moment-toggle"));
+    let close!: () => void;
+    act(() => {
+      close = helpCardOpened();
+    });
+    await act(async () => fireEvent.click(screen.getByTestId("unstar-delete-pictures")));
+    expect(window.sessionStorage.getItem("moodbow.help-open")).toBe("1");
+    expect(screen.getByTestId("entry-moment-error")).toBeInTheDocument();
+    act(close);
+    takeHelpCardMark();
   });
 
   it("a picture that won't delete: still a moment, and it says so", async () => {

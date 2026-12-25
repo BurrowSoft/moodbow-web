@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
 import moodFaces from "../../../../content/contracts/mood-faces.json";
 import { MOODS, type CheckIn } from "@/lib/journal/checkIn";
+import { helpCardOpened, takeHelpCardMark } from "@/lib/safety/helpCardShown";
 
 // The check-in card against a mocked save action. CI has no Supabase to sign
 // in to, so this is where the card's flows are covered.
@@ -580,6 +581,25 @@ describe("CheckInCard: a request lost at the network level (Web Tester, #11)", (
     fireEvent.click(screen.getByTestId("checkin-save"));
     expect(await screen.findByTestId("checkin-status", {}, { timeout: 2000 })).toHaveTextContent(messages.today.checkinSavedOfflineWeb);
     expect(JSON.parse(window.localStorage.getItem(dayKey("2026-10-02"))!)).toMatchObject({ fields: { mood: 4 }, date: "2026-10-02" });
+  });
+
+  it("a save answered after the wait, and the session has ended, under an open help card: the card goes on at sign-in (UX, 25 Dec)", async () => {
+    let refuse!: (e: unknown) => void;
+    saveCheckIn.mockReturnValueOnce(new Promise((_, reject) => (refuse = reject)));
+    renderCard(null);
+    fireEvent.click(screen.getByTestId("checkin-mood-4"));
+    fireEvent.click(screen.getByTestId("checkin-save"));
+    let close!: () => void;
+    act(() => {
+      close = helpCardOpened();
+    });
+    // The action's own wait (300 ms here) is over, so nothing else hears that answer.
+    await act(async () => void (await new Promise((r) => setTimeout(r, 500))));
+    expect(screen.getByTestId("checkin-status")).toHaveTextContent(messages.today.checkinSavedOfflineWeb);
+    await act(async () => refuse(Object.assign(new Error("NEXT_REDIRECT"), { digest: "NEXT_REDIRECT;replace;/sign-in?signed_out=session;307;" })));
+    expect(window.sessionStorage.getItem("moodbow.help-open")).toBe("1");
+    act(close);
+    takeHelpCardMark();
   });
 
   it("the server gave up waiting on Supabase (unreachable): kept like an offline save, not the generic error (#122 T1a)", async () => {

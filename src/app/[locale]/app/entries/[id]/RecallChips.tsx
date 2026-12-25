@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { RECALL_MONTHS, toggleRecall, type RecallMonth } from "@/lib/journal/momentRecall";
+import { keepHelpCard } from "@/lib/safety/helpCardShown";
 import { setMomentRecall } from "../actions";
 
 // "Bring this back in" [1 month] [6 months] [1 year] (spec "Memories"; board 20): a card under the
@@ -23,7 +24,8 @@ export function RecallChips({ id, value, onChange }: { id: string; value: Recall
     onChange(next);
     setBusy(true);
     setFailed(false);
-    const result = await setMomentRecall(id, next).catch(() => null);
+    // The session ended: the page goes to sign-in, and an open help card goes on there.
+    const result = await setMomentRecall(id, next).catch(keepHelpCard);
     setBusy(false);
     if (result?.status !== "ok") {
       onChange(before);

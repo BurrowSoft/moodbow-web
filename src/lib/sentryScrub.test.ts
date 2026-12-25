@@ -110,6 +110,14 @@ describe("scrubBreadcrumb", () => {
     expect(scrubBreadcrumb({ category: "ui.input", message: "textarea" })).toBeNull();
   });
 
+  it("drops the help card's own question: right after a save, its address would say which save opened the card (UX, 25 Dec)", () => {
+    for (const url of ["/api/safety-plan", "https://www.moodbow.com/api/safety-plan"]) {
+      expect(scrubBreadcrumb({ category: "fetch", type: "http", data: { url, method: "POST", status_code: 200 } }), url).toBeNull();
+    }
+    // The plan's own page, by contrast, is a page like any other.
+    expect(scrubBreadcrumb({ category: "navigation", data: { to: "/app/me/safety-plan" } })).toEqual({ category: "navigation", data: { to: "/app/me/safety-plan" } });
+  });
+
   it("drops messages (ui.click selectors can contain visible text)", () => {
     expect(scrubBreadcrumb({ category: "ui.click", message: `button[aria-label="${DIARY}"]`, level: "info" })).toEqual({
       category: "ui.click",

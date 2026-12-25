@@ -1,6 +1,6 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createTranslator, NextIntlClientProvider } from "next-intl";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import registry from "../../content/contracts/countries.json";
 import messages from "@/messages/en.json";
 import es from "@/messages/es.json";
@@ -10,11 +10,12 @@ import { helpLineSize, helplinesFor, isIos, telHref } from "@/lib/safety/helplin
 import { GetHelpNow, SafetyCard } from "./SafetyCard";
 import { helpCardMessages } from "@/i18n/clientMessages";
 import { Dialog } from "@/components/Dialog";
-// My safety plan (1.2): whether it has content, asked once the card is open.
-let planHas: boolean | "never" = false;
-vi.mock("@/app/[locale]/app/me/safety-plan/actions", () => ({
-  safetyPlanHasContent: () => (planHas === "never" ? new Promise(() => {}) : Promise.resolve(planHas)),
-}));
+// My safety plan (1.2): offered here, unless a test says it isn't.
+let planGate: "live" | "hidden" = "live";
+vi.mock("@/lib/conditions", async (orig) => {
+  const real = await orig<typeof import("@/lib/conditions")>();
+  return { ...real, pageGate: (id: Parameters<typeof real.pageGate>[0]) => (id === "safety-plan-live" ? planGate : real.pageGate(id)) };
+});
 import { RequestCountryProvider } from "./RequestCountry";
 import { usableCountry } from "@/lib/region/requestCountry";
 vi.mock("@/i18n/navigation", () => ({
@@ -29,6 +30,17 @@ vi.mock("@/i18n/navigation", () => ({
 const s = messages.safety;
 const wrap = (ui: React.ReactNode) => render(<NextIntlClientProvider locale="en" messages={messages}>{ui}</NextIntlClientProvider>);
 afterEach(cleanup);
+// My safety plan (1.2): whether it has content, asked once the card is open, with a plain request.
+let planHas: boolean | "never" | "fails" = false;
+const ask = vi.fn(async (_url: string, _init: object) => {
+  if (planHas === "never") await new Promise(() => {});
+  if (planHas === "fails") throw new TypeError("offline");
+  return { json: async () => ({ has: planHas }) };
+});
+beforeEach(() => {
+  ask.mockClear();
+  vi.stubGlobal("fetch", ask);
+});
 
 describe("helplinesFor", () => {
   it("a listed country: its helpline and emergency number, verified or not (TH ships as listed)", () => {
@@ -405,6 +417,28 @@ describe("SafetyCard: My safety plan (1.2, the Reviewer's read)", () => {
     expect(screen.getByTestId("safety-call-helpline")).toBeInTheDocument();
     expect(screen.queryByTestId("safety-plan-button")).toBeNull();
     planHas = false;
+  });
+});
+
+describe("SafetyCard: the plan's question can't take the card away (UX, 25 Dec)", () => {
+  it("one plain request to its own address, never a server action (its answer sends the page to sign-in once the session has ended); refused or lost, the card is there without the plan", async () => {
+    planHas = "fails";
+    wrap(<SafetyCard country="TH" onClose={() => {}} />);
+    await act(async () => {});
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(ask).toHaveBeenCalledWith("/api/safety-plan", { method: "POST" });
+    expect(screen.getByTestId("safety-call-helpline")).toBeInTheDocument();
+    expect(screen.queryByTestId("safety-plan-button")).toBeNull();
+    planHas = false;
+  });
+
+  it("the plan isn't offered: nothing is asked, so no request says a card opened", async () => {
+    planGate = "hidden";
+    wrap(<SafetyCard country="TH" onClose={() => {}} />);
+    await act(async () => {});
+    expect(ask).not.toHaveBeenCalled();
+    expect(screen.getByTestId("safety-call-helpline")).toBeInTheDocument();
+    planGate = "live";
   });
 });
 

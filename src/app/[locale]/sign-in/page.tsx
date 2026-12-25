@@ -54,7 +54,8 @@ export default async function SignInPage({ params, searchParams }: PageProps<"/[
         </p>
       )}
       <SignInForm />
-      <SignedOutHelp testId="sign-in-get-help" />
+      {/* A help card that was open when the session ended opens again here, over this page, until they close it. */}
+      <SignedOutHelp testId="sign-in-get-help" reopen />
       {/* A session the server ended (or any visit with nobody signed in): the traces go. */}
       <NoSessionTracesClear />
     </PageShell>

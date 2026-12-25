@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useCallback, useEffect, useId, useRef, useState, useTransition } from "react";
+import { startTransition, useActionState, useCallback, useEffect, useId, useRef, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { EXERCISE_MINUTES, MOODS, SLEEP_HOURS, SLEEP_QUALITIES, SLEEP_START, STRESS_LEVELS, type CheckIn, type SleepQuality } from "@/lib/journal/checkIn";
@@ -26,7 +26,7 @@ import { RoutineFailed, RoutineField, RoutineSummary, sameTicks, type CardRoutin
 import { GetHelpNow, SafetyCard } from "@/components/SafetyCard";
 import { claimLateNote, lateNoteKey } from "@/lib/journal/lateNote";
 import { parseTags, tagsFlagCrisis } from "@/lib/journal/tags";
-import { useHelpCardShown } from "@/lib/safety/helpCardShown";
+import { keepHelpCard, useHelpCardShown } from "@/lib/safety/helpCardShown";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { countTap } from "@/lib/analyticsEvents";
 
@@ -341,8 +341,14 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
   const [tags, setTags] = useState<string[]>(initialTags ?? []);
   const [tagsFailed, setTagsFailed] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
-  // The same function every render: the dialog sets itself up again for a new one.
-  const closeHelp = useCallback(() => setHelpOpen(false), []);
+  // The same function every render: the dialog sets itself up again for a new one. If the save landed under the card, the
+  // Save button that had the focus is gone with the form: the summary's heading takes it.
+  const closeHelp = useCallback(() => {
+    setHelpOpen(false);
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body) document.querySelector<HTMLElement>('[data-testid="checkin-summary-mood"]')?.focus();
+    });
+  }, []);
   // Any help card on the page: this one, Today's own button's, or the late note's.
   const helpShown = useHelpCardShown();
   const tagsChanged = tagsOn && JSON.stringify(tags) !== JSON.stringify(savedTags);
@@ -413,7 +419,14 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       // copy, like saving offline (the timeout audit).
       // A synced copy goes through the abortable route, never the server
       // action (#166): a live save is what the person is waiting on.
-      next = form.get("from_pending") === "1" ? await syncCheckIn(form, SAVE_WAIT_MS) : await withTimeout(saveCheckIn(prev, form), SAVE_WAIT_MS);
+      if (form.get("from_pending") === "1") next = await syncCheckIn(form, SAVE_WAIT_MS);
+      else {
+        const call = saveCheckIn(prev, form);
+        // The session ended: the page goes to sign-in, also when that answer comes after the wait, and an open help card
+        // goes on there.
+        call.catch(keepHelpCard);
+        next = await withTimeout(call, SAVE_WAIT_MS);
+      }
       // The server gave up waiting on Supabase (its own deadline): the same
       // dropped connection, so the same path below (Web Tester, #122 T1a).
       if (next.status === "error" && next.error === "unreachable") throw new TimedOut();
@@ -773,7 +786,9 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       const sayLate = lateShown && !lateSaid.current;
       if (sayLate) lateSaid.current = true;
       announce(sayLate ? `${saved} ${t("lateNote")}` : saved);
-      root.current?.querySelector<HTMLElement>("h2")?.focus();
+      // Not under an open help card: the focus stays in it, and comes here when it closes (closeHelp).
+      const heading = root.current?.querySelector<HTMLElement>("h2");
+      if (!heading?.closest("[inert]")) heading?.focus();
     } else {
       announce("");
       const radios = root.current;
@@ -782,6 +797,16 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
     // Only on a switch between the two views.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [showsSummary]);
+
+  // The help card is beside the view, not in it: when the save lands and the form turns into the summary, it's still the
+  // same card, with the focus where they had it (UX, 25 Dec). Its numbers are the profile's country's, as the editor's
+  // card (the Reviewer, #278); none: the connection's.
+  const withCard = (view: ReactNode) => (
+    <>
+      {view}
+      {helpOpen && <SafetyCard country={country} onClose={closeHelp} />}
+    </>
+  );
 
   if (showsSummary) {
     // The rest as chips, each stored value with its Sunrise dot (decision
@@ -798,7 +823,7 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
         : null,
       fields.stress !== "" ? { label: t("stressChip", { level: Number(fields.stress) }), hex: valueHex("stress", fields.stress) } : null,
     ].filter((c): c is { label: string; hex: string | null } => c !== null);
-    return (
+    return withCard(
       <section {...untilLoaded} ref={root} className={JOURNAL_CARD} data-testid="checkin-summary">
         {conflictDialog}
         {/* The mockups (decision 161): the mood's face and its name, Edit on
@@ -845,8 +870,6 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
             <GetHelpNow country={country} testId="late-note-get-help" neutral />
           </div>
         )}
-        {/* Saved, the card turns into this summary: the help offer opened at Save stays open. */}
-        {helpOpen && <SafetyCard country={country} onClose={closeHelp} />}
         {chips.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-2" data-testid="checkin-summary-chips">
             {chips.map(({ label, hex }) => (
@@ -861,11 +884,11 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
         <p className="mt-3 text-sm text-muted" data-testid="checkin-status">
           {offline ? t("checkinSavedOfflineWeb") : t("checkinSaved")}
         </p>
-      </section>
+      </section>,
     );
   }
 
-  return (
+  return withCard(
     <form {...untilLoaded} ref={(el) => void (root.current = el)} onSubmit={submit} className={JOURNAL_CARD} data-testid="checkin-card">
       {conflictDialog}
       {loadFailed && row === null && <CheckInLoadFailed />}
@@ -1033,8 +1056,6 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
         />
       )}
       {routineFailed && <RoutineFailed />}
-      {/* The profile's country, as the editor's card (the Reviewer, #278); none: the connection's. */}
-      {helpOpen && <SafetyCard country={country} onClose={closeHelp} />}
       {errorKey && (
         <p role="alert" data-testid="checkin-error" className="mt-4 font-medium text-accent">
           {t(errorKey)}
@@ -1048,6 +1069,6 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       >
         {t("checkinSave")}
       </button>
-    </form>
+    </form>,
   );
 }

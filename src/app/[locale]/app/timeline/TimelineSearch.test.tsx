@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
+import { helpCardOpened, takeHelpCardMark } from "@/lib/safety/helpCardShown";
 
 vi.mock("@/i18n/navigation", () => ({
   Link: ({ href, children, ...rest }: { href: string; children: ReactNode }) => (
@@ -164,6 +165,19 @@ describe("TimelineSearch (1.1 L)", () => {
     expect(searchEntries).toHaveBeenLastCalledWith("walk");
     expect(screen.getByTestId("timeline-search-hit-e1")).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("the session has ended, under an open help card: the card goes on at sign-in (UX, 25 Dec)", async () => {
+    searchEntries.mockRejectedValueOnce(Object.assign(new Error("NEXT_REDIRECT"), { digest: "NEXT_REDIRECT;replace;/sign-in?signed_out=session;307;" }));
+    renderIt();
+    open();
+    type("walk");
+    const close = helpCardOpened();
+    await wait(300);
+    expect(window.sessionStorage.getItem("moodbow.help-open")).toBe("1");
+    expect(screen.getByRole("alert")).toHaveTextContent(messages.today.errGeneric);
+    close();
+    takeHelpCardMark();
   });
 
   it("offline: errOffline", async () => {

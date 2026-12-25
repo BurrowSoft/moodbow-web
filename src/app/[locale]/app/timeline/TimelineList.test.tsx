@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
 import type { TimelineDay } from "@/lib/journal/timeline";
+import { helpCardOpened, takeHelpCardMark } from "@/lib/safety/helpCardShown";
 
 // The Timeline list against a mocked loadTimeline, with a controllable
 // IntersectionObserver (jsdom has none).
@@ -129,6 +130,28 @@ describe("TimelineList", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(messages.today.errGeneric);
     fireEvent.click(screen.getByTestId("timeline-retry"));
     await waitFor(() => expect(screen.getByTestId("timeline-day-2026-08-15")).toBeInTheDocument());
+  });
+
+  it("the session has ended, under an open help card: the card goes on at sign-in (UX, 25 Dec)", async () => {
+    loadTimeline.mockRejectedValueOnce(Object.assign(new Error("NEXT_REDIRECT"), { digest: "NEXT_REDIRECT;replace;/sign-in?signed_out=session;307;" }));
+    renderList();
+    const close = helpCardOpened();
+    await act(async () => seeEnd());
+    expect(await screen.findByTestId("timeline-retry")).toBeInTheDocument();
+    expect(window.sessionStorage.getItem("moodbow.help-open")).toBe("1");
+    close();
+    takeHelpCardMark();
+  });
+
+  it("the same when a month's own count finds it: the list asks for those by itself (UX, 25 Dec)", async () => {
+    loadMonthCheckIns.mockRejectedValue(Object.assign(new Error("NEXT_REDIRECT"), { digest: "NEXT_REDIRECT;replace;/sign-in?signed_out=session;307;" }));
+    const close = helpCardOpened();
+    renderList({ shareable: true });
+    await act(async () => {});
+    expect(window.sessionStorage.getItem("moodbow.help-open")).toBe("1");
+    expect(screen.getByTestId("timeline-share-place-2026-10")).toBeInTheDocument();
+    close();
+    takeHelpCardMark();
   });
 
   it("Show more days pressed while a scroll load is on its way: that load moves focus when it lands, no second press (UX, after #117)", async () => {

@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { MOOD_COLOURS, MOOD_DOT_OUTLINE } from "@/lib/journal/checkIn";
 import { withOrigin } from "@/lib/journal/origin";
 import { dayLabel, groupByMonth, monthLabel, type TimelineDay } from "@/lib/journal/timeline";
+import { keepHelpCard } from "@/lib/safety/helpCardShown";
 import { MonthShare, type MonthCounts } from "./MonthShare";
 import { PrintMonthLink } from "./PrintMonthLink";
 import { LABEL_TRACKING } from "@/lib/ui/largeText";
@@ -93,7 +94,9 @@ export function TimelineList({ initial, initialDone, momentsOnly, dateLocaleTag,
         setDays((shown) => [...shown, ...page.days.filter((d) => !shown.some((s) => s.local_date === d.local_date))]);
         setLoaded(fresh.length);
         setDone(page.done);
-      } catch {
+      } catch (e) {
+        // The session ended: the page goes to sign-in, and an open help card goes on there.
+        keepHelpCard(e);
         focusRetry.current = byPerson();
         joined.current = false;
         setFailed(true);

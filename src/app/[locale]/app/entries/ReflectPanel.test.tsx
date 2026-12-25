@@ -192,6 +192,22 @@ describe("ReflectPanel", () => {
     expect(screen.queryByTestId("reflect-get-help")).toBeNull();
   });
 
+  it("a delete lands under the help card opened from the reflection: both stay until they close the card (UX, 25 Dec)", async () => {
+    let answer!: (r: object) => void;
+    deleteReflection.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    renderIt(reflection({ body: `"${messages.me.meGetHelpNow}" has numbers you can call.` }));
+    fireEvent.click(screen.getByTestId("reflect-delete"));
+    fireEvent.click(screen.getByTestId("reflect-delete-confirm"));
+    fireEvent.click(screen.getByTestId("reflect-get-help"));
+    const help = screen.getByTestId("safety-card");
+    await act(async () => answer({ ok: true }));
+    expect(screen.getByTestId("safety-card")).toBe(help);
+    await act(async () => fireEvent.click(screen.getByTestId("safety-close")));
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    expect(screen.queryByTestId("reflect-result")).toBeNull();
+    expect(screen.getByTestId("reflect-status")).toHaveTextContent(m.reflectDeleted);
+  });
+
   it("delete asks first (decision 122); cancel keeps it; confirm removes it; a failure says so", async () => {
     renderIt(reflection());
     fireEvent.click(screen.getByTestId("reflect-delete"));
