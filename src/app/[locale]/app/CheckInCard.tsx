@@ -26,6 +26,7 @@ import { RoutineFailed, RoutineField, RoutineSummary, sameTicks, type CardRoutin
 import { GetHelpNow, SafetyCard } from "@/components/SafetyCard";
 import { claimLateNote, lateNoteKey } from "@/lib/journal/lateNote";
 import { parseTags, tagsFlagCrisis } from "@/lib/journal/tags";
+import { useHelpCardShown } from "@/lib/safety/helpCardShown";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { countTap } from "@/lib/analyticsEvents";
 
@@ -340,6 +341,10 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
   const [tags, setTags] = useState<string[]>(initialTags ?? []);
   const [tagsFailed, setTagsFailed] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  // The same function every render: the dialog sets itself up again for a new one.
+  const closeHelp = useCallback(() => setHelpOpen(false), []);
+  // Any help card on the page: this one, Today's own button's, or the late note's.
+  const helpShown = useHelpCardShown();
   const tagsChanged = tagsOn && JSON.stringify(tags) !== JSON.stringify(savedTags);
   const locale = useLocale();
   const slot = useCheckInDraft<{ fields: Fields; basedOn: string }>();
@@ -659,7 +664,9 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       if (document.activeElement === document.body) document.querySelector<HTMLElement>("[data-testid=checkin-save]")?.focus();
     });
   }, []);
-  const conflictDialog = conflict && (
+  // It waits until the help card is closed: with both open, each made the other inert, and nothing
+  // could be tapped, the numbers included.
+  const conflictDialog = conflict && !helpShown && (
     <Dialog
       title={t("checkInConflictTitle")}
       body={t("checkInConflictBody")}
@@ -839,7 +846,7 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
           </div>
         )}
         {/* Saved, the card turns into this summary: the help offer opened at Save stays open. */}
-        {helpOpen && <SafetyCard country={country} onClose={() => setHelpOpen(false)} />}
+        {helpOpen && <SafetyCard country={country} onClose={closeHelp} />}
         {chips.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-2" data-testid="checkin-summary-chips">
             {chips.map(({ label, hex }) => (
@@ -1027,7 +1034,7 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       )}
       {routineFailed && <RoutineFailed />}
       {/* The profile's country, as the editor's card (the Reviewer, #278); none: the connection's. */}
-      {helpOpen && <SafetyCard country={country} onClose={() => setHelpOpen(false)} />}
+      {helpOpen && <SafetyCard country={country} onClose={closeHelp} />}
       {errorKey && (
         <p role="alert" data-testid="checkin-error" className="mt-4 font-medium text-accent">
           {t(errorKey)}

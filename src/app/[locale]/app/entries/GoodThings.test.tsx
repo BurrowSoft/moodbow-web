@@ -87,6 +87,7 @@ describe("Three good things", () => {
     fireEvent.change(field(1), { target: { value: "Some days I want to die." } });
     fireEvent.click(screen.getByTestId("entry-save"));
     expect(await screen.findByTestId("safety-card")).toHaveTextContent(messages.safety.safetyBody);
+    await waitFor(() => expect(screen.getByTestId("entry-save")).not.toHaveAttribute("aria-disabled"));
     expect(push).not.toHaveBeenCalled();
     fireEvent.click(screen.getByTestId("safety-close"));
     await waitFor(() => expect(field(1)).toHaveFocus());
@@ -99,6 +100,7 @@ describe("Three good things", () => {
     fireEvent.change(field(2), { target: { value: "I want to die" } });
     fireEvent.click(screen.getByTestId("entry-save"));
     expect(await screen.findByTestId("safety-card")).toBeInTheDocument();
+    expect(await screen.findByTestId("entry-error")).toBeInTheDocument();
   });
 
   it("its draft is its own: kept under its key, back in its fields, never in Write's", async () => {
