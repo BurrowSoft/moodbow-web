@@ -3,15 +3,24 @@ import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
 
-// Welcome's store badge (decision 185, UX 13 Nov): Google Play's, as Home has it, once the listing is public; nothing before
-// (no "coming soon" on the way into the journal), and nothing on an iPhone or iPad (UX, 25 Dec 2026). The Play link is the
-// shared one, with decision 79's campaign referrer added in the browser.
+// Welcome's store line (decision 185, UX 13 Nov): Home's words and links once a store is public,
+// nothing before (no "coming soon" on the way into the journal). The Play link is the shared one,
+// with decision 79's campaign referrer added in the browser.
 let met: string[] = [];
 vi.mock("@/lib/conditions", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/conditions")>()),
   conditionMet: (id: string) => met.includes(id),
   pageGate: () => "shown",
 }));
+vi.mock("@/lib/stores", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/stores")>();
+  return {
+    ...real,
+    APP_STORE_ID: "123",
+    APP_STORE_URL: real.appStoreUrl("123"),
+    liveStores: () => real.liveStores((id) => met.includes(id), "123"),
+  };
+});
 vi.mock("next-intl/server", () => ({
   setRequestLocale: () => {},
   getTranslations: async (ns: keyof typeof messages) => (key: string) => (messages[ns] as Record<string, string>)[key],
@@ -34,56 +43,34 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 const { default: WelcomePage } = await import("./page");
-afterEach(() => {
-  cleanup();
-  vi.restoreAllMocks();
-  Reflect.deleteProperty(navigator, "maxTouchPoints");
-});
+afterEach(cleanup);
 
 const h = messages.home;
-const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
-const ANDROID = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36";
-const COMPUTER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36";
-const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
-const renderWelcome = async (ua = COMPUTER, touch = 0) => {
-  vi.spyOn(navigator, "userAgent", "get").mockReturnValue(ua);
-  Object.defineProperty(navigator, "maxTouchPoints", { value: touch, configurable: true });
-  return render(await WelcomePage({ params: Promise.resolve({ locale: "en" }) } as PageProps<"/[locale]/welcome">));
-};
+const renderWelcome = async () => render(await WelcomePage({ params: Promise.resolve({ locale: "en" }) } as PageProps<"/[locale]/welcome">));
 
-describe("Welcome's store badge", () => {
-  it("the listing not public: nothing at all, not even coming soon", async () => {
+describe("Welcome's store line", () => {
+  it("no store public: nothing at all, not even coming soon", async () => {
     met = [];
     await renderWelcome();
     expect(screen.queryByTestId("welcome-stores")).toBeNull();
   });
 
-  it.each([
-    ["an Android phone", ANDROID, 5],
-    ["a computer", COMPUTER, 0],
-    ["a Mac with no touch", MAC, 0],
-  ])("the listing public, %s: Google Play's official badge, to the listing", async (_device, ua, touch) => {
+  it("Google Play public: Get the app: Google Play, to the listing, with no App Store", async () => {
     met = ["play-live"];
-    await renderWelcome(ua, touch);
-    const play = screen.getByTestId("welcome-store-play");
-    expect(play).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.burrowsoft.moodbow");
-    expect(play.querySelector("img")).toHaveAttribute("src", "/badges/google-play-en.png");
-    expect(play.querySelector("img")).toHaveAttribute("alt", h.storeBadgePlay);
-    expect(screen.getByTestId("welcome-stores").querySelectorAll("a")).toHaveLength(1);
-    // This is also what the server sends an iPhone: there the stylesheet hides it before any script runs.
-    expect(screen.getByTestId("welcome-stores").parentElement).toHaveClass("contents", "supports-[-webkit-touch-callout:none]:hidden");
+    await renderWelcome();
+    expect(screen.getByTestId("welcome-stores")).toHaveTextContent(`${h.storeGetApp} ${h.storeGooglePlay}`);
+    expect(screen.getByTestId("welcome-store-play")).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.burrowsoft.moodbow");
+    expect(screen.queryByTestId("welcome-store-appstore")).toBeNull();
   });
 
-  it.each([
-    ["an iPhone", IPHONE],
-    ["an iPad, which says it's a Mac", MAC],
-  ])("the listing public, %s: no badge, no link to a store, and nothing after the slides", async (_device, ua) => {
-    met = ["play-live"];
-    const { container } = await renderWelcome(ua, 5);
-    expect(screen.queryByTestId("welcome-stores")).toBeNull();
-    expect(container.querySelector('a[href*="google.com"], a[href*="apple.com"]')).toBeNull();
-    // The column holds the logo's box and the slides (mocked away here), and no empty box for a badge.
-    expect(screen.getByTestId("welcome-column").children).toHaveLength(1);
+  it("both public: both links, as the official badges (UX & PM, 17 Nov)", async () => {
+    met = ["play-live", "appstore-live"];
+    await renderWelcome();
+    expect(screen.getByTestId("welcome-store-play")).toBeInTheDocument();
+    expect(screen.getByTestId("welcome-store-appstore")).toHaveAttribute("href", "https://apps.apple.com/app/id123");
+    expect(screen.getByTestId("welcome-badges")).toBeInTheDocument();
+    expect(screen.getByTestId("welcome-store-appstore").querySelector("img")).toHaveAttribute("src", "/badges/app-store-en.svg");
+    expect(screen.getByTestId("welcome-store-play").querySelector("img")).toHaveAttribute("src", "/badges/google-play-en.png");
   });
 });
 

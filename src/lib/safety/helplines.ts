@@ -28,6 +28,7 @@ export const telHref = (dial: string) => `tel:${dial.replace(/[^\d+*#]/g, "").re
 
 // iOS won't open a tel: link with * or #: there such a number is to be typed (ShortCodeLine → DialByHand; the
 // app's S14, UX 23 Nov); Android and computers keep the link. iPadOS says it's a Mac, but has a touch screen.
+// TryAppButton uses isIos too.
 export const isShortCode = (dial: string) => /[*#]/.test(dial);
 export const isIos = (userAgent: string, touchPoints: number) => /iPad|iPhone|iPod/.test(userAgent) || (userAgent.includes("Macintosh") && touchPoints > 1);
 

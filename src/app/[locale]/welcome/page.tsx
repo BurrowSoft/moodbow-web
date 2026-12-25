@@ -8,8 +8,8 @@ import type { Locale } from "@/i18n/routing";
 import { Logo } from "@/components/Logo";
 import { pageGate } from "@/lib/conditions";
 import { pageMetadata } from "@/lib/metadata";
-import { liveStores } from "@/lib/stores";
-import { DeviceOnly } from "@/components/DeviceOnly";
+import { APP_STORE_URL, liveStores } from "@/lib/stores";
+import { PlayStoreLink } from "@/components/PlayStoreLink";
 import { StoreBadges } from "@/components/StoreBadges";
 import { GetHelpNow } from "@/components/SafetyCard";
 import { WelcomeSlides } from "./WelcomeSlides";
@@ -34,6 +34,7 @@ export default async function WelcomePage({ params }: PageProps<"/[locale]/welco
   const tc = await getTranslations("common");
   const th = await getTranslations("home");
   const stores = liveStores();
+  const storeLink = "font-medium text-accent underline underline-offset-4";
 
   return (
     <main id="main" className="relative flex flex-1 flex-col items-center justify-center px-[24px] py-16 [overflow-wrap:anywhere]">
@@ -55,15 +56,29 @@ export default async function WelcomePage({ params }: PageProps<"/[locale]/welco
         <Suspense>
           <WelcomeSlides />
         </Suspense>
-        {/* Google Play's official badge, once the listing is public (decision 185, play-live), on every device but an
-            iPhone or iPad, as Home has it (UX, 25 Dec). Nothing before then: no "coming soon" on the way into the
-            journal. */}
-        {stores.play && (
-          <DeviceOnly hideOn="ios">
-            <div className="mt-10" data-testid="welcome-stores">
-              <StoreBadges locale={locale as Locale} label={th("storeBadgePlay")} testId="welcome" />
-            </div>
-          </DeviceOnly>
+        {/* The app's stores, once each listing is public (decision 185, play-live / appstore-live):
+            Home's words and links, on every device (the footer's button offers Play on Android
+            phones only). Nothing before then: no "coming soon" on the way into the journal. */}
+        {/* From the App Store launch, the official badges for both (UX & PM, 17 Nov). */}
+        {stores.appStore ? (
+          <div className="mt-10" data-testid="welcome-stores">
+            <StoreBadges stores={stores} locale={locale as Locale} labels={{ play: th("storeBadgePlay"), appStore: th("storeBadgeAppStore") }} testId="welcome" />
+          </div>
+        ) : stores.play && (
+          <p className="mt-10 text-center leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))] text-muted" data-testid="welcome-stores">
+            {th("storeGetApp")}{" "}
+            {stores.play && (
+              <PlayStoreLink testId="welcome-store-play" className={storeLink}>
+                {th("storeGooglePlay")}
+              </PlayStoreLink>
+            )}
+            {stores.play && stores.appStore && <span aria-hidden="true"> · </span>}
+            {stores.appStore && (
+              <a href={APP_STORE_URL!} data-testid="welcome-store-appstore" data-count="cta_store_appstore" className={storeLink}>
+                {th("storeAppStore")}
+              </a>
+            )}
+          </p>
         )}
       </div>
     </main>

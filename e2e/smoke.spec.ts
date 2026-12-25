@@ -16,9 +16,9 @@ const LEGAL = conditions["privacy-text-approved"].met && conditions["terms-text-
 
 test.describe("home", () => {
   test("English at /", async ({ page }, testInfo) => {
-    // The mobile project is a Pixel (Android): Start opens Google Play there (components/StartLink; UX, 12 Dec).
+    // The mobile project is a Pixel (Android): from the App Store launch, a phone sees only its own store's badge,
+    // and Start opens that store (components/DeviceOnly, StartLink; Vitor, 12 Dec).
     const android = testInfo.project.name === "mobile";
-    const play = conditions["play-live"].met;
     await page.goto("/");
     await expect(page).toHaveTitle("Moodbow — A private journal for your days");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -30,7 +30,8 @@ test.describe("home", () => {
     // The web journal is live (launch step): Start and Sign in, no Coming
     // soon and no Get notified.
     // Start goes straight to Create account (1.3 §6).
-    if (android && play) await expect(page.getByTestId("home-start")).toHaveAttribute("href", /^https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.burrowsoft\.moodbow/);
+    const phoneStore = android && conditions["appstore-live"].met && conditions["play-live"].met;
+    if (phoneStore) await expect(page.getByTestId("home-start")).toHaveAttribute("href", /^https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.burrowsoft\.moodbow/);
     else await expect(page.getByTestId("home-start")).toHaveAttribute("href", "/sign-up");
     await expect(page.getByTestId("home-sign-in")).toHaveAttribute("href", "/sign-in");
     await expect(page.getByTestId("home-coming-soon")).toHaveCount(0);
@@ -40,68 +41,40 @@ test.describe("home", () => {
     for (const title of ["A 10-second check-in", ai ? "Write it. Moodbow writes back." : "Write about your day", "See what goes together in your days", "Private by design"]) {
       await expect(page.getByRole("heading", { level: 2, name: title })).toBeVisible();
     }
-    // No AI claim while AI isn't live.
+    // No AI claim while AI isn't live; store badges are text only.
     await expect(page.getByText("Moodbow writes back")).toHaveCount(ai ? 1 : 0);
     if (!ai) await expect(page.getByText(/\bAI\b/)).toHaveCount(0);
-    // Google Play's badge, big and first in the hero, once the listing is public (play-live); before it, a line of text.
+    // Follows each store's flag, so a launch-day flip passes on its own.
+    const play = conditions["play-live"].met;
+    const appStore = conditions["appstore-live"].met;
     const storeLine = page.getByTestId("home-stores");
-    if (play) await expect(page.getByTestId("home-store-play")).toBeVisible();
-    else await expect(storeLine).toContainText("Coming soon to Google Play");
-    await expect(storeLine.getByRole("link")).toHaveCount(Number(play));
-    // Decision 274: under the buttons (and above the line of text, before the listing is public), muted; and no price anywhere on the page.
+    // From the App Store launch, the official badges, big and first in the hero (Vitor, 12 Dec); on a computer
+    // (this test's browser) both stores show. Before it, the text line.
+    if (appStore && android) {
+      await expect(page.getByTestId("home-store-appstore")).toHaveCount(0);
+      if (play) await expect(page.getByTestId("home-store-play")).toBeVisible();
+      await expect(storeLine.getByRole("link")).toHaveCount(Number(play));
+    } else if (appStore) {
+      await expect(page.getByTestId("home-store-appstore")).toBeVisible();
+      if (play) await expect(page.getByTestId("home-store-play")).toBeVisible();
+      await expect(storeLine.getByRole("link")).toHaveCount(Number(play) + 1);
+    } else {
+      await expect(storeLine).toContainText(play ? "Coming soon to the App Store" : "Coming soon to Google Play and the App Store");
+      await expect(storeLine.getByRole("link")).toHaveCount(Number(play));
+    }
+    // Decision 274: under the buttons (and above the text store line, before the App Store launch), muted; and no price anywhere on the page.
     const free = page.getByTestId("home-free");
     await expect(free).toHaveText("Free to journal. No ads, ever.");
     const [signIn, freeBox, stores] = await Promise.all([page.getByTestId("home-sign-in").boundingBox(), free.boundingBox(), storeLine.boundingBox()]);
     expect(freeBox!.y).toBeGreaterThanOrEqual(signIn!.y + signIn!.height);
-    if (play) {
-      // The badge sits above Start (the hero's main button); the free line stays under the buttons.
+    if (appStore) {
+      // The badges sit above Start (the hero's main buttons); the free line stays under the buttons.
       const start = await page.getByTestId("home-start").boundingBox();
       expect(stores!.y + stores!.height).toBeLessThanOrEqual(start!.y);
     } else {
       expect(freeBox!.y + freeBox!.height).toBeLessThanOrEqual(stores!.y);
     }
     expect(await page.locator("main").innerText()).not.toMatch(/[€$£¥฿₫₹]|US\$|R\$|\d+[.,]\d{2}\b|a year\b/);
-  });
-
-  // The website offers no iPhone app (UX, 25 Dec): the web journal, nothing of a store, and no empty space where it was.
-  test.describe("on an iPhone", () => {
-    // The page goes by the browser's own words alone (components/DeviceOnly), so Chromium can say them.
-    test.use({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1", viewport: { width: 390, height: 844 } });
-    test("home and Welcome: the web journal, no store, no line about the app, no gap", async ({ page }, testInfo) => {
-      test.skip(testInfo.project.name !== "mobile", "a phone, once");
-      const stores = page.locator('a[href*="play.google.com"], a[href*="apple.com"]');
-      await page.goto("/");
-      for (const id of ["home-stores", "home-new-bo2", "home-meet-bo"]) await expect(page.getByTestId(id)).toHaveCount(0);
-      await expect(stores).toHaveCount(0);
-      await expect(page.locator('meta[name="apple-itunes-app"]')).toHaveCount(0);
-      await expect(page.getByTestId("home-start")).toHaveAttribute("href", "/sign-up");
-      await expect(page.getByTestId("try-app")).toHaveAttribute("href", "/welcome");
-      // From the hero's words to the buttons, to the free line, to the first card.
-      const boxes = await Promise.all([page.locator("main h1 + p"), page.getByTestId("home-start"), page.getByTestId("home-sign-in"), page.getByTestId("home-free"), page.getByTestId("home-feature-checkIn")].map((l) => l.boundingBox()));
-      const [words, start, signIn, free, card] = boxes.map((b) => ({ top: b!.y, bottom: b!.y + b!.height }));
-      for (const [above, below] of [[words, start], [signIn, free], [free, card]]) {
-        expect(below.top - above.bottom).toBeGreaterThanOrEqual(0);
-        expect(below.top - above.bottom).toBeLessThanOrEqual(64);
-      }
-      await page.goto("/welcome");
-      await expect(page.getByTestId("welcome-column")).toBeVisible();
-      await expect(page.getByTestId("welcome-stores")).toHaveCount(0);
-      await expect(stores).toHaveCount(0);
-      await expect(page.locator('meta[name="apple-itunes-app"]')).toHaveCount(0);
-    });
-  });
-
-  // Before any script runs, the stylesheet hides them on an iPhone or iPad: only browsers there know
-  // -webkit-touch-callout. Chromium can't apply that rule, so it's read in the files the page loads.
-  test("the stylesheet hides the app's parts on an iPhone, after the class it undoes", async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== "mobile", "the same files everywhere; once is enough");
-    await page.goto("/");
-    const files = await page.locator('link[rel="stylesheet"]').evaluateAll((links) => links.map((link) => (link as HTMLLinkElement).href));
-    const css = (await Promise.all(files.map(async (file) => (await page.request.get(file)).text()))).join("\n");
-    const box = css.search(/\.contents\s*\{\s*display:\s*contents\b/);
-    const hidden = css.search(/@supports\s*\(-webkit-touch-callout:\s*none\)\s*\{(?:[^{}]*\{)?\s*display:\s*none\b/);
-    expect(box).toBeGreaterThan(-1);
-    expect(hidden).toBeGreaterThan(box);
   });
 
   test("200% zoom on a phone (a 160 px page): nothing scrolls sideways (Web Tester, #65)", async ({ page }) => {

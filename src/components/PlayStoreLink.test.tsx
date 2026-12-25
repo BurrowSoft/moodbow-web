@@ -15,7 +15,7 @@ afterEach(() => {
 });
 
 const link = () => screen.getByTestId("play");
-const LABEL = messages.home.storeBadgePlay;
+const LABEL = messages.home.storeGooglePlay;
 
 describe("PlayStoreLink", () => {
   it("landed with our campaign labels: the referrer carries them (and nothing else from the address)", () => {
