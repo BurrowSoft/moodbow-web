@@ -3,22 +3,13 @@ import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
 
-// Home's store line in the states that need the App Store's id, which doesn't exist yet: each
-// store goes public on its own day (decision 185). home.test.tsx has the states without it.
+// Home by device (UX, 25 Dec 2026). The website offers no iPhone app: an iPhone or iPad gets the web journal, with no
+// store and nothing about the app. An Android phone and a computer get Google Play's badge, 2.0's line and Meet Bo.
 let met: string[] = [];
 vi.mock("@/lib/conditions", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/conditions")>()),
   conditionMet: (id: string) => met.includes(id),
 }));
-vi.mock("@/lib/stores", async (importOriginal) => {
-  const real = await importOriginal<typeof import("@/lib/stores")>();
-  return {
-    ...real,
-    APP_STORE_ID: "123",
-    APP_STORE_URL: real.appStoreUrl("123"),
-    liveStores: () => real.liveStores((id) => met.includes(id), "123"),
-  };
-});
 vi.mock("next-intl/server", () => ({
   setRequestLocale: () => {},
   getTranslations: async (ns: keyof typeof messages) => (key: string) => (messages[ns] as Record<string, string>)[key],
@@ -32,50 +23,69 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 vi.mock("@/components/Logo", () => ({ Logo: () => null }));
 const { default: HomePage } = await import("./page");
-afterEach(cleanup);
+
+const LIVE = ["web-journal-live", "play-live", "app-bo-two", "ai-live"];
+const PLAY = "https://play.google.com/store/apps/details?id=com.burrowsoft.moodbow";
+const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
+const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
+const ANDROID = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36";
 
 const h = messages.home;
-const renderHome = async () => render(await HomePage({ params: Promise.resolve({ locale: "en" }) } as PageProps<"/[locale]">));
+const renderHome = async (ua: string, touch = 0) => {
+  vi.spyOn(navigator, "userAgent", "get").mockReturnValue(ua);
+  Object.defineProperty(navigator, "maxTouchPoints", { value: touch, configurable: true });
+  return render(await HomePage({ params: Promise.resolve({ locale: "en" }) } as PageProps<"/[locale]">));
+};
 
-describe("Home's store line, with the App Store's id set", () => {
-  it("the App Store alone: its link, and Google Play's coming soon", async () => {
-    met = ["appstore-live"];
-    await renderHome();
-    expect(screen.getByTestId("home-store-appstore")).toHaveAttribute("href", "https://apps.apple.com/app/id123");
-    expect(screen.queryByTestId("home-store-play")).toBeNull();
-    expect(screen.getByTestId("home-stores")).toHaveTextContent(h.storeSoonPlay);
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  Reflect.deleteProperty(navigator, "maxTouchPoints");
+});
+
+describe("Home on an iPhone or iPad", () => {
+  it.each([
+    ["iPhone", IPHONE],
+    ["iPad, which says it's a Mac", MAC],
+  ])("%s: the web journal, no store, no line about the app and no Meet Bo", async (_device, ua) => {
+    met = LIVE;
+    const { container } = await renderHome(ua, 5);
+    expect(screen.getByTestId("home-start")).toHaveAttribute("href", "/sign-up");
+    expect(screen.getByTestId("home-start")).toHaveAttribute("data-count", "cta_home_start");
+    expect(screen.getByTestId("home-sign-in")).toHaveAttribute("href", "/sign-in");
+    for (const id of ["home-stores", "home-store-play", "home-new-bo2", "home-meet-bo"]) expect(screen.queryByTestId(id), id).toBeNull();
+    expect(container.querySelector('a[href*="google.com"], a[href*="apple.com"]')).toBeNull();
   });
 
-  it("both: both links, and nothing coming soon", async () => {
-    met = ["play-live", "appstore-live"];
-    await renderHome();
-    expect(screen.getByTestId("home-store-appstore")).toBeInTheDocument();
-    expect(screen.getByTestId("home-store-play")).toBeInTheDocument();
-    expect(screen.getByTestId("home-stores")).not.toHaveTextContent(h.storeSoonPlay);
-    expect(screen.getByTestId("home-stores")).not.toHaveTextContent(h.storeSoonAppStore);
-  });
-
-  it("the flag still decides: with the id set and the flag off, coming soon", async () => {
-    met = [];
-    await renderHome();
-    expect(screen.getByTestId("home-stores")).toHaveTextContent(h.storeSoon);
-    expect(screen.getByTestId("home-stores").querySelector("a")).toBeNull();
+  it("nothing is left where they were: the buttons follow the hero's words, and the three cards follow the free line", async () => {
+    met = LIVE;
+    await renderHome(IPHONE, 5);
+    expect(screen.getByTestId("home-start").parentElement!.previousElementSibling).toHaveTextContent(h.heroSub);
+    const free = screen.getByTestId("home-free");
+    expect(screen.getByTestId("home-start").parentElement!.nextElementSibling).toBe(free);
+    expect(free.nextElementSibling).toBeNull();
+    expect(free.closest("section")!.nextElementSibling).toBe(screen.getByTestId("home-feature-checkIn").closest("ul"));
   });
 });
 
-describe("Home's badges (UX & PM, 17 Nov): the official art from the App Store launch on", () => {
-  it("App Store live: badges, not text links, for both stores together", async () => {
-    met = ["play-live", "appstore-live"];
-    await renderHome();
-    expect(screen.getByTestId("home-badges")).toBeInTheDocument();
-    expect(screen.getByTestId("home-store-appstore").querySelector("img")).toHaveAttribute("src", "/badges/app-store-en.svg");
-    expect(screen.getByTestId("home-store-play").querySelector("img")).toHaveAttribute("src", "/badges/google-play-en.png");
-  });
-
-  it("Play alone: still the text link (the badges wait for the App Store)", async () => {
-    met = ["play-live"];
-    await renderHome();
-    expect(screen.queryByTestId("home-badges")).toBeNull();
-    expect(screen.getByTestId("home-store-play").querySelector("img")).toBeNull();
+describe("Home on an Android phone and a computer", () => {
+  it.each([
+    ["an Android phone", ANDROID, 5, PLAY],
+    ["a computer (a Mac with no touch)", MAC, 0, "/sign-up"],
+  ])("%s: Google Play's badge above the buttons, 2.0's line under it, and Meet Bo", async (_device, ua, touch, start) => {
+    met = LIVE;
+    await renderHome(ua, touch);
+    const play = screen.getByTestId("home-store-play");
+    expect(play).toHaveAttribute("href", PLAY);
+    expect(play).toHaveAttribute("data-count", "cta_store_play");
+    expect(play.querySelector("img")).toHaveAttribute("src", "/badges/google-play-en.png");
+    expect(play.querySelector("img")).toHaveAttribute("alt", h.storeBadgePlay);
+    expect(screen.getByTestId("home-stores").querySelectorAll("a")).toHaveLength(1);
+    expect(screen.getByTestId("home-stores").compareDocumentPosition(screen.getByTestId("home-start")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByTestId("home-stores").contains(screen.getByTestId("home-new-bo2"))).toBe(true);
+    expect(screen.getByTestId("home-meet-bo")).toBeInTheDocument();
+    // This is also what the server sends an iPhone: there the stylesheet hides both before any script runs.
+    for (const id of ["home-stores", "home-meet-bo"]) expect(screen.getByTestId(id).parentElement, id).toHaveClass("contents", "supports-[-webkit-touch-callout:none]:hidden");
+    expect(screen.getByTestId("home-start")).toHaveAttribute("href", start);
   });
 });

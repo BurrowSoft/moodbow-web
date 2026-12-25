@@ -5,7 +5,6 @@ import { useSyncExternalStore } from "react";
 const noSubscribe = () => () => {};
 
 export type Device = "ios" | "android" | "other";
-type HideOn = Device | "none";
 
 // The visitor's phone, from the browser's user agent (iPadOS reports as a Mac with touch).
 export function deviceFrom(ua: string, touchMac = false): Device {
@@ -17,10 +16,13 @@ export function deviceFrom(ua: string, touchMac = false): Device {
 export const clientDevice = (): Device =>
   deviceFrom(navigator.userAgent, /\bMacintosh\b/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
-// Hides its children on the given device, so a phone sees only its own store (Vitor, 12 Dec).
-// The server renders everything (no device known there: crawlers, no-JS and computers see both
-// stores); the browser then hides the other phone's store.
-export function DeviceOnly({ hideOn, children }: { hideOn: HideOn; children: React.ReactNode }) {
+// Hides its children on the given device: Google Play's badge and the words about the Android app, on an
+// iPhone or iPad (UX, 12 and 25 Dec). The server renders everything (no device known there: crawlers,
+// no-JS and computers see it); the browser then takes it out. On an iPhone or iPad the stylesheet hides it
+// before any script runs, so it doesn't show for a moment: only browsers there know -webkit-touch-callout.
+// Everywhere else the box around it has no layout of its own (contents).
+export function DeviceOnly({ hideOn, children }: { hideOn: Device; children: React.ReactNode }) {
   const device = useSyncExternalStore(noSubscribe, clientDevice, () => "other" as Device);
-  return device === hideOn ? null : <>{children}</>;
+  if (device === hideOn) return null;
+  return hideOn === "ios" ? <div className="contents supports-[-webkit-touch-callout:none]:hidden">{children}</div> : <>{children}</>;
 }

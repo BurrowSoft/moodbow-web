@@ -1,18 +1,11 @@
 import { conditionMet } from "@/lib/conditions";
 
-// The app's store listings (runbook 0.9, decision 185). Each store shows on
-// the web only once its condition is met (play-live / appstore-live) AND its
-// link exists, so a met condition can never render a dead link. The official
-// badge art waits for the live listings (UX): neutral text links until then.
+// The app's store listing (runbook 0.9, decision 185): Google Play, shown on
+// the web once its condition is met (play-live). The website offers no iPhone
+// app, so there's no App Store here and no condition for it (UX, 25 Dec 2026;
+// noAppStore.test.ts).
 export const PLAY_PACKAGE = "com.burrowsoft.moodbow";
 export const PLAY_URL = `https://play.google.com/store/apps/details?id=${PLAY_PACKAGE}`;
-// The numeric App Store id (iPhone 1.4.6 is live, 11 Dec 2026). The badges still
-// wait for the appstore-live condition; /api/get (the video smart link) uses it now.
-// A test fails if appstore-live is met without an id.
-export const APP_STORE_ID: string | null = "6824469255";
-// No country in the path, so Apple sends each person to their own store.
-export const appStoreUrl = (id: string) => `https://apps.apple.com/app/id${id}`;
-export const APP_STORE_URL: string | null = APP_STORE_ID === null ? null : appStoreUrl(APP_STORE_ID);
 
 // The app's backup screen, from a browser on Android (decision 216; the
 // Mobile Dev's contract for app PR C): moodbow://app/me/backup as an intent
@@ -33,8 +26,8 @@ export function openAppFallback(playLive: boolean, pageUrl: string): string {
   return playLive ? PLAY_URL : `${pageUrl}?result=email_changed&app=missing`;
 }
 
-export type LiveStores = { play: boolean; appStore: boolean };
+export type LiveStores = { play: boolean };
 
-export function liveStores(met: (id: "play-live" | "appstore-live") => boolean = conditionMet, appStoreId: string | null = APP_STORE_ID): LiveStores {
-  return { play: met("play-live"), appStore: met("appstore-live") && appStoreId !== null };
+export function liveStores(met: (id: "play-live") => boolean = conditionMet): LiveStores {
+  return { play: met("play-live") };
 }

@@ -17,7 +17,6 @@ export const TAP_EVENTS = [
   "cta_home_notify",
   "cta_home_security",
   "cta_store_play",
-  "cta_store_appstore",
   "cta_try_app",
   "welcome_next",
   "welcome_skip",

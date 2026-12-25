@@ -1,12 +1,12 @@
 <!--
   Spanish of content/legal/en/terms.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 71cafe66f4e89c55cf9998246d69dda04709aa082d518aa5dce5b223837155a2
+  en-sha256: e3d70fde6124a85773de690829189965ba3fc03f36a07e1c332761e8c0d969da
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
 ## Términos de uso de Moodbow
-Última actualización: 24 de diciembre de 2026
+Última actualización: 25 de diciembre de 2026
 
 Estos términos son un acuerdo entre tú y Vitor Carvalho, que opera como BurrowSoft (297 Moo 1, Baan Sanian, Mueang Nan, Nan 55000, Tailandia), sobre el uso de Moodbow, la app y el sitio web moodbow.com. Al crear una cuenta, los aceptas.
 
@@ -34,7 +34,7 @@ El diario (escribir, registros, la cronología, la ayuda y la exportación) es g
 
 {pending:plus|app_plus}
 ### Moodbow Plus
-{pending:!app_two_two}Moodbow Plus es una suscripción anual opcional que añade funciones para profundizar.{/pending}{pending:app_two_two}Moodbow Plus es una suscripción opcional que añade funciones para profundizar. En Google Play y el App Store puedes elegir un plan mensual o uno anual; en moodbow.com es anual.{/pending} Lo que incluye se indica en la app y en moodbow.com, y puede cambiar con el tiempo. El diario en sí, la ayuda y el control de tus datos siguen siendo gratis.
+{pending:!app_two_two}Moodbow Plus es una suscripción anual opcional que añade funciones para profundizar.{/pending}{pending:app_two_two}Moodbow Plus es una suscripción opcional que añade funciones para profundizar. En Google Play puedes elegir un plan mensual o uno anual; en moodbow.com es anual.{/pending} Lo que incluye se indica en la app y en moodbow.com, y puede cambiar con el tiempo. El diario en sí, la ayuda y el control de tus datos siguen siendo gratis.
 
 **El precio.** {pending:!app_two_two}Antes de suscribirte, ves el precio anual en tu moneda.{/pending}{pending:app_two_two}Antes de suscribirte, ves el precio del plan que elijas en tu moneda.{/pending} Incluye el IVA u otros impuestos sobre las ventas cuando la ley lo exige.
 
