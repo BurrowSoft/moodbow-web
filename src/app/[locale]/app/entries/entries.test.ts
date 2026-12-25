@@ -10,6 +10,10 @@ const eq = vi.fn(() => ({ maybeSingle }));
 const from = vi.fn(() => ({ select: () => ({ eq }) }));
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: async () => ({ rpc, from }) }));
 vi.mock("next-intl/server", () => ({ getLocale: async () => "en" }));
+// The page the request was sent from, as the proxy puts it there (lib/pageLocale.ts).
+let sentFrom: string | null = null;
+vi.mock("next/headers", () => ({ headers: async () => new Headers(sentFrom === null ? {} : { "x-moodbow-page-path": sentFrom }) }));
+vi.mock("@/i18n/routing", () => ({ routing: { locales: ["en", "fr"], defaultLocale: "en" } }));
 class Redirect {
   constructor(public args: { href: string; locale: string }) {}
 }
@@ -36,6 +40,7 @@ beforeEach(() => {
   rpc.mockReset();
   maybeSingle.mockReset();
   eq.mockClear();
+  sentFrom = null;
 });
 
 describe("parseEntry", () => {
@@ -192,5 +197,43 @@ describe("deleteEntry", () => {
     rpc.mockReset();
     expect(await go({ id: "x" })).toEqual({ status: "error" });
     expect(rpc).not.toHaveBeenCalled();
+  });
+
+  // A Delete that waited behind another request is sent from the page they went to meanwhile (UX, 25 Dec).
+  describe("only takes them back from the entry's own page", () => {
+    const from = "/app/timeline/2026-10-01";
+    beforeEach(() => {
+      rpc.mockResolvedValue({ data: null, error: null });
+    });
+
+    it("still there, in any language: back where it was opened from", async () => {
+      for (const page of [`/app/entries/${ID}`, `/fr/app/entries/${ID}`, `/app/entries/${ID.toUpperCase()}`]) {
+        sentFrom = page;
+        expect(((await go({ id: ID, from })) as Redirect).args, page).toEqual({ href: from, locale: "en" });
+      }
+    });
+
+    it("gone to any other page: it's deleted, and they stay there", async () => {
+      for (const page of ["/app/write", "/fr/app/write", "/app/write/good-things", "/app/entries/11111111-2222-4333-8444-555555555555", "/app", "/fr/app/timeline", "/app/timeline/2026-10-01", "/app/me/letters", "/help"]) {
+        rpc.mockClear();
+        sentFrom = page;
+        expect(await go({ id: ID, from }), page).toEqual({ status: "deleted" });
+        expect(rpc, page).toHaveBeenCalledWith("delete_entry", { p_id: ID });
+      }
+    });
+
+    it("deleted on another device meanwhile: the same", async () => {
+      rpc.mockResolvedValue({ data: null, error: { message: "not_found" } });
+      sentFrom = "/app";
+      expect(await go({ id: ID, from })).toEqual({ status: "deleted" });
+    });
+
+    it("a failure is one wherever they are, and an ended session still goes to sign-in", async () => {
+      sentFrom = "/app/write";
+      rpc.mockResolvedValue({ data: null, error: { message: "boom" } });
+      expect(await go({ id: ID, from })).toEqual({ status: "error" });
+      rpc.mockResolvedValue({ data: null, error: { message: "not_authenticated" } });
+      expect(((await go({ id: ID, from })) as Redirect).args.href).toBe("/sign-in");
+    });
   });
 });

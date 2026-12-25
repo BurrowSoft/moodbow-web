@@ -23,6 +23,7 @@ async function signedIn(page: Page, email: string) {
   await expect(page.getByTestId("checkin-card")).toBeVisible({ timeout: 15_000 });
   return (await userSession(email, pass)).client;
 }
+type Client = Awaited<ReturnType<typeof signedIn>>;
 
 // The requests a page's buttons send: the first one from `path` never gets an answer (it stands for a slow one, and never
 // reaches the server), so whatever comes after it waits. sent: the page each one went to.
@@ -70,35 +71,124 @@ test("Stop sharing, then Back at once: the link is stopped", async ({ page }) =>
   }
 });
 
+async function saveEntry(client: Client, date: string, body: string) {
+  const id = randomUUID();
+  const { error } = await client.rpc("save_entry", { p_id: id, p_date: date, p_body: body, p_is_moment: false, p_expected_updated_at: null });
+  if (error) throw new Error(`save_entry failed: ${error.message}`);
+  return id;
+}
+
+const entriesLeft = (client: Client) => async () => {
+  const { count, error } = await client.from("entries").select("id", { count: "exact", head: true });
+  if (error) throw new Error(`counting the entries failed: ${error.message}`);
+  return count;
+};
+
+// Delete, confirmed on an entry opened from the Timeline, while its star is still saving: it waits. The star is the slow one
+// here. Reflect would be the usual one, but it asks the AI.
+async function deleteWaiting(page: Page, id: string) {
+  const sent = await firstNeverAnswered(page, /\/app\/entries\/[0-9a-f-]{36}(\?|$)/);
+  await page.goto(`/app/entries/${id}?from=%2Fapp%2Ftimeline`);
+  // Tapped until the page answers: before its code has run, a tap does nothing. While the save is out, another does neither.
+  await expect(async () => {
+    await page.getByTestId("entry-moment-toggle").click();
+    expect(sent).toEqual([`/app/entries/${id}`]);
+  }).toPass({ timeout: 15_000 });
+  await page.getByTestId("entry-more").click();
+  await page.getByTestId("entry-menu-delete").click();
+  await page.getByTestId("entry-delete-confirm").click();
+  await expect(page.getByTestId("entry-delete-dialog")).toHaveCount(0);
+  return sent;
+}
+
+// The first request a page's buttons send from `path` waits on its way out until it's let go. answered: its answer is here,
+// and whatever that did to the page has had time to happen.
+async function keptBack(page: Page, path: string) {
+  const isIt = (r: { method(): string; url(): string; headers(): Record<string, string> }) => r.method() === "POST" && !!r.headers()["next-action"] && new URL(r.url()).pathname === path;
+  let letGo = () => {};
+  const gate = new Promise<void>((go) => (letGo = go));
+  await page.route((url) => url.pathname === path, async (route) => {
+    if (isIt(route.request())) await gate;
+    return route.continue();
+  });
+  const answer = page.waitForResponse((r) => isIt(r.request()), { timeout: 80_000 });
+  answer.catch(() => {});
+  const answered = async () => {
+    await (await answer).finished();
+    await page.waitForTimeout(2_000);
+  };
+  return { letGo, answered };
+}
+
 test("Delete an entry while something else on it is still saving, then Today at once: the entry is gone", async ({ page }) => {
   const email = newEmail();
   try {
     const client = await signedIn(page, email);
-    const id = randomUUID();
-    const saved = await client.rpc("save_entry", { p_id: id, p_date: "2026-10-01", p_body: "A walk by the river.", p_is_moment: false, p_expected_updated_at: null });
-    if (saved.error) throw new Error(`save_entry failed: ${saved.error.message}`);
-
-    // The star is the slow one here. Reflect would be the usual one, but it asks the AI.
-    const sent = await firstNeverAnswered(page, /\/app\/entries\/[0-9a-f-]{36}(\?|$)/);
-    await page.goto(`/app/entries/${id}?from=%2Fapp`);
-    // Tapped until the page answers: before its code has run, a tap does nothing. While the save is out, another does neither.
-    await expect(async () => {
-      await page.getByTestId("entry-moment-toggle").click();
-      expect(sent).toEqual([`/app/entries/${id}`]);
-    }).toPass({ timeout: 15_000 });
-    await page.getByTestId("entry-more").click();
-    await page.getByTestId("entry-menu-delete").click();
-    await page.getByTestId("entry-delete-confirm").click();
+    const id = await saveEntry(client, "2026-10-01", "A walk by the river.");
+    const sent = await deleteWaiting(page, id);
+    const late = await keptBack(page, "/app");
+    late.letGo();
     await page.getByTestId("tab-today").click();
     await expect(page).toHaveURL(/\/app$/);
     await expect.poll(() => sent, { message: "Delete was sent from Today", timeout: 15_000 }).toEqual([`/app/entries/${id}`, "/app"]);
+    await expect.poll(entriesLeft(client), { message: "entries left", timeout: 30_000 }).toBe(0);
+    // They stay on Today: its answer doesn't take them to the Timeline, where the entry was opened from.
+    await late.answered();
+    await expect(page).toHaveURL(/\/app$/);
+    await expect(page.getByTestId("checkin-card")).toBeVisible();
+  } finally {
+    await cleanup(email);
+  }
+});
 
-    const left = async () => {
-      const { count, error } = await client.from("entries").select("id", { count: "exact", head: true });
-      if (error) throw new Error(`counting the entries failed: ${error.message}`);
-      return count;
-    };
-    await expect.poll(left, { message: "entries left", timeout: 30_000 }).toBe(0);
+test("the same, then the Timeline: the entry leaves the list they're looking at", async ({ page }) => {
+  const email = newEmail();
+  try {
+    const client = await signedIn(page, email);
+    const kept = await saveEntry(client, "2026-10-01", "The one that stays.");
+    const id = await saveEntry(client, "2026-10-02", "A walk by the river.");
+    const sent = await deleteWaiting(page, id);
+    const late = await keptBack(page, "/app/timeline");
+    await page.getByTestId("tab-timeline").click();
+    await expect(page).toHaveURL(/\/app\/timeline$/);
+    await expect.poll(() => sent, { message: "Delete was sent from the Timeline", timeout: 15_000 }).toEqual([`/app/entries/${id}`, "/app/timeline"]);
+    // It hasn't arrived yet, so the list still has the entry.
+    await expect(page.getByTestId(`timeline-entry-${id}`)).toBeVisible();
+    late.letGo();
+    await expect(page.getByTestId(`timeline-entry-${id}`)).toHaveCount(0, { timeout: 30_000 });
+    await expect(page.getByTestId(`timeline-entry-${kept}`)).toBeVisible();
+    await expect(page).toHaveURL(/\/app\/timeline$/);
+    expect(await entriesLeft(client)()).toBe(1);
+  } finally {
+    await cleanup(email);
+  }
+});
+
+test("the same, then writing something new: the entry is gone, and they're still writing", async ({ page }) => {
+  const email = newEmail();
+  try {
+    const client = await signedIn(page, email);
+    const id = await saveEntry(client, "2026-10-01", "A walk by the river.");
+    const sent = await deleteWaiting(page, id);
+    const late = await keptBack(page, "/app/write");
+    // Straight from the entry to Write: the key for a new entry.
+    await page.keyboard.press("n");
+    await expect(page).toHaveURL(/\/app\/write$/);
+    const box = page.getByTestId("entry-text");
+    await box.click();
+    await page.keyboard.type("Typed before it was gone");
+    await expect.poll(() => sent, { message: "Delete was sent from Write", timeout: 15_000 }).toEqual([`/app/entries/${id}`, "/app/write"]);
+    late.letGo();
+    await expect.poll(entriesLeft(client), { message: "entries left", timeout: 30_000 }).toBe(0);
+    await late.answered();
+    // Still in the box, with every word: typing goes on where it was.
+    await page.keyboard.type(", and after.");
+    await expect(box).toHaveValue("Typed before it was gone, and after.");
+    await expect(page).toHaveURL(/\/app\/write$/);
+    // And what they wrote is saved from Write: an answer that takes them elsewhere shows only with the page's next request.
+    await page.getByTestId("entry-save").click();
+    await expect.poll(() => sent, { message: "Save was sent from Write", timeout: 15_000 }).toEqual([`/app/entries/${id}`, "/app/write", "/app/write"]);
+    await expect.poll(entriesLeft(client), { message: "the new entry is saved", timeout: 30_000 }).toBe(1);
   } finally {
     await cleanup(email);
   }

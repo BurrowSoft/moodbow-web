@@ -1,7 +1,7 @@
 "use client";
 
 import { JOURNAL_HEADING } from "@/lib/ui/journalLayout";
-import { startTransition, useActionState, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { BackLink } from "@/components/BackLink";
 import { GetHelpNow } from "@/components/SafetyCard";
@@ -16,10 +16,10 @@ import type { PlanState } from "@/lib/journal/aiPlan";
 import type { Reflection } from "@/lib/journal/reflect";
 import { dateLine } from "@/lib/journal/today";
 import { checkInChips } from "../../checkInChips";
-import { deleteEntry, saveEntry, type DeleteState } from "../actions";
-import { deletedRedirect, EntryEditor, hasDraft, type EditorStart } from "../EntryEditor";
-import { useAnnounce, useFocusTitleAfterLeaving } from "../../Announcer";
+import { saveEntry } from "../actions";
+import { EntryEditor, hasDraft, type EditorStart } from "../EntryEditor";
 import { ReflectPanel } from "../ReflectPanel";
+import { isRedirect, useDeleteEntry } from "../useDeleteEntry";
 import type { EntryPicture } from "@/lib/journal/pictures";
 import { EntryPictures } from "./EntryPictures";
 import { deletePicture } from "./pictureActions";
@@ -59,7 +59,6 @@ type Props = {
 type Mode = { kind: "view" } | { kind: "edit"; start: EditorStart };
 
 const noSubscribe = () => () => {};
-const isRedirect = (e: unknown) => typeof (e as { digest?: unknown })?.digest === "string" && (e as { digest: string }).digest.startsWith("NEXT_REDIRECT");
 
 // An unsaved draft of this entry lives in this browser only: then the
 // editor opens straight away (once in the browser), so it isn't hidden.
@@ -95,8 +94,6 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
   const locale = useLocale();
   const ta = useTranslations("app");
   const router = useRouter();
-  const announce = useAnnounce();
-  const focusTitleAfterLeaving = useFocusTitleAfterLeaving();
   const [entry, setEntry] = useState(initial);
   const [mode, setMode] = useState<Mode>(startEditing ? { kind: "edit", start: { at: "end" } } : { kind: "view" });
   // Each opening of the editor starts fresh (a new caret, a new question).
@@ -196,20 +193,7 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
     }
   };
 
-  const [deleteState, deleteAction, deleting] = useActionState<DeleteState, FormData>(async (prev, form) => {
-    try {
-      return await deleteEntry(prev, form);
-    } catch (e) {
-      if (deletedRedirect(e)) {
-        announce?.(t("entryDeletedAnnounce"));
-        focusTitleAfterLeaving?.();
-      }
-      keepHelpCard(e);
-      if (isRedirect(e)) throw e;
-      // offline or the request failed: nothing was deleted
-      return { status: "error" };
-    }
-  }, { status: "idle" });
+  const { remove, failed: deleteFailed } = useDeleteEntry();
   const closeDelete = useCallback(() => setConfirmDelete(false), []);
 
   const openAt = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -322,7 +306,7 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
           </button>
         </div>
       )}
-      {deleteState.status === "error" && !deleting && (
+      {deleteFailed && (
         <p role="alert" data-testid="entry-delete-error" className="font-medium text-accent">
           {tt("errGeneric")}
         </p>
@@ -409,10 +393,7 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
             className={dialogButton(true)}
             onClick={() => {
               setConfirmDelete(false);
-              const form = new FormData();
-              form.set("id", entry.id);
-              form.set("from", from);
-              startTransition(() => deleteAction(form));
+              void remove(entry.id, from);
             }}
           >
             {t("entryDelete")}

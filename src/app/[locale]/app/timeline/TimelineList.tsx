@@ -32,6 +32,16 @@ export function TimelineList({ initial, initialDone, momentsOnly, dateLocaleTag,
   // The month headers' check-in counts, for this list only (MonthShare).
   const [monthCounts] = useState<MonthCounts>(() => new Map());
   const [done, setDone] = useState(initialDone);
+  // The page was read again while the list is on screen (an entry they deleted just before coming here is gone now): its
+  // first days are taken as they are now, and the older ones loaded further down stay.
+  const [read, setRead] = useState(initial);
+  if (initial !== read) {
+    setRead(initial);
+    const end = initial.at(-1)?.local_date ?? "";
+    const older = initialDone ? [] : days.filter((d) => d.local_date < end);
+    setDays([...initial, ...older]);
+    if (older.length === 0) setDone(initialDone);
+  }
   const [failed, setFailed] = useState(false);
   const [loading, startLoading] = useTransition();
   const sentinel = useRef<HTMLDivElement>(null);

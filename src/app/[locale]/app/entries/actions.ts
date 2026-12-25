@@ -1,13 +1,17 @@
 "use server";
 
+import { headers } from "next/headers";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import { ENTRY_COLUMNS, entryErrorAction, isEntryId, parseEntry, sameEntry, type Entry, type EntryError } from "@/lib/journal/entry";
 import { originOf } from "@/lib/journal/origin";
 import { pageGate } from "@/lib/conditions";
 import { parseRecall, RECALL_MONTHS, type RecallMonth } from "@/lib/journal/momentRecall";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { removePictureFiles } from "@/lib/journal/pictureFiles";
+import { PAGE_PATH_HEADER } from "@/lib/pageLocale";
+import { pagePath } from "@/lib/sitemapPages";
 
 // stale: the entry changed (or was deleted) on another device since the
 // editor loaded it. `latest` is the server's version now (null if it's
@@ -72,7 +76,8 @@ export async function getEntry(id: string): Promise<{ status: "ok"; entry: Entry
   return { status: "ok", entry: (data as Entry | null) ?? null };
 }
 
-export type DeleteState = { status: "idle" } | { status: "error" };
+// deleted: gone, and they stay where they are (they had left its page already).
+export type DeleteState = { status: "idle" } | { status: "deleted" } | { status: "error" };
 
 // Deletes an entry (delete_entry) and goes back where it was opened from
 // (from: allow-listed by originOf, else Today; decision 152). Already gone
@@ -95,6 +100,11 @@ export async function deleteEntry(_prev: DeleteState, form: FormData): Promise<D
     if (error.message.includes("not_authenticated")) return redirect({ href: "/sign-in", locale });
     if (!error.message.includes("not_found")) return { status: "error" };
   }
+  // A Delete that waited behind another request while they left is sent from the page they went to (proxy.ts). They may be
+  // writing there, so it takes them nowhere (UX, 25 Dec). A list they're looking at is read again: lib/journal/entryGone.ts.
+  const sentFrom = (await headers()).get(PAGE_PATH_HEADER);
+  const here = sentFrom && pagePath(sentFrom, routing.locales);
+  if (here && here !== `/app/entries/${id.toLowerCase()}`) return { status: "deleted" };
   return redirect({ href: originOf(form.get("from")), locale });
 }
 
