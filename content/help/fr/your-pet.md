@@ -24,13 +24,31 @@ Avec **Moodbow Plus**, vous avez tous les compagnons d'un coup.
 
 Vos pattes et vos compagnons sont liés à votre compte. Pour les garder si vous perdez ou changez de téléphone, ajoutez un e-mail : voir **Sauvegarder votre journal**.{/pending}
 
+{pending:app_pet_room}**La chambre de votre compagnon**
+Dans les versions plus récentes de l'app, votre compagnon a sa propre chambre. Dans la discussion, appuyez sur le bouton avec la petite maison en haut à droite, ou choisissez **La chambre de …** dans le menu à côté.
+
+- **Accessoires :** chaque compagnon en a 10 bien à lui, à porter, à tenir ou à garder tout près. Ils sont répartis en deux collections, et vous pouvez les mélanger. Chaque accessoire coûte 3 pattes.
+- **Couleurs :** chaque compagnon en a 3. La première est gratuite, et les deux autres coûtent 7 pattes chacune.
+- **Émotions :** avec Plus, votre compagnon en a six de plus : Amour, Fierté, Curiosité, Surprise, Sommeil et Là pour vous. Elles peuvent apparaître quand il vous répond.
+- **Ton :** avec Plus, vous choisissez comment votre compagnon vous parle : d'un ton chaleureux, direct ou bref. C'est le même réglage que **Ton** dans **Moi**. Là, il définit aussi le ton de vos réflexions, avec ou sans Plus, et celui de votre bilan de la semaine.
+
+Pour obtenir un accessoire ou une couleur, appuyez dessus, puis sur le bouton qui indique le prix. Seul ce bouton utilise des pattes. Le compagnon doit d'abord être à vous. Ce que vous obtenez reste à vous. Avec Plus, vous avez tous les compagnons, mais les accessoires et les couleurs coûtent quand même des pattes.
+
+Appuyez sur **Mettre** pour mettre quelque chose à votre compagnon. Les accessoires s'affichent dans la chambre, dans la discussion et dans Aujourd'hui. Les couleurs s'y affichent aussi, ainsi que dans Chronologie, dans la barre du bas et dans Moi. **Choisissez votre compagnon** montre toujours les compagnons dans leurs couleurs habituelles. Ce que portent vos compagnons est gardé sur ce téléphone : sur un nouveau téléphone, appuyez donc à nouveau sur **Mettre**. Cela ne coûte rien.
+
+Pour obtenir quelque chose, il faut une connexion. Pour le mettre, non.
+
+Quand une journée est difficile, la chambre ne montre que votre compagnon et, avec Plus, **Émotions** et **Ton**.
+
+La chambre s'ouvre depuis la discussion : l'IA doit donc être activée. Ce que porte votre compagnon reste visible même quand l'IA est désactivée.{/pending}
+
 Le visage de votre compagnon s'affiche au milieu de la barre du bas, et son nom dans la discussion. {pending:!paws_live}Votre choix est gardé pour votre compte sur ce téléphone. Sur un nouveau téléphone, vous commencez avec Bo jusqu'à ce que vous choisissiez à nouveau.{/pending}{pending:paws_live}Votre choix est gardé pour votre compte sur ce téléphone. Sur un nouveau téléphone, vous commencez avec {pending:!app_two_two}Bo{/pending}{pending:app_two_two}votre premier compagnon{/pending}. Les compagnons adoptés avec des pattes restent à vous : vous pouvez donc les choisir à nouveau sans frais.{/pending}
 
 **Masquer votre compagnon**
-Dans les versions plus récentes de l'app, activez **Masquer …** dans **Moi**, ou dans le menu en haut à droite de son espace. Seule l'image disparaît. Les textes restent.
+Dans les versions plus récentes de l'app, activez **Masquer …** dans **Moi**, ou dans le menu en haut à droite de la discussion. Seule l'image disparaît. Les textes restent.
 
 **Si Plus se termine**
-{pending:!paws_live}Votre compagnon redevient Bo. Si Plus revient, le compagnon que vous aviez choisi revient aussi.{/pending}{pending:paws_live}Vos pattes et les compagnons adoptés avec elles restent à vous. Si votre compagnon n'en fait pas partie, il redevient {pending:!app_two_two}Bo{/pending}{pending:app_two_two}votre premier compagnon{/pending}. Si Plus revient, le compagnon que vous aviez choisi revient aussi.{/pending}
+{pending:!paws_live}Votre compagnon redevient Bo. Si Plus revient, le compagnon que vous aviez choisi revient aussi.{/pending}{pending:paws_live}Vos pattes et les compagnons adoptés avec elles restent à vous.{pending:app_pet_room} Leurs couleurs et leurs accessoires aussi.{/pending} Si votre compagnon n'en fait pas partie, il redevient {pending:!app_two_two}Bo{/pending}{pending:app_two_two}votre premier compagnon{/pending}. Si Plus revient, le compagnon que vous aviez choisi revient aussi.{pending:app_pet_room} Les couleurs et les accessoires obtenus pour vos autres compagnons sont gardés aussi, et reviennent quand vous avez à nouveau le compagnon en question. Sans Plus, votre compagnon retrouve ses émotions habituelles et son ton chaleureux habituel.{/pending}{/pending}
 
 Nous comptons, en totaux quotidiens, sans lien avec vous ni avec votre téléphone, quels compagnons sont regardés, choisis et affichés chaque jour, et lesquels mènent à Plus, et combien de fois le compagnon est masqué ou affiché à nouveau.
 

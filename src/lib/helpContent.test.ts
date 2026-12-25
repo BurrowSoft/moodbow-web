@@ -393,3 +393,121 @@ describe("Moodbow Plus's Free list and the safety plan", () => {
     expect(off.replace(/\s+/g, " ").length, language).toBeLessThan(on.replace(/\s+/g, " ").length);
   });
 });
+
+// The app's 2.3 (UX, 25 Dec): your pet's Room, the tone, pictures sent to Bo, and pictures in entries and in letters. Each
+// text waits for its own condition, whatever else is live.
+describe("Help for 2.3: each text only with its own condition", () => {
+  const NEW = ["bo_tone_live", "app_bo_pictures", "app_pet_room", "entry_pictures_live", "letter_pictures_live"] as const;
+  type New = (typeof NEW)[number];
+  const text = (html: string) => html.replace(/<[^>]+>/g, "").split("&#39;").join("'").split("&quot;").join('"').split("&amp;").join("&");
+  // Everything on but `id`, which is as the case says.
+  const rest = (id: New, on: boolean) => (one: string) => (one === id ? on : true);
+
+  // What each condition brings, in English: once with it, never without it.
+  const BRINGS: [string, New, string][] = [
+    ["bo", "app_pet_room", "The house button next to it opens your pet's Room: its things and colours and, with Plus, its feelings and how it talks. See Your pet."],
+    ["bo", "bo_tone_live", "With Plus, Bo talks in the tone you chose in Me: warm, direct or brief. Without Plus, it's always warm. The tone never changes the help you see."],
+    ["bo", "bo_tone_live", "not your name or email. With Plus, the tone you chose goes with them. Anthropic normally deletes them within 30 days"],
+    ["bo", "app_bo_pictures", "In the app, a picture you send goes to Bo for that reply only. It isn't kept on our servers. Your phone keeps its own copy until you clear the chat."],
+    ["letters", "letter_pictures_live", "Pictures: you can add up to 3 pictures while you write. They're added when you save, and they stay hidden with your letter until it opens. Once a letter is saved, you can't add more."],
+    ["letters", "letter_pictures_live", "The letter and its pictures are gone for good."],
+    ["letters", "letter_pictures_live", "Moodbow's AI never reads them or sees their pictures. They're included with their pictures when you export your data, locked ones too."],
+    ["moodbow-plus", "letter_pictures_live", "letters to future me, pictures in your entries and letters, more themes"],
+    ["moodbow-plus", "bo_tone_live", "With Plus, Bo also talks in the tone you chose in Me: warm, direct or brief."],
+    ["moodbow-plus", "app_pet_room", "In the app, Plus also adds six new feelings for your pet. See Your pet."],
+    ["moodbow-plus", "app_pet_room", "Your paws, and the pets, colours and things you got with them, stay yours."],
+    ["moodbow-plus", "app_pet_room", "Colours and things you got for your other pets are kept too, and come back when you have that pet again."],
+    ["your-pet", "app_pet_room", "In the chat, tap the house button at the top right, or choose …'s Room in the menu next to it."],
+    ["your-pet", "app_pet_room", "Each thing costs 3 paws."],
+    ["your-pet", "app_pet_room", "The first is free, and the other two cost 7 paws each."],
+    ["your-pet", "app_pet_room", "Feelings: with Plus, your pet has six more: Loved, Proud, Curious, Surprised, Sleepy and Here for you."],
+    ["your-pet", "app_pet_room", "Tone: with Plus, you choose how your pet talks to you: warm, direct or brief."],
+    ["your-pet", "app_pet_room", "stay yours. So do their colours and things. If your pet isn't one of them"],
+    ["your-pet", "app_pet_room", "Without Plus, your pet goes back to its usual feelings and its usual warm way of talking."],
+    ["pictures", "entry_pictures_live", "You can add up to 3 pictures to any entry, while you write it or later. Tap Add a picture under the text."],
+    ["pictures", "entry_pictures_live", "A draft keeps your words, not your pictures."],
+    ["pictures", "entry_pictures_live", "Moodbow's AI never sees the pictures in your journal"],
+    ["pictures", "entry_pictures_live", "Deleting: tap × on a picture, then Delete."],
+    ["pictures", "letter_pictures_live", "You can also add up to 3 pictures to a letter to future you while you write it. They stay hidden with the letter until it opens. See Letters to future me."],
+    ["pictures", "letter_pictures_live", "Limits: up to 3 pictures in an entry or a letter, and one monthly amount for both."],
+    ["pictures", "app_bo_pictures", "Pictures you send to Bo in the chat are the only ones it sees, for that reply only."],
+  ];
+  // What each condition retires: there without it, gone with it.
+  const RETIRES: [string, New, string][] = [
+    ["letters", "letter_pictures_live", "The letter is gone for good."],
+    ["letters", "letter_pictures_live", "Moodbow's AI never reads them. They're included when you export your data, locked ones too."],
+    ["moodbow-plus", "app_pet_room", "Your paws and the pets you got with them stay yours."],
+    ["pictures", "entry_pictures_live", "When you star an entry as a moment (★), you can add up to 3 pictures to it."],
+    ["pictures", "entry_pictures_live", "Moodbow's AI never sees your pictures"],
+    ["pictures", "entry_pictures_live", "If you remove the star, Moodbow asks whether to keep the pictures or delete them."],
+  ];
+  it.each(BRINGS)("%s, %s: %s", (slug, id, line) => {
+    const article = findArticle("en", slug)!;
+    expect(text(renderArticle(article, rest(id, true))).split(line)).toHaveLength(2);
+    expect(text(renderArticle(article, rest(id, false)))).not.toContain(line);
+  });
+  it.each(RETIRES)("%s, %s retires: %s", (slug, id, line) => {
+    const article = findArticle("en", slug)!;
+    expect(text(renderArticle(article, rest(id, false))).split(line)).toHaveLength(2);
+    expect(text(renderArticle(article, rest(id, true)))).not.toContain(line);
+  });
+
+  // The other languages have the same blocks (above); each condition also has to change the same pages as in English and
+  // leave the same number of paragraphs and points, so no line is lost or doubled in a language nobody here reads.
+  const shape = (html: string) => ["<p>", "<li>", "<ul>", "<ol>"].map((tag) => html.split(tag).length - 1);
+  it.each(ALL_LOCALES)("%s: the same pages change, by as many paragraphs and points as in English", (language) => {
+    let changed = 0;
+    for (const english of helpArticles("en")) {
+      const article = findArticle(language, english.slug)!;
+      for (const id of NEW.filter((one) => pendingIds(english.source).includes(one))) {
+        const [on, off] = [renderArticle(article, rest(id, true)), renderArticle(article, rest(id, false))];
+        expect(on, `${language}/${article.slug}: ${id}`).not.toBe(off);
+        expect([shape(on), shape(off)], `${language}/${article.slug}: ${id}`).toEqual([shape(renderArticle(english, rest(id, true))), shape(renderArticle(english, rest(id, false)))]);
+        changed++;
+      }
+    }
+    // bo 3, letters 1, moodbow-plus 4, pictures 3, your-pet 1.
+    expect(changed).toBe(12);
+  });
+
+  // "The chat" and the pet's Room are two places: no page calls the chat a room any more.
+  it("no English page calls the chat Bo's room or your pet's room", () => {
+    for (const a of helpArticles("en")) expect(a.source, a.slug).not.toMatch(/'s room\b/);
+  });
+});
+
+// The picture page's own name and summary follow what can have pictures (a title and a summary may hold {pending:…} too).
+describe("a title and a summary with {pending:…} blocks", () => {
+  it("are read with the same conditions as the body; one left empty is refused, and an unknown condition too", () => {
+    const raw = "---\ntitle: {pending:!x}Old{/pending}{pending:x}New{/pending}\nsummary: S{pending:x} and more{/pending}\ntopic: Help\n---\nbody";
+    expect(parseArticle("x", raw, () => false)).toMatchObject({ title: "Old", summary: "S" });
+    expect(parseArticle("x", raw, () => true)).toMatchObject({ title: "New", summary: "S and more" });
+    expect(() => parseArticle("x", raw.replace("{pending:!x}Old{/pending}", ""), () => false)).toThrow("needs a title and a summary");
+    expect(() => parseArticle("x", raw)).toThrow("Unknown pending condition");
+  });
+
+  const head = (language: string, ...on: string[]) => {
+    const { title, summary } = findArticle(language, "pictures", (id) => (id === "entry_pictures_live" || id === "letter_pictures_live" ? on.includes(id) : isPendingMet(id)))!;
+    return { title, summary };
+  };
+  it("the picture page in English: moments, then entries, then entries and letters", () => {
+    expect(head("en")).toEqual({ title: "Pictures in your moments", summary: "Add up to 3 pictures to a moment." });
+    expect(head("en", "entry_pictures_live")).toEqual({ title: "Pictures in your journal", summary: "Add up to 3 pictures to an entry." });
+    expect(head("en", "entry_pictures_live", "letter_pictures_live")).toEqual({ title: "Pictures in your journal", summary: "Add up to 3 pictures to an entry or a letter." });
+    // The Help index names it the same way.
+    const named = (met: (id: string) => boolean) => helpIndex("en", met).flatMap((g) => g.articles).find((a) => a.slug === "pictures")?.title;
+    expect(named(() => true)).toBe("Pictures in your journal");
+    expect(named((id) => id !== "entry_pictures_live")).toBe("Pictures in your moments");
+  });
+  it.each(ALL_LOCALES)("%s: the same steps, and no block left in the words", (language) => {
+    const moments = head(language), entries = head(language, "entry_pictures_live"), letters = head(language, "entry_pictures_live", "letter_pictures_live");
+    expect(entries.title).not.toBe(moments.title);
+    expect(letters.title).toBe(entries.title);
+    expect(new Set([moments.summary, entries.summary, letters.summary]).size).toBe(3);
+    for (const { title, summary } of [moments, entries, letters]) expect(title + summary).not.toMatch(/[{}]/);
+    // The same blocks as in English, in the same order.
+    const ids = (l: string) => pendingIds(readFileSync(`content/help/${l}/pictures.md`, "utf8").split(/^---\s*$/m)[1]);
+    expect(ids(language)).toEqual(ids("en"));
+    expect(ids(language)).toContain("letter_pictures_live");
+  });
+});

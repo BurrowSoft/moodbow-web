@@ -4,7 +4,7 @@ summary: Ein leiser Ton und eine leichte Vibration beim Check-in, und wie du sie
 topic: Settings
 de-draft: true
 ---
-{pending:app_two_two}In der App spielt Moodbow einen leisen Ton mit einer leichten Vibration, wenn du einen Check-in speicherst{pending:app_bo_two}, und, wo Bo verfügbar ist, im Raum deines Begleiters, wenn er antwortet und wenn du einer Nachricht ein Herz gibst{/pending}.
+{pending:app_two_two}In der App spielt Moodbow einen leisen Ton mit einer leichten Vibration, wenn du einen Check-in speicherst{pending:app_bo_two}, und, wo Bo verfügbar ist, im Chat, wenn dein Begleiter antwortet und wenn du einer Nachricht ein Herz gibst{/pending}.
 
 Zum Ausschalten öffne **Ich**: **Töne und Vibration** hat eine eigene Karte, direkt unter **Tägliche Erinnerung**. Ein Schalter gilt für beides, und anfangs ist er an.
 

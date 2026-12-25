@@ -4,7 +4,7 @@ summary: Un son léger et une petite vibration quand vous faites votre bilan, et
 topic: Settings
 fr-draft: true
 ---
-{pending:app_two_two}Dans l'app, Moodbow joue un son léger avec une petite vibration quand vous enregistrez un bilan{pending:app_bo_two} et, là où Bo est disponible, dans l'espace de votre compagnon quand il répond et quand vous mettez un cœur sur un message{/pending}.
+{pending:app_two_two}Dans l'app, Moodbow joue un son léger avec une petite vibration quand vous enregistrez un bilan{pending:app_bo_two} et, là où Bo est disponible, dans la discussion quand votre compagnon répond et quand vous mettez un cœur sur un message{/pending}.
 
 Pour les désactiver, ouvrez **Moi** : **Sons et vibrations** a sa propre carte, juste sous **Rappel quotidien**. Un seul bouton règle les deux, et il est activé au départ.
 

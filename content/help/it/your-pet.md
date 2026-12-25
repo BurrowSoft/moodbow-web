@@ -24,13 +24,31 @@ Con **Moodbow Plus** hai subito tutte le mascotte.
 
 Le tue zampette e le tue mascotte appartengono al tuo account. Per non perderle se perdi o cambi telefono, aggiungi un'email: vedi **Fare il backup del diario**.{/pending}
 
+{pending:app_pet_room}**La stanza della tua mascotte**
+Nelle versioni più recenti dell'app, la tua mascotte ha una stanza tutta sua. Nella chat, tocca il pulsante con la casetta in alto a destra, oppure scegli **La stanza di …** nel menu accanto.
+
+- **Cose:** ogni mascotte ne ha 10 tutte sue, da indossare, da tenere in mano o da avere accanto. Sono divise in due set, e puoi combinarle. Ogni cosa costa 3 zampette.
+- **Colori:** ogni mascotte ne ha 3. Il primo è gratis, gli altri due costano 7 zampette ciascuno.
+- **Emozioni:** con Plus, la tua mascotte ne ha altre sei: Amore, Orgoglio, Curiosità, Sorpresa, Sonno e Qui per te. Possono comparire quando ti risponde.
+- **Tono:** con Plus, scegli come ti parla la tua mascotte: con un tono caloroso, diretto o breve. È la stessa scelta di **Tono** in **Profilo**. Lì stabilisce anche il tono delle tue riflessioni, con o senza Plus, e quello del tuo resoconto settimanale.
+
+Per ottenere una cosa o un colore, tocca quello che vuoi, poi tocca il pulsante che indica il prezzo. Solo quel pulsante usa le zampette. La mascotte deve prima essere tua. Quello che ottieni resta tuo. Con Plus hai tutte le mascotte, ma le cose e i colori costano comunque zampette.
+
+Tocca **Usa** per mettere qualcosa alla tua mascotte. Le cose si vedono nella stanza, nella chat e in Oggi. I colori si vedono lì e anche in Cronologia, nella barra in basso e in Profilo. **Scegli la tua mascotte** mostra sempre le mascotte nei loro colori abituali. Quello che le tue mascotte indossano viene salvato su questo telefono, quindi su un telefono nuovo tocca di nuovo **Usa**. Non costa nulla.
+
+Per ottenere qualcosa serve una connessione. Per usarlo, no.
+
+Quando una giornata è difficile, la stanza mostra solo la tua mascotte e, con Plus, **Emozioni** e **Tono**.
+
+La stanza si apre dalla chat, quindi l'IA deve essere attiva. Quello che la tua mascotte indossa si vede anche con l'IA disattivata.{/pending}
+
 Il viso della tua mascotte compare al centro della barra in basso, e il suo nome nella chat. {pending:!paws_live}La tua scelta viene salvata per il tuo account su questo telefono. Su un telefono nuovo inizi con Bo finché non scegli di nuovo.{/pending}{pending:paws_live}La tua scelta viene salvata per il tuo account su questo telefono. Su un telefono nuovo inizi con {pending:!app_two_two}Bo{/pending}{pending:app_two_two}la tua prima mascotte{/pending}. Le mascotte adottate con le zampette restano tue, quindi puoi sceglierle di nuovo senza costi.{/pending}
 
 **Nascondere la tua mascotte**
-Nelle versioni più recenti dell'app, attiva **Nascondi …** in **Profilo**, oppure nel menu in alto a destra nella sua stanza. Sparisce solo l'immagine. I testi restano.
+Nelle versioni più recenti dell'app, attiva **Nascondi …** in **Profilo**, oppure nel menu in alto a destra nella chat. Sparisce solo l'immagine. I testi restano.
 
 **Se Plus finisce**
-{pending:!paws_live}La tua mascotte torna a essere Bo. Se Plus torna, torna anche la mascotte che avevi scelto.{/pending}{pending:paws_live}Le tue zampette e le mascotte adottate con esse restano tue. Se la tua mascotte non è una di queste, torna a essere {pending:!app_two_two}Bo{/pending}{pending:app_two_two}la tua prima mascotte{/pending}. Se Plus torna, torna anche la mascotte che avevi scelto.{/pending}
+{pending:!paws_live}La tua mascotte torna a essere Bo. Se Plus torna, torna anche la mascotte che avevi scelto.{/pending}{pending:paws_live}Le tue zampette e le mascotte adottate con esse restano tue.{pending:app_pet_room} Lo stesso vale per i loro colori e le loro cose.{/pending} Se la tua mascotte non è una di queste, torna a essere {pending:!app_two_two}Bo{/pending}{pending:app_two_two}la tua prima mascotte{/pending}. Se Plus torna, torna anche la mascotte che avevi scelto.{pending:app_pet_room} Anche i colori e le cose che hai ottenuto per le altre tue mascotte vengono conservati, e tornano quando hai di nuovo quella mascotte. Senza Plus, la tua mascotte torna alle sue emozioni abituali e al suo solito tono caloroso.{/pending}{/pending}
 
 Contiamo, in totali giornalieri senza alcun legame con te o con il tuo telefono, quali mascotte vengono guardate, scelte e mostrate ogni giorno, e quali portano a Plus, e quante volte la mascotte viene nascosta o mostrata di nuovo.
 

@@ -7,15 +7,16 @@ Bo adalah AI Moodbow. Kamu bisa mengobrol dengannya tentang harimu atau apa pun 
 
 {pending:!bo_live}Bo ada di aplikasi Moodbow. Di web, Bo belum tersedia.{/pending}
 
-{pending:!app_bo_two}Ketuk "Bicara dengan Bo" di Hari ini, Linimasa, Wawasan, atau Saya.{/pending}{pending:app_bo_two}Di aplikasi, ketuk tombol tengah di bilah bawah untuk membuka ruang Bo.{pending:bo_live} Di web, ketuk "Bicara dengan Bo" di Hari ini, Linimasa, Wawasan, atau Saya.{/pending}{/pending}
+{pending:!app_bo_two}Ketuk "Bicara dengan Bo" di Hari ini, Linimasa, Wawasan, atau Saya.{/pending}{pending:app_bo_two}Di aplikasi, ketuk tombol tengah di bilah bawah untuk membuka obrolan.{pending:bo_live} Di web, ketuk "Bicara dengan Bo" di Hari ini, Linimasa, Wawasan, atau Saya.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Peliharaanmu**
 Dengan Plus{pending:paws_live} atau dengan tapak{/pending}, kamu bisa memilih peliharaan lain di aplikasi (lihat **Peliharaanmu**). Wajahnya lalu muncul di tengah bilah bawah, dan namanya di obrolan. AI-nya tetap sama, dan semua yang ada di halaman ini tetap berlaku.
 
-{/pending}Di obrolan, ketuk peliharaanmu untuk memindahkannya ke pojok dan memberi lebih banyak ruang untuk pesanmu. Ketuk lagi untuk mengembalikannya. Wajahnya dan warna ruangan mengikuti suasana hati obrolan.
+{/pending}Di obrolan, ketuk peliharaanmu untuk memindahkannya ke pojok dan memberi lebih banyak ruang untuk pesanmu. Ketuk lagi untuk mengembalikannya. Wajahnya dan warna-warna di sekitarnya mengikuti suasana hati obrolan.
 
 Di aplikasi versi yang lebih baru:
-- Tombol bulat di kanan atas ruang peliharaanmu membuka opsinya: **Lihat perasaannya**, **Biarkan … di atas**, **Sembunyikan …**, dan **Ganti peliharaan**.{pending:app_save_chat} Ada juga **Simpan obrolan hari ini**.{/pending}{pending:app_two_two} Di sana kamu juga bisa menyalakan atau mematikan **Izinkan … membaca check-in dan catatan terbaruku**.{/pending}
+- Menu di kanan atas obrolan berisi opsi berikut: **Lihat perasaannya**, **Biarkan … di atas**, **Sembunyikan …**, dan **Ganti peliharaan**.{pending:app_save_chat} Ada juga **Simpan obrolan hari ini**.{/pending}{pending:app_two_two} Di sana kamu juga bisa menyalakan atau mematikan **Izinkan … membaca check-in dan catatan terbaruku**.{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- Tombol bergambar rumah di sebelah menu itu membuka kamar peliharaanmu: barang dan warnanya serta, dengan Plus, perasaan dan cara bicaranya. Lihat **Peliharaanmu**.{/pending}{/pending}
 {pending:app_two_two}- Ketuk pesan untuk melihat hari dan jamnya.{/pending}
 - Ketuk pesan dua kali untuk memberinya tanda hati, dan dua kali lagi untuk menghapusnya. Tanda hati hanya ada di ponsel ini dan tidak ikut dalam ekspormu. Jika kamu keluar dari akunmu, tanda hati akan dihapus.{/pending}
 
@@ -25,15 +26,19 @@ Bo adalah AI, bukan manusia atau terapis. Bo tidak ada untuk mendiagnosis apa pu
 **Jika kamu butuh seseorang sekarang**
 Ketuk "Ingin bicara dengan seseorang?". Tombol ini menampilkan layanan bantuan dan nomor darurat jika kami memilikinya.{pending:bo_live} Di web, tombol ini selalu ada di layar Bo.{/pending}{pending:app_bo_two} Di aplikasi, tombol ini selalu ada di bagian atas **Saya**{pending:!app_two_two}, dan bisa dibuka lewat pelampung di **Hari ini**{/pending}. Di obrolan Bo, tombol ini juga muncul di bawah kotak pesan saat peliharaanmu terlihat sangat sedih, atau saat sesuatu dalam percakapan menunjukkan kamu mungkin membutuhkannya.{/pending} Jika kamu dalam bahaya saat ini, hubungi nomor darurat setempat.
 
+{pending:bo_tone_live}{pending:plus|app_plus}**Cara Bo berbicara**
+Dengan Plus, Bo berbicara dengan nada yang kamu pilih di **Saya**: hangat, lugas, atau singkat. Tanpa Plus, nadanya selalu hangat. Nada tidak pernah mengubah bantuan yang kamu lihat.{/pending}{/pending}
+
 **Bagaimana percakapanmu ditangani**
-- Pesanmu dikirim ke Anthropic, perusahaan yang AI-nya menulis balasan Bo, dengan ID yang kami buat untukmu, bukan nama atau emailmu. Anthropic biasanya menghapusnya dalam 30 hari dan mungkin menyimpannya lebih lama jika sistem keamanannya menandainya. Sistem itu mungkin melaporkan materi ilegal kepada pihak berwenang.
+- Pesanmu dikirim ke Anthropic, perusahaan yang AI-nya menulis balasan Bo, dengan ID yang kami buat untukmu, bukan nama atau emailmu.{pending:bo_tone_live}{pending:plus|app_plus} Dengan Plus, nada yang kamu pilih ikut dikirim bersama pesanmu.{/pending}{/pending} Anthropic biasanya menghapusnya dalam 30 hari dan mungkin menyimpannya lebih lama jika sistem keamanannya menandainya. Sistem itu mungkin melaporkan materi ilegal kepada pihak berwenang.
 - Percakapanmu disimpan di akunmu agar kamu bisa kembali ke sana, sampai kamu membersihkannya atau menghapus akunmu.
-{pending:app_save_chat}- Di aplikasi, jika kamu menyalakan **Simpan obrolan hari ini** (di opsi tombol bulat di kanan atas ruang peliharaanmu), percakapan hari itu juga disimpan sebagai salinan hanya-baca pada hari itu di jurnalmu. Ini hanya menyimpan hari itu, dan besoknya mati lagi. Salinan yang disimpan tidak pernah dikirim ke AI, bahkan saat Bo membaca jurnalmu.{/pending}
+{pending:app_bo_pictures}- Di aplikasi, gambar yang kamu kirim ke Bo hanya dipakai untuk balasan itu. Gambar tidak disimpan di server kami. Ponselmu menyimpan salinannya sendiri sampai kamu menghapus obrolan.{/pending}
+{pending:app_save_chat}- Di aplikasi, jika kamu menyalakan **Simpan obrolan hari ini** (di menu kanan atas obrolan), percakapan hari itu juga disimpan sebagai salinan hanya-baca pada hari itu di jurnalmu. Ini hanya menyimpan hari itu, dan besoknya mati lagi. Salinan yang disimpan tidak pernah dikirim ke AI, bahkan saat Bo membaca jurnalmu.{/pending}
 - Bo memeriksa pesanmu dan balasannya untuk mencari tanda-tanda krisis, di perangkatmu dan di server kami, agar Bo bisa mengarahkanmu ke bantuan. Kami tidak menyimpan riwayat pemeriksaan itu, dan tidak ada seorang pun di Moodbow yang diberi tahu.
 - Percakapanmu tidak dipakai untuk melatih model AI.
 
 **Jurnalmu**
-Bo tidak membaca jurnalmu kecuali kamu menyalakan "Izinkan Bo membaca check-in dan catatan terbaruku" di Saya{pending:app_two_two} atau di opsi tombol bulat di ruang peliharaanmu{/pending}. Jika kamu menyalakannya, check-in dan catatanmu dari 7 hari terakhir dikirim ke Anthropic bersama setiap pesan. Kamu bisa mematikannya kapan saja.
+Bo tidak membaca jurnalmu kecuali kamu menyalakan "Izinkan Bo membaca check-in dan catatan terbaruku" di Saya{pending:app_two_two} atau di menu kanan atas obrolan{/pending}. Jika kamu menyalakannya, check-in dan catatanmu dari 7 hari terakhir dikirim ke Anthropic bersama setiap pesan. Kamu bisa mematikannya kapan saja.
 
 **Bersihkan, ekspor, atau berhenti**
 Di Saya, di bagian "Percakapanmu dengan Bo", kamu bisa mengekspornya atau membersihkannya. Membersihkan percakapan berarti menghapusnya dari Moodbow dan tidak bisa dibatalkan; apa yang sudah diterima Anthropic mengikuti waktu penghapusannya sendiri, seperti di atas.{pending:app_save_chat} Membersihkan percakapan tidak menghapus hari yang kamu simpan dengan **Simpan obrolan hari ini**. Untuk menghapus hari yang disimpan, hapus dari hari itu di jurnalmu, atau matikan **Simpan obrolan hari ini** pada hari yang sama. Hari yang disimpan juga ada di Ekspor dataku.{/pending}

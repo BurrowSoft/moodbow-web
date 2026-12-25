@@ -61,6 +61,17 @@ describe("conditions", () => {
     expect(!met("shortcuts-live") || met("search-live")).toBe(true);
   });
 
+  // The same for pictures in letters: their lines in the policy and in Help sit inside the entries' ones, so the
+  // letter pages would point to a picture page that says nothing about them.
+  it("letter-pictures-live only once entry-pictures-live is met", () => {
+    expect(!conditionMet("letter-pictures-live") || conditionMet("entry-pictures-live")).toBe(true);
+  });
+
+  // The Room's Help says you choose how your pet talks to you, which is only true once the server uses the tone.
+  it("app-pet-room only once bo-tone-live is met", () => {
+    expect(!conditionMet("app-pet-room") || conditionMet("bo-tone-live")).toBe(true);
+  });
+
   // Pinned: flipping any of these is its own reviewed PR (text = enforcement).
   // Live since the first closed-test build with M7 + M8 (Vitor, decisions 162 + 164): the legal pages, account
   // deletion, export and the help card (app side; the web side comes with the web journal).

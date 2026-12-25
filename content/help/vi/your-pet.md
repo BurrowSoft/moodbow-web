@@ -23,13 +23,31 @@ Với **Moodbow Plus**, bạn có tất cả thú cưng cùng lúc.
 
 Dấu chân và thú cưng của bạn thuộc về tài khoản của bạn. Để giữ chúng nếu bạn mất hoặc đổi điện thoại, hãy thêm email: xem **Sao lưu nhật ký**.{/pending}
 
+{pending:app_pet_room}**Phòng của thú cưng**
+Trong các phiên bản mới hơn của ứng dụng, thú cưng của bạn có phòng riêng. Trong cuộc trò chuyện, chạm vào nút hình ngôi nhà ở góc trên bên phải, hoặc chọn **Phòng của …** trong menu bên cạnh.
+
+- **Phụ kiện:** mỗi thú cưng có 10 món riêng, để đeo, cầm hoặc đặt bên cạnh. Các món này chia thành hai bộ, và bạn có thể kết hợp cả hai. Mỗi món có giá 3 dấu chân.
+- **Màu sắc:** mỗi thú cưng có 3 màu. Màu đầu tiên miễn phí, hai màu còn lại có giá 7 dấu chân mỗi màu.
+- **Cảm xúc:** với Plus, thú cưng của bạn có thêm sáu cảm xúc: Được yêu thương, Tự hào, Tò mò, Ngạc nhiên, Buồn ngủ và Ở bên bạn. Những cảm xúc này có thể hiện ra khi nó trả lời bạn.
+- **Giọng điệu:** với Plus, bạn chọn cách thú cưng trò chuyện với bạn: ấm áp, thẳng thắn hoặc ngắn gọn. Đây cũng chính là lựa chọn **Giọng điệu** trong **Tôi**. Ở đó, lựa chọn này còn quyết định giọng điệu của lời phản hồi, dù có Plus hay không, và của báo cáo hằng tuần.
+
+Để nhận một phụ kiện hoặc một màu, chạm vào món đó, rồi chạm vào nút ghi rõ giá. Chỉ nút đó mới dùng dấu chân. Trước hết, thú cưng phải là của bạn. Những gì bạn đã nhận luôn là của bạn. Với Plus, bạn có tất cả thú cưng, nhưng phụ kiện và màu sắc vẫn cần dấu chân.
+
+Chạm **Dùng** để thú cưng mang một phụ kiện hoặc đổi màu. Phụ kiện hiện trong căn phòng, trong cuộc trò chuyện và trên Hôm nay. Màu sắc cũng hiện ở những nơi đó, và cả trên Dòng thời gian, ở thanh dưới cùng và trong Tôi. **Chọn thú cưng của bạn** luôn hiện thú cưng với màu thường ngày. Những gì thú cưng của bạn đang dùng được lưu trên điện thoại này, nên trên điện thoại mới, hãy chạm lại **Dùng**. Việc này không mất phí.
+
+Cần có kết nối để nhận một phụ kiện hoặc một màu. Để dùng thì không cần.
+
+Vào một ngày khó khăn, căn phòng chỉ hiện thú cưng của bạn, và nếu có Plus thì có thêm **Cảm xúc** và **Giọng điệu**.
+
+Căn phòng mở từ cuộc trò chuyện, nên AI phải được bật. Những gì thú cưng của bạn đang dùng vẫn hiện khi bạn tắt AI.{/pending}
+
 Khuôn mặt thú cưng của bạn hiện ở giữa thanh dưới cùng, còn tên hiện trong cuộc trò chuyện. {pending:!paws_live}Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với Bo cho đến khi chọn lại.{/pending}{pending:paws_live}Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với {pending:!app_two_two}Bo{/pending}{pending:app_two_two}thú cưng đầu tiên của bạn{/pending}. Những thú cưng bạn đã nhận nuôi bằng dấu chân vẫn là của bạn, nên bạn có thể chọn lại chúng mà không mất phí.{/pending}
 
 **Ẩn thú cưng của bạn**
-Trong các phiên bản mới hơn của ứng dụng, hãy bật **Ẩn …** trong **Tôi**, hoặc trong menu ở góc trên bên phải phòng của thú cưng. Chỉ hình biến mất. Phần chữ vẫn còn.
+Trong các phiên bản mới hơn của ứng dụng, hãy bật **Ẩn …** trong **Tôi**, hoặc trong menu ở góc trên bên phải của cuộc trò chuyện. Chỉ hình biến mất. Phần chữ vẫn còn.
 
 **Nếu Plus kết thúc**
-{pending:!paws_live}Thú cưng của bạn trở lại là Bo. Nếu Plus quay lại, thú cưng bạn đã chọn cũng quay lại.{/pending}{pending:paws_live}Dấu chân của bạn và những thú cưng bạn đã nhận nuôi bằng dấu chân vẫn là của bạn. Nếu thú cưng của bạn không phải là một trong số đó, nó trở lại là {pending:!app_two_two}Bo{/pending}{pending:app_two_two}thú cưng đầu tiên của bạn{/pending}. Nếu Plus quay lại, thú cưng bạn đã chọn cũng quay lại.{/pending}
+{pending:!paws_live}Thú cưng của bạn trở lại là Bo. Nếu Plus quay lại, thú cưng bạn đã chọn cũng quay lại.{/pending}{pending:paws_live}Dấu chân của bạn và những thú cưng bạn đã nhận nuôi bằng dấu chân vẫn là của bạn.{pending:app_pet_room} Màu sắc và phụ kiện của chúng cũng vậy.{/pending} Nếu thú cưng của bạn không phải là một trong số đó, nó trở lại là {pending:!app_two_two}Bo{/pending}{pending:app_two_two}thú cưng đầu tiên của bạn{/pending}. Nếu Plus quay lại, thú cưng bạn đã chọn cũng quay lại.{pending:app_pet_room} Màu sắc và phụ kiện bạn đã nhận cho những thú cưng khác của mình cũng được giữ lại, và quay lại khi bạn có lại thú cưng đó. Khi không có Plus, thú cưng của bạn trở lại với những cảm xúc thường ngày và cách trò chuyện ấm áp quen thuộc.{/pending}{/pending}
 
 Chúng tôi đếm, theo tổng số mỗi ngày, không liên kết với bạn hay điện thoại của bạn, những thú cưng được xem, được chọn và được hiển thị mỗi ngày, và những thú cưng nào dẫn đến Plus, cũng như số lần thú cưng bị ẩn hoặc được hiện lại.
 

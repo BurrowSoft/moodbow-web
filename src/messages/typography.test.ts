@@ -78,8 +78,9 @@ describe("fr typography: a no-break space before ? ! : ;", () => {
 // a line at 200 % text and never sticks to the word («Deine Karte wird vorbereitet …»). The help pages quote those
 // labels, so they follow too.
 // One exception: a quoted label that starts with the pet's name, shown as «…» («**… ausblenden**»). There the dots
-// stand for a word, with nothing before them in the label. Only right after an opening ** and before a word.
-const deNameFirst = /(^|[\s(])\*\*…(?=[ \u00a0]\p{L})/gmu;
+// stand for a word, with nothing before them in the label. Only right after an opening ** and before a word, with or
+// without the name's own «s» («**…s Zimmer**»).
+const deNameFirst = /(^|[\s(])\*\*…(?=s?[ \u00a0]\p{L})/gmu;
 const deEllipsisWithoutNbsp = (text: string) => /(^|[^ ])…/.test(text.replace(deNameFirst, "$1**"));
 
 describe("de typography: U+00A0 right before every «…»", () => {
@@ -90,6 +91,9 @@ describe("de typography: U+00A0 right before every «…»", () => {
     expect(deEllipsisWithoutNbsp("Import läuft … {done} von {total}")).toBe(false);
     // The pet's name first in a quoted label
     expect(deEllipsisWithoutNbsp("Tippe auf **… ausblenden**.")).toBe(false);
+    expect(deEllipsisWithoutNbsp("Wähle **…s Zimmer**.")).toBe(false);
+    expect(deEllipsisWithoutNbsp("Wähle **…s**.")).toBe(true);
+    expect(deEllipsisWithoutNbsp("Wähle …s Zimmer.")).toBe(true);
     expect(deEllipsisWithoutNbsp("**… oben behalten** und **Wird geladen …**")).toBe(true);
     expect(deEllipsisWithoutNbsp("**Wird geladen**… bitte warten")).toBe(true);
     expect(deEllipsisWithoutNbsp("Tippe auf **…**")).toBe(true);

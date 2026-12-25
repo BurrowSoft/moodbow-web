@@ -7,15 +7,16 @@ Bo est l'IA de Moodbow. Vous pouvez lui parler de votre journée ou de ce qui vo
 
 {pending:!bo_live}Bo est dans l'app Moodbow. Sur le web, Bo n'est pas encore disponible.{/pending}
 
-{pending:!app_bo_two}Appuyez sur « Parler à Bo » dans Aujourd'hui, Chronologie, Statistiques ou Moi.{/pending}{pending:app_bo_two}Dans l'app, touchez le bouton au milieu de la barre du bas pour ouvrir l'espace de Bo.{pending:bo_live} Sur le web, appuyez sur « Parler à Bo » dans Aujourd'hui, Chronologie, Statistiques ou Moi.{/pending}{/pending}
+{pending:!app_bo_two}Appuyez sur « Parler à Bo » dans Aujourd'hui, Chronologie, Statistiques ou Moi.{/pending}{pending:app_bo_two}Dans l'app, touchez le bouton au milieu de la barre du bas pour ouvrir la discussion.{pending:bo_live} Sur le web, appuyez sur « Parler à Bo » dans Aujourd'hui, Chronologie, Statistiques ou Moi.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Votre compagnon**
 Avec Plus{pending:paws_live}, ou avec des pattes{/pending}, vous pouvez choisir un autre compagnon dans l'app (voir **Votre compagnon**). Son visage s'affiche alors au milieu de la barre du bas, et son nom dans la discussion. C'est la même IA, et tout ce qui est sur cette page reste valable.
 
-{/pending}Dans la discussion, appuyez sur votre compagnon pour le déplacer dans le coin et laisser plus de place à vos messages. Appuyez à nouveau pour le remettre en place. Son visage et la couleur de son espace suivent l'humeur de la conversation.
+{/pending}Dans la discussion, appuyez sur votre compagnon pour le déplacer dans le coin et laisser plus de place à vos messages. Appuyez à nouveau pour le remettre en place. Son visage et les couleurs autour de lui suivent l'humeur de la conversation.
 
 Dans les versions plus récentes de l'app :
-- Le bouton rond en haut à droite de l'espace de votre compagnon ouvre ses options : **Afficher ses émotions**, **Garder … en haut**, **Masquer …** et **Changer de compagnon**.{pending:app_save_chat} Il propose aussi **Enregistrer la discussion du jour**.{/pending}{pending:app_two_two} Vous pouvez aussi y activer ou désactiver **Laisser … lire mes derniers bilans et notes**.{/pending}
+- Le menu en haut à droite de la discussion contient ces options : **Afficher ses émotions**, **Garder … en haut**, **Masquer …** et **Changer de compagnon**.{pending:app_save_chat} Il propose aussi **Enregistrer la discussion du jour**.{/pending}{pending:app_two_two} Vous pouvez aussi y activer ou désactiver **Laisser … lire mes derniers bilans et notes**.{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- À côté, le bouton avec la petite maison ouvre la chambre de votre compagnon : ses accessoires et ses couleurs et, avec Plus, ses émotions et sa façon de parler. Voir **Votre compagnon**.{/pending}{/pending}
 {pending:app_two_two}- Touchez un message pour voir son jour et son heure.{/pending}
 - Touchez deux fois un message pour y mettre un cœur, et encore deux fois pour le retirer. Les cœurs restent uniquement sur ce téléphone et ne font pas partie de votre export. Si vous vous déconnectez, ils sont supprimés.{/pending}
 
@@ -25,15 +26,19 @@ Bo est une IA, ni une personne ni un thérapeute. Bo n'est pas là pour poser un
 **Si vous avez besoin de quelqu'un maintenant**
 Appuyez sur « Envie de parler à quelqu'un ? ». Il indique les lignes d'écoute et les numéros d'urgence quand nous les avons.{pending:bo_live} Sur le web, il est toujours sur l'écran de Bo.{/pending}{pending:app_bo_two} Dans l'app, il est toujours en haut de **Moi**{pending:!app_two_two}, et accessible via la bouée d'**Aujourd'hui**{/pending}. Dans la discussion avec Bo, il s'affiche aussi sous le champ de message quand votre compagnon a l'air très triste, ou quand quelque chose dans la conversation laisse penser que vous pourriez en avoir besoin.{/pending} Si vous êtes en danger en ce moment, appelez le numéro d'urgence local.
 
+{pending:bo_tone_live}{pending:plus|app_plus}**Comment Bo parle**
+Avec Plus, Bo parle sur le ton que vous avez choisi dans **Moi** : chaleureux, direct ou bref. Sans Plus, le ton est toujours chaleureux. Le ton ne change jamais rien à l'aide que vous voyez.{/pending}{/pending}
+
 **Comment votre conversation est traitée**
-- Vos messages vont à Anthropic, l'entreprise dont l'IA écrit les réponses de Bo, avec un identifiant que nous créons pour vous, sans votre nom ni votre e-mail. Anthropic les supprime normalement sous 30 jours et peut les garder plus longtemps si ses systèmes de sécurité les signalent. Ces systèmes peuvent signaler des contenus illégaux aux autorités.
+- Vos messages vont à Anthropic, l'entreprise dont l'IA écrit les réponses de Bo, avec un identifiant que nous créons pour vous, sans votre nom ni votre e-mail.{pending:bo_tone_live}{pending:plus|app_plus} Avec Plus, le ton que vous avez choisi est envoyé avec vos messages.{/pending}{/pending} Anthropic les supprime normalement sous 30 jours et peut les garder plus longtemps si ses systèmes de sécurité les signalent. Ces systèmes peuvent signaler des contenus illégaux aux autorités.
 - Votre conversation est conservée dans votre compte pour que vous puissiez y revenir, jusqu'à ce que vous l'effaciez ou supprimiez votre compte.
-{pending:app_save_chat}- Dans l'app, si vous activez **Enregistrer la discussion du jour** (dans les options du bouton rond en haut à droite de l'espace de votre compagnon), la conversation de ce jour-là est aussi conservée dans votre journal, à cette date, sous forme de copie en lecture seule. Cela n'enregistre que ce jour-là, et c'est de nouveau désactivé le lendemain. La copie enregistrée n'est jamais envoyée à l'IA, même quand Bo lit votre journal.{/pending}
+{pending:app_bo_pictures}- Dans l'app, une photo que vous envoyez va à Bo pour cette réponse uniquement. Elle n'est pas conservée sur nos serveurs. Votre téléphone garde sa propre copie jusqu'à ce que vous effaciez la discussion.{/pending}
+{pending:app_save_chat}- Dans l'app, si vous activez **Enregistrer la discussion du jour** (dans le menu en haut à droite de la discussion), la conversation de ce jour-là est aussi conservée dans votre journal, à cette date, sous forme de copie en lecture seule. Cela n'enregistre que ce jour-là, et c'est de nouveau désactivé le lendemain. La copie enregistrée n'est jamais envoyée à l'IA, même quand Bo lit votre journal.{/pending}
 - Bo vérifie vos messages et ses réponses pour repérer des signes de crise, sur votre appareil et sur nos serveurs, afin de vous orienter vers de l'aide. Nous ne gardons aucune trace de ces vérifications, et personne chez Moodbow n'en est informé.
 - Votre conversation ne sert pas à entraîner des modèles d'IA.
 
 **Votre journal**
-Bo ne lit pas votre journal, sauf si vous activez « Laisser Bo lire mes derniers bilans et notes » dans Moi{pending:app_two_two}, ou dans les options du bouton rond de l'espace de votre compagnon{/pending}. Dans ce cas, vos bilans et notes des 7 derniers jours vont à Anthropic avec chaque message. Vous pouvez le désactiver à tout moment.
+Bo ne lit pas votre journal, sauf si vous activez « Laisser Bo lire mes derniers bilans et notes » dans Moi{pending:app_two_two}, ou dans le menu en haut à droite de la discussion{/pending}. Dans ce cas, vos bilans et notes des 7 derniers jours vont à Anthropic avec chaque message. Vous pouvez le désactiver à tout moment.
 
 **Effacer, exporter ou arrêter**
 Dans Moi, sous « Votre conversation avec Bo », vous pouvez l'exporter ou l'effacer. L'effacer la supprime de Moodbow et c'est définitif ; ce qu'Anthropic a déjà reçu suit ses propres délais de suppression, indiqués plus haut.{pending:app_save_chat} Effacer la conversation ne supprime pas les jours enregistrés avec **Enregistrer la discussion du jour**. Pour retirer un jour enregistré, supprimez-le depuis ce jour dans votre journal, ou désactivez **Enregistrer la discussion du jour** le jour même. Les jours enregistrés figurent aussi dans Exporter mes données.{/pending}

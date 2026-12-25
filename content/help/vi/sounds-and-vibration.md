@@ -3,7 +3,7 @@ title: Âm thanh và rung
 summary: Âm thanh nhẹ và rung nhẹ khi bạn check-in, và cách tắt.
 topic: Settings
 ---
-{pending:app_two_two}Trong ứng dụng, Moodbow phát một âm thanh nhẹ kèm rung nhẹ khi bạn lưu check-in{pending:app_bo_two}, và ở nơi có Bo, trong phòng của thú cưng khi nó trả lời và khi bạn thêm trái tim vào một tin nhắn{/pending}.
+{pending:app_two_two}Trong ứng dụng, Moodbow phát một âm thanh nhẹ kèm rung nhẹ khi bạn lưu check-in{pending:app_bo_two}, và ở nơi có Bo, trong cuộc trò chuyện khi thú cưng của bạn trả lời và khi bạn thêm trái tim vào một tin nhắn{/pending}.
 
 Để tắt, mở **Tôi**: **Âm thanh và rung** có thẻ riêng, ngay bên dưới **Nhắc nhở hằng ngày**. Một công tắc cho cả hai, và lúc đầu đang bật.
 

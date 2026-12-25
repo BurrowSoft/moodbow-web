@@ -47,6 +47,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const bo2 = conditionMet("app-bo-two") && ai;
   // Moodbow 2.2 adds 12 pets (UX, 21 Dec; Juni 22 Dec): Meet Bo shows all 26 with the body that counts them, once 2.2 is out.
   const twoTwo = conditionMet("app-two-two");
+  // Moodbow 2.3: the same line names your pet's Room in place of 2.0's words, once the Room is out (app-pet-room).
+  const room = conditionMet("app-pet-room");
   // schema.org SoftwareApplication, once a platform is live (launch SEO).
   // A JSON data block isn't executed, so the CSP doesn't apply to it.
   const tm = await getTranslations("meta");
@@ -97,7 +99,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {!stores.play && <p className="mt-1 leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))] text-muted">{t("storeSoonPlay")}</p>}
             {bo2 && (
               <p className="mt-1 text-balance leading-[1.429] [font-size:min(0.875rem,max(8.75vw,28px))] text-muted" data-testid="home-new-bo2">
-                {t("newBo2")}
+                {t(room ? "newRoom" : "newBo2")}
               </p>
             )}
           </div>
