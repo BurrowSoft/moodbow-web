@@ -6,11 +6,11 @@ const copy = { name: "Moodbow", description: "A private journal." };
 
 describe("softwareApplication (launch SEO)", () => {
   it("nothing before any platform is live", () => {
-    expect(softwareApplication({ web: false, play: false }, copy)).toBeNull();
+    expect(softwareApplication({ web: false, play: false, appStore: false }, copy)).toBeNull();
   });
 
   it("only the live platforms; free; Lifestyle; no ratings", () => {
-    const ld = softwareApplication({ web: true, play: true }, copy)!;
+    const ld = softwareApplication({ web: true, play: true, appStore: false }, copy)!;
     expect(ld).toMatchObject({
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
@@ -22,7 +22,7 @@ describe("softwareApplication (launch SEO)", () => {
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     });
     expect(ld).not.toHaveProperty("aggregateRating");
-    expect(softwareApplication({ web: false, play: true }, copy)!.operatingSystem).toBe("Android");
+    expect(softwareApplication({ web: true, play: true, appStore: true }, copy)!.operatingSystem).toBe("Android, iOS, Web");
   });
 
   it("the text can't close its script element", () => {

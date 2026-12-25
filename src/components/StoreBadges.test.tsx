@@ -2,21 +2,35 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ALL_LOCALES } from "@/i18n/routing";
-import { BADGE_LOCALES, GOOGLE_ART, GOOGLE_PNG, googlePlayBadge, googleSize, StoreBadges } from "./StoreBadges";
 
+vi.mock("@/lib/stores", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/stores")>();
+  return { ...real, APP_STORE_URL: real.appStoreUrl("123") };
+});
+const { APPLE_HEIGHT, BADGE_LOCALES, GOOGLE_ART, GOOGLE_PNG, StoreBadges, appStoreBadge, googlePlayBadge, googleSize } = await import("./StoreBadges");
 afterEach(cleanup);
 
-// Google Play's official badge (UX & PM, 17 Nov; the Web Tester's #355 row): the art unmodified, in the
-// page's language, 40 px high to the eye, with its clear space.
+// The official badges (UX & PM, 17 Nov; the Web Tester's #355 row): each brand's art, unmodified,
+// in the page's language, every badge the same visible height with its clear space.
 const PUBLIC = join(__dirname, "..", "..", "public");
 const file = (src: string) => readFileSync(join(PUBLIC, src));
-const LABEL = "Get it on Google Play";
+const labels = { play: "Get it on Google Play", appStore: "Download on the App Store" };
 
-// The downloads, byte for byte (Google Play's badge page). The crops in GOOGLE_ART were measured
-// from these files' alpha: a changed file fails here first, so its crop is measured again.
+// The downloads, byte for byte (Apple's marketing tools; Google Play's badge page). The Google
+// crops in GOOGLE_ART were measured from these files' alpha: a changed file fails here first, so
+// its crop is measured again.
 const SHA256: Record<string, string> = {
+  "app-store-de.svg": "4f2967e1f642dd16eec36ac4022f07b7a881cab6301a13be3a4ccfcd3206a614",
+  "app-store-en.svg": "a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f",
+  "app-store-es.svg": "e4d7c2c1606454536482735c96b933b04ea86a2e72701b3319ae1f3a369b0479",
+  "app-store-fr.svg": "86b6a05f6c8ac9e9a0637edf4f15420d06c8c7bc69662792a46793c1f948b023",
+  "app-store-it.svg": "ec8e9566058da3382fc0c8b8a8532a342e3587be801fee42e110f8fd707cee0b",
+  "app-store-pt-br.svg": "0e9291a9c654e479762b75b51dd94a150af6fab76390a79cb2218cdc8f6cc893",
+  "app-store-th.svg": "bd27f5219c96a0810445aeded8de847ad2bc73000d0f5b2f3b116451fff2f2e7",
+  "app-store-vi.svg": "2389eefe10dfd8fbe777ef22814458620e88d23a25696159272aca23c70ebbc3",
+  "app-store-id.svg": "0f5069399be948e78b0d3087c9399fea9db4634182ac9dbf9fb88cf49c9c5d42",
   "google-play-de.png": "6760aac0db8d24da21f4fd803a06c6ef26c8849e0bd623420973a5666fd3a4c4",
   "google-play-en.png": "f72611e2df8e88204009fd896d05d5e8e83c77009c63943bbffa169559934849",
   "google-play-es.png": "de3f8a494fd6d672e53a700d081e5a2fe37bb480d6848610a1e6c8beb5ba4724",
@@ -29,18 +43,36 @@ const SHA256: Record<string, string> = {
 };
 
 describe("StoreBadges", () => {
-  it("the badge in the page's language, linking to the listing, named with the badge's own words", () => {
-    render(<StoreBadges locale="th" label={LABEL} testId="home" />);
+  it("both badges in the page's language, each linking to its store, named with the badge's own words", () => {
+    render(<StoreBadges stores={{ play: true, appStore: true }} locale="th" labels={labels} testId="home" />);
+    const apple = screen.getByTestId("home-store-appstore");
+    expect(apple).toHaveAttribute("href", "https://apps.apple.com/app/id123");
+    expect(apple.querySelector("img")).toHaveAttribute("src", "/badges/app-store-th.svg");
+    expect(apple.querySelector("img")).toHaveAttribute("alt", labels.appStore);
     const play = screen.getByTestId("home-store-play");
     expect(play.getAttribute("href")).toMatch(/^https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.burrowsoft\.moodbow/);
     expect(play.querySelector("img")).toHaveAttribute("src", "/badges/google-play-th.png");
-    expect(play.querySelector("img")).toHaveAttribute("alt", LABEL);
+    expect(play.querySelector("img")).toHaveAttribute("alt", labels.play);
     // Counted as taps by name only (specs/analytics.md).
+    expect(apple).toHaveAttribute("data-count", "cta_store_appstore");
     expect(play).toHaveAttribute("data-count", "cta_store_play");
-    expect(screen.getByTestId("home-badges").querySelectorAll("a")).toHaveLength(1);
   });
 
-  it.each([...BADGE_LOCALES])("%s: the visible badge is 40 px, with 10 px clear space on every side", (locale) => {
+  it("only the live stores", () => {
+    render(<StoreBadges stores={{ play: false, appStore: true }} locale="en" labels={labels} testId="home" />);
+    expect(screen.queryByTestId("home-store-play")).toBeNull();
+    expect(screen.getByTestId("home-store-appstore")).toBeInTheDocument();
+  });
+
+  it("Apple at 40 px with a quarter of that as clear space", () => {
+    render(<StoreBadges stores={{ play: true, appStore: true }} locale="en" labels={labels} testId="home" />);
+    const apple = screen.getByTestId("home-store-appstore");
+    expect(APPLE_HEIGHT).toBe(40);
+    expect(apple.querySelector("img")).toHaveAttribute("height", "40");
+    expect(apple.className).toContain("p-[10px]");
+  });
+
+  it.each([...BADGE_LOCALES])("%s: Google's visible badge is Apple's 40 px (never taller), with 10 px clear space on every side", (locale) => {
     const art = GOOGLE_ART[locale];
     const size = googleSize(locale);
     const scale = size.height / GOOGLE_PNG.height;
@@ -55,42 +87,48 @@ describe("StoreBadges", () => {
       right: (GOOGLE_PNG.width - 1 - art.right) * scale + size.padX,
     };
     for (const [side, px] of Object.entries(space)) expect(px, side).toBeGreaterThanOrEqual(9.5);
-    render(<StoreBadges locale={locale} label={LABEL} testId="home" />);
+    render(<StoreBadges stores={{ play: true, appStore: false }} locale={locale} labels={labels} testId="home" />);
     const play = screen.getByTestId("home-store-play");
     expect(play.querySelector("img")).toHaveAttribute("height", String(size.height));
     if (size.padX) expect(play.className).toContain(`px-[${size.padX}px]`);
     if (size.padY) expect(play.className).toContain(`py-[${size.padY}px]`);
   });
 
-  it("art for every language the site has, Google's own files byte for byte", () => {
+  it("art for every language the site has, the brands' own files byte for byte", () => {
     // Every language, offered or still a draft, has its own art (vi and id added 7 Dec, UX): none falls back to English.
     expect([...BADGE_LOCALES].sort()).toEqual([...ALL_LOCALES].sort());
-    for (const locale of ALL_LOCALES) expect(googlePlayBadge(locale), locale).toBe(`/badges/google-play-${locale}.png`);
+    for (const locale of ALL_LOCALES) {
+      expect(appStoreBadge(locale), locale).toBe(`/badges/app-store-${locale}.svg`);
+      expect(googlePlayBadge(locale), locale).toBe(`/badges/google-play-${locale}.png`);
+    }
     for (const locale of BADGE_LOCALES) {
+      for (const src of [appStoreBadge(locale), googlePlayBadge(locale)]) {
+        const name = src.split("/").pop()!;
+        expect(createHash("sha256").update(file(src)).digest("hex"), name).toBe(SHA256[name]);
+      }
       const png = file(googlePlayBadge(locale));
-      const name = googlePlayBadge(locale).split("/").pop()!;
-      expect(createHash("sha256").update(png).digest("hex"), name).toBe(SHA256[name]);
       expect([png.readUInt32BE(16), png.readUInt32BE(20)], locale).toEqual([GOOGLE_PNG.width, GOOGLE_PNG.height]);
     }
   });
 });
 
-// WCAG 2.5.3 (the Web Tester + UX): the link's name holds the words printed on the badge.
-describe("the badge's name in each language (home.storeBadgePlay)", () => {
-  const printed: Record<string, string> = {
-    en: "Get it on Google Play",
-    fr: "Disponible sur Google Play",
-    es: "Disponible en Google Play",
-    "pt-br": "Disponível no Google Play",
-    de: "Jetzt bei Google Play",
-    it: "Disponibile su Google Play",
-    th: "ดาวน์โหลดที่ Google Play",
+// WCAG 2.5.3 (the Web Tester + UX): each link's name holds the words printed on its badge.
+describe("badge names in each language (home.storeBadge*)", () => {
+  const printed: Record<string, [apple: string, play: string]> = {
+    en: ["Download on the App Store", "Get it on Google Play"],
+    fr: ["Télécharger dans l'App Store", "Disponible sur Google Play"],
+    es: ["Consíguelo en el App Store", "Disponible en Google Play"],
+    "pt-br": ["Baixar na App Store", "Disponível no Google Play"],
+    de: ["Laden im App Store", "Jetzt bei Google Play"],
+    it: ["Scarica su App Store", "Disponibile su Google Play"],
+    th: ["ดาวน์โหลดได้ที่ App Store", "ดาวน์โหลดที่ Google Play"],
     // Google's art prints its first words in capitals ("TẢI TRÊN", "DAPATKAN DI"), as fr's "DISPONIBLE SUR".
-    vi: "Tải trên Google Play",
-    id: "Dapatkan di Google Play",
+    vi: ["Tải về trên App Store", "Tải trên Google Play"],
+    id: ["Download di App Store", "Dapatkan di Google Play"],
   };
-  it.each(Object.entries(printed))("%s", async (locale, play) => {
+  it.each(Object.entries(printed))("%s", async (locale, [apple, play]) => {
     const messages = (await import(`@/messages/${locale}.json`)).default as { home: Record<string, string> };
+    expect(messages.home.storeBadgeAppStore).toBe(apple);
     expect(messages.home.storeBadgePlay).toBe(play);
   });
 });

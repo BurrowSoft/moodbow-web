@@ -7,7 +7,7 @@
   (src/lib/legalContent.test.ts).
 -->
 ## Moodbow Terms of Use
-Last updated: 25 December 2026
+Last updated: 24 December 2026
 
 These terms are an agreement between you and Vitor Carvalho, trading as BurrowSoft (297 Moo 1, Baan Sanian, Mueang Nan, Nan 55000, Thailand) about using Moodbow, the app and the website moodbow.com. By creating an account you agree to them.
 
@@ -35,7 +35,7 @@ The journal (writing, check-ins, the timeline, help and export) is free. We may 
 
 {pending:plus|app_plus}
 ### Moodbow Plus
-{pending:!app_two_two}Moodbow Plus is an optional yearly subscription that adds features for going deeper.{/pending}{pending:app_two_two}Moodbow Plus is an optional subscription that adds features for going deeper. In Google Play you can choose a monthly or a yearly plan; on moodbow.com it's yearly.{/pending} What it includes is listed in the app and on moodbow.com, and it may change over time. The journal itself, help and control of your data stay free.
+{pending:!app_two_two}Moodbow Plus is an optional yearly subscription that adds features for going deeper.{/pending}{pending:app_two_two}Moodbow Plus is an optional subscription that adds features for going deeper. In Google Play and the App Store you can choose a monthly or a yearly plan; on moodbow.com it's yearly.{/pending} What it includes is listed in the app and on moodbow.com, and it may change over time. The journal itself, help and control of your data stay free.
 
 **The price.** {pending:!app_two_two}You see the yearly price, in your currency, before you subscribe.{/pending}{pending:app_two_two}You see the price of the plan you choose, in your currency, before you subscribe.{/pending} It includes VAT, GST or sales tax where the law requires it.
 

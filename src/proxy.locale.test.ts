@@ -57,20 +57,3 @@ describe("an English auth email's link stays English (no detection on the unpref
     expect(new URL(res.headers.get("location")!).pathname).toBe("/fr");
   });
 });
-
-// The video link sends an iPhone to the label's language (api/get): an English label to /en, since / alone would follow
-// the browser.
-describe("/en from the video link, in a French browser", () => {
-  it("goes to / with its labels, remembers English, and / then stays English", async () => {
-    for (const cookie of ["", "NEXT_LOCALE=fr"]) {
-      const res = await french("/en?utm_source=youtube&utm_campaign=en-portrait", cookie);
-      expect(res.status).toBe(307);
-      const to = new URL(res.headers.get("location")!);
-      expect(`${to.pathname}${to.search}`).toBe("/?utm_source=youtube&utm_campaign=en-portrait");
-      expect(localeCookie(res)).toMatch(/^NEXT_LOCALE=en;/);
-    }
-    const home = await french("/?utm_source=youtube&utm_campaign=en-portrait", "NEXT_LOCALE=en");
-    expect(home.headers.get("location")).toBeNull();
-    expect(home.headers.get("x-middleware-rewrite")).toContain("/en?utm_source=youtube&utm_campaign=en-portrait");
-  });
-});

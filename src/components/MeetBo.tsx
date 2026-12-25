@@ -1,8 +1,7 @@
 import { MeetBoFigure } from "./MeetBoFigure";
 
 // Meet Bo on the home page (UX, 14 Dec: for the ad traffic that lands there), shown with Moodbow 2.0's
-// line under Google Play's badge (play-live, app-bo-two and ai-live), and not on an iPhone or iPad. Bo is
-// drawn from plans/bo2-design/Bo.dc.html (the
+// line under the store badges (app-bo-two and ai-live). Bo is drawn from plans/bo2-design/Bo.dc.html (the
 // Drop, sha 6462ce4d) as inline SVG; globals.css (.meet-bo) runs its idle loop and the 15 s mood cycle with
 // CSS only, and only with no reduced-motion preference. The attributes below are Bo on Good, which is
 // what reduced motion and the pause button (MeetBoFigure, WCAG 2.2.2) keep. Mood colours are the one palette (STEP_HEX, as the app's moodColors).

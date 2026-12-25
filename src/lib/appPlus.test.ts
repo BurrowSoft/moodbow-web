@@ -54,8 +54,8 @@ describe("Plus in the app before the web's (app_plus alone)", () => {
   // stores, with the monthly product), then the monthly-or-yearly ones replace them.
   it("the Terms with app_two_two: the monthly-or-yearly section in place of the yearly-only one", () => {
     const CASES = {
-      en: { old: "Moodbow Plus is an optional yearly subscription", now: "Moodbow Plus is an optional subscription that adds features for going deeper. In Google Play you can choose a monthly or a yearly plan" },
-      es: { old: "Moodbow Plus es una suscripción anual opcional", now: "Moodbow Plus es una suscripción opcional que añade funciones para profundizar. En Google Play puedes elegir un plan mensual o uno anual" },
+      en: { old: "Moodbow Plus is an optional yearly subscription", now: "Moodbow Plus is an optional subscription that adds features for going deeper. In Google Play and the App Store you can choose a monthly or a yearly plan" },
+      es: { old: "Moodbow Plus es una suscripción anual opcional", now: "Moodbow Plus es una suscripción opcional que añade funciones para profundizar. En Google Play y el App Store puedes elegir un plan mensual o uno anual" },
     };
     // Both sides named, so this holds before and after the flip.
     const pre = (id: string) => id !== "app_two_two" && web(id), twoTwo = (id: string) => id === "app_two_two" || web(id);
