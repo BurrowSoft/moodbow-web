@@ -412,10 +412,23 @@ describe("the What changed block's date", () => {
     }
   });
 
-  it("a message to Bo goes with parts of the conversation, the pet's name and the language, in both texts and with no condition", () => {
-    const nothingMet = (language: string) => words(renderLegal(legalSource("privacy", language), () => false).html);
-    expect(nothingMet("en")).toContain("each message you send, with parts of your conversation, the name of the pet you chose and your language, goes to Anthropic");
-    expect(nothingMet("es")).toContain("cada mensaje que envías, con partes de tu conversación, el nombre de la mascota que elegiste y tu idioma, va a Anthropic");
+  // What goes to Anthropic with a message to Bo: today's sentence, and the one for the day the server sends the tone too.
+  const TO_BO = {
+    en: ["each message you send, with parts of your conversation, the name of the pet you chose and your language, goes to Anthropic so Bo can reply", "each message you send, with parts of your conversation, the name of the pet you chose, your language and, with Moodbow Plus, the tone you chose, goes to Anthropic so Bo can reply"],
+    es: ["cada mensaje que envías, con partes de tu conversación, el nombre de la mascota que elegiste y tu idioma, va a Anthropic para que Bo pueda responder", "cada mensaje que envías, con partes de tu conversación, el nombre de la mascota que elegiste, tu idioma y, con Moodbow Plus, el tono que elegiste, va a Anthropic para que Bo pueda responder"],
+  };
+  it.each(["en", "es"] as const)("%s: a message to Bo goes with parts of the conversation, the pet's name and the language, and with the tone only once bo-tone-live is met", (language) => {
+    const text = legalSource("privacy", language);
+    const [today, withTone] = TO_BO[language];
+    // Whatever else is live: nothing, or everything.
+    for (const rest of [false, true]) {
+      const at = (tone: boolean) => words(renderLegal(text, (id) => (id === "bo_tone_live" ? tone : rest), null).html);
+      expect(at(false).split(today), `${rest}`).toHaveLength(2);
+      expect(at(false), `${rest}`).not.toContain(withTone);
+      expect(at(true).split(withTone), `${rest}`).toHaveLength(2);
+      expect(at(true), `${rest}`).not.toContain(today);
+    }
+    expect(words(renderLegal(text, undefined, null).html)).toContain(conditionMet("bo-tone-live") ? withTone : today);
   });
 
   it("writes the day as the legal text writes dates, in the text's own language", () => {

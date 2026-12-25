@@ -450,5 +450,9 @@
   "ai-off-stops-bo-reads": {
     "met": false,
     "what": "Help only: turning AI off also turns off \"Let Bo read my recent check-ins and entries\" (bo.md, after the stop sentence). The app does it through bo_turn_off (migration 018); the web's AI-off writes an AI consent withdrawal, and migration 065's trigger turns the switch off on that row. Flipped in its own small PR, only after the owner's typed \"go: 065 on prod\" has run."
+  },
+  "bo-tone-live": {
+    "met": false,
+    "what": "Privacy and Help: with Moodbow Plus, the pet answers in the tone chosen in Me, so the tone goes to Anthropic with each message. That starts for everyone with Plus, on the app and on the web, with the server's own change (bo on Production), so this is met in its own small PR just before that deploy, together with the dated note at the top of the privacy policy, its last-updated day and the Help lines about the tone. The privacy sentence (section 4, What is sent) shows from then. The owner's OK on the text: 25 Dec, via UX."
   }
 }
