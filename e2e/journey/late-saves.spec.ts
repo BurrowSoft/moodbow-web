@@ -113,8 +113,10 @@ async function keptBack(page: Page, path: string) {
   });
   const answer = page.waitForResponse((r) => isIt(r.request()), { timeout: 80_000 });
   answer.catch(() => {});
+  // The browser now and then calls an answer it has read to its end "aborted", and finished() never comes for one of those.
+  const aborted = new Promise<void>((over) => page.on("requestfailed", (r) => isIt(r) && over()));
   const answered = async () => {
-    await (await answer).finished();
+    await Promise.race([(await answer).finished(), aborted]);
     await page.waitForTimeout(2_000);
   };
   return { letGo, answered };
