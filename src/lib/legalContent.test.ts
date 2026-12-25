@@ -348,17 +348,19 @@ describe("the What changed block's date", () => {
     expect(dated).not.toMatch(markers);
     expect(undated).not.toMatch(markers);
     // Plus's What changed is gone. With the come-back count off, the AI one is the only one; with it
-    // on (UX, 21 Dec), the come-back one comes first, newest first, with its own day written in the
-    // text, and the AI one keeps the notice's day.
+    // on (UX, 21 Dec), the count's own two come first, newest first (the totals, UX, 25 Dec, then the
+    // come-back one), each with its day written in the text, and the AI one keeps the notice's day.
     expect(dated).not.toContain("you can now subscribe to Moodbow Plus");
     const at = (met: (id: string) => boolean) => words(renderLegal(source, met, legalDate("2026-12-01", "en")).html);
     // The 2.2 save-chat block is left out here (its own test is below).
     const aiOnly = at((id) => id !== "comeback_count_live" && id !== "app_save_chat" && aiMet(id));
     const both = at((id) => id !== "app_save_chat" && (id === "comeback_count_live" || aiMet(id)));
     expect(aiOnly.split("What changed")).toHaveLength(2);
-    expect(both.split("What changed")).toHaveLength(3);
+    expect(both.split("What changed")).toHaveLength(4);
+    expect(both).toMatch(/<strong>What changed on \d{1,2} [A-Z][a-z]+ \d{4}:<\/strong> we now describe the totals we look at \(§1\)/);
     expect(both).toMatch(/<strong>What changed on \d{1,2} [A-Z][a-z]+ \d{4}:<\/strong> we added counts of who comes back \(§1\)\./);
     expect(both).toContain("<strong>What changed on 1 December 2026:</strong> Moodbow now offers optional AI features");
+    expect(both.indexOf("we now describe the totals we look at")).toBeLessThan(both.indexOf("we added counts of who comes back"));
     expect(both.indexOf("we added counts of who comes back")).toBeLessThan(both.indexOf("Moodbow now offers optional AI features"));
   });
 
@@ -392,6 +394,28 @@ describe("the What changed block's date", () => {
     const block = source.split(/\r?\n/).filter((l) => l.startsWith("{pending:app_save_chat}**What changed"));
     expect(block).toHaveLength(1);
     expect(block[0]).not.toMatch(markers);
+  });
+
+  // UX, 25 Dec: the totals have the come-back count's condition: the note at the top, their paragraph in §1, and the three
+  // places that name the counts (the short version, §2 and §6).
+  const TOTALS = {
+    en: ["we now describe the totals we look at (§1)", "<strong>Counts of how Moodbow is used:</strong>", "and to the totals-only counts in §1,", "Counting, only in totals, how many new accounts come back and how Moodbow is used", "in totals only, for the counts in §1"],
+    es: ["ahora describimos los totales que miramos (§1)", "<strong>Recuentos de cómo se usa Moodbow:</strong>", "y a los recuentos solo de totales del §1,", "Contar, solo en totales, cuántas cuentas nuevas vuelven y cómo se usa Moodbow", "solo en totales, para los recuentos del §1"],
+  };
+  it.each(["en", "es"] as const)("%s: the totals we look at are described in every place with the come-back count, and in none without it", (language) => {
+    const text = legalSource("privacy", language);
+    const on = words(renderLegal(text, (id) => id === "comeback_count_live" || aiUnmet(id)).html);
+    const off = words(renderLegal(text, (id) => id !== "comeback_count_live" && aiUnmet(id)).html);
+    for (const line of TOTALS[language]) {
+      expect(on.split(line), line).toHaveLength(2);
+      expect(off, line).not.toContain(line);
+    }
+  });
+
+  it("a message to Bo goes with parts of the conversation, the pet's name and the language, in both texts and with no condition", () => {
+    const nothingMet = (language: string) => words(renderLegal(legalSource("privacy", language), () => false).html);
+    expect(nothingMet("en")).toContain("each message you send, with parts of your conversation, the name of the pet you chose and your language, goes to Anthropic");
+    expect(nothingMet("es")).toContain("cada mensaje que envías, con partes de tu conversación, el nombre de la mascota que elegiste y tu idioma, va a Anthropic");
   });
 
   it("writes the day as the legal text writes dates, in the text's own language", () => {
