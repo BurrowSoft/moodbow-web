@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { ShortCodeLine } from "@/components/DialByHand";
 import { HelpNumberText } from "@/components/HelpNumberText";
 import { Link } from "@/i18n/navigation";
+import { helpCardOpened } from "@/lib/safety/helpCardShown";
 import { helpLineSize, helplinesFor, isShortCode, telHref } from "@/lib/safety/helplines";
 import { safetyPlanHasContent } from "@/app/[locale]/app/me/safety-plan/actions";
 import { useRequestCountry } from "@/components/RequestCountry";
@@ -27,6 +28,8 @@ import { countryName } from "@/lib/region/countries";
 export function SafetyCard({ country, onClose, neutral = false, where = null }: { country: string | null | undefined; onClose: () => void; neutral?: boolean; where?: string | null }) {
   const t = useTranslations("safety");
   const tc = useTranslations("common");
+  // While it's open, no question comes over it and no landed save takes it away (lib/safety/helpCardShown).
+  useLayoutEffect(() => helpCardOpened(), []);
   // No profile country (a page that couldn't read it, or none set): the country this request
   // came from (the root layout's), so a number to tap is there whenever one can be. With none,
   // the card as before: the sentence and Find a helpline.

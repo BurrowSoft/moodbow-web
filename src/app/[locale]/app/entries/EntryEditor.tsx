@@ -13,6 +13,7 @@ import { readServerBox, withTyped } from "@/lib/journal/typedBeforeLoad";
 import { MAX_ENTRY_CHARS, sameEntry, type Entry } from "@/lib/journal/entry";
 import { localKey } from "@/lib/localData";
 import { flagsCrisis } from "@/lib/safety/crisis";
+import { helpCardShown, useHelpCardShown } from "@/lib/safety/helpCardShown";
 import { holdLeaving } from "@/lib/ui/leaveGuard";
 import { goodThingsBody, goodThingsLines, NO_GOOD_THINGS, type GoodThingsLines } from "@/lib/journal/goodThings";
 import { JOURNAL_HEADING } from "@/lib/ui/journalLayout";
@@ -227,7 +228,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
     el?.setSelectionRange(arrival.from, arrival.end);
   }, [arrival]);
   const [dialog, setDialog] = useState<null | "leave" | "delete" | { conflict: Entry | null }>(null);
-  // The safety card after a save, or a failed save, the keyword check flagged
+  // The safety card, as Save is pressed on a text the keyword check flags
   // (M8, decision 124): we stay on the entry, and closing the card puts focus
   // back in it. The check runs here only; nothing about it is sent or kept
   // (decision 125).
@@ -302,7 +303,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
           setId(newId);
           setBase(null);
           setFields({ body: "", date: startDate ?? today, isMoment: false });
-          // The answer to that save never came, so neither did its card.
+          // The answer to that save never came: they may have left before reading its card.
           if (flagsCrisis(result.entry.body, CRISIS_KEYWORDS)) setSafety("open");
         } else {
           setDialog({ conflict: result.entry });
@@ -338,6 +339,9 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
     const onUnload = (e: BeforeUnloadEvent) => {
       if (!keepRef.current || finished.current) return;
       writeDraft(draftKey, current.current);
+      // Not with the help card open: Chrome takes a tap on one of its phone numbers for leaving the page, and
+      // would ask before calling. The text is kept all the same.
+      if (helpCardShown()) return;
       e.preventDefault();
       e.returnValue = "";
     };
@@ -382,6 +386,8 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
       if (!keepRef.current || finished.current || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
       if (!(a instanceof HTMLAnchorElement) || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      // The help button opens the card over the page and leaves nothing: never held, whatever is typed.
+      if (a.hasAttribute("data-help-entry")) return;
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin || (url.pathname === window.location.pathname && url.search === window.location.search)) return;
       e.preventDefault();
@@ -450,24 +456,19 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   const closeSafety = useCallback(() => {
     setSafety("closed");
     if (leaveAfterCard.current) return router.push(backTo);
-    // After the card's own focus restore (on its unmount): back into the entry.
-    window.setTimeout(() => (document.getElementById("entry-text") ?? document.getElementById("good-things-1"))?.focus(), 0);
+    // After the card's own focus restore (on its unmount): back into the entry, unless a question
+    // that waited for the card has just opened (it makes the page behind it inert).
+    window.setTimeout(() => {
+      const el = document.getElementById("entry-text") ?? document.getElementById("good-things-1");
+      if (!el?.closest("[inert]")) el?.focus();
+    }, 0);
   }, [router, backTo]);
 
-  // The card comes once per Save press, whichever answers first: the 30 s
-  // wait, the failure itself, or a save that lands after the wait. Each press
-  // has its own form. Pressing Save again and failing again shows it again.
-  const carded = useRef(new WeakSet<FormData>());
-  const openCard = (form: FormData) => {
-    if (carded.current.has(form)) return;
-    carded.current.add(form);
-    setSafety("open");
-  };
-  // A save that fails, offline included: the text was still written, and the
-  // card needs no network (its numbers and words are bundled).
-  const failedSave = (form: FormData) => {
-    if (flagsCrisis(String(form.get("body") ?? ""), CRISIS_KEYWORDS)) openCard(form);
-  };
+  // Whether the text a press of Save sends is flagged. The card opens at the press, before the
+  // request (send, below; UX, 25 Dec; letters and the check-in do the same): the answer can take
+  // 30 s, and whoever left meanwhile never saw it. Once for each press, offline too (its numbers
+  // and words are bundled). The answer never opens it; it only keeps a flagged save on the entry.
+  const flagged = (form: FormData) => flagsCrisis(String(form.get("body") ?? ""), CRISIS_KEYWORDS);
 
   // A save that lands after the wait (Web Tester, #190 R6): its error would
   // say it failed, so it goes, and this is the version edits start from. The
@@ -513,7 +514,6 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
     } catch (e) {
       if (isRedirect(e)) throw e;
       // offline or the request failed: the draft is still here
-      failedSave(form);
       if (e instanceof TimedOut) hearLateAnswer(call, form);
       return { status: "error", error: "generic" };
     }
@@ -536,7 +536,6 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
         lastSaved.current = next.entry;
         setBase(next.entry.updated_at);
         setSaved(fromEntry(next.entry));
-        if (flagsCrisis(next.entry.body, CRISIS_KEYWORDS)) openCard(form);
         return next;
       }
       // Still here and showing what was sent: that's saved, so no draft is
@@ -547,17 +546,15 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
       lastSaved.current = next.entry;
       setSaved(fromEntry(next.entry));
       setFields(fromEntry(next.entry));
-      if (flagsCrisis(next.entry.body, CRISIS_KEYWORDS)) {
-        // Staying on the saved entry: it's now the version edits start from,
-        // and further edits are a draft again (reviewer #35).
+      if (flagged(form) || helpCardShown()) {
+        // Staying on the saved entry: a flagged press's card (open or already closed), or one opened
+        // with a help button meanwhile, isn't taken away. It's now the version edits start from, and
+        // further edits are a draft again (reviewer #35).
         finished.current = false;
         setBase(next.entry.updated_at);
-        openCard(form);
       } else leave();
     } else if (next.status === "error" && next.error === "stale") {
       setDialog({ conflict: next.latest });
-    } else if (next.status === "error") {
-      failedSave(form);
     }
     return next;
   }, { status: "idle" });
@@ -609,13 +606,12 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
     setLandedLate(false);
     window.clearTimeout(waitTimer.current);
     setWaitedOut(false);
-    waitTimer.current = window.setTimeout(() => {
-      setWaitedOut(true);
-      failedSave(form);
-    }, SAVE_WAIT_MS);
+    waitTimer.current = window.setTimeout(() => setWaitedOut(true), SAVE_WAIT_MS);
     // Kept before the request: a redirect (session ended, consent) unmounts
     // the editor before any answer comes back.
     if (restore && !signedOut.current) writeDraft(draftKey, { ...fields, id, base: withBase });
+    // Here, not in the action: inside its transition the card would wait for the save.
+    if (flagged(form)) setSafety("open");
     startTransition(() => action(form));
   };
 
@@ -645,6 +641,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
     setDialog(null);
   }, []);
   const conflict = dialog && typeof dialog === "object" ? dialog.conflict : undefined;
+  const helpShown = useHelpCardShown();
 
   // The prompt's rows on a new entry on the prompt's day (the storybook's boards 31–31c, 25 Nov).
   // Empty: all of them, the prompt with Another. From the first text, the prompt then showing is
@@ -916,7 +913,8 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
         </Dialog>
       )}
 
-      {conflict && (
+      {/* Both questions wait until the help card is closed, whoever opened it (UX, 25 Dec): one dialog at a time, help first. */}
+      {!helpShown && conflict && (
         <Dialog title={t("entryConflictTitle")} body={t("entryConflictBody")} onCancel={closeDialog} testId="entry-conflict-dialog">
           <button type="button" data-testid="entry-conflict-cancel" className={dialogButton()} onClick={closeDialog}>
             {t("cancel")}
@@ -955,7 +953,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
         </Dialog>
       )}
 
-      {conflict === null && (
+      {!helpShown && conflict === null && (
         // Deleted on another device: there's no other version to pick.
         <Dialog title={t("entryDeletedTitle")} body={t("entryDeletedBody")} onCancel={closeDialog} testId="entry-deleted-dialog" initialFocus="last">
           <button

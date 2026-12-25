@@ -103,6 +103,22 @@ describe("CheckInCard with tags", () => {
     expect(screen.getByTestId("safety-call-helpline")).toHaveAttribute("href", "tel:1323");
   });
 
+  it("a matched tag on a day changed elsewhere: the card first, nothing over it; the question once it's closed", async () => {
+    const theirs: CheckIn = { ...ROW, mood: 5, updated_at: "2026-10-02T11:00:00Z" };
+    saveCheckIn.mockResolvedValue({ status: "error", error: "stale", checkIn: theirs });
+    show([]);
+    edit();
+    addTag(CRISIS_KEYWORDS!.languages.en.phrases[0].slice(0, 32));
+    await save();
+    // The answer is in: Save takes presses again.
+    await waitFor(() => expect(screen.getByTestId("checkin-save")).toBeEnabled());
+    expect(screen.getByTestId("safety-card").closest("[inert]")).toBeNull();
+    expect(screen.queryByTestId("checkin-conflict-dialog")).toBeNull();
+    fireEvent.click(screen.getByTestId("safety-close"));
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    expect(screen.getByTestId("checkin-conflict-dialog").closest("[inert]")).toBeNull();
+  });
+
   it("a near miss: no help card", async () => {
     saveCheckIn.mockResolvedValue({ status: "saved", checkIn: ROW, tags: [] });
     show([]);

@@ -59,6 +59,8 @@ const renderEditor = (initial: Entry | null = null) =>
 const sent = (call = 0) => Object.fromEntries((saveEntry.mock.calls[call][1] as FormData).entries());
 const type = (text: string) => fireEvent.change(screen.getByTestId("entry-text"), { target: { value: text } });
 const stored = (key: string) => JSON.parse(window.localStorage.getItem(key) ?? "null");
+// The save's answer is in: Save takes presses again.
+const answered = () => waitFor(() => expect(screen.getByTestId("entry-save")).not.toHaveAttribute("aria-disabled"));
 
 beforeEach(() => {
   saveEntry.mockReset();
@@ -80,6 +82,19 @@ describe("EntryEditor: help", () => {
     expect(screen.getByTestId("entry-top-row")).toContainElement(help[0]);
     fireEvent.click(help[0]);
     expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+  });
+
+  it("with unsaved text too: the card at once, never the leave question; the text stays, and leaving still asks", () => {
+    renderEditor();
+    type("Half a thought");
+    fireEvent.click(screen.getByTestId("editor-help"));
+    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+    expect(screen.queryByTestId("entry-leave-dialog")).toBeNull();
+    fireEvent.click(screen.getByTestId("safety-close"));
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    expect(screen.getByTestId("entry-text")).toHaveValue("Half a thought");
+    fireEvent.click(screen.getByTestId("entry-cancel"));
+    expect(screen.getByTestId("entry-leave-dialog")).toBeInTheDocument();
   });
 });
 
@@ -341,6 +356,20 @@ describe("EntryEditor: leaving", () => {
     window.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(true);
     expect(stored(NEW_KEY)).toMatchObject({ body: "Before closing" });
+  });
+
+  it("with the help card open: no browser prompt (Chrome takes a tap on its numbers for leaving), and the draft is written all the same", () => {
+    renderEditor();
+    type("Before calling");
+    fireEvent.click(screen.getByTestId("editor-help"));
+    const call = new Event("beforeunload", { cancelable: true });
+    window.dispatchEvent(call);
+    expect(call.defaultPrevented).toBe(false);
+    expect(stored(NEW_KEY)).toMatchObject({ body: "Before calling" });
+    fireEvent.click(screen.getByTestId("safety-close"));
+    const close = new Event("beforeunload", { cancelable: true });
+    window.dispatchEvent(close);
+    expect(close.defaultPrevented).toBe(true);
   });
 
   it("a phone sending the tab to the background: the text not yet autosaved is written then (the app's #101)", () => {
@@ -857,7 +886,7 @@ describe("EntryEditor: a restored new draft that was already saved (reviewer #12
     expect(screen.queryByTestId("safety-card")).toBeNull();
   });
 
-  it("saved with the same flagged text: its card, which that save's lost answer never showed, over the fresh entry", async () => {
+  it("saved with the same flagged text: its card again, over the fresh entry", async () => {
     keywords = { version: 1, languages: { en: { match: "word", phrases: ["want to die"] } } };
     window.localStorage.setItem(NEW_KEY, JSON.stringify({ ...draft, body: "I want to die." }));
     getEntry.mockResolvedValue({ status: "ok", entry: { ...row, body: "I want to die." } });
@@ -941,6 +970,7 @@ describe("EntryEditor: the safety card after a flagged save (M8, decisions 124/1
     fireEvent.click(screen.getByTestId("entry-save"));
     expect(await screen.findByTestId("safety-card")).toBeInTheDocument();
     expect(saveEntry).toHaveBeenCalledTimes(1);
+    await answered();
     expect(push).not.toHaveBeenCalled();
     // Focus moves in the dialog's effect: wait for it (flaky under load).
     await waitFor(() => expect(screen.getByRole("heading", { name: messages.safety.safetyTitle })).toHaveFocus());
@@ -957,11 +987,14 @@ describe("EntryEditor: the safety card after a flagged save (M8, decisions 124/1
     type("I want to die.");
     fireEvent.click(screen.getByTestId("entry-save"));
     fireEvent.click(await screen.findByTestId("safety-close"));
+    await answered();
     saveEntry.mockResolvedValueOnce({ status: "saved", entry: { ...first, body: "I want to die. Still.", updated_at: "2026-10-02T10:05:00Z" } });
     type("I want to die. Still.");
     fireEvent.click(screen.getByTestId("entry-save"));
     expect(await screen.findByTestId("safety-card")).toBeInTheDocument();
     expect(sent(1)).toMatchObject({ id: NEW_ID, body: "I want to die. Still.", expected_updated_at: "2026-10-02T10:00:00Z" });
+    await answered();
+    fireEvent.click(screen.getByTestId("safety-close"));
     expect(screen.queryByTestId("entry-conflict-dialog")).toBeNull();
     expect(push).not.toHaveBeenCalled();
   });
@@ -973,6 +1006,7 @@ describe("EntryEditor: the safety card after a flagged save (M8, decisions 124/1
     type("I want to die.");
     fireEvent.click(screen.getByTestId("entry-save"));
     fireEvent.click(await screen.findByTestId("safety-close"));
+    await answered();
     type("I want to die. And more.");
     view.unmount();
     expect(stored(NEW_KEY)).toMatchObject({ id: NEW_ID, body: "I want to die. And more.", base: "2026-10-02T10:00:00Z" });
@@ -985,6 +1019,136 @@ describe("EntryEditor: the safety card after a flagged save (M8, decisions 124/1
     fireEvent.click(screen.getByTestId("entry-save"));
     await waitFor(() => expect(push).toHaveBeenCalledWith("/app"));
     expect(screen.queryByTestId("safety-card")).toBeNull();
+  });
+});
+
+describe("EntryEditor: the safety card as Save is pressed, before the answer (UX & PM 2026-12-25)", () => {
+  // A made-up list of one phrase: what's tested is when the card comes.
+  const FLAGGED = "A flagged line.";
+  let answer: (state: unknown) => void;
+  beforeEach(() => {
+    keywords = { version: 1, languages: { en: { match: "word", phrases: ["flagged line"] } } };
+    saveEntry.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+  });
+  const landed = (over: object = {}) => ({ status: "saved", entry: { ...ENTRY, body: FLAGGED, updated_at: "2026-10-02T10:00:00Z", ...over } });
+
+  it("the card is there while the save is out; leaving then loses nothing, and the late answer does no harm", async () => {
+    const view = renderEditor(ENTRY);
+    type(FLAGGED);
+    fireEvent.click(screen.getByTestId("entry-save"));
+    expect(saveEntry).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId("entry-save")).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+    view.unmount();
+    await act(async () => answer(landed()));
+    expect(push).not.toHaveBeenCalled();
+    expect(window.localStorage.getItem(EDIT_KEY)).toBeNull();
+  });
+
+  it("closed before the answer: the save stays on the entry, and the card doesn't come back", async () => {
+    renderEditor(ENTRY);
+    type(FLAGGED);
+    fireEvent.click(screen.getByTestId("entry-save"));
+    fireEvent.click(screen.getByTestId("safety-close"));
+    await waitFor(() => expect(screen.getByTestId("entry-text")).toHaveFocus());
+    await act(async () => answer(landed()));
+    await answered();
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    expect(push).not.toHaveBeenCalled();
+    expect(screen.getByTestId("entry-text")).toHaveValue(FLAGGED);
+    expect(window.localStorage.getItem(EDIT_KEY)).toBeNull();
+  });
+
+  it("closed, and typed on before the answer: no second card, and the newer text is a draft on the saved version", async () => {
+    renderEditor(ENTRY);
+    type(FLAGGED);
+    fireEvent.click(screen.getByTestId("entry-save"));
+    fireEvent.click(screen.getByTestId("safety-close"));
+    type("A calm day.");
+    await act(async () => answer(landed()));
+    await answered();
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    expect(push).not.toHaveBeenCalled();
+    expect(stored(EDIT_KEY)).toMatchObject({ body: "A calm day.", base: "2026-10-02T10:00:00Z" });
+  });
+
+  it.each([
+    ["changed", "entry-conflict-dialog", { ...ENTRY, body: "Another version" }],
+    ["deleted", "entry-deleted-dialog", null],
+  ])("%s elsewhere: the card first; the question comes once it's closed, with the focus in it", async (_, question, latest) => {
+    renderEditor(ENTRY);
+    type(FLAGGED);
+    fireEvent.click(screen.getByTestId("entry-save"));
+    await act(async () => answer({ status: "error", error: "stale", latest }));
+    await answered();
+    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+    expect(screen.queryByTestId(question)).toBeNull();
+    // One Escape closes the card alone.
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    const dialog = screen.getByTestId(question);
+    // Past the card's own move back to the text (a 0 ms timer).
+    await act(async () => {
+      await new Promise((done) => setTimeout(done, 5));
+    });
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+  });
+
+  it("Keep mine is a press of its own: the card again at once, and not a third time at its answer", async () => {
+    renderEditor(ENTRY);
+    type(FLAGGED);
+    fireEvent.click(screen.getByTestId("entry-save"));
+    fireEvent.click(screen.getByTestId("safety-close"));
+    await act(async () => answer({ status: "error", error: "stale", latest: { ...ENTRY, body: "Another version" } }));
+    await answered();
+    saveEntry.mockResolvedValueOnce(landed());
+    fireEvent.click(screen.getByTestId("entry-conflict-keep-mine"));
+    fireEvent.click(screen.getByTestId("safety-close"));
+    await answered();
+    expect(saveEntry).toHaveBeenCalledTimes(2);
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    expect(push).not.toHaveBeenCalled();
+  });
+
+  it("an ordinary text while its save is out: no card", async () => {
+    renderEditor(ENTRY);
+    type("A calm day.");
+    fireEvent.click(screen.getByTestId("entry-save"));
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    await act(async () => answer(landed({ body: "A calm day." })));
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/app"));
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+  });
+
+  it("the help button's card while an ordinary save is out: a question waits for it too", async () => {
+    renderEditor(ENTRY);
+    type("A calm day.");
+    fireEvent.click(screen.getByTestId("entry-save"));
+    fireEvent.click(screen.getByTestId("editor-help"));
+    await act(async () => answer({ status: "error", error: "stale", latest: { ...ENTRY, body: "Another version" } }));
+    await answered();
+    expect(screen.getByTestId("safety-card").closest("[inert]")).toBeNull();
+    expect(screen.queryByTestId("entry-conflict-dialog")).toBeNull();
+    fireEvent.click(screen.getByTestId("safety-close"));
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    expect(screen.getByTestId("entry-conflict-dialog").closest("[inert]")).toBeNull();
+  });
+
+  it("the help button's card while an ordinary save is out: the save landing doesn't take it away", async () => {
+    renderEditor(ENTRY);
+    type("A calm day.");
+    fireEvent.click(screen.getByTestId("entry-save"));
+    fireEvent.click(screen.getByTestId("editor-help"));
+    await act(async () => answer(landed({ body: "A calm day." })));
+    await answered();
+    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+    expect(push).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId("safety-close"));
+    // It's saved: leaving asks nothing.
+    expect(window.localStorage.getItem(EDIT_KEY)).toBeNull();
+    fireEvent.click(screen.getByTestId("entry-cancel"));
+    expect(screen.queryByTestId("entry-leave-dialog")).toBeNull();
+    expect(push).toHaveBeenCalledWith("/app");
   });
 });
 
@@ -1005,7 +1169,7 @@ describe("EntryEditor: the safety card after a failed save (UX & PM 2026-11-06)"
     fireEvent.click(screen.getByTestId("entry-save"));
     expect(await screen.findByTestId("safety-card")).toBeInTheDocument();
     expect(screen.getByTestId("safety-call-emergency")).toHaveAttribute("href", expect.stringMatching(/^tel:/));
-    // The card opens during the action; the error comes with its result.
+    // The card opens at the press; the error comes with the answer.
     expect(await screen.findByTestId("entry-error")).toHaveTextContent(messages.today.errGeneric);
     expect(screen.getByTestId("entry-text")).toHaveValue(FLAGGED);
     expect(stored(NEW_KEY)).toMatchObject({ body: FLAGGED });
@@ -1033,6 +1197,7 @@ describe("EntryEditor: the safety card after a failed save (UX & PM 2026-11-06)"
     type(FLAGGED);
     fireEvent.click(screen.getByTestId("entry-save"));
     expect(await screen.findByTestId("safety-card")).toBeInTheDocument();
+    expect(await screen.findByTestId("entry-error")).toBeInTheDocument();
   });
 
   it("the text that was sent is what's checked, not what was typed after", async () => {
@@ -1055,8 +1220,9 @@ describe("EntryEditor: the safety card after a failed save (UX & PM 2026-11-06)"
       renderEditor();
       type(FLAGGED);
       fireEvent.click(screen.getByTestId("entry-save"));
-      fireEvent.click(await screen.findByTestId("safety-close", {}, { timeout: 2000 }));
-      expect(screen.getByTestId("entry-error")).toHaveTextContent(messages.today.errGeneric);
+      fireEvent.click(screen.getByTestId("safety-close"));
+      expect(await screen.findByTestId("entry-error", {}, { timeout: 2000 })).toHaveTextContent(messages.today.errGeneric);
+      expect(screen.queryByTestId("safety-card")).toBeNull();
     } finally {
       held = false;
       await act(async () => answer({ status: "error", error: "generic" }));
@@ -1072,7 +1238,8 @@ describe("EntryEditor: the safety card after a failed save (UX & PM 2026-11-06)"
       renderEditor();
       type(FLAGGED);
       fireEvent.click(screen.getByTestId("entry-save"));
-      fireEvent.click(await screen.findByTestId("safety-close", {}, { timeout: 2000 }));
+      fireEvent.click(screen.getByTestId("safety-close"));
+      expect(await screen.findByTestId("entry-error", {}, { timeout: 2000 })).toBeInTheDocument();
     } finally {
       held = false;
       await act(async () => answer({ status: "saved", entry: { ...ENTRY, id: NEW_ID, entry_date: "2026-10-02", body: FLAGGED } }));
@@ -1082,17 +1249,12 @@ describe("EntryEditor: the safety card after a failed save (UX & PM 2026-11-06)"
     expect(screen.getByTestId("entry-text")).toHaveValue(FLAGGED);
   });
 
-  it("nothing flagged, or changed elsewhere: no card", async () => {
+  it("nothing flagged: no card", async () => {
     saveEntry.mockRejectedValueOnce(new TypeError("Failed to fetch"));
     renderEditor();
     type("A calm day.");
     fireEvent.click(screen.getByTestId("entry-save"));
     expect(await screen.findByTestId("entry-error")).toBeInTheDocument();
-    expect(screen.queryByTestId("safety-card")).toBeNull();
-    saveEntry.mockResolvedValueOnce({ status: "error", error: "stale", latest: { ...ENTRY, id: NEW_ID, body: "Another version" } });
-    type(FLAGGED);
-    fireEvent.click(screen.getByTestId("entry-save"));
-    expect(await screen.findByTestId("entry-conflict-dialog")).toBeInTheDocument();
     expect(screen.queryByTestId("safety-card")).toBeNull();
   });
 
@@ -1101,6 +1263,7 @@ describe("EntryEditor: the safety card after a failed save (UX & PM 2026-11-06)"
     renderEditor(ENTRY);
     type(FLAGGED);
     fireEvent.click(screen.getByTestId("entry-save"));
+    fireEvent.click(screen.getByTestId("safety-close"));
     fireEvent.click(await screen.findByTestId("entry-conflict-use-other"));
     expect(await screen.findByTestId("safety-card")).toBeInTheDocument();
     expect(screen.getByTestId("entry-text")).toHaveValue("Another version");
@@ -1109,11 +1272,12 @@ describe("EntryEditor: the safety card after a failed save (UX & PM 2026-11-06)"
     expect(push).not.toHaveBeenCalled();
   });
 
-  it("Use the other one with ordinary text, or Cancel with flagged text: no card", async () => {
+  it("Use the other one with ordinary text: no card; Cancel with flagged text: no other card than the press's", async () => {
     saveEntry.mockResolvedValue({ status: "error", error: "stale", latest: { ...ENTRY, body: "Another version" } });
     renderEditor(ENTRY);
     type(FLAGGED);
     fireEvent.click(screen.getByTestId("entry-save"));
+    fireEvent.click(screen.getByTestId("safety-close"));
     fireEvent.click(await screen.findByTestId("entry-conflict-cancel"));
     expect(screen.queryByTestId("safety-card")).toBeNull();
     expect(screen.getByTestId("entry-text")).toHaveValue(FLAGGED);
@@ -1129,6 +1293,7 @@ describe("EntryEditor: the safety card after a failed save (UX & PM 2026-11-06)"
     renderEditor(ENTRY);
     type(FLAGGED);
     fireEvent.click(screen.getByTestId("entry-save"));
+    fireEvent.click(screen.getByTestId("safety-close"));
     fireEvent.click(await screen.findByTestId("entry-deleted-discard"));
     expect(await screen.findByTestId("safety-card")).toBeInTheDocument();
     expect(push).not.toHaveBeenCalled();
