@@ -5,7 +5,7 @@ import { conditionMet } from "./lib/conditions";
 import { buildCsp, newNonce, NONCE_HEADER } from "./lib/csp";
 import { canonicalEmailConfirmedSearch } from "./lib/authLink";
 import { helpArticlePublished } from "./lib/helpGates";
-import { addressLocale, PAGE_LOCALE_HEADER } from "./lib/pageLocale";
+import { addressLocale, PAGE_LOCALE_HEADER, PAGE_PATH_HEADER } from "./lib/pageLocale";
 import { isHiddenPage, pagePath } from "./lib/sitemapPages";
 import { AUTH_OUTAGE_HEADER } from "./lib/supabase/deadline";
 import { actionWithoutSession, authCookieNames, authCookieUid, needsSession, refreshSession, signedInOnly, WIPE_COOKIE, WIPE_COOKIE_OPTIONS } from "./lib/supabase/proxy";
@@ -27,6 +27,25 @@ const intlByLink = createMiddleware({ ...routing, localeDetection: false });
 const LINK_LANGUAGE_PATHS = new Set(["/auth/confirm"]);
 const localeMiddleware = (req: NextRequest) => (LINK_LANGUAGE_PATHS.has(req.nextUrl.pathname) ? intlByLink : intl);
 
+// A page's server actions go out one at a time, so one that waits while they leave is sent from the page they went to (an
+// import's next notes from Today, "Stop sharing" from Me). That page's server doesn't have it: it sends it on, once, to a
+// page that does, at that page's path in the code ("/[locale]/app/me", with x-action-forwarded; next's action-handler.js).
+// No page is at that address here, so the action was lost and nobody was told (UX, 25 Dec). It goes to the page itself
+// instead, in the language of the page it was sent from (PAGE_LOCALE_HEADER, which this proxy set on its way in).
+const PATH_IN_CODE = /^\/(?:\[locale\]|%5Blocale%5D)(?=\/|$)/i;
+function forwardedActionLocale(req: NextRequest): string | null {
+  if (req.method !== "POST" || !req.headers.has("next-action") || !req.headers.has("x-action-forwarded") || !PATH_IN_CODE.test(req.nextUrl.pathname)) return null;
+  const from = req.headers.get(PAGE_LOCALE_HEADER);
+  return (routing.locales as readonly string[]).find((l) => l === from) ?? routing.defaultLocale;
+}
+// Straight to the page: next-intl leaves an address with a language in it as it is, so it would send this one nowhere. Its
+// own header tells the action which language it answers in.
+function toForwardedAction(req: NextRequest, locale: string): NextResponse {
+  const headers = new Headers(req.headers);
+  headers.set("X-NEXT-INTL-LOCALE", locale);
+  return NextResponse.rewrite(req.nextUrl, { request: { headers } });
+}
+
 // Where hidden pages are sent: a path under a real locale that no route
 // matches, so Next serves the server-rendered app/not-found.tsx with a 404.
 // (A notFound() thrown inside the [locale] tree gets Next's bare error shell
@@ -39,6 +58,10 @@ const NOT_FOUND_PATH = `/${routing.defaultLocale}/_not-found-page`;
 const CSP_HEADER = conditionMet("csp-enforced") ? "Content-Security-Policy" : "Content-Security-Policy-Report-Only";
 
 export default async function proxy(req: NextRequest) {
+  // Before anything reads the address, so every check below is the page's own: hidden, signed out, ended.
+  const forwarded = forwardedActionLocale(req);
+  if (forwarded) req.nextUrl.pathname = req.nextUrl.pathname.replace(PATH_IN_CODE, `/${forwarded}`);
+  const toPage = () => (forwarded ? toForwardedAction(req, forwarded) : localeMiddleware(req)(req));
   const nonce = newNonce();
   const csp = buildCsp(nonce, { supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL, sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN, vercelEnv: process.env.VERCEL_ENV });
   req.headers.set(NONCE_HEADER, nonce);
@@ -46,6 +69,8 @@ export default async function proxy(req: NextRequest) {
   // The address's language, for app/not-found.tsx (lib/pageLocale.ts): always this proxy's, never one the browser sent.
   const requestLocale = addressLocale(req.nextUrl.pathname, routing.locales, routing.defaultLocale);
   req.headers.set(PAGE_LOCALE_HEADER, requestLocale);
+  // And the address, for an action: one that Next's server sent on keeps the page it was sent from, set on its way in.
+  if (!forwarded) req.headers.set(PAGE_PATH_HEADER, req.nextUrl.pathname);
   const withCsp = (res: NextResponse) => {
     res.headers.set(CSP_HEADER, csp);
     return res;
@@ -137,7 +162,7 @@ export default async function proxy(req: NextRequest) {
         ? new NextResponse(null, { status: 200, headers: { "x-action-redirect": `${url.pathname}${url.search};replace`, "content-type": "text/plain" } })
         : NextResponse.redirect(url, 303);
     } else {
-      res = localeMiddleware(req)(req);
+      res = toPage();
     }
     for (const name of stale) res.cookies.delete(name);
     // A deleted account's health data must not stay in this browser either
@@ -148,7 +173,7 @@ export default async function proxy(req: NextRequest) {
     return withCsp(res);
   }
 
-  const res = localeMiddleware(req)(req);
+  const res = toPage();
   for (const { name, value, options } of refreshed) res.cookies.set(name, value, options);
   return withCsp(res);
 }

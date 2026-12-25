@@ -53,19 +53,21 @@ export function LetterCard({ letter, uid, today, country }: { letter: TodayLette
   const hidden = useSyncExternalStore(subscribe, () => hiddenFor(key), () => null);
   // Not now this visit, when storage can't keep it: the same, until the page reloads.
   const [gone, setGone] = useState<string | null>(null);
-  const [opened, setOpened] = useState(false);
+  // The letter opened on this visit. It isn't due any more, so when the page is read again it brings none, or the next one:
+  // the one they're reading stays (UX, 25 Dec).
+  const [opened, setOpened] = useState<TodayLetter | null>(null);
   const hide = gone ?? hidden;
   // Hidden for today, unless this letter is open here (it was opened before Not now could hide it).
   const away = hide !== null && !opened;
-  const due = away ? null : letter;
-  const helpLine = away ? hide === HIDDEN_WITH_HELP : letter?.helpFirst === true;
+  const due = away ? null : (opened ?? letter);
+  const helpLine = away ? hide === HIDDEN_WITH_HELP : due?.helpFirst === true;
   if (!due && !helpLine) return null;
   // One help button, with the letter and after it: when Not now lands under its open help card, the letter goes and the
   // card stays (UX, 25 Dec).
   return (
     <div className="space-y-3">
       {helpLine && <GetHelpNow country={country} testId="letter-help" neutral />}
-      {due && <DueLetter letter={due} storageKey={key} onOpened={() => setOpened(true)} onNotNow={setGone} />}
+      {due && <DueLetter letter={due} storageKey={key} onOpened={() => setOpened(due)} onNotNow={setGone} />}
     </div>
   );
 }

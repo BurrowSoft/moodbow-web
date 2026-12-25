@@ -51,6 +51,16 @@ export function MonthCalendar({
   const [month, setMonth] = useState(thisMonth);
   const [months, setMonths] = useState<Map<string, CalendarMonth>>(() => new Map(initial ? [[thisMonth, initial]] : []));
   const [load, setLoad] = useState<Load>(initial ? { kind: "ready" } : { kind: "loading" });
+  // The page was read again while the calendar is on screen (TimelineList does the same): this month as it is now, without
+  // the error of a read before it.
+  const [read, setRead] = useState(initial);
+  if (initial !== read) {
+    setRead(initial);
+    if (initial) {
+      setMonths((prev) => new Map(prev).set(thisMonth, initial));
+      if (month === thisMonth) setLoad({ kind: "ready" });
+    }
+  }
   // The one cell in the tab order (roving tabindex); arrow keys move it.
   const [focus, setFocus] = useState(today);
   const moved = useRef(false);

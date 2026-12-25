@@ -95,6 +95,19 @@ describe("MonthCalendar (1.1 M)", () => {
     expect(loadCalendarMonth).toHaveBeenCalledTimes(1);
   });
 
+  it("the page read again while the calendar is on screen: this month as it is now, and nothing is asked for", () => {
+    const view = renderIt();
+    expect(day("2026-10-01")).toHaveAccessibleName(`Thursday 1 October, ${messages.today.mood4}, has writing`);
+    view.rerender(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <MonthCalendar today={TODAY} dateLocaleTag="en-GB" initial={{ ...OCTOBER, "2026-10-01": { mood: 4, moment: false, entry: false } }} shareable />
+      </NextIntlClientProvider>,
+    );
+    expect(day("2026-10-01")).toHaveAccessibleName(`Thursday 1 October, ${messages.today.mood4}`);
+    expect(day("2026-10-02")).toHaveAccessibleName("Friday 2 October, moment, has writing");
+    expect(loadCalendarMonth).not.toHaveBeenCalled();
+  });
+
   it("one tab stop (today); arrow keys move by day and week, not into the future, across months", async () => {
     renderIt();
     expect(day(TODAY)).toHaveAttribute("tabindex", "0");
@@ -148,6 +161,21 @@ describe("MonthCalendar (1.1 M)", () => {
     await settle();
     expect(loadCalendarMonth).toHaveBeenCalledTimes(2);
     expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("a failed month, and then the page is read again with it: the days, and no error under them", async () => {
+    loadCalendarMonth.mockResolvedValueOnce({ status: "error" });
+    const view = renderIt(null);
+    await settle();
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    view.rerender(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <MonthCalendar today={TODAY} dateLocaleTag="en-GB" initial={OCTOBER} shareable />
+      </NextIntlClientProvider>,
+    );
+    expect(day("2026-10-01")).toHaveAccessibleName(`Thursday 1 October, ${messages.today.mood4}, has writing`);
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(loadCalendarMonth).toHaveBeenCalledTimes(1);
   });
 });
 

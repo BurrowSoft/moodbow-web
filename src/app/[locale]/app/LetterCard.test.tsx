@@ -76,6 +76,21 @@ describe("LetterCard", () => {
     expect(document.body.textContent).toBe("");
   });
 
+  it("the page read again while an opened letter is on screen: they go on reading it, with none due any more or the next one", async () => {
+    open.mockReturnValueOnce(Promise.resolve({ status: "ok", body: "Dear me,\nYou did it." }));
+    const view = card();
+    await act(async () => fireEvent.click(screen.getByTestId("letter-card-open")));
+    for (const letter of [null, { id: "b", writtenLabel: "Monday, 12 October 2026", helpFirst: false }]) {
+      view.rerender(
+        <NextIntlClientProvider locale="en" messages={messages}>
+          <LetterCard letter={letter} uid="u1" today={TODAY} country="NZ" />
+        </NextIntlClientProvider>,
+      );
+      expect(screen.getByTestId("letter-card")).toHaveTextContent(m.cardLine.replace("{date}", "Friday, 9 October 2026"));
+      expect(screen.getByTestId("letter-card-body")).toHaveTextContent("You did it.");
+    }
+  });
+
   it("a failed Open stores nothing", async () => {
     open.mockReturnValueOnce(Promise.resolve({ status: "error" }));
     card(true);

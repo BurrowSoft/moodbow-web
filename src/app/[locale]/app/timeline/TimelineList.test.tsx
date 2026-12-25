@@ -216,6 +216,59 @@ describe("TimelineList", () => {
   });
 });
 
+// An entry deleted just before they came here can go while they look at the list: the page is read again (lib/journal/entryGone.ts).
+describe("TimelineList: the page read again while the list is on screen", () => {
+  const readAgain = (view: ReturnType<typeof renderList>, initial: TimelineDay[], initialDone = false) =>
+    view.rerender(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <TimelineList initial={initial} initialDone={initialDone} momentsOnly={false} dateLocaleTag="en-US" />
+      </NextIntlClientProvider>,
+    );
+  const older = { local_date: "2026-08-15", check_in: null, entries: [{ ...ENTRY, id: "e4" }], entry_count: 1 };
+
+  it("the deleted entry goes; the days loaded further down stay, and nothing is asked again", async () => {
+    loadTimeline.mockResolvedValue({ status: "ok", days: [older], done: true });
+    const view = renderList();
+    fireEvent.click(screen.getByTestId("timeline-load-more"));
+    await waitFor(() => expect(screen.getByTestId("timeline-entry-e4")).toBeInTheDocument());
+    readAgain(view, [{ ...days[0], entries: [days[0].entries[1]], entry_count: 1 }, days[1]]);
+    expect(screen.queryByTestId("timeline-entry-e1")).toBeNull();
+    expect(["e2", "e3", "e4"].filter((id) => screen.queryByTestId(`timeline-entry-${id}`))).toEqual(["e2", "e3", "e4"]);
+    expect(screen.queryByTestId("timeline-more")).toBeNull();
+    expect(loadTimeline).toHaveBeenCalledTimes(1);
+  });
+
+  it("a day left with nothing goes with its entry, though the days after it stay", async () => {
+    loadTimeline.mockResolvedValue({ status: "ok", days: [older], done: true });
+    const view = renderList();
+    fireEvent.click(screen.getByTestId("timeline-load-more"));
+    await waitFor(() => expect(screen.getByTestId("timeline-entry-e4")).toBeInTheDocument());
+    // One day fewer, so the first page now reaches the next one: it's there once.
+    readAgain(view, [days[0], older]);
+    expect(screen.queryByTestId("timeline-day-2026-09-28")).toBeNull();
+    expect(screen.getAllByTestId("timeline-day-2026-08-15")).toHaveLength(1);
+  });
+
+  it("a new day on top pushes one off the first page: that one stays, with the ones after it", async () => {
+    loadTimeline.mockResolvedValue({ status: "ok", days: [older], done: true });
+    const view = renderList();
+    fireEvent.click(screen.getByTestId("timeline-load-more"));
+    await waitFor(() => expect(screen.getByTestId("timeline-entry-e4")).toBeInTheDocument());
+    readAgain(view, [{ local_date: "2026-10-03", check_in: null, entries: [], entry_count: 0 }, days[0]]);
+    const shown = screen.getAllByTestId(/^timeline-day-2026/).map((d) => d.getAttribute("data-testid"));
+    expect(shown).toEqual(["2026-10-03", "2026-10-02", "2026-09-28", "2026-08-15"].map((d) => `timeline-day-${d}`));
+  });
+
+  it("the last day of a list that ends there; then the only entry of all", () => {
+    const view = renderList();
+    readAgain(view, [days[0]], true);
+    expect(screen.queryByTestId("timeline-day-2026-09-28")).toBeNull();
+    expect(screen.queryByTestId("timeline-more")).toBeNull();
+    readAgain(view, [], true);
+    expect(screen.getByTestId("timeline-empty")).toHaveTextContent(t.timelineEmptyTitle);
+  });
+});
+
 describe("TimelineList: more days without scrolling, and said (a11y pass)", () => {
   it("'Show more days' loads the next page; the status says how many new days came (repeats not counted)", async () => {
     loadTimeline.mockResolvedValue({ status: "ok", days: [days[1], { local_date: "2026-08-15", check_in: null, entries: [], entry_count: 0 }], done: false });

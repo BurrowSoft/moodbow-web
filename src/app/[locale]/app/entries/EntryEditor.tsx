@@ -7,7 +7,7 @@ import { Dialog, dialogButton } from "@/components/Dialog";
 import { GetHelpNow, SafetyCard } from "@/components/SafetyCard";
 import { Switch } from "@/components/Switch";
 import { useRouter } from "@/i18n/navigation";
-import { useAnnounce, useFocusTitleAfterLeaving } from "../Announcer";
+import { useAnnounce } from "../Announcer";
 import { withQuestion } from "@/lib/journal/answer";
 import { readServerBox, withTyped } from "@/lib/journal/typedBeforeLoad";
 import { MAX_ENTRY_CHARS, sameEntry, type Entry } from "@/lib/journal/entry";
@@ -23,7 +23,8 @@ import { onSignOut } from "@/lib/signOutSignal";
 import { SAVE_WAIT_MS, TimedOut, withTimeout } from "@/lib/ui/withTimeout";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { PRIMARY_SAVE } from "@/lib/ui/journalLayout";
-import { deleteEntry, getEntry, saveEntry, type DeleteState, type EntryState } from "./actions";
+import { getEntry, saveEntry, type EntryState } from "./actions";
+import { isRedirect, useDeleteEntry } from "./useDeleteEntry";
 import { PromptLibrary, type ChosenPrompt } from "./PromptLibrary";
 import { Fold } from "./Fold";
 import { moodGroup, moodPrompt as moodPromptFor } from "@/lib/journal/moodPrompts";
@@ -85,17 +86,6 @@ function removeSentDraft(key: string, sent: Draft) {
 function keepOrDrop(key: string, draft: Draft) {
   if (hasText(draft)) writeDraft(key, draft);
   else removeDraft(key);
-}
-
-const isRedirect = (e: unknown) => typeof (e as { digest?: unknown })?.digest === "string" && (e as { digest: string }).digest.startsWith("NEXT_REDIRECT");
-
-// A delete's redirect back where the entry was opened from: it's gone (the
-// app says "Entry deleted"). Not one to sign in (the session ended, nothing
-// was deleted). The digest is "NEXT_REDIRECT;<type>;<url>;<status>;".
-export function deletedRedirect(e: unknown): boolean {
-  if (!isRedirect(e)) return false;
-  const url = (e as { digest: string }).digest.split(";")[2] ?? "";
-  return !new URL(url, "https://moodbow.invalid").pathname.endsWith("/sign-in");
 }
 
 // Whether this browser holds an unsaved draft of the entry: the entry view
@@ -180,7 +170,6 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   const tt = useTranslations("today");
   const router = useRouter();
   const announce = useAnnounce();
-  const focusTitleAfterLeaving = useFocusTitleAfterLeaving();
   // Three good things keeps its own new draft, apart from Write's.
   const draftKey = localKey("draft-entry", uid, initial ? initial.id : goodThings ? "new-good-things" : "new");
 
@@ -250,6 +239,8 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   const finished = useRef(false);
   // Signed out in another tab: nothing more is written for this user here.
   const signedOut = useRef(false);
+  // The entry is deleted: the autosave writes no draft of it again.
+  const entryIsGone = useRef(false);
 
   // A deliberate sign-out elsewhere in this browser (UX & PM 2026-11-03,
   // option C): "Keep it" (or nothing to ask about) keeps what's here once,
@@ -340,7 +331,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
       return;
     }
     const timer = window.setTimeout(() => {
-      if (!signedOut.current) writeDraft(draftKey, current.current);
+      if (!signedOut.current && !entryIsGone.current) writeDraft(draftKey, current.current);
     }, AUTOSAVE_MS);
     return () => window.clearTimeout(timer);
   }, [fields, keep, draftKey, restore]);
@@ -577,23 +568,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
     return next;
   }, { status: "idle" });
 
-  const [deleteState, deleteAction, deleting] = useActionState<DeleteState, FormData>(async (prev, form) => {
-    try {
-      const next = await deleteEntry(prev, form);
-      if (next.status === "error") finished.current = false;
-      return next;
-    } catch (e) {
-      if (deletedRedirect(e)) {
-        announce?.(t("entryDeletedAnnounce"));
-        focusTitleAfterLeaving?.();
-      }
-      keepHelpCard(e);
-      if (isRedirect(e)) throw e;
-      // offline or the request failed: nothing was deleted
-      finished.current = false;
-      return { status: "error" };
-    }
-  }, { status: "idle" });
+  const { remove, deleting, failed: deleteFailed } = useDeleteEntry();
 
   // The save's wait, kept outside the action (Web Tester, #122 T2b): while a
   // server action is held, Next keeps its router transition open, and the
@@ -650,7 +625,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
             : state.error === "tooLong"
               ? t("entryTooLong")
               : tt("errGeneric")
-          : deleteState.status === "error"
+          : deleteFailed
             ? tt("errGeneric")
             : null;
 
@@ -918,13 +893,19 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
             data-testid="entry-delete-confirm"
             className={dialogButton(true)}
             onClick={() => {
+              // Text that isn't saved stays a draft until the entry is gone: Delete can fail after they've left the page.
+              if (keepRef.current && !signedOut.current) writeDraft(draftKey, current.current);
               finished.current = true;
-              removeDraft(draftKey);
               setDialog(null);
-              const form = new FormData();
-              form.set("id", id);
-              form.set("from", backTo);
-              startTransition(() => deleteAction(form));
+              void remove(id, backTo, {
+                gone: () => {
+                  entryIsGone.current = true;
+                  removeDraft(draftKey);
+                },
+                failed: () => {
+                  if (!signedOut.current) finished.current = false;
+                },
+              });
             }}
           >
             {t("entryDelete")}

@@ -1212,8 +1212,8 @@ describe("EntryEditor: the session ends while a help card is open (UX, 25 Dec)",
     fireEvent.click(screen.getByTestId("entry-delete-confirm"));
     fireEvent.click(screen.getByTestId("editor-help"));
     refuse(ended());
-    await gone();
-    expect(mark()).toBe("1");
+    // The way to sign-in is Next's own here (useDeleteEntry.ts), so in this test the editor stays; the card's mark is what counts.
+    await waitFor(() => expect(mark()).toBe("1"));
   });
 
   it("a save answered after the wait: the same", async () => {
