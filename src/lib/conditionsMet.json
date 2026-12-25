@@ -111,5 +111,6 @@
   "comeback-count-live": true,
   "app-two-two": true,
   "app-save-chat": true,
-  "ai-off-stops-bo-reads": false
+  "ai-off-stops-bo-reads": false,
+  "bo-tone-live": false
 }

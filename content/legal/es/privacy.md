@@ -1,7 +1,7 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 884268451c7dc97ab66623b6fcbb60c8f7d41f4afceab3fa0f850da52ab3cfb7
+  en-sha256: 7cdb40c176373824904628f5afde2d8bc9b84e2e242ed7a80eeb97617c9bbf3d
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
@@ -114,7 +114,7 @@ Las funciones de IA son opcionales y siguen desactivadas hasta que las activas e
 - Puedes retirar tu consentimiento de IA en cualquier momento en Yo → IA.
 
 **Bo:** Bo es una IA con la que puedes hablar en la app. No es una persona ni un terapeuta. En la app, Bo lleva el nombre de la mascota que elijas. Bo necesita tu consentimiento de IA, que das en la pantalla que lo explica antes de tu primer mensaje. Si hablas con Bo:
-- **Qué se envía:** cada mensaje que envías, con partes de tu conversación, el nombre de la mascota que elegiste y tu idioma, va a Anthropic para que Bo pueda responder, con un identificador que creamos para ti, nunca con tu nombre ni tu correo.
+- **Qué se envía:** cada mensaje que envías, con partes de tu conversación, el nombre de la mascota que elegiste{pending:!bo_tone_live} y tu idioma,{/pending}{pending:bo_tone_live}, tu idioma y, con Moodbow Plus, el tono que elegiste,{/pending} va a Anthropic para que Bo pueda responder, con un identificador que creamos para ti, nunca con tu nombre ni tu correo.
 - **Tu diario, solo si lo eliges:** si activas «Dejar que Bo lea mis registros y entradas recientes» en Yo, tus registros y entradas de los últimos 7 días se envían con cada mensaje. Está desactivado a menos que lo actives.
 - **Fotos:** si envías una foto a Bo, va a Anthropic solo para esa respuesta. No guardamos la foto; tu conversación solo muestra que un mensaje tenía una.
 - **Seguridad:** Bo revisa tus mensajes en busca de señales de crisis, para poder mostrarte dónde encontrar ayuda. No guardamos ningún registro de estas revisiones. Los sistemas automáticos de Anthropic también revisan los mensajes por seguridad y pueden denunciar material ilegal a las autoridades.
