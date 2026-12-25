@@ -133,6 +133,8 @@ export function scrubEvent<T extends object>(input: T): T {
 export function scrubBreadcrumb(crumb: Breadcrumb): Breadcrumb | null {
   // Console output and input events can contain anything the user typed.
   if (crumb.category === "console" || crumb.category === "ui.input") return null;
+  // The help card's own question (SafetyCard): right after a save, its address would say which save opened the card.
+  if (typeof crumb.data?.url === "string" && scrubUrl(crumb.data.url)?.endsWith("/api/safety-plan")) return null;
   // Structure only: category, type, level, timestamp, and safe data keys.
   // ui.click messages are CSS selectors that can include visible text, and
   // other messages are free text, so no message survives.

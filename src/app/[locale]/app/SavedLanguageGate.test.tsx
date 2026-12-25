@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { helpCardOpened } from "@/lib/safety/helpCardShown";
 
 let path = "/app";
 let search = "";
@@ -71,6 +72,18 @@ describe("SavedLanguageGate: never a bare link (#401)", () => {
     expect(notice.querySelector("p")!.textContent).toBe("Your journal is set to English. Switch to English");
     expect(screen.getByTestId("saved-language-switch")).toHaveAttribute("href", "/en/app");
     expect(screen.queryByTestId("saved-language-redirect")).toBeNull();
+  });
+
+  it("no move after 3 s, with the help card open: it stays, and the page comes once they close it (UX, 25 Dec)", () => {
+    vi.useFakeTimers();
+    gate();
+    const close = helpCardOpened();
+    act(() => void vi.advanceTimersByTime(MOVE_WAIT_MS));
+    expect(screen.getByTestId("saved-language-help")).toBeTruthy();
+    expect(screen.queryByTestId("page")).toBeNull();
+    act(close);
+    expect(screen.getByTestId("page")).toBeTruthy();
+    expect(screen.getByTestId("saved-language-notice")).toBeTruthy();
   });
 
   it("the guard holds (it tried moments ago, the cookie didn't stick): the page and the notice at once, no move", async () => {

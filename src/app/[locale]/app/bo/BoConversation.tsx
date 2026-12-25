@@ -6,12 +6,14 @@ import { Dialog, dialogButton } from "@/components/Dialog";
 import { wholeNames } from "@/lib/wholeNames";
 import { GetHelpNow, SafetyCard } from "@/components/SafetyCard";
 import { BoConsent } from "./BoConsent";
+import { boAnsweredLate } from "./BoLateCard";
 import { BoReply } from "./BoReply";
 import { ClearBo } from "./ClearBo";
 import { Link } from "@/i18n/navigation";
 import { BO_CLIENT_WAIT_MS, BO_DEFAULT_MAX_CHARS, BO_ERROR_TEXT, BO_WAIT_RETRY_MS, boCardMayOpen, boReasonProblem, type BoMessage, type BoProblem, type BoSend, type BoStatus } from "@/lib/journal/bo";
 import { BO_PICTURE_ACCEPT, preparePicture } from "@/lib/journal/boPicture";
 import { flagsCrisis } from "@/lib/safety/crisis";
+import { afterHelpCard } from "@/lib/safety/helpCardShown";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { useKeyboardOpen } from "@/lib/ui/keyboardOpen";
 import { focusUnclaimed, markLeftBo, takeOpenedByButton } from "./boFocus";
@@ -55,7 +57,7 @@ async function callBo<T>(body: object): Promise<T | { status: "no_answer" }> {
 // The keys that scroll a page, outside a field.
 const BO_SCROLL_KEYS = ["PageUp", "PageDown", "ArrowUp", "ArrowDown", "Home", "End", " "];
 
-export function BoConversation({ initial, country, back, healthData = false, consented = true, picturesAllowed = false }: { initial: BoMessage[]; country: string | null | undefined; back?: ReactNode; healthData?: boolean; consented?: boolean; picturesAllowed?: boolean }) {
+export function BoConversation({ uid, initial, country, back, healthData = false, consented = true, picturesAllowed = false }: { uid: string; initial: BoMessage[]; country: string | null | undefined; back?: ReactNode; healthData?: boolean; consented?: boolean; picturesAllowed?: boolean }) {
   const t = useTranslations("bo");
   // Bo is asked in the page's language, which the function checks against its own list.
   const language = useLocale();
@@ -149,12 +151,25 @@ export function BoConversation({ initial, country, back, healthData = false, con
     };
   }, [pinned]);
 
-  const openCard = useCallback(() => {
-    const now = Date.now();
-    if (!boCardMayOpen(cardOpenedAt.current, now)) return;
-    cardOpenedAt.current = now;
-    setCard(true);
+  // An answer can come after they've left the chat: its card then opens over the page they're on (BoLateCard), with the
+  // country that answer was checked with.
+  const here = useRef(true);
+  useEffect(() => {
+    here.current = true;
+    return () => {
+      here.current = false;
+    };
   }, []);
+  const openCard = useCallback(
+    (where: string | null = null) => {
+      const now = Date.now();
+      if (!boCardMayOpen(cardOpenedAt.current, now)) return;
+      cardOpenedAt.current = now;
+      if (here.current) setCard(true);
+      else boAnsweredLate(uid, where);
+    },
+    [uid],
+  );
   const box = useRef<HTMLTextAreaElement>(null);
   // Back to the box, rather than to nothing: Send is off while a message goes, so it can't
   // take the focus back itself.
@@ -172,7 +187,8 @@ export function BoConversation({ initial, country, back, healthData = false, con
       setHelpCountry(status.helpCountry ?? null);
       setProblem(status.available ? null : boReasonProblem(status.reason));
     } else if (status.status === "error") {
-      if (status.code === "not_authenticated") window.location.reload();
+      // Not under an open help card: the page goes to sign-in once they close it.
+      if (status.code === "not_authenticated") afterHelpCard(() => window.location.reload());
       else setProblem(status.code);
     } else setProblem(navigator.onLine ? "region_unknown" : "offline");
   }, []);
@@ -299,7 +315,7 @@ export function BoConversation({ initial, country, back, healthData = false, con
       // The country this message was checked with beats the last status's, none included: the
       // server's line then used Me's, and so does the card (Reviewer, 2026-11-09).
       setHelpCountry(answer.helpCountry ?? null);
-      if (answer.openCard) openCard();
+      if (answer.openCard) openCard(answer.helpCountry ?? null);
       if (answer.showNotice) {
         setNoticeShows((n) => n + 1);
         setNoticeBefore(`${client_key}-reply`);
@@ -317,8 +333,8 @@ export function BoConversation({ initial, country, back, healthData = false, con
       return;
     }
     if (answer.status === "no_answer") return setProblem(navigator.onLine ? "no_answer" : "offline");
-    // The session went: the layout sends them to sign in.
-    if (answer.code === "not_authenticated") return window.location.reload();
+    // The session went: the layout sends them to sign in, once a flagged message's card is closed.
+    if (answer.code === "not_authenticated") return afterHelpCard(() => window.location.reload());
     // Nothing was sent or stored (bo.md).
     if (answer.code === "ai_consent_required") return setNeedsConsent(true);
     // The text can still go, without the picture.

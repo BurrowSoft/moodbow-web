@@ -6,6 +6,7 @@ import { Dialog, dialogButton } from "@/components/Dialog";
 import { Link } from "@/i18n/navigation";
 import { encodeForUpload } from "@/lib/journal/pictureEncode";
 import { PICTURES, type EntryPicture } from "@/lib/journal/pictures";
+import { keepHelpCard } from "@/lib/safety/helpCardShown";
 import type { PictureAddResult } from "@/app/api/pictures/route";
 import { PlusLock } from "../../PlusSheet";
 import { deletePicture } from "./pictureActions";
@@ -59,7 +60,8 @@ export function EntryPictures({ entryId, pictures, onChange, add }: { entryId: s
   };
   const remove = async (id: string) => {
     setFailure(null);
-    const result = await deletePicture(id).catch(() => null);
+    // The session ended: the page goes to sign-in, and an open help card goes on there.
+    const result = await deletePicture(id).catch(keepHelpCard);
     if (result?.status === "ok") onChange(pictures.filter((p) => p.id !== id));
     else setFailure("generic");
   };

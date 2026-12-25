@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { addDays, addMonths, calendarDate, dayNumber, monthGrid, monthOf, weekdayNames, type CalendarMonth } from "@/lib/journal/calendar";
 import { MOOD_COLOURS, MOOD_DOT_OUTLINE } from "@/lib/journal/checkIn";
+import { keepHelpCard } from "@/lib/safety/helpCardShown";
 import { formatMonth, MIN_CHECK_INS } from "@/lib/share/moodbow";
 import { CALENDAR_ARROW, CALENDAR_TITLE, CALENDAR_TITLE_ROW } from "@/lib/ui/largeText";
 import { ShareMonth } from "../insights/ShareMonth";
@@ -66,7 +67,11 @@ export function MonthCalendar({
         setMonths((prev) => new Map(prev).set(m, r.days));
         setLoad({ kind: "ready" });
       })
-      .catch(() => latest.current === ask && setLoad({ kind: "error" }));
+      .catch((e) => {
+        // The session ended: the page goes to sign-in, and an open help card goes on there.
+        keepHelpCard(e);
+        if (latest.current === ask) setLoad({ kind: "error" });
+      });
   };
 
   // A month not asked for yet (the first one is the server's).

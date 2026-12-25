@@ -15,6 +15,7 @@ import { YEAR_MIN_MONTHS, yearBands, yearFileName } from "@/lib/share/year";
 import type { MonthCheckIn } from "@/lib/share/moodbow";
 import { countTap } from "@/lib/analyticsEvents";
 import { pageGate } from "@/lib/conditions";
+import { keepHelpCard } from "@/lib/safety/helpCardShown";
 
 // Days you showed up (1.4 C, showed-up-live): the cards' count line becomes "Showed up on n days",
 // one family with Insights' line (UX 18 Nov); before that, "n days journaled" as today.
@@ -127,14 +128,21 @@ export function ShareMonth({
     if (!yearOnly)
       loadMonthCheckIns(month)
         .then((r) => (r.status === "ok" ? setColours(monthBands(r.checkIns, month)) : setFailed(true)))
-        .catch(() => setFailed(true));
+        .catch((e) => {
+          // The session ended: the page goes to sign-in, and an open help card goes on there (the year's, below, too).
+          keepHelpCard(e);
+          setFailed(true);
+        });
     // The year's moods, for its card (a failed read just means no Year type; with yearOnly, the
     // error line).
     setYearRows(null);
     if (year !== null)
       loadYearCheckIns(year)
         .then((r) => (r.status === "ok" ? setYearRows(r.checkIns) : yearOnly && setFailed(true)))
-        .catch(() => yearOnly && setFailed(true));
+        .catch((e) => {
+          keepHelpCard(e);
+          if (yearOnly) setFailed(true);
+        });
   };
   const close = useCallback(() => {
     clearSayLoading();

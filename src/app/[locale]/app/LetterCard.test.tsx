@@ -2,12 +2,12 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { localKey } from "@/lib/localData";
+import { helpCardOpened, takeHelpCardMark } from "@/lib/safety/helpCardShown";
 import messages from "@/messages/en.json";
 
 const open = vi.fn();
 const notNow = vi.fn();
 vi.mock("./me/letters/actions", () => ({ openLetter: (...a: unknown[]) => open(...a), letterNotNow: (...a: unknown[]) => notNow(...a) }));
-vi.mock("@/app/[locale]/app/me/safety-plan/actions", () => ({ safetyPlanHasContent: () => Promise.resolve(false) }));
 vi.mock("@/i18n/navigation", () => ({
   Link: ({ href, prefetch, children, ...rest }: { href: string; prefetch?: boolean; children: React.ReactNode }) => (
     <a href={href} data-prefetch={String(prefetch)} {...rest}>
@@ -81,6 +81,35 @@ describe("LetterCard", () => {
     card(true);
     await act(async () => fireEvent.click(screen.getByTestId("letter-card-open")));
     expect(window.localStorage.getItem(localKey("letter-card-hidden", "u1", TODAY))).toBeNull();
+  });
+
+  it.each([
+    ["Open", "letter-card-open", open],
+    ["Not now", "letter-card-not-now", notNow],
+  ])("%s, and the session has ended, under an open help card: the card goes on at sign-in (UX, 25 Dec)", async (_, button, action) => {
+    action.mockRejectedValueOnce(Object.assign(new Error("NEXT_REDIRECT"), { digest: "NEXT_REDIRECT;replace;/sign-in?signed_out=session;307;" }));
+    card();
+    const close = helpCardOpened();
+    await act(async () => fireEvent.click(screen.getByTestId(button)));
+    expect(window.sessionStorage.getItem("moodbow.help-open")).toBe("1");
+    expect(screen.getByTestId("letter-card-failed")).toBeInTheDocument();
+    close();
+    takeHelpCardMark();
+  });
+
+  it("Not now lands under the help card opened from the line above the letter: the letter goes, the same card stays (UX, 25 Dec)", async () => {
+    let answer!: (r: object) => void;
+    notNow.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    card(true);
+    fireEvent.click(screen.getByTestId("letter-card-not-now"));
+    fireEvent.click(screen.getByTestId("letter-help"));
+    const help = screen.getByTestId("safety-card");
+    await act(async () => answer({ status: "ok" }));
+    expect(screen.queryByTestId("letter-card")).toBeNull();
+    expect(screen.getByTestId("safety-card")).toBe(help);
+    fireEvent.click(screen.getByTestId("safety-close"));
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    expect(screen.getByTestId("letter-help")).toBeInTheDocument();
   });
 
   it("Not now: a week on, and the card goes, with focus to Today's heading", async () => {

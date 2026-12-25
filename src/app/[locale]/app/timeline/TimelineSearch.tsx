@@ -8,6 +8,7 @@ import { MOOD_COLOURS, MOOD_DOT_OUTLINE } from "@/lib/journal/checkIn";
 import { withOrigin } from "@/lib/journal/origin";
 import { SEARCH_DEBOUNCE_MS, searchTerm } from "@/lib/journal/search";
 import { dayLabel } from "@/lib/journal/timeline";
+import { keepHelpCard } from "@/lib/safety/helpCardShown";
 import { onArrival } from "@/lib/ui/arrival";
 import { searchEntries, type SearchHit, type TagDayHit } from "./searchActions";
 import { countTap } from "@/lib/analyticsEvents";
@@ -53,7 +54,11 @@ export function TimelineSearch({ dateLocaleTag, children }: { dateLocaleTag: str
         }
         else failed();
       })
-      .catch(failed);
+      .catch((e) => {
+        // The session ended: the page goes to sign-in, and an open help card goes on there.
+        keepHelpCard(e);
+        failed();
+      });
   };
 
   useEffect(() => {

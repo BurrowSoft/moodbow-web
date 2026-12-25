@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { keepHelpCard } from "@/lib/safety/helpCardShown";
 import type { ShareNote } from "@/lib/share/shareLinks";
 import { markShareSeen } from "./me/share/actions";
 
@@ -28,7 +29,7 @@ export function ShareNotes({ notes }: { notes: ShareNote[] }) {
               data-testid={`share-note-${n.kind}-ok`}
               onClick={() => {
                 setShown((now) => now.filter((x) => x !== n));
-                void markShareSeen(n.id, n.kind).catch(() => false);
+                void markShareSeen(n.id, n.kind).catch(keepHelpCard);
               }}
               className="inline-flex min-h-[44px] items-center font-medium text-text underline underline-offset-4"
             >

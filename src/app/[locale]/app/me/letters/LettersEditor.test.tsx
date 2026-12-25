@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
+import { takeHelpCardMark } from "@/lib/safety/helpCardShown";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { dateLine } from "@/lib/journal/today";
 import type { Letter } from "@/lib/journal/letters";
@@ -15,7 +16,6 @@ vi.mock("./actions", () => ({
   deleteLetter: (...a: unknown[]) => remove(...a),
   letterNotNow: vi.fn(),
 }));
-vi.mock("@/app/[locale]/app/me/safety-plan/actions", () => ({ safetyPlanHasContent: () => Promise.resolve(false) }));
 vi.mock("@/i18n/navigation", () => ({
   Link: ({ href, prefetch, children, ...rest }: { href: string; prefetch?: boolean; children: React.ReactNode }) => (
     <a href={href} data-prefetch={String(prefetch)} {...rest}>
@@ -108,6 +108,53 @@ describe("LettersEditor", () => {
     await act(async () => fireEvent.click(screen.getByTestId("letter-save")));
     expect(screen.getByTestId("safety-card")).toBeInTheDocument();
     expect(save).toHaveBeenCalledWith(`Dear me, ${phrase}`, 1);
+  });
+});
+
+describe("LettersEditor: the help card while a letter is being saved (UX, 25 Dec)", () => {
+  const phrase = CRISIS_KEYWORDS?.languages.en.phrases[0] as string;
+  const write = async (text: string) => {
+    page();
+    fireEvent.change(screen.getByTestId("letter-text"), { target: { value: text } });
+    await act(async () => fireEvent.click(screen.getByTestId("letter-save")));
+  };
+
+  it("the save lands under the card: the focus stays where they had it", async () => {
+    let answer!: (r: object) => void;
+    save.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    await write(`Dear me, ${phrase}`);
+    screen.getByTestId("safety-close").focus();
+    await act(async () => answer({ status: "ok", letters: [locked] }));
+    expect(screen.getByTestId("letter-text")).toHaveValue("");
+    expect(screen.getByTestId("safety-close")).toHaveFocus();
+  });
+
+  it("a delete lands under the card opened from that letter: both stay until they close the card", async () => {
+    let answer!: (r: object) => void;
+    remove.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    page([{ ...opened, body: `Dear me, ${phrase}` }]);
+    fireEvent.click(screen.getByTestId("letter-delete"));
+    fireEvent.click(screen.getByTestId("letter-delete-yes"));
+    // The question can be closed while the delete is on its way, and then the letter's own help button is there to tap.
+    fireEvent.click(screen.getByTestId("letter-delete-keep"));
+    fireEvent.click(screen.getByTestId("letter-open-help"));
+    const help = screen.getByTestId("safety-card");
+    await act(async () => answer({ status: "ok", letters: [] }));
+    expect(screen.getByTestId("safety-card")).toBe(help);
+    await act(async () => fireEvent.click(screen.getByTestId("safety-close")));
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    expect(screen.queryByTestId("letter")).toBeNull();
+  });
+
+  it.each([
+    ["with the card open: it goes on at sign-in", `Dear me, ${phrase}`, "1"],
+    ["with none open: nothing is left", "Dear me, hello.", null],
+  ])("the session ended, %s", async (_, text, mark) => {
+    save.mockRejectedValueOnce(Object.assign(new Error("NEXT_REDIRECT"), { digest: "NEXT_REDIRECT;replace;/sign-in?signed_out=session;307;" }));
+    await write(text);
+    expect(window.sessionStorage.getItem("moodbow.help-open")).toBe(mark);
+    // The page that comes next takes it away.
+    takeHelpCardMark();
   });
 });
 

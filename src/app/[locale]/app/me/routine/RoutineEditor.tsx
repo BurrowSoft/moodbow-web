@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { SafetyCard } from "@/components/SafetyCard";
 import { Switch } from "@/components/Switch";
 import { ROUTINE_RULES, routineNameLength, routineNameProblem, type RoutineItemRow } from "@/lib/journal/routine";
 import { flagsCrisis } from "@/lib/safety/crisis";
+import { keepHelpCard } from "@/lib/safety/helpCardShown";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { addRoutineItem, moveRoutineItem, removeRoutineItem, renameRoutineItem, setRoutineInAppointment, type RoutineError, type RoutineResult } from "./actions";
 
@@ -68,12 +69,19 @@ export function RoutineEditor({ initial, appointment, country = null }: { initia
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<RoutineError | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
+  // The same function every render: the dialog sets itself up again for a new one, and took the focus back to its title
+  // each time an answer came.
+  const closeHelp = useCallback(() => setHelpOpen(false), []);
   const full = items.length >= ROUTINE_RULES.maxItems;
 
   const apply = async (call: Promise<RoutineResult>) => {
     setBusy(true);
     setFailed(null);
-    const result = await call.catch((): RoutineResult => ({ status: "error", error: "failed" }));
+    const result = await call.catch((e): RoutineResult => {
+      // The session ended: the page goes to sign-in, and an open help card goes on there.
+      keepHelpCard(e);
+      return { status: "error", error: "failed" };
+    });
     setBusy(false);
     if (result.status === "ok") {
       setItems(result.items);
@@ -250,7 +258,7 @@ export function RoutineEditor({ initial, appointment, country = null }: { initia
           </button>
         </Dialog>
       )}
-      {helpOpen && <SafetyCard country={country} onClose={() => setHelpOpen(false)} />}
+      {helpOpen && <SafetyCard country={country} onClose={closeHelp} />}
     </div>
   );
 }

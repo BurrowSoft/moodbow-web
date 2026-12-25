@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
+import { takeHelpCardMark } from "@/lib/safety/helpCardShown";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import type { CheckIn } from "@/lib/journal/checkIn";
 
@@ -117,6 +118,47 @@ describe("CheckInCard with tags", () => {
     fireEvent.click(screen.getByTestId("safety-close"));
     expect(screen.queryByTestId("safety-card")).toBeNull();
     expect(screen.getByTestId("checkin-conflict-dialog").closest("[inert]")).toBeNull();
+  });
+
+  it("the save lands under the card: the same card, the focus where they had it; closed, the day's summary takes it (UX, 25 Dec)", async () => {
+    let answer!: (state: unknown) => void;
+    saveCheckIn.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    show([]);
+    edit();
+    addTag(CRISIS_KEYWORDS!.languages.en.phrases[0].slice(0, 32));
+    await save();
+    const card = screen.getByTestId("safety-card");
+    screen.getByTestId("safety-close").focus();
+    await act(async () => answer({ status: "saved", checkIn: ROW, tags: [] }));
+    expect(await screen.findByTestId("checkin-summary")).toBeInTheDocument();
+    expect(screen.getByTestId("safety-card")).toBe(card);
+    expect(screen.getByTestId("safety-close")).toHaveFocus();
+    fireEvent.click(screen.getByTestId("safety-close"));
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    await waitFor(() => expect(screen.getByTestId("checkin-summary-mood")).toHaveFocus());
+  });
+
+  it.each([
+    ["with its card open: it goes on at sign-in", true, "1"],
+    ["with none open: nothing is left", false, null],
+  ])("the session ended as it saved, %s (UX, 25 Dec)", async (_, flagged, mark) => {
+    // The redirect is the page's own way out: React reports it, as it does in the browser.
+    const onError = vi.spyOn(console, "error").mockImplementation(() => {});
+    const swallow = (e: Event) => e.preventDefault();
+    window.addEventListener("error", swallow);
+    try {
+      saveCheckIn.mockRejectedValueOnce(Object.assign(new Error("NEXT_REDIRECT"), { digest: "NEXT_REDIRECT;replace;/sign-in?signed_out=session;307;" }));
+      show([]);
+      edit();
+      addTag(flagged ? CRISIS_KEYWORDS!.languages.en.phrases[0].slice(0, 32) : "Rain");
+      fireEvent.click(screen.getByTestId("checkin-save"));
+      await waitFor(() => expect(screen.queryByTestId("checkin-save")).toBeNull());
+      expect(window.sessionStorage.getItem("moodbow.help-open")).toBe(mark);
+    } finally {
+      window.removeEventListener("error", swallow);
+      onError.mockRestore();
+      takeHelpCardMark();
+    }
   });
 
   it("a near miss: no help card", async () => {

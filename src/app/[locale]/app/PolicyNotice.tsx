@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { NoticeSlug } from "@/lib/journal/policyNotice";
+import { keepHelpCard } from "@/lib/safety/helpCardShown";
 import { JOURNAL_CARD } from "@/lib/ui/journalLayout";
 import { wholeNames } from "@/lib/wholeNames";
 import { dismissPolicyNotice } from "./actions";
@@ -51,7 +52,7 @@ export function PolicyNotice({ id, slug, date }: { id: string; slug: NoticeSlug;
                 // Once, on this click only: no error and no loop.
                 if (changed) router.refresh();
               })
-              .catch(() => {});
+              .catch(keepHelpCard);
           }}
           className="inline-flex min-h-11 items-center rounded-full border border-border px-[16px] font-medium text-text hover:bg-pill"
         >
