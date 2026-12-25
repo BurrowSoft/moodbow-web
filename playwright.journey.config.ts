@@ -1,13 +1,14 @@
 import { defineConfig, devices } from "@playwright/test";
 import base from "./playwright.config";
 
-// The launch journeys (e2e/journey), against a build pointed at staging:
-//   npm run build (with NEXT_PUBLIC_SUPABASE_* = staging) && npm run test:journeys
-// Desktop only, to keep them under ~3 min; no retries, so a flaky step shows.
+// Throwaway, never merged: the journeys job runs only the one-off late saves check (e2e/journey/late-check.spec.ts), one test at a time.
 export default defineConfig({
   ...base,
   testDir: "./e2e/journey",
+  testMatch: "late-check.spec.ts",
   testIgnore: undefined,
+  fullyParallel: false,
+  workers: 1,
   retries: 0,
   projects: [{ name: "desktop", use: { ...devices["Desktop Chrome"], locale: "en-US" } }],
   // The server needs only the public staging values; the admin key stays in
