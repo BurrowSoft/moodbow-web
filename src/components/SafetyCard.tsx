@@ -6,9 +6,9 @@ import { Dialog, dialogButton } from "@/components/Dialog";
 import { ShortCodeLine } from "@/components/DialByHand";
 import { HelpNumberText } from "@/components/HelpNumberText";
 import { Link } from "@/i18n/navigation";
-import { helpCardOpened } from "@/lib/safety/helpCardShown";
+import { pageGate } from "@/lib/conditions";
+import { helpCardAnswered, helpCardClosed, helpCardLeft, helpCardOpened, useHelpCardAsked } from "@/lib/safety/helpCardShown";
 import { helpLineSize, helplinesFor, isShortCode, telHref } from "@/lib/safety/helplines";
-import { safetyPlanHasContent } from "@/app/[locale]/app/me/safety-plan/actions";
 import { useRequestCountry } from "@/components/RequestCountry";
 import { countryName } from "@/lib/region/countries";
 
@@ -30,6 +30,12 @@ export function SafetyCard({ country, onClose, neutral = false, where = null }: 
   const tc = useTranslations("common");
   // While it's open, no question comes over it and no landed save takes it away (lib/safety/helpCardShown).
   useLayoutEffect(() => helpCardOpened(), []);
+  // Close, Escape and the plan's link: they closed it, so sign-in mustn't open it again. The same function as long as
+  // onClose is: the dialog sets itself up again for a new one.
+  const close = useCallback(() => {
+    helpCardClosed();
+    onClose();
+  }, [onClose]);
   // No profile country (a page that couldn't read it, or none set): the country this request
   // came from (the root layout's), so a number to tap is there whenever one can be. With none,
   // the card as before: the sentence and Find a helpline.
@@ -47,13 +53,19 @@ export function SafetyCard({ country, onClose, neutral = false, where = null }: 
   // are, so someone travelling or on a VPN can tell (UX). The browser's own country name.
   const fromRequest = !both && !country && requested && (lines.helpline || lines.emergency) ? countryName(requested, locale) : null;
   // My safety plan (1.2), below the helplines, only where it has content (the Reviewer's read):
-  // asked once the card is open, so help never waits on it; a yes or no, never the plan.
+  // asked once the card is open, so help never waits on it; a yes or no, never the plan. A plain request, not a server
+  // action: with the session ended, an action's answer sends the page to sign-in, and the card went with it. Nothing is
+  // asked while the plan isn't offered: the answer would be no.
   const [plan, setPlan] = useState(false);
   useEffect(() => {
+    if (pageGate("safety-plan-live") === "hidden") return;
     let open = true;
-    safetyPlanHasContent()
+    const ask = async () => ((await (await fetch("/api/safety-plan", { method: "POST" })).json()) as { has?: unknown }).has === true;
+    ask()
       .then((has) => open && setPlan(has))
-      .catch(() => {});
+      .catch(() => {
+        // no answer: the card without the plan's button
+      });
     return () => {
       open = false;
     };
@@ -93,7 +105,7 @@ export function SafetyCard({ country, onClose, neutral = false, where = null }: 
     </>
   );
   return (
-    <Dialog title={t("safetyTitle")} body={t(neutral ? "safetyBodyNeutral" : "safetyBody")} onCancel={onClose} testId="safety-card" initialFocus="title" capText defaultColours>
+    <Dialog title={t("safetyTitle")} body={t(neutral ? "safetyBodyNeutral" : "safetyBody")} onCancel={close} testId="safety-card" initialFocus="title" capText defaultColours>
       <div className="w-full space-y-[max(6px,calc(28px-1rem))] text-left">
         {fromRequest && (
           <p data-testid="safety-request-country" className="font-medium text-text">
@@ -133,7 +145,7 @@ export function SafetyCard({ country, onClose, neutral = false, where = null }: 
         </p>
         {plan && (
           <p>
-            <Link href="/app/me/safety-plan" data-testid="safety-plan-button" onClick={onClose} className={`${link} [font-size:min(1rem,max(10vw,32px))]`}>
+            <Link href="/app/me/safety-plan" data-testid="safety-plan-button" onClick={close} className={`${link} [font-size:min(1rem,max(10vw,32px))]`}>
               {t("safetyPlanButton")}
             </Link>
           </p>
@@ -142,7 +154,7 @@ export function SafetyCard({ country, onClose, neutral = false, where = null }: 
       </div>
       {/* Close is secondary (outline): the help above is what stands out
           (decision 206, the same as the app). */}
-      <button type="button" data-testid="safety-close" className={`${dialogButton()} ${help}`} onClick={onClose}>
+      <button type="button" data-testid="safety-close" className={`${dialogButton()} ${help}`} onClick={close}>
         {t("safetyClose")}
       </button>
     </Dialog>
@@ -167,11 +179,18 @@ export function SafetyCard({ country, onClose, neutral = false, where = null }: 
 // icon: Today's standing help button (UX & PM, 13 Nov; specs/1.2-features.md): a lifebuoy, named
 // and titled with the same words, opening the same card. Quiet (no colour of its own, no banner) and
 // 48 px in px, so large text never makes it push Write out of Today's header.
-export function GetHelpNow({ country, testId, className, neutral, icon, where, counted = false }: { country: string | null | undefined; testId: string; className?: string; neutral?: boolean; icon?: boolean; where?: string | null; counted?: boolean }) {
+// reopen: sign-in's. The card was open when the session ended, so it opens again here by itself (UX, 25 Dec;
+// lib/safety/helpCardShown), with this button's neutral words whatever had opened it. Not counted: nobody tapped.
+export function GetHelpNow({ country, testId, className, neutral, icon, where, counted = false, reopen = false }: { country: string | null | undefined; testId: string; className?: string; neutral?: boolean; icon?: boolean; where?: string | null; counted?: boolean; reopen?: boolean }) {
   const count = counted ? "cta_help_open" : undefined;
   const t = useTranslations("me");
   const [open, setOpen] = useState(false);
-  const close = useCallback(() => setOpen(false), []);
+  const asked = useHelpCardAsked() && reopen;
+  const close = useCallback(() => {
+    setOpen(false);
+    if (reopen) helpCardAnswered();
+  }, [reopen]);
+  useEffect(() => (reopen ? helpCardLeft : undefined), [reopen]);
   const openCard = (e: MouseEvent) => {
     // A new tab or window is still theirs to ask for.
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -201,7 +220,7 @@ export function GetHelpNow({ country, testId, className, neutral, icon, where, c
           {name}
         </Link>
       )}
-      {open && <SafetyCard country={country} onClose={close} neutral={neutral} where={where} />}
+      {(open || asked) && <SafetyCard country={country} onClose={close} neutral={neutral} where={where} />}
     </>
   );
 }

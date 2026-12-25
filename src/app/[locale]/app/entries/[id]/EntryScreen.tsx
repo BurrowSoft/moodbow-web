@@ -26,6 +26,7 @@ import { deletePicture } from "./pictureActions";
 import type { RecallMonth } from "@/lib/journal/momentRecall";
 import { RecallChips } from "./RecallChips";
 import { countTap } from "@/lib/analyticsEvents";
+import { keepHelpCard } from "@/lib/safety/helpCardShown";
 
 // The entry view (decision 151, the same layout as the app): a top bar with
 // Back, the ★ moment toggle, ✎ Edit entry and ⋯ (Delete only; board 20); the date; that day's
@@ -152,7 +153,8 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
     setDeletingPictures(true);
     let left = pictures;
     for (const p of pictures) {
-      const result = await deletePicture(p.id).catch(() => null);
+      // The session ended: the page goes to sign-in, and an open help card goes on there (the star and Delete, below, too).
+      const result = await deletePicture(p.id).catch(keepHelpCard);
       if (result?.status === "ok") left = left.filter((x) => x.id !== p.id);
     }
     setPictures(left);
@@ -185,6 +187,7 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
         setMomentFailed(true);
       }
     } catch (e) {
+      keepHelpCard(e);
       if (isRedirect(e)) throw e;
       setEntry(before);
       setMomentFailed(true);
@@ -201,6 +204,7 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
         announce?.(t("entryDeletedAnnounce"));
         focusTitleAfterLeaving?.();
       }
+      keepHelpCard(e);
       if (isRedirect(e)) throw e;
       // offline or the request failed: nothing was deleted
       return { status: "error" };

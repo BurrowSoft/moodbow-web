@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { dialogButton } from "@/components/Dialog";
 import { localKey } from "@/lib/localData";
 import { GetHelpNow } from "@/components/SafetyCard";
+import { keepHelpCard } from "@/lib/safety/helpCardShown";
 import { JOURNAL_CARD } from "@/lib/ui/journalLayout";
 import { letterNotNow, openLetter } from "./me/letters/actions";
 
@@ -35,6 +36,12 @@ const hiddenFor = (key: string): string | null => {
   }
 };
 
+// The session ended: the page goes to sign-in, and an open help card goes on there.
+const unanswered = (e: unknown) => {
+  keepHelpCard(e);
+  return { status: "error" as const };
+};
+
 export type TodayLetter = { id: string; writtenLabel: string; helpFirst: boolean };
 
 // Rendered whenever letters are on, with or without a letter due: after Not now a reload may have
@@ -49,12 +56,21 @@ export function LetterCard({ letter, uid, today, country }: { letter: TodayLette
   const [opened, setOpened] = useState(false);
   const hide = gone ?? hidden;
   // Hidden for today, unless this letter is open here (it was opened before Not now could hide it).
-  if (hide !== null && !opened) return hide === HIDDEN_WITH_HELP ? <GetHelpNow country={country} testId="letter-help" neutral /> : null;
-  if (!letter) return null;
-  return <DueLetter letter={letter} storageKey={key} country={country} onOpened={() => setOpened(true)} onNotNow={setGone} />;
+  const away = hide !== null && !opened;
+  const due = away ? null : letter;
+  const helpLine = away ? hide === HIDDEN_WITH_HELP : letter?.helpFirst === true;
+  if (!due && !helpLine) return null;
+  // One help button, with the letter and after it: when Not now lands under its open help card, the letter goes and the
+  // card stays (UX, 25 Dec).
+  return (
+    <div className="space-y-3">
+      {helpLine && <GetHelpNow country={country} testId="letter-help" neutral />}
+      {due && <DueLetter letter={due} storageKey={key} onOpened={() => setOpened(true)} onNotNow={setGone} />}
+    </div>
+  );
 }
 
-function DueLetter({ letter, storageKey, country, onOpened, onNotNow }: { letter: TodayLetter; storageKey: string; country: string | null | undefined; onOpened: () => void; onNotNow: (value: string) => void }) {
+function DueLetter({ letter, storageKey, onOpened, onNotNow }: { letter: TodayLetter; storageKey: string; onOpened: () => void; onNotNow: (value: string) => void }) {
   const { id, writtenLabel, helpFirst } = letter;
   const t = useTranslations("letters");
   const tt = useTranslations("today");
@@ -65,7 +81,7 @@ function DueLetter({ letter, storageKey, country, onOpened, onNotNow }: { letter
   const open = async () => {
     setBusy(true);
     setFailed(false);
-    const result = await openLetter(id).catch(() => ({ status: "error" as const }));
+    const result = await openLetter(id).catch(unanswered);
     setBusy(false);
     if (result.status === "ok") {
       setBody(result.body);
@@ -86,7 +102,7 @@ function DueLetter({ letter, storageKey, country, onOpened, onNotNow }: { letter
   const notNow = async () => {
     setBusy(true);
     setFailed(false);
-    const result = await letterNotNow(id).catch(() => ({ status: "error" as const }));
+    const result = await letterNotNow(id).catch(unanswered);
     setBusy(false);
     if (result.status !== "ok") return setFailed(true);
     const value = helpFirst ? HIDDEN_WITH_HELP : HIDDEN;
@@ -102,32 +118,29 @@ function DueLetter({ letter, storageKey, country, onOpened, onNotNow }: { letter
   };
 
   return (
-    <div className="space-y-3">
-      {helpFirst && <GetHelpNow country={country} testId="letter-help" neutral />}
-      <section aria-labelledby="letter-card-title" data-testid="letter-card" className={JOURNAL_CARD}>
-        <h2 id="letter-card-title" className="text-lg font-medium text-text">
-          {t("cardLine", { date: writtenLabel })}
-        </h2>
-        {body !== null ? (
-          <p data-testid="letter-card-body" className="mt-3 whitespace-pre-wrap text-text [overflow-wrap:break-word]">
-            {body}
-          </p>
-        ) : (
-          <div className="mt-3 flex flex-wrap gap-[12px]">
-            <button type="button" data-testid="letter-card-open" disabled={busy} onClick={() => void open()} className={dialogButton(true)}>
-              {t("open")}
-            </button>
-            <button type="button" data-testid="letter-card-not-now" disabled={busy} onClick={() => void notNow()} className={dialogButton()}>
-              {t("notNow")}
-            </button>
-          </div>
-        )}
-        {failed && (
-          <p role="alert" data-testid="letter-card-failed" className="mt-2 text-sm text-text">
-            {tt("errGeneric")}
-          </p>
-        )}
-      </section>
-    </div>
+    <section aria-labelledby="letter-card-title" data-testid="letter-card" className={JOURNAL_CARD}>
+      <h2 id="letter-card-title" className="text-lg font-medium text-text">
+        {t("cardLine", { date: writtenLabel })}
+      </h2>
+      {body !== null ? (
+        <p data-testid="letter-card-body" className="mt-3 whitespace-pre-wrap text-text [overflow-wrap:break-word]">
+          {body}
+        </p>
+      ) : (
+        <div className="mt-3 flex flex-wrap gap-[12px]">
+          <button type="button" data-testid="letter-card-open" disabled={busy} onClick={() => void open()} className={dialogButton(true)}>
+            {t("open")}
+          </button>
+          <button type="button" data-testid="letter-card-not-now" disabled={busy} onClick={() => void notNow()} className={dialogButton()}>
+            {t("notNow")}
+          </button>
+        </div>
+      )}
+      {failed && (
+        <p role="alert" data-testid="letter-card-failed" className="mt-2 text-sm text-text">
+          {tt("errGeneric")}
+        </p>
+      )}
+    </section>
   );
 }

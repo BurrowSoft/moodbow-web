@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { keepHelpCard } from "@/lib/safety/helpCardShown";
 import { MIN_CHECK_INS } from "@/lib/share/moodbow";
 import { ShareMonth } from "../insights/ShareMonth";
 import { loadMonthCheckIns } from "../insights/shareActions";
@@ -20,7 +21,11 @@ function monthCount(counts: MonthCounts, month: string): Promise<number> {
       if (result.status !== "ok") throw new Error("count");
       return result.checkIns.filter((c) => c.mood >= 1 && c.mood <= 5).length;
     });
-    count.catch(() => counts.delete(month));
+    count.catch((e) => {
+      // The session ended: the page goes to sign-in, and an open help card goes on there.
+      keepHelpCard(e);
+      counts.delete(month);
+    });
     counts.set(month, count);
   }
   return count;

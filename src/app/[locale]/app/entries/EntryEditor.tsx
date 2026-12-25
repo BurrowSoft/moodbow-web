@@ -13,7 +13,7 @@ import { readServerBox, withTyped } from "@/lib/journal/typedBeforeLoad";
 import { MAX_ENTRY_CHARS, sameEntry, type Entry } from "@/lib/journal/entry";
 import { localKey } from "@/lib/localData";
 import { flagsCrisis } from "@/lib/safety/crisis";
-import { helpCardShown, useHelpCardShown } from "@/lib/safety/helpCardShown";
+import { helpCardShown, keepHelpCard, useHelpCardShown } from "@/lib/safety/helpCardShown";
 import { holdLeaving } from "@/lib/ui/leaveGuard";
 import { goodThingsBody, goodThingsLines, NO_GOOD_THINGS, type GoodThingsLines } from "@/lib/journal/goodThings";
 import { JOURNAL_HEADING } from "@/lib/ui/journalLayout";
@@ -286,6 +286,17 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
     };
   }, [draftKey, restore]);
 
+  // What the leave question holds back: a link, or a way out that isn't one (both below).
+  const leaveVia = useRef<HTMLAnchorElement | null>(null);
+  const leaveGo = useRef<(() => void) | null>(null);
+  // Saved as it stands: a leave question that's open has nothing left to ask, so it closes by itself (UX, 25 Dec). Where
+  // the save doesn't leave the page (a flagged one, an open help card, a late answer), they're on the saved entry.
+  const dropLeaveQuestion = useCallback(() => {
+    leaveVia.current = null;
+    leaveGo.current = null;
+    setDialog((d) => (d === "leave" ? null : d));
+  }, []);
+
   // A restored "new" draft may already be saved (the answer to its save was
   // lost) and even edited since. Ask the server before treating it as new,
   // the same as the app: none → keep writing; the same text → it's saved,
@@ -303,19 +314,21 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
           setId(newId);
           setBase(null);
           setFields({ body: "", date: startDate ?? today, isMoment: false });
+          dropLeaveQuestion();
           // The answer to that save never came: they may have left before reading its card.
           if (flagsCrisis(result.entry.body, CRISIS_KEYWORDS)) setSafety("open");
         } else {
           setDialog({ conflict: result.entry });
         }
       })
-      .catch(() => {
-        // offline: the save path asks again
+      .catch((e) => {
+        // The session ended: the page goes to sign-in, and an open help card goes on there. Offline: the save path asks again.
+        keepHelpCard(e);
       });
     return () => {
       cancelled = true;
     };
-  }, [restore, initial, draft, draftKey, newId, today, startDate]);
+  }, [restore, initial, draft, draftKey, newId, today, startDate, dropLeaveQuestion]);
 
   // Autosave the draft a moment after each change; an editor put back to
   // the saved version has nothing to keep. Not before the draft was read
@@ -374,7 +387,6 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   // Back chevron) is held before the router sees it, the leave dialog
   // opens, and after Discard or Keep draft the same click is replayed on
   // the same link, so it goes exactly where it would have.
-  const leaveVia = useRef<HTMLAnchorElement | null>(null);
   const letThrough = useRef(false);
   useEffect(() => {
     if (!restore) return;
@@ -402,7 +414,6 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
 
   // Ways out that aren't links (the keyboard shortcuts) ask the same way:
   // the dialog opens, and the way out runs after Discard or Keep draft.
-  const leaveGo = useRef<(() => void) | null>(null);
   useEffect(() => {
     if (!restore) return;
     return holdLeaving((go) => {
@@ -489,12 +500,16 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
         setSaved(fromEntry(late.entry));
         setLandedLate(true);
         announce?.(tt("checkinSaved"));
-        if (same(current.current, sent)) removeDraft(draftKey);
+        if (same(current.current, sent)) {
+          removeDraft(draftKey);
+          dropLeaveQuestion();
+        }
         // Typed since: kept on top of the version that landed, but only with text in it.
         else if (!signedOut.current && !finished.current) keepOrDrop(draftKey, { ...current.current, base: late.entry.updated_at });
       })
-      .catch(() => {
-        // no answer after all: the error stands, and the draft is still here
+      .catch((e) => {
+        // no answer after all: the error stands, and the draft is still here. The session ended: as in the save itself
+        keepHelpCard(e);
       });
   };
 
@@ -512,6 +527,8 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
         next = { status: "saved", entry: next.latest };
       }
     } catch (e) {
+      // The session ended: the page goes to sign-in, and an open help card goes on there.
+      keepHelpCard(e);
       if (isRedirect(e)) throw e;
       // offline or the request failed: the draft is still here
       if (e instanceof TimedOut) hearLateAnswer(call, form);
@@ -546,6 +563,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
       lastSaved.current = next.entry;
       setSaved(fromEntry(next.entry));
       setFields(fromEntry(next.entry));
+      dropLeaveQuestion();
       if (flagged(form) || helpCardShown()) {
         // Staying on the saved entry: a flagged press's card (open or already closed), or one opened
         // with a help button meanwhile, isn't taken away. It's now the version edits start from, and
@@ -569,6 +587,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
         announce?.(t("entryDeletedAnnounce"));
         focusTitleAfterLeaving?.();
       }
+      keepHelpCard(e);
       if (isRedirect(e)) throw e;
       // offline or the request failed: nothing was deleted
       finished.current = false;

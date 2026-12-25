@@ -5,6 +5,7 @@ import messages from "@/messages/en.json";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { boCardMayOpen, type BoMessage } from "@/lib/journal/bo";
 import { BoConversation } from "./BoConversation";
+import { BoLateCard } from "./BoLateCard";
 
 const prepare = vi.fn(async (_file: File): Promise<unknown> => ({ ok: true, blob: new Blob(["jpeg"]), base64: "QUJD", width: 10, height: 10 }));
 vi.mock("@/lib/journal/boPicture", () => ({ BO_PICTURE_ACCEPT: "image/jpeg", preparePicture: (file: File) => prepare(file) }));
@@ -61,7 +62,7 @@ afterEach(() => {
 async function open(initial: BoMessage[] = [], consented = true, picturesAllowed = false) {
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <BoConversation initial={initial} country="NZ" healthData consented={consented} picturesAllowed={picturesAllowed} />
+      <BoConversation uid="u1" initial={initial} country="NZ" healthData consented={consented} picturesAllowed={picturesAllowed} />
     </NextIntlClientProvider>,
   );
   await waitFor(() => expect(calls.some((c) => c.action === "status")).toBe(true));
@@ -658,6 +659,64 @@ describe("BoConversation", () => {
     expect(localStorage.length + sessionStorage.length).toBe(0);
     await send();
     expect(localStorage.length + sessionStorage.length).toBe(0);
+  });
+});
+
+describe("BoConversation: the answer comes after they've left the chat (UX, 25 Dec; as the app)", () => {
+  const elsewhere = (uid = "u1") =>
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <BoLateCard uid={uid} country="NZ" />
+      </NextIntlClientProvider>,
+    );
+  // Sends, leaves for another page, and gives back how its answer comes.
+  const leave = async (text = "Hello") => {
+    let answer!: (r: object) => void;
+    answers.push(new Promise((resolve) => (answer = resolve)));
+    await open();
+    type(text);
+    await send();
+    cleanup();
+    return (r: object) => act(async () => answer(r));
+  };
+
+  it("only the server flagged it: the card opens over the page they're on, that answer's country first; closed, it's gone", async () => {
+    const answer = await leave();
+    elsewhere();
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    await answer(reply({ openCard: true, helpCountry: "TH" }));
+    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+    expect(screen.getByTestId("safety-country")).toHaveTextContent("Thailand");
+    expect(screen.getByTestId("safety-also-country")).toHaveTextContent("New Zealand");
+    fireEvent.click(screen.getByTestId("safety-close"));
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    cleanup();
+    elsewhere();
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+  });
+
+  it("not flagged: nothing opens", async () => {
+    const answer = await leave();
+    elsewhere();
+    await answer(reply());
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+  });
+
+  it("flagged at Send, so its card has been there: the answer doesn't bring it again", async () => {
+    const answer = await leave(flagged);
+    elsewhere();
+    await answer(reply({ openCard: true }));
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+  });
+
+  it("someone else has signed in since: not theirs, and gone", async () => {
+    const answer = await leave();
+    await answer(reply({ openCard: true }));
+    elsewhere("u2");
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+    cleanup();
+    elsewhere();
+    expect(screen.queryByTestId("safety-card")).toBeNull();
   });
 });
 

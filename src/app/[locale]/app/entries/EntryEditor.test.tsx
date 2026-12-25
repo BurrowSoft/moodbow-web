@@ -5,6 +5,7 @@ import messages from "@/messages/en.json";
 import { PROMPTS } from "@/lib/journal/prompts";
 import { LIBRARY } from "@/lib/journal/promptLibrary";
 import type { Entry } from "@/lib/journal/entry";
+import { takeHelpCardMark } from "@/lib/safety/helpCardShown";
 
 // The entry editor against mocked actions (CI has no Supabase to sign in to).
 const saveEntry = vi.fn();
@@ -1149,6 +1150,154 @@ describe("EntryEditor: the safety card as Save is pressed, before the answer (UX
     fireEvent.click(screen.getByTestId("entry-cancel"));
     expect(screen.queryByTestId("entry-leave-dialog")).toBeNull();
     expect(push).toHaveBeenCalledWith("/app");
+  });
+});
+
+describe("EntryEditor: the session ends while a help card is open (UX, 25 Dec)", () => {
+  // The same made-up list. The redirect is the page's own way out: React reports it, as it does in the browser.
+  const FLAGGED = "A flagged line.";
+  const ended = () => Object.assign(new Error("NEXT_REDIRECT"), { digest: "NEXT_REDIRECT;replace;/sign-in?signed_out=session;307;" });
+  const mark = () => window.sessionStorage.getItem("moodbow.help-open");
+  const swallow = (e: Event) => e.preventDefault();
+  const gone = () => waitFor(() => expect(screen.queryByTestId("entry-text")).toBeNull());
+  let quiet: { mockRestore: () => void };
+  let refuse!: (e: unknown) => void;
+  const waiting = () => new Promise((_, reject) => (refuse = reject));
+  beforeEach(() => {
+    keywords = { version: 1, languages: { en: { match: "word", phrases: ["flagged line"] } } };
+    quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    window.addEventListener("error", swallow);
+  });
+  afterEach(() => {
+    window.removeEventListener("error", swallow);
+    quiet.mockRestore();
+    // The page that comes next takes the mark away.
+    takeHelpCardMark();
+  });
+
+  it.each([
+    ["the save's own card", FLAGGED, false],
+    ["the help button's card, over an ordinary save", "A calm day.", true],
+  ])("%s goes on at sign-in, and the text is a draft", async (_, text, button) => {
+    saveEntry.mockReturnValueOnce(waiting());
+    renderEditor(ENTRY);
+    type(text);
+    fireEvent.click(screen.getByTestId("entry-save"));
+    if (button) fireEvent.click(screen.getByTestId("editor-help"));
+    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+    refuse(ended());
+    await gone();
+    expect(mark()).toBe("1");
+    expect(stored(EDIT_KEY)).toMatchObject({ body: text });
+  });
+
+  it.each([
+    ["an ordinary save with no card", "A calm day."],
+    ["a flagged one whose card is closed", FLAGGED],
+  ])("%s: nothing is left for sign-in", async (_, text) => {
+    saveEntry.mockReturnValueOnce(waiting());
+    renderEditor(ENTRY);
+    type(text);
+    fireEvent.click(screen.getByTestId("entry-save"));
+    if (text === FLAGGED) fireEvent.click(screen.getByTestId("safety-close"));
+    refuse(ended());
+    await gone();
+    expect(mark()).toBeNull();
+  });
+
+  it("a delete, with the help button's card open: the same", async () => {
+    deleteEntry.mockReturnValueOnce(waiting());
+    renderEditor(ENTRY);
+    fireEvent.click(screen.getByTestId("entry-delete"));
+    fireEvent.click(screen.getByTestId("entry-delete-confirm"));
+    fireEvent.click(screen.getByTestId("editor-help"));
+    refuse(ended());
+    await gone();
+    expect(mark()).toBe("1");
+  });
+
+  it("a save answered after the wait: the same", async () => {
+    saveEntry.mockReturnValueOnce(waiting());
+    renderEditor(ENTRY);
+    type(FLAGGED);
+    fireEvent.click(screen.getByTestId("entry-save"));
+    expect(await screen.findByTestId("entry-error", {}, { timeout: 2000 })).toBeInTheDocument();
+    refuse(ended());
+    await waitFor(() => expect(mark()).toBe("1"));
+  });
+
+  it("the question about a restored draft: the same", async () => {
+    window.localStorage.setItem(NEW_KEY, JSON.stringify({ id: DRAFT_ID, body: "Half a thought", date: "2026-10-02", isMoment: false, base: null }));
+    getEntry.mockReturnValueOnce(waiting());
+    renderEditor();
+    fireEvent.click(screen.getByTestId("editor-help"));
+    refuse(ended());
+    await waitFor(() => expect(mark()).toBe("1"));
+    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+  });
+});
+
+describe("EntryEditor: a leave question open as the save lands (UX, 25 Dec)", () => {
+  const FLAGGED = "A flagged line.";
+  let answer!: (state: unknown) => void;
+  const landed = (body: string) => ({ status: "saved", entry: { ...ENTRY, body, updated_at: "2026-10-02T10:00:00Z" } });
+  const question = () => screen.queryByTestId("entry-leave-dialog");
+  beforeEach(() => {
+    keywords = { version: 1, languages: { en: { match: "word", phrases: ["flagged line"] } } };
+    saveEntry.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+  });
+
+  it("a flagged save, its card closed: the question closes by itself, on the saved entry, and leaving asks nothing", async () => {
+    renderEditor(ENTRY);
+    type(FLAGGED);
+    fireEvent.click(screen.getByTestId("entry-save"));
+    fireEvent.click(screen.getByTestId("safety-close"));
+    fireEvent.click(screen.getByTestId("entry-cancel"));
+    expect(question()).toBeInTheDocument();
+    await act(async () => answer(landed(FLAGGED)));
+    await answered();
+    expect(question()).toBeNull();
+    expect(push).not.toHaveBeenCalled();
+    expect(screen.getByTestId("entry-text")).toHaveValue(FLAGGED);
+    fireEvent.click(screen.getByTestId("entry-cancel"));
+    expect(question()).toBeNull();
+    expect(push).toHaveBeenCalledWith("/app");
+  });
+
+  it("a save that lands after the wait: the same", async () => {
+    renderEditor(ENTRY);
+    type("A calm day.");
+    fireEvent.click(screen.getByTestId("entry-save"));
+    expect(await screen.findByTestId("entry-error", {}, { timeout: 2000 })).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("entry-cancel"));
+    expect(question()).toBeInTheDocument();
+    await act(async () => answer(landed("A calm day.")));
+    expect(question()).toBeNull();
+    expect(push).not.toHaveBeenCalled();
+  });
+
+  it("typed on since: the question stays, as there's still something to keep", async () => {
+    renderEditor(ENTRY);
+    type("A calm day.");
+    fireEvent.click(screen.getByTestId("entry-save"));
+    type("A calm day, and a walk.");
+    fireEvent.click(screen.getByTestId("entry-cancel"));
+    await act(async () => answer(landed("A calm day.")));
+    await answered();
+    expect(question()).toBeInTheDocument();
+  });
+
+  it("a restored draft that turns out to be saved already: the question closes, and a flagged one's card is alone", async () => {
+    let found!: (r: unknown) => void;
+    window.localStorage.setItem(NEW_KEY, JSON.stringify({ id: DRAFT_ID, body: FLAGGED, date: "2026-10-02", isMoment: false, base: null }));
+    getEntry.mockReturnValueOnce(new Promise((resolve) => (found = resolve)));
+    renderEditor();
+    fireEvent.click(screen.getByTestId("entry-cancel"));
+    expect(question()).toBeInTheDocument();
+    await act(async () => found({ status: "ok", entry: { ...ENTRY, id: DRAFT_ID, entry_date: "2026-10-02", body: FLAGGED } }));
+    expect(question()).toBeNull();
+    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+    expect(push).not.toHaveBeenCalled();
   });
 });
 

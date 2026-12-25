@@ -9,6 +9,7 @@ import { GetHelpNow } from "@/components/SafetyCard";
 import { lastQuestion } from "@/lib/journal/answer";
 import { type PlanState, showCredits } from "@/lib/journal/aiPlan";
 import { IN_PROGRESS_LIMIT_MS, IN_PROGRESS_RETRY_MS, namesGetHelp, REFLECT_CLIENT_DEADLINE_MS, type Reflection, type ReflectErrorKey, type ReflectResult } from "@/lib/journal/reflect";
+import { afterHelpCard, keepHelpCard } from "@/lib/safety/helpCardShown";
 import { deleteReflection, reflectOnEntry } from "./reflectActions";
 import { countTap } from "@/lib/analyticsEvents";
 
@@ -93,7 +94,11 @@ export function ReflectPanel({ entryId, initial, balance, plan = null, plusOn = 
     for (;;) {
       let result;
       try {
-        result = await withDeadline(reflectOnEntry(entryId, key), REFLECT_CLIENT_DEADLINE_MS);
+        const call = reflectOnEntry(entryId, key);
+        // The session ended: the page goes to sign-in, also when that answer comes after the wait, and an open help card
+        // goes on there.
+        call.catch(keepHelpCard);
+        result = await withDeadline(call, REFLECT_CLIENT_DEADLINE_MS);
       } catch (e) {
         if (isRedirect(e)) throw e;
         if (alive.current) setPhase({ kind: "offline" });
@@ -172,17 +177,21 @@ export function ReflectPanel({ entryId, initial, balance, plan = null, plusOn = 
     try {
       ok = (await deleteReflection(reflection.id)).ok;
     } catch (e) {
+      keepHelpCard(e);
       if (isRedirect(e)) throw e;
     }
     if (!alive.current) return;
     setDeleting(false);
     if (ok) {
-      setReflection(null);
-      setCreditsOut(false);
-      setSaid("reflectDeleted");
-      // Delete reflection is gone with it: focus Reflect instead, once it's
-      // back (it only shows without a reflection; the effect below).
-      focusReflect.current = true;
+      // Not under a help card opened meanwhile from its button, which would go with it: once they close it (UX, 25 Dec).
+      afterHelpCard(() => {
+        setReflection(null);
+        setCreditsOut(false);
+        setSaid("reflectDeleted");
+        // Delete reflection is gone with it: focus Reflect instead, once it's
+        // back (it only shows without a reflection; the effect below).
+        focusReflect.current = true;
+      });
     } else setDeleteFailed(true);
   };
   const focusReflect = useRef(false);

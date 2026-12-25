@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { wipeCookieUid, wipeLocalData } from "@/lib/localData";
 import { removePicture } from "@/lib/me/picture";
+// Loaded with every page for what it does as it starts: the "a help card was open" mark goes, whatever the page.
+import "@/lib/safety/helpCardShown";
 
 // After the account was deleted (the mb_wipe cookie, decision 85: set by the
 // proxy on account_gone, or by Me → Delete account): remove that user's

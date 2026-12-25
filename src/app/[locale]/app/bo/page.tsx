@@ -44,6 +44,7 @@ export default async function BoPage({ params }: PageProps<"/[locale]/app/bo">) 
   return (
     <BoConversation
       key={user.id}
+      uid={user.id}
       initial={historyFromRows(data)}
       country={me.profile?.country}
       healthData={conditionMet("consumer-health-data-approved")}

@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { LocalDataWipe } from "@/components/LocalDataWipe";
 import { Logo } from "@/components/Logo";
 import { fontVariables } from "@/lib/fonts";
 import { localePath, PAGE_LOCALE_HEADER } from "@/lib/pageLocale";
@@ -28,6 +29,8 @@ export default async function RootNotFound() {
     <html lang={locale} className={fontVariables}>
       <body className="flex min-h-dvh flex-col font-sans">
         <title>{tm("pageTitle", { title: t("title") })}</title>
+        {/* As in [locale]/layout, which this page is outside of: what one page load leaves for the next goes here too. */}
+        <LocalDataWipe />
         <header className="px-6 pt-6">
           <div className="mx-auto max-w-2xl">
             <Link href={href("/")} aria-label={tc("homeAria")} className="inline-block rounded-md">

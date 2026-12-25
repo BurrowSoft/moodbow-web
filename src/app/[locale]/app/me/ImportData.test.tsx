@@ -2,6 +2,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
+import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { helpCardOpened, takeHelpCardMark } from "@/lib/safety/helpCardShown";
 
 // The import flow (1.1 K): choose → preview → Import → done. The file is
 // read here only; the server actions are mocked (importActions.test.ts).
@@ -43,10 +45,10 @@ vi.mock("@/lib/ui/withTimeout", async (orig) => ({ ...(await orig<typeof import(
 const { ImportData } = await import("./ImportData");
 const m = messages.me;
 
-const renderIt = () =>
+const renderIt = (uid = "u1") =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <ImportData uid="u1" today="2026-10-20" dateLocaleTag="en-GB" />
+      <ImportData uid={uid} today="2026-10-20" dateLocaleTag="en-GB" />
     </NextIntlClientProvider>,
   );
 const choose = async (text: string | Uint8Array) => {
@@ -64,6 +66,107 @@ beforeEach(() => {
   existingNoteCounts.mockReset().mockResolvedValue({ status: "ok", counts: [] });
 });
 afterEach(cleanup);
+
+describe("ImportData: the help line, wherever they are when the import ends (UX, 25 Dec)", () => {
+  const phrase = CRISIS_KEYWORDS?.languages.en.phrases[0] as string;
+  // Starts an import of one note and gives back how its batch is answered: ok, with the note written.
+  const start = async (note = phrase) => {
+    let answer!: (r: object) => void;
+    importEntries.mockImplementationOnce(() => new Promise((resolve) => (answer = resolve)));
+    renderIt();
+    await choose(`date,mood,note\n2026-10-01,,"${note}"\n`);
+    fireEvent.click(screen.getByTestId("import-confirm"));
+    await waitFor(() => expect(importEntries).toHaveBeenCalled());
+    const written = (importEntries.mock.calls[0][0] as { id: string }[]).map((e) => e.id);
+    return () => act(async () => answer({ status: "ok", written, skipped: 0 }));
+  };
+  const line = () => screen.queryByTestId("import-crisis");
+
+  it("they left Me: the quiet line waits for them there, once, and nothing is stored", async () => {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+    const end = await start();
+    cleanup();
+    await end();
+    renderIt();
+    expect(line()).toHaveTextContent(m.importCrisisLine);
+    expect(screen.getByTestId("import-get-help")).toBeInTheDocument();
+    expect(window.localStorage.length + window.sessionStorage.length).toBe(0);
+    cleanup();
+    renderIt();
+    expect(line()).toBeNull();
+  });
+
+  it("back in Me before it ends: the line comes when it does; choosing another file clears it", async () => {
+    const end = await start();
+    cleanup();
+    renderIt();
+    expect(line()).toBeNull();
+    await end();
+    expect(line()).toHaveTextContent(m.importCrisisLine);
+    await choose("date,mood\n2026-10-02,4\n");
+    expect(line()).toBeNull();
+  });
+
+  it("someone else opens Me next: not theirs, and gone", async () => {
+    const end = await start();
+    cleanup();
+    await end();
+    renderIt("u2");
+    expect(line()).toBeNull();
+    cleanup();
+    renderIt();
+    expect(line()).toBeNull();
+  });
+
+  it("an ordinary note: no line waits", async () => {
+    const end = await start("A walk");
+    cleanup();
+    await end();
+    renderIt();
+    expect(line()).toBeNull();
+  });
+
+  it.each([
+    ["refused", async () => ({ status: "error" })],
+    ["never answered", () => new Promise(() => {})],
+  ])("the notes' batch %s: they may be there all the same, so the line shows", async (_, batch) => {
+    importEntries.mockImplementationOnce(batch);
+    renderIt();
+    await choose(`date,mood,note\n2026-10-01,,"${phrase}"\n`);
+    fireEvent.click(screen.getByTestId("import-confirm"));
+    expect(await screen.findByTestId("import-failed", {}, { timeout: 2000 })).toBeInTheDocument();
+    expect(line()).toHaveTextContent(m.importCrisisLine);
+  });
+
+  it("with a help card open the browser doesn't ask about leaving, so a tap on a number calls; closed, it asks again", async () => {
+    const end = await start("A walk");
+    const asks = () => {
+      const event = new Event("beforeunload", { cancelable: true });
+      window.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    const close = helpCardOpened();
+    expect(asks()).toBe(false);
+    close();
+    expect(asks()).toBe(true);
+    await end();
+  });
+
+  it("the session has ended, and that answer comes after the wait, under an open help card: the card goes on at sign-in", async () => {
+    let refuse!: (e: unknown) => void;
+    importEntries.mockImplementationOnce(() => new Promise((_, reject) => (refuse = reject)));
+    renderIt();
+    await choose('date,mood,note\n2026-10-01,,"A walk"\n');
+    fireEvent.click(screen.getByTestId("import-confirm"));
+    expect(await screen.findByTestId("import-failed", {}, { timeout: 2000 })).toBeInTheDocument();
+    const close = helpCardOpened();
+    await act(async () => refuse(Object.assign(new Error("NEXT_REDIRECT"), { digest: "NEXT_REDIRECT;replace;/sign-in?signed_out=session;307;" })));
+    expect(window.sessionStorage.getItem("moodbow.help-open")).toBe("1");
+    close();
+    takeHelpCardMark();
+  });
+});
 
 describe("ImportData", () => {
   it("the title, the privacy line and a labelled file picker; nothing sent on choosing", async () => {

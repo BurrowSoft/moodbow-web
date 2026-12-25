@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { GetHelpNow, SafetyCard } from "@/components/SafetyCard";
@@ -9,6 +9,7 @@ import { DEFAULT_REMINDERS, opensOn, remindersValid, type LetterReminder } from 
 import { LetterReminders } from "./LetterReminders";
 import { dateLine } from "@/lib/journal/today";
 import { flagsCrisis } from "@/lib/safety/crisis";
+import { afterHelpCard, keepHelpCard } from "@/lib/safety/helpCardShown";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { LockedItem } from "../../PlusSheet";
 import { deleteLetter, openLetter, saveLetter, type LetterResult } from "./actions";
@@ -52,13 +53,17 @@ export function LettersEditor({
   const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState<string | null>(null);
   const [card, setCard] = useState(false);
+  // The same function every render: the dialog sets itself up again for a new one, and took the focus back to its title
+  // each time an answer came.
+  const closeCard = useCallback(() => setCard(false), []);
   const [confirm, setConfirm] = useState<{ kind: "open" | "delete"; letter: Letter } | null>(null);
   const date = (iso: string) => dateLine(iso, dateLocaleTag);
 
   const run = async <T,>(call: Promise<T>): Promise<T | null> => {
     setBusy(true);
     setFailed(false);
-    const result = await call.catch(() => null);
+    // The session ended: the page goes to sign-in, and an open help card goes on there.
+    const result = await call.catch(keepHelpCard);
     setBusy(false);
     return result;
   };
@@ -97,7 +102,8 @@ export function LettersEditor({
     const result = await run(deleteLetter(letter.id));
     setConfirm(null);
     if (result?.status !== "ok") return setFailed(true);
-    setLetters(result.letters);
+    // Not under a help card opened meanwhile from this letter, which would go with it: once they close it (UX, 25 Dec).
+    afterHelpCard(() => setLetters(result.letters));
   };
 
   const copy = async () => {
@@ -265,7 +271,7 @@ export function LettersEditor({
           </button>
         </Dialog>
       )}
-      {card && <SafetyCard country={country} onClose={() => setCard(false)} />}
+      {card && <SafetyCard country={country} onClose={closeCard} />}
     </div>
   );
 }

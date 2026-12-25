@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { GetHelpNow } from "@/components/SafetyCard";
 import { SignedInMark } from "@/components/SignedInMark";
+import { afterHelpCard, keepHelpCard } from "@/lib/safety/helpCardShown";
 import { goToLanguage, mayMoveTo } from "@/lib/savedLanguage";
 import type { SavedLanguageCopy } from "@/lib/savedLanguageCopy";
 import { saveRegion } from "./me/actions";
@@ -49,8 +50,9 @@ export function SavedLanguageGate({
   useEffect(() => {
     const moves = mayMoveTo(target);
     if (moves) goToLanguage(target, `${pathname}${window.location.search}`);
-    // The page in this language: at once when the guard holds, else if the move hasn't gone after the wait.
-    const timer = window.setTimeout(() => setMode((m) => (m === "moving" ? "notice" : m)), moves ? MOVE_WAIT_MS : 0);
+    // The page in this language: at once when the guard holds, else if the move hasn't gone after the wait. Not under a
+    // help card they've opened meanwhile, which would go with this: it comes once they close it (UX, 25 Dec).
+    const timer = window.setTimeout(() => afterHelpCard(() => setMode((m) => (m === "moving" ? "notice" : m))), moves ? MOVE_WAIT_MS : 0);
     return () => window.clearTimeout(timer);
   }, [target, pathname]);
   // A plain link, a full page load, always with the language in the address (/en/app too): the proxy then sets the
@@ -66,7 +68,11 @@ export function SavedLanguageGate({
     } catch {
       // nothing was loading
     }
-    const { ok } = await saveRegion("locale", here).catch(() => ({ ok: false }));
+    const { ok } = await saveRegion("locale", here).catch((e) => {
+      // The session ended: the page goes to sign-in, and an open help card goes on there.
+      keepHelpCard(e);
+      return { ok: false };
+    });
     setStaying(false);
     setMode(ok ? "closed" : "notice");
     if (ok) router.refresh();

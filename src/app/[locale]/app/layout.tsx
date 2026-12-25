@@ -18,6 +18,7 @@ import { isAuthOutage } from "@/lib/supabase/proxy";
 import { AnnouncerProvider } from "./Announcer";
 import { AppNav } from "./AppNav";
 import { BoButton } from "./BoButton";
+import { BoLateCard } from "./bo/BoLateCard";
 import { boSpeaks } from "@/lib/journal/bo";
 import { CheckInDraftProvider } from "./CheckInDraft";
 import { KeyboardShortcuts } from "./KeyboardShortcuts";
@@ -83,6 +84,8 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
       <div data-journal="" className="flex flex-1 flex-col md:flex-row">
         {/* It reads the search params: its own Suspense boundary. */}
         {boMayShow && <BoButton uid={user.id} />}
+        {/* Bo's answer, flagged by the server after they left the chat: its help card, on whichever page they're on. */}
+        {boMayShow && <BoLateCard uid={user.id} country={me.profile?.country} />}
         <Suspense fallback={null}>
           <NavProgress />
         </Suspense>

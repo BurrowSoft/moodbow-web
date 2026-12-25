@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
 import type { RoutineItemRow } from "@/lib/journal/routine";
+import { helpCardOpened, takeHelpCardMark } from "@/lib/safety/helpCardShown";
 
 const add = vi.fn();
 const rename = vi.fn();
@@ -18,7 +19,8 @@ vi.mock("./actions", () => ({
 }));
 const flags = { crisis: false };
 vi.mock("@/lib/safety/crisis", () => ({ flagsCrisis: () => flags.crisis }));
-vi.mock("@/components/SafetyCard", () => ({ SafetyCard: () => <div data-testid="safety-card" /> }));
+const helpCard = vi.fn((_props: { onClose: () => void }) => <div data-testid="safety-card" />);
+vi.mock("@/components/SafetyCard", () => ({ SafetyCard: (props: { onClose: () => void }) => helpCard(props) }));
 const { RoutineEditor } = await import("./RoutineEditor");
 
 const m = messages.routine;
@@ -144,6 +146,41 @@ describe("RoutineEditor (1.4 F, board 29)", () => {
     await act(async () => fireEvent.click(screen.getByTestId("routine-add")));
     expect(screen.getByTestId("safety-card")).toBeInTheDocument();
     expect(add).toHaveBeenCalled();
+  });
+
+  it("the help card has the same close when an answer comes, so the focus stays where they had it (UX, 25 Dec)", async () => {
+    flags.crisis = true;
+    add.mockReturnValueOnce(ok(items("x")));
+    open([]);
+    fireEvent.change(screen.getByTestId("routine-new"), { target: { value: "x" } });
+    await act(async () => fireEvent.click(screen.getByTestId("routine-add")));
+    expect(screen.getAllByTestId("routine-name")).toHaveLength(1);
+    const closes = helpCard.mock.calls.map(([props]) => props.onClose);
+    expect(closes.length).toBeGreaterThan(1);
+    expect(new Set(closes).size).toBe(1);
+    act(() => closes[0]());
+    expect(screen.queryByTestId("safety-card")).toBeNull();
+  });
+
+  it("the session ended with a help card open: it goes on at sign-in; with none, nothing is left", async () => {
+    const mark = () => window.sessionStorage.getItem("moodbow.help-open");
+    const ended = Object.assign(new Error("NEXT_REDIRECT"), { digest: "NEXT_REDIRECT;replace;/sign-in?signed_out=session;307;" });
+    const tryToAdd = async (name: string) => {
+      add.mockRejectedValueOnce(ended);
+      fireEvent.change(screen.getByTestId("routine-new"), { target: { value: name } });
+      await act(async () => fireEvent.click(screen.getByTestId("routine-add")));
+    };
+    open([]);
+    await tryToAdd("Walk");
+    expect(mark()).toBeNull();
+    // As on a new page load, so only the second answer can leave it.
+    takeHelpCardMark();
+    const close = helpCardOpened();
+    expect(mark()).toBeNull();
+    await tryToAdd("Meds");
+    expect(mark()).toBe("1");
+    close();
+    takeHelpCardMark();
   });
 
   it("a failed save says so; the list stays", async () => {
