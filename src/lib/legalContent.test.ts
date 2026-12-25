@@ -335,8 +335,11 @@ describe("section ids (anchors such as /privacy#processors)", () => {
 describe("the What changed block's date", () => {
   const source = legalSource("privacy", "en");
   // The AI notice (UX, 23 Nov): What changed is the AI one now, and shows with ai-live (Plus's went with it).
-  const aiMet = (id: string) => id === "ai_live" || isPendingMet(id);
-  const aiUnmet = (id: string) => id !== "ai_live" && isPendingMet(id);
+  // 2.3's notes have their own day in the text and their own tests below, so they're left out here.
+  const LATER = ["bo_tone_live", "app_pet_room", "app_bo_pictures", "entry_pictures_live", "letter_pictures_live"];
+  const earlier = (id: string) => !LATER.includes(id) && isPendingMet(id);
+  const aiMet = (id: string) => id === "ai_live" || earlier(id);
+  const aiUnmet = (id: string) => id !== "ai_live" && earlier(id);
   const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("");
   const markers = /\{\/?(?:dated|undated|notice_date)\}/;
 
@@ -572,5 +575,40 @@ describe("the 2.3 privacy lines", () => {
     // Today, by the flags.
     const entries = conditionMet("entry-pictures-live"), letters = conditionMet("letter-pictures-live");
     expect(shows()).toEqual([[letters ? c.letters : entries ? c.entries : c.moments], [letters ? c.goneLetter : c.gone]]);
+  });
+});
+
+// 2.3's switches change the policy, so each one comes with its dated note, in both languages, and with the day of the
+// newest note as the policy's own. A switch turned on without its note is red here.
+describe("the 2.3 switches and their dated notes", () => {
+  const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("").split("&#39;").join("'");
+  const NOTES: { id: string; en: string; es: string }[] = [
+    { id: "bo_tone_live", en: "with Moodbow Plus, your pet now talks to you", es: "con Moodbow Plus, tu mascota ahora te habla" },
+    { id: "app_pet_room", en: "you can now get colours and things", es: "ahora puedes conseguir colores y cosas" },
+    { id: "app_bo_pictures", en: "you can now send your pet a picture", es: "ahora puedes enviar una foto a tu mascota" },
+    { id: "entry_pictures_live", en: "you can now add pictures to any entry", es: "ahora puedes añadir fotos a cualquier entrada" },
+    { id: "letter_pictures_live", en: "you can now add pictures to your letters", es: "ahora puedes añadir fotos a tus cartas" },
+  ];
+  const DATED = { en: /<strong>What changed on (\d{1,2} [A-Z][a-z]+ \d{4}):<\/strong>/, es: /<strong>Qué ha cambiado el (\d{1,2} de [a-z]+ de \d{4}):<\/strong>/ };
+  const UPDATED = { en: "Last updated: ", es: "Última actualización: " };
+  it.each(["en", "es"] as const)("%s: a note for each switch that is on, once, and none for one that is off", (language) => {
+    const text = legalSource("privacy", language);
+    const today = words(renderLegal(text, undefined, null).html);
+    for (const note of NOTES) {
+      // The first sentence of a day starts small after the colon, the next ones with a capital.
+      const said = (html: string) => html.toLowerCase().split(note[language].toLowerCase()).length - 1;
+      expect(said(text), `${note.id} in the file`).toBe(isPendingMet(note.id) ? 1 : 0);
+      expect(said(today), `${note.id} on the page`).toBe(isPendingMet(note.id) ? 1 : 0);
+      if (!isPendingMet(note.id)) continue;
+      const without = words(renderLegal(text, (id) => id !== note.id && isPendingMet(id), null).html);
+      expect(said(without), `${note.id} with its switch off`).toBe(0);
+    }
+  });
+
+  it.each(["en", "es"] as const)("%s: the policy was last updated on the day of its newest note", (language) => {
+    const today = words(renderLegal(legalSource("privacy", language), undefined, null).html);
+    const newest = today.match(DATED[language])?.[1];
+    expect(newest).toBeDefined();
+    expect(today).toContain(`${UPDATED[language]}${newest}`);
   });
 });

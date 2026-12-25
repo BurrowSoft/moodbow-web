@@ -452,23 +452,23 @@
     "what": "Help only: turning AI off also turns off \"Let Bo read my recent check-ins and entries\" (bo.md, after the stop sentence). The app does it through bo_turn_off (migration 018); the web's AI-off writes an AI consent withdrawal, and migration 065's trigger turns the switch off on that row. Flipped in its own small PR, only after the owner's typed \"go: 065 on prod\" has run."
   },
   "bo-tone-live": {
-    "met": false,
+    "met": true,
     "what": "Privacy and Help: with Moodbow Plus, the pet answers in the tone chosen in Me, so the tone goes to Anthropic with each message. That starts for everyone with Plus, on the app and on the web, with the server's own change (bo on Production), so this is met in its own small PR just before that deploy, together with the dated note at the top of the privacy policy, its last-updated day and the Help lines about the tone. The privacy sentence (section 4, What is sent) shows from then. The owner's OK on the text: 25 Dec, via UX."
   },
   "app-bo-pictures": {
-    "met": false,
-    "what": "Privacy and Help (decision 212 pattern; plans/legal-photos-app-store-lines.md, the owner's OK 25 Dec): pictures sent to Bo in the app, where the phone keeps its own copy, are in the app build people have and switched on (prod bo_pictures_enabled, the owner's typed go). Shows the policy's two texts about them (section 1, What stays only on your device; section 4, Pictures), the Bo article's point and the pictures article's sentence. App only: the web's chat keeps no copy (bo-pictures-live). Met in its own small PR on that day, with the dated note at the top of the policy and its last-updated day."
+    "met": true,
+    "what": "Privacy and Help (decision 212 pattern; plans/legal-photos-app-store-lines.md, the owner's OK 25 Dec): pictures sent to Bo in the app, where the phone keeps its own copy. Met in the small PR that turns on 2.3's texts, just before the app's bo_pictures_enabled goes on in Production, and before the 2.3 build goes to the store, so the text is there first. Shows the policy's two texts about them (section 1, What stays only on your device; section 4, Pictures), the Bo article's point and the pictures article's sentence. App only: the web's chat keeps no copy (bo-pictures-live)."
   },
   "app-pet-room": {
-    "met": false,
-    "what": "Privacy, Help and the home line (plans/legal-room-lines.md part B, the owner's OK 25 Dec; plans/help-2.3-room.md): the 2.3 app with the pet's Room (things, colours and feelings, for all 27 pets) is the build people have, and this is met before the app's pet_room switch goes on in Production, so the text is there before anyone can get a thing or a colour. Met in its own small PR, with the dated note at the top of the policy and its last-updated day. If the Room ever comes out in parts, this is split first."
+    "met": true,
+    "what": "Privacy, Help and the home line (plans/legal-room-lines.md part B, the owner's OK 25 Dec; plans/help-2.3-room.md): the pet's Room, with things, colours and six feelings, for all 27 pets. Met in the small PR that turns on 2.3's texts, just before the app's pet_room and bo_feelings go on in Production, and before the 2.3 build goes to the store, so the text is there before anyone can get a thing or a colour. Help promises the feelings too: if bo_feelings can't go on with it, this text is split first, or waits. Never before bo-tone-live (conditions.test enforces it)."
   },
   "entry-pictures-live": {
-    "met": false,
-    "what": "Privacy and Help (plans/evidence/photos/ux-photos-p2p3.md; plans/legal-photos-app-store-lines.md 3a, the owner's OK 25 Dec): pictures can be added to any entry, not only to moments, on the web and in the app build people have (moodbow-app 081 on Production). Met in its own small PR on that day, with the dated note at the top of the policy and its last-updated day."
+    "met": true,
+    "what": "Privacy and Help (plans/evidence/photos/ux-photos-p2p3.md; plans/legal-photos-app-store-lines.md 3a, the owner's OK 25 Dec): pictures can be added to any entry, not only to moments. Met in the small PR that turns on 2.3's texts, before the 2.3 build goes to the store (moodbow-app 081 on Production first). The web shows them only once pictures-live is on, a step of its own after the release, never before this text."
   },
   "letter-pictures-live": {
-    "met": false,
-    "what": "Privacy and Help (plans/evidence/photos/ux-photos-p2p3.md; plans/legal-photos-app-store-lines.md 3b, the owner's OK 25 Dec): pictures can be added to letters to future me too, on the web and in the app build people have (moodbow-app 082 on Production). Never met before entry-pictures-live: its texts sit inside that one's (conditions.test enforces it). Met in its own small PR, with the dated note at the top of the policy and its last-updated day."
+    "met": true,
+    "what": "Privacy and Help (plans/evidence/photos/ux-photos-p2p3.md; plans/legal-photos-app-store-lines.md 3b, the owner's OK 25 Dec): pictures can be added to letters to future me too. Met in the small PR that turns on 2.3's texts, before the 2.3 build goes to the store (moodbow-app 082 on Production first). The web shows them only once pictures-live is on, a step of its own after the release, never before this text. Never met before entry-pictures-live: its texts sit inside that one's (conditions.test enforces it)."
   }
 }

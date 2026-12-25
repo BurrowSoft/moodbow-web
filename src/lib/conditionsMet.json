@@ -112,9 +112,9 @@
   "app-two-two": true,
   "app-save-chat": true,
   "ai-off-stops-bo-reads": false,
-  "bo-tone-live": false,
-  "app-bo-pictures": false,
-  "app-pet-room": false,
-  "entry-pictures-live": false,
-  "letter-pictures-live": false
+  "bo-tone-live": true,
+  "app-bo-pictures": true,
+  "app-pet-room": true,
+  "entry-pictures-live": true,
+  "letter-pictures-live": true
 }

@@ -7,7 +7,9 @@
   (src/lib/legalContent.test.ts).
 -->
 ## Moodbow Privacy Policy
-Last updated: 26 December 2026
+Last updated: 27 December 2026
+
+{pending:bo_tone_live|app_pet_room|app_bo_pictures|entry_pictures_live|letter_pictures_live}**What changed on 27 December 2026:**{pending:bo_tone_live} with Moodbow Plus, your pet now talks to you in the tone you chose (§4). For that, the tone goes to Anthropic with your messages.{/pending}{pending:app_pet_room} You can now get colours and things for your pets with paws (§1). What you've got is kept with your account. What your pets have on stays on your phone.{/pending}{pending:app_bo_pictures} You can now send your pet a picture in the chat (§4). It goes to Anthropic for that reply only, and we don't keep it on our servers. The phone you sent it from keeps its own copy until you clear the conversation.{/pending}{pending:entry_pictures_live} You can now add pictures to any entry, not only to moments (§1).{/pending}{pending:letter_pictures_live} You can now add pictures to your letters to future you (§1).{/pending}{/pending}
 
 {pending:comeback_count_live}**What changed on 26 December 2026:** we now describe the totals we look at (§1), such as how many accounts there are, how many check in, how many have Moodbow Plus and which pets people have. Only totals, never what you wrote or how you felt. We also say more exactly what goes to Anthropic when you talk to Bo (§4).{/pending}
 

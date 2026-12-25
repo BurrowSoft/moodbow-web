@@ -1,12 +1,14 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: eae6e1f65a4ead395e6542a3df76ac58c2fbc0f7abb40234b04230b1968624b7
+  en-sha256: 3881bc4e9e30bb593d2a04875079ee434c0dde0deea1880be787b5c967d9adb6
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
 ## Política de privacidad de Moodbow
-Última actualización: 26 de diciembre de 2026
+Última actualización: 27 de diciembre de 2026
+
+{pending:bo_tone_live|app_pet_room|app_bo_pictures|entry_pictures_live|letter_pictures_live}**Qué ha cambiado el 27 de diciembre de 2026:**{pending:bo_tone_live} con Moodbow Plus, tu mascota ahora te habla con el tono que elegiste (§4). Para eso, el tono se envía a Anthropic con tus mensajes.{/pending}{pending:app_pet_room} Ahora puedes conseguir colores y cosas para tus mascotas con patitas (§1). Lo que conseguiste se guarda con tu cuenta. Lo que llevan tus mascotas se queda en tu teléfono.{/pending}{pending:app_bo_pictures} Ahora puedes enviar una foto a tu mascota en el chat (§4). Va a Anthropic solo para esa respuesta, y no la guardamos en nuestros servidores. El teléfono desde el que la enviaste guarda su propia copia hasta que borres la conversación.{/pending}{pending:entry_pictures_live} Ahora puedes añadir fotos a cualquier entrada, no solo a los momentos (§1).{/pending}{pending:letter_pictures_live} Ahora puedes añadir fotos a tus cartas para tu yo del futuro (§1).{/pending}{/pending}
 
 {pending:comeback_count_live}**Qué ha cambiado el 26 de diciembre de 2026:** ahora describimos los totales que miramos (§1), como cuántas cuentas hay, cuántas hacen un registro, cuántas tienen Moodbow Plus y qué mascotas tiene la gente. Solo totales, nunca lo que escribiste ni cómo te sentías. También explicamos con más exactitud qué se envía a Anthropic cuando hablas con Bo (§4).{/pending}
 
