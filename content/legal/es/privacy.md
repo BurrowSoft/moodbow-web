@@ -1,12 +1,14 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 801bb74d5163fd8bd111028c8734d036fcda48b60bdc3842edc49584ef24cc1a
+  en-sha256: 884268451c7dc97ab66623b6fcbb60c8f7d41f4afceab3fa0f850da52ab3cfb7
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
 ## Política de privacidad de Moodbow
-Última actualización: 24 de diciembre de 2026
+Última actualización: 26 de diciembre de 2026
+
+{pending:comeback_count_live}**Qué ha cambiado el 26 de diciembre de 2026:** ahora describimos los totales que miramos (§1), como cuántas cuentas hay, cuántas hacen un registro, cuántas tienen Moodbow Plus y qué mascotas tiene la gente. Solo totales, nunca lo que escribiste ni cómo te sentías. También explicamos con más exactitud qué se envía a Anthropic cuando hablas con Bo (§4).{/pending}
 
 {pending:app_save_chat}**Qué ha cambiado el 24 de diciembre de 2026:** ahora puedes guardar en tu diario el chat de un día con tu mascota (§4). Un día solo se guarda si activas «Guardar el chat de hoy» ese día. La copia guardada nunca se envía a la IA, y se conserva hasta que la elimines o elimines tu cuenta, aunque borres tu conversación.{/pending}
 
@@ -17,7 +19,7 @@
 Moodbow es un diario privado creado por Vitor Carvalho, que opera como BurrowSoft (297 Moo 1, Baan Sanian, Mueang Nan, Nan 55000, Tailandia), «nosotros» en esta política. La escribimos para que se lea, no para que se pase por alto. Si algo no queda claro, escribe a support@moodbow.com.
 
 ### En resumen
-- Tu diario es privado y está vinculado a tu cuenta. El personal de BurrowSoft no lee los diarios; el acceso directo a la base de datos se limita al mantenimiento{pending:comeback_count_live}, y al recuento solo de totales del §1,{/pending} a cargo de Vitor Carvalho. No vendemos tus datos, no mostramos anuncios y no usamos tu diario para entrenar modelos de IA.
+- Tu diario es privado y está vinculado a tu cuenta. El personal de BurrowSoft no lee los diarios; el acceso directo a la base de datos se limita al mantenimiento{pending:comeback_count_live}, y a los recuentos solo de totales del §1,{/pending} a cargo de Vitor Carvalho. No vendemos tus datos, no mostramos anuncios y no usamos tu diario para entrenar modelos de IA.
 {pending:ai_live}- Las funciones de IA son opcionales. Si las activas, las partes de tu diario necesarias para una reflexión o un informe se envían a nuestro proveedor de IA, Anthropic, en Estados Unidos.{/pending}
 - Puedes exportar todo, o eliminar tu cuenta y todo lo que contiene, desde la app{pending:web_journal_live} o el sitio web{/pending}.
 
@@ -66,6 +68,8 @@ Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos e
 
 {pending:comeback_count_live}**Recuento de quién vuelve:** para saber si Moodbow ayuda a que la gente vuelva, contamos cuántas cuentas nuevas volvieron a usar Moodbow en sus primeros días (un registro, una entrada o un mensaje a tu mascota), en totales por país. Solo usamos cuándo se creó tu cuenta, las fechas de ese uso, y el país y la zona horaria de tus ajustes, nunca lo que escribiste ni cómo te sentías. Solo miramos totales, y los países con pocas cuentas nuevas se agrupan. Puedes pedirnos que dejemos tu cuenta fuera de estos recuentos escribiendo a support@moodbow.com.{/pending}
 
+{pending:comeback_count_live}**Recuentos de cómo se usa Moodbow:** también miramos totales de todas las cuentas juntas: cuántas hay, con y sin correo, cuántas son nuevas y cuántas terminan los primeros pasos; cuántas hacen un registro cada día y cada semana, y cuántas vuelven esa semana; cuántas tienen Moodbow Plus, con qué plan, a través de qué tienda, y en cuántas de ellas es una prueba gratuita, va a terminar o tiene un problema con el pago; qué mascotas tiene la gente y cómo las consiguió; cuántas patitas se consiguen, se regalan, se usan y se guardan; y cuántas cuentas hay en cada país. Nunca lo que escribiste, cómo te sentías ni quién eres. Los países con pocas cuentas se agrupan. Si nos pediste que dejáramos tu cuenta fuera, no está en los recuentos de quién hace un registro ni de quién vuelve. Sigue contando en los demás totales.{/pending}
+
 {pending:play_live}**Enlaces de campaña a Google Play:** si llegaste desde uno de nuestros enlaces de campaña y sigues nuestro enlace a Google Play, el enlace le indica a Google Play qué campaña fue, y Google lo ve junto con tu instalación. Nosotros solo vemos totales por campaña, nunca quién.{/pending}
 
 ### 2. Para qué lo usamos y con qué base legal
@@ -76,7 +80,7 @@ Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos e
 {pending:trusted_share_live|app_trusted_share}| Compartir un resumen de tu semana con alguien que eliges | Tu consentimiento explícito, que das al crear el enlace. Puedes retirarlo deteniendo el enlace |{/pending}
 {pending:ai_live}| Reflexiones e informes con IA y Bo | Tu consentimiento explícito y separado para la IA. Puedes retirarlo en cualquier momento en Yo → IA |{/pending}
 | Mantener la seguridad del servicio y solucionar fallos y errores | Nuestro interés legítimo en un servicio seguro y que funcione |
-{pending:comeback_count_live}| Contar, en totales por país, cuántas cuentas nuevas vuelven en sus primeros días | Nuestro interés legítimo en mejorar Moodbow |{/pending}
+{pending:comeback_count_live}| Contar, solo en totales, cuántas cuentas nuevas vuelven y cómo se usa Moodbow | Nuestro interés legítimo en mejorar Moodbow |{/pending}
 | Responder a tus correos | Nuestro interés legítimo o nuestro contrato contigo |
 
 ### 3. Quién trata tus datos para nosotros
@@ -110,7 +114,7 @@ Las funciones de IA son opcionales y siguen desactivadas hasta que las activas e
 - Puedes retirar tu consentimiento de IA en cualquier momento en Yo → IA.
 
 **Bo:** Bo es una IA con la que puedes hablar en la app. No es una persona ni un terapeuta. En la app, Bo lleva el nombre de la mascota que elijas. Bo necesita tu consentimiento de IA, que das en la pantalla que lo explica antes de tu primer mensaje. Si hablas con Bo:
-- **Qué se envía:** cada mensaje que envías, con la parte reciente de tu conversación y el nombre de la mascota que elegiste, va a Anthropic para que Bo pueda responder, con un identificador que creamos para ti, nunca con tu nombre ni tu correo.
+- **Qué se envía:** cada mensaje que envías, con partes de tu conversación, el nombre de la mascota que elegiste y tu idioma, va a Anthropic para que Bo pueda responder, con un identificador que creamos para ti, nunca con tu nombre ni tu correo.
 - **Tu diario, solo si lo eliges:** si activas «Dejar que Bo lea mis registros y entradas recientes» en Yo, tus registros y entradas de los últimos 7 días se envían con cada mensaje. Está desactivado a menos que lo actives.
 - **Fotos:** si envías una foto a Bo, va a Anthropic solo para esa respuesta. No guardamos la foto; tu conversación solo muestra que un mensaje tenía una.
 - **Seguridad:** Bo revisa tus mensajes en busca de señales de crisis, para poder mostrarte dónde encontrar ayuda. No guardamos ningún registro de estas revisiones. Los sistemas automáticos de Anthropic también revisan los mensajes por seguridad y pueden denunciar material ilegal a las autoridades.
@@ -137,7 +141,7 @@ Vivas donde vivas, puedes:
 - **corregirlo:** edita cualquier entrada, registro o ajuste;
 - **eliminarlo:** elimina cualquier elemento, o toda tu cuenta en Yo → Eliminar cuenta{pending:anon_start_live} (sin correo, esto requiere acceso a la app en tu teléfono){/pending};
 {pending:ai_live}- **retirar tu consentimiento para la IA** en cualquier momento en Yo → IA. Esto detiene las nuevas solicitudes a la IA; las reflexiones anteriores permanecen hasta que las elimines;{/pending}
-- **limitar cómo usamos tus datos:** usamos tu diario solo para hacer funcionar el servicio{pending:comeback_count_live} y, solo en totales, para el recuento de quién vuelve del §1{/pending}. Tú eliges qué escribes, y puedes editar o eliminar cualquier parte. Para limitar cualquier otra cosa, escríbenos;
+- **limitar cómo usamos tus datos:** usamos tu diario solo para hacer funcionar el servicio{pending:comeback_count_live} y, solo en totales, para los recuentos del §1{/pending}. Tú eliges qué escribes, y puedes editar o eliminar cualquier parte. Para limitar cualquier otra cosa, escríbenos;
 - **oponerte o hacer preguntas:** escribe a support@moodbow.com. Respondemos en un plazo de 10 días.
 
 **Cómo hacer una solicitud:** la mayor parte de esto está en la sección Yo, sin necesidad de pedirlo. Si no, escribe a support@moodbow.com y dinos qué quieres que hagamos. Vitor Carvalho se encarga de las solicitudes. Podemos pedirte que escribas desde el correo de tu cuenta para saber que es tuya. Sin un correo en la cuenta no podemos confirmarlo, así que usa la sección Yo de la app.

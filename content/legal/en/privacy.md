@@ -7,7 +7,9 @@
   (src/lib/legalContent.test.ts).
 -->
 ## Moodbow Privacy Policy
-Last updated: 24 December 2026
+Last updated: 26 December 2026
+
+{pending:comeback_count_live}**What changed on 26 December 2026:** we now describe the totals we look at (§1), such as how many accounts there are, how many check in, how many have Moodbow Plus and which pets people have. Only totals, never what you wrote or how you felt. We also say more exactly what goes to Anthropic when you talk to Bo (§4).{/pending}
 
 {pending:app_save_chat}**What changed on 24 December 2026:** you can now save a day's chat with your pet to your journal (§4). A day is saved only if you turn on "Save today's chat" that day. The saved copy is never sent to the AI, and it stays until you delete it or your account, even if you clear your conversation.{/pending}
 
@@ -18,7 +20,7 @@ Last updated: 24 December 2026
 Moodbow is a private journal made by Vitor Carvalho, trading as BurrowSoft (297 Moo 1, Baan Sanian, Mueang Nan, Nan 55000, Thailand), "we" in this policy. We wrote this to be read, not skimmed past. If anything is unclear, email support@moodbow.com.
 
 ### The short version
-- Your journal is private to your account. BurrowSoft staff don't read journals; direct database access is limited to maintenance{pending:comeback_count_live}, and to the totals-only count in §1,{/pending} by Vitor Carvalho. We don't sell your data, show ads, or use your journal to train AI.
+- Your journal is private to your account. BurrowSoft staff don't read journals; direct database access is limited to maintenance{pending:comeback_count_live}, and to the totals-only counts in §1,{/pending} by Vitor Carvalho. We don't sell your data, show ads, or use your journal to train AI.
 {pending:ai_live}- AI features are optional. If you turn them on, the parts of your journal needed for a reflection or report are sent to our AI provider, Anthropic, in the USA.{/pending}
 - You can export everything, or delete your account and everything in it, from the app{pending:web_journal_live} or the website{/pending}.
 
@@ -67,6 +69,8 @@ To show helplines near you when we don't know your country, we use the country y
 
 {pending:comeback_count_live}**Counts of who comes back:** to see whether Moodbow helps people come back, we count how many new accounts used Moodbow again in their first days (a check-in, an entry or a message to your pet), in totals per country. We use only when your account was made, the dates of that use, and the country and time zone in your settings, never what you wrote or how you felt. We look only at totals, and countries with few new accounts are grouped together. You can ask us to leave your account out of these counts by writing to support@moodbow.com.{/pending}
 
+{pending:comeback_count_live}**Counts of how Moodbow is used:** we also look at totals for all accounts together: how many there are, with and without an email, how many are new and how many finish the first steps; how many check in each day and each week, and how many come back that week; how many have Moodbow Plus, on which plan, through which store, and how many of those are on a free trial, have it set to end or have a payment problem; which pets people have and how they got them; how many paws are earned, given, used and kept; and how many accounts each country has. Never what you wrote, how you felt or who you are. Countries with few accounts are grouped together. If you asked us to leave your account out, it isn't in the counts of who checks in and who comes back. It still counts in the other totals.{/pending}
+
 {pending:play_live}**Campaign links to Google Play:** if you came from one of our campaign links and follow our link to Google Play, the link tells Google Play which campaign it was, and Google sees that with your install. We only see totals for each campaign, never who.{/pending}
 
 ### 2. Why we use it, and on what legal basis
@@ -77,7 +81,7 @@ To show helplines near you when we don't know your country, we use the country y
 {pending:trusted_share_live|app_trusted_share}| Sharing a summary of your week with someone you choose | Your explicit consent, given when you make the link. You can withdraw it by stopping the link |{/pending}
 {pending:ai_live}| AI reflections, reports and Bo | Your separate, explicit AI consent. You can withdraw it at any time in Me → AI |{/pending}
 | Keeping the service secure and fixing crashes and errors | Our legitimate interest in a working, safe service |
-{pending:comeback_count_live}| Counting, in totals per country, how many new accounts come back in their first days | Our legitimate interest in improving Moodbow |{/pending}
+{pending:comeback_count_live}| Counting, only in totals, how many new accounts come back and how Moodbow is used | Our legitimate interest in improving Moodbow |{/pending}
 | Answering your emails | Our legitimate interest, or our contract with you |
 
 ### 3. Who processes your data for us
@@ -111,7 +115,7 @@ AI features are optional and stay off until you turn them on in Me → AI and ag
 - You can withdraw your AI consent at any time in Me → AI.
 
 **Bo:** Bo is an AI you can talk to in the app. It isn't a person or a therapist. In the app, Bo has the name of the pet you choose. Bo needs your AI consent, which you give on the screen that explains it before your first message. If you talk to Bo:
-- **What is sent:** each message you send, with the recent part of your conversation and the name of the pet you chose, goes to Anthropic so Bo can reply, with an ID we create for you, never your name or email.
+- **What is sent:** each message you send, with parts of your conversation, the name of the pet you chose and your language, goes to Anthropic so Bo can reply, with an ID we create for you, never your name or email.
 - **Your journal, only if you choose:** if you turn on "Let Bo read my recent check-ins and entries" in Me, your check-ins and entries from the last 7 days are sent with each message. It's off unless you turn it on.
 - **Pictures:** if you send Bo a picture, it goes to Anthropic for that reply only. We don't keep the picture; your conversation only shows that a message had one.
 - **Safety:** Bo checks your messages for signs of crisis, so it can show you where to find help. We don't keep a record of these checks. Anthropic's automated systems also check messages for safety and may report illegal material to the authorities.
@@ -138,7 +142,7 @@ Wherever you live, you can:
 - **correct** it: edit any entry, check-in or setting;
 - **delete** it: delete any item, or your whole account in Me → Delete account{pending:anon_start_live} (without an email, this needs access to the app on your phone){/pending};
 {pending:ai_live}- **withdraw your AI consent** at any time in Me → AI. This stops new AI requests; past reflections stay until you delete them;{/pending}
-- **limit how we use it:** we use your journal only to run the service{pending:comeback_count_live} and, in totals only, for the come-back count in §1{/pending}. You choose what you write, and you can edit or delete any of it. To limit anything else, write to us;
+- **limit how we use it:** we use your journal only to run the service{pending:comeback_count_live} and, in totals only, for the counts in §1{/pending}. You choose what you write, and you can edit or delete any of it. To limit anything else, write to us;
 - **object or ask questions**: email support@moodbow.com. We answer within 10 days.
 
 **How to make a request:** most of this is in Me, with no need to ask. Otherwise, email support@moodbow.com and say what you'd like done. Vitor Carvalho handles requests. We may ask you to write from your account's email so we know it's yours. Without an email on the account we can't confirm that, so use Me in the app.
