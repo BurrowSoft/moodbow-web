@@ -40,7 +40,7 @@ Para conseguir algo, você precisa de internet. Para colocar no pet, não.
 
 **A luminária:** toque nela para apagar a luz. O app muda para o modo escuro, e seu pet pega no sono. Ele acorda quando você escreve para ele, toca nele no quarto, escolhe um humor em **Hoje**, escolhe outro pet ou acende a luz de novo. A luminária e **Aparência** em **Perfil** são a mesma configuração.
 
-Quando um dia é difícil, o quarto mostra só o seu pet, a luminária, **Humores** e, com o Plus, **Emoções**. Em um dia assim, o botão da casinha fica só na conversa.
+Quando um dia é difícil, o quarto mostra só o seu pet, a luminária, **Humores** e, com o Plus, **Emoções**. Nesse dia, seu pet continua acordado, mesmo com a luz apagada. Em um dia assim, o botão da casinha fica só na conversa.
 
 Tudo isso funciona também com a IA desativada.{/pending}
 

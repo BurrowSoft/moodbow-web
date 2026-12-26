@@ -39,7 +39,7 @@ Getting something needs a connection. Putting it on doesn't.
 
 **The lamp:** tap it to turn off the lights. The app changes to dark mode, and your pet falls asleep. It wakes up when you write to it, tap it in its Room, pick a mood on **Today**, choose another pet or turn the lights on again. The lamp and **Appearance** in **Me** are the same setting.
 
-When a day is hard, the Room shows only your pet, the lamp, **Moods** and, with Plus, **Feelings**. On such a day, the house button is only in the chat.
+When a day is hard, the Room shows only your pet, the lamp, **Moods** and, with Plus, **Feelings**. Your pet stays awake then, also with the lights off. On such a day, the house button is only in the chat.
 
 All of this works with AI off too.{/pending}
 

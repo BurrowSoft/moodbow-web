@@ -40,7 +40,7 @@ Per ottenere qualcosa serve una connessione. Per usarlo, no.
 
 **La lampada:** toccala per spegnere la luce. L'app passa alla modalità scura e la tua mascotte si addormenta. Si sveglia quando le scrivi, la tocchi nella sua stanza, scegli un umore in **Oggi**, scegli un'altra mascotte o riaccendi la luce. La lampada e **Aspetto** in **Profilo** sono la stessa impostazione.
 
-Quando una giornata è difficile, la stanza mostra solo la tua mascotte, la lampada, **Umori** e, con Plus, **Emozioni**. In una giornata così, il pulsante con la casetta è solo nella chat.
+Quando una giornata è difficile, la stanza mostra solo la tua mascotte, la lampada, **Umori** e, con Plus, **Emozioni**. Quel giorno la tua mascotte resta sveglia, anche a luce spenta. In una giornata così, il pulsante con la casetta è solo nella chat.
 
 Tutto questo funziona anche con l'IA disattivata.{/pending}
 

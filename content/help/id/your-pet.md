@@ -39,7 +39,7 @@ Untuk mendapatkan sesuatu, kamu butuh koneksi. Untuk memakaikannya, tidak perlu.
 
 **Lampu:** ketuk untuk mematikan lampu. Aplikasi berubah ke mode gelap, dan peliharaanmu tertidur. Ia bangun saat kamu mengiriminya pesan, mengetuknya di kamarnya, memilih suasana hati di **Hari ini**, memilih peliharaan lain, atau menyalakan lampu lagi. Lampu ini dan **Tampilan** di **Saya** adalah pengaturan yang sama.
 
-Saat harimu berat, kamar hanya menampilkan peliharaanmu, lampu, **Suasana hati** dan, dengan Plus, **Perasaan**. Pada hari seperti itu, tombol bergambar rumah hanya ada di obrolan.
+Saat harimu berat, kamar hanya menampilkan peliharaanmu, lampu, **Suasana hati** dan, dengan Plus, **Perasaan**. Peliharaanmu tetap bangun, juga saat lampu dimatikan. Pada hari seperti itu, tombol bergambar rumah hanya ada di obrolan.
 
 Semua ini juga berfungsi saat AI mati.{/pending}
 

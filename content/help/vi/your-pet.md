@@ -39,7 +39,7 @@ Cần có kết nối để nhận một phụ kiện hoặc một màu. Để d
 
 **Chiếc đèn:** chạm vào đó để tắt đèn. Ứng dụng chuyển sang chế độ tối, và thú cưng của bạn ngủ thiếp đi. Nó thức dậy khi bạn nhắn cho nó, chạm vào nó trong phòng của nó, chọn một tâm trạng trên **Hôm nay**, chọn một thú cưng khác hoặc bật đèn trở lại. Chiếc đèn và **Giao diện** trong **Tôi** là cùng một cài đặt.
 
-Vào một ngày khó khăn, căn phòng chỉ hiện thú cưng của bạn, chiếc đèn và **Tâm trạng**, và nếu có Plus thì có thêm **Cảm xúc**. Vào những ngày như vậy, nút hình ngôi nhà chỉ có trong cuộc trò chuyện.
+Vào một ngày khó khăn, căn phòng chỉ hiện thú cưng của bạn, chiếc đèn và **Tâm trạng**, và nếu có Plus thì có thêm **Cảm xúc**. Thú cưng của bạn vẫn thức, kể cả khi đã tắt đèn. Vào những ngày như vậy, nút hình ngôi nhà chỉ có trong cuộc trò chuyện.
 
 Tất cả những phần này vẫn dùng được khi bạn tắt AI.{/pending}
 

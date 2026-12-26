@@ -434,6 +434,7 @@ describe("Help for 2.3: each text only with its own condition", () => {
     ["your-pet", "app_pet_room", "Feelings: with Plus, there are six: Loved, Proud, Curious, Surprised, Sleepy and Here for you. Tap one and your pet shows it."],
     ["your-pet", "app_pet_feelings", "It can also show them by itself when it replies to you."],
     ["your-pet", "app_pet_room", "the Room shows only your pet, the lamp, Moods and, with Plus, Feelings."],
+    ["your-pet", "app_pet_room", "Your pet stays awake then, also with the lights off."],
     ["your-pet", "app_pet_room", "It's only to try: your own check-ins don't change."],
     ["your-pet", "app_pet_room", "The lamp: tap it to turn off the lights. The app changes to dark mode, and your pet falls asleep."],
     ["your-pet", "app_pet_room", "stay yours. So do their colors and things. If your pet isn't one of them"],

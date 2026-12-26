@@ -40,7 +40,7 @@ Pour obtenir quelque chose, il faut une connexion. Pour le mettre, non.
 
 **La lampe :** appuyez dessus pour éteindre la lumière. L'app passe en mode sombre et votre compagnon s'endort. Il se réveille quand vous lui écrivez, quand vous appuyez sur lui dans sa chambre, quand vous choisissez une humeur dans **Aujourd'hui**, quand vous choisissez un autre compagnon ou quand vous rallumez la lumière. La lampe et **Apparence** dans **Moi** sont un seul et même réglage.
 
-Quand une journée est difficile, la chambre ne montre que votre compagnon, la lampe, **Humeurs** et, avec Plus, **Émotions**. Un jour comme celui-là, le bouton avec la petite maison se trouve seulement dans la discussion.
+Quand une journée est difficile, la chambre ne montre que votre compagnon, la lampe, **Humeurs** et, avec Plus, **Émotions**. Ce jour-là, votre compagnon reste éveillé, même lumière éteinte. Un jour comme celui-là, le bouton avec la petite maison se trouve seulement dans la discussion.
 
 Tout cela fonctionne aussi quand l'IA est désactivée.{/pending}
 

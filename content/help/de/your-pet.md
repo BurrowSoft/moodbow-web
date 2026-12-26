@@ -40,7 +40,7 @@ Um etwas zu holen, brauchst du eine Verbindung. Zum Anlegen nicht.
 
 **Die Lampe:** tippe darauf, um das Licht auszuschalten. Die App wechselt in den dunklen Modus, und dein Begleiter schläft ein. Er wacht auf, wenn du ihm schreibst, ihn in seinem Zimmer antippst, unter **Heute** eine Stimmung auswählst, einen anderen Begleiter wählst oder das Licht wieder einschaltest. Die Lampe und **Darstellung** unter **Ich** sind dieselbe Einstellung.
 
-An einem schweren Tag zeigt das Zimmer nur deinen Begleiter, die Lampe, **Stimmungen** und, mit Plus, **Gefühle**. An so einem Tag gibt es den Knopf mit dem Haus nur im Chat.
+An einem schweren Tag zeigt das Zimmer nur deinen Begleiter, die Lampe, **Stimmungen** und, mit Plus, **Gefühle**. Dein Begleiter bleibt dann wach, auch wenn das Licht aus ist. An so einem Tag gibt es den Knopf mit dem Haus nur im Chat.
 
 All das funktioniert auch, wenn die KI aus ist.{/pending}
 

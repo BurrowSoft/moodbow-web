@@ -40,7 +40,7 @@ Para conseguir algo necesitas conexión. Para ponérselo, no.
 
 **La lámpara:** tócala para apagar la luz. La app cambia al modo oscuro y tu mascota se duerme. Se despierta cuando le escribes, la tocas en su habitación, eliges un estado de ánimo en **Hoy**, eliges otra mascota o vuelves a encender la luz. La lámpara y **Apariencia** en **Yo** son la misma opción.
 
-Cuando un día es difícil, la habitación muestra solo a tu mascota, la lámpara, **Ánimo** y, con Plus, **Emociones**. En un día así, el botón de la casita solo está en el chat.
+Cuando un día es difícil, la habitación muestra solo a tu mascota, la lámpara, **Ánimo** y, con Plus, **Emociones**. Ese día tu mascota sigue despierta, también con la luz apagada. En un día así, el botón de la casita solo está en el chat.
 
 Todo esto funciona también con la IA desactivada.{/pending}
 
