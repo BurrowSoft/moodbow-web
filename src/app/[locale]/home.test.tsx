@@ -213,7 +213,12 @@ describe("Home page", () => {
     const section = screen.getByTestId("home-meet-bo");
     expect(section).toHaveTextContent(h.meetBoBodyTwoTwo);
     expect(section).not.toHaveTextContent(h.meetBoBody);
-    expect(h.meetBoBodyTwoTwo).toBe(h.meetBoBody.replace("14", "26"));
+    // 27 pets in all, Bo included, in every language: never "26 more" or the older 14.
+    for (const file of fs.readdirSync("src/messages").filter((f) => f.endsWith(".json"))) {
+      const body: string = JSON.parse(fs.readFileSync(`src/messages/${file}`, "utf8")).home.meetBoBodyTwoTwo;
+      expect(body, file).toMatch(/\b27\b/);
+      expect(body, file).not.toMatch(/26|14/);
+    }
     const names = ["Mochi", "Fen", "Miso", "Tama", "Kuma", "Biscuit", "Momo", "Pico", "Truffle", "Sage", "Pip", "Sprout", "Lumi", "Arco", "Yuzu", "Wisp", "Sunny", "Tsuki", "Hazel", "Otto", "Kiki", "Rosie", "Juni", "Suki", "Mango", "Hachi"];
     const pets = screen.getByTestId("home-meet-bo-pets");
     expect([...pets.querySelectorAll("li")].map((li) => li.textContent)).toEqual(names);

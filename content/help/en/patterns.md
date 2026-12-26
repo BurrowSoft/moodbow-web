@@ -3,7 +3,7 @@ title: Patterns in your check-ins
 summary: See how your mood tends to go with sleep, movement and stress.
 topic: Your journal
 ---
-{pending:app_patterns|patterns_live}On **Insights**, after the charts, **Patterns in your check-ins** sets your own check-ins side by side. It compares your average mood on days:
+{pending:app_patterns|patterns_live}{pending:plus|app_plus}With **Moodbow Plus**, **Patterns in your check-ins** on **Insights**, after the charts, sets your own check-ins side by side.{/pending}{pending:!plus}{pending:!app_plus}On **Insights**, after the charts, **Patterns in your check-ins** sets your own check-ins side by side.{/pending}{/pending} It compares your average mood on days:
 
 - after 7 or more hours of sleep, and after less;
 - when you moved, and when you didn't;

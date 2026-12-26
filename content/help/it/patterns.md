@@ -4,7 +4,7 @@ summary: Guarda come il tuo umore tende ad andare insieme a sonno, movimento e s
 topic: Your journal
 it-draft: true
 ---
-{pending:app_patterns|patterns_live}In **Andamento**, dopo i grafici, **Tendenze nei tuoi check-in** mette i tuoi check-in uno accanto all'altro. Confronta il tuo umore medio nei giorni:
+{pending:app_patterns|patterns_live}{pending:plus|app_plus}Con **Moodbow Plus**, **Tendenze nei tuoi check-in**, in **Andamento** dopo i grafici, mette i tuoi check-in uno accanto all'altro.{/pending}{pending:!plus}{pending:!app_plus}In **Andamento**, dopo i grafici, **Tendenze nei tuoi check-in** mette i tuoi check-in uno accanto all'altro.{/pending}{/pending} Confronta il tuo umore medio nei giorni:
 
 - dopo 7 o più ore di sonno, e dopo meno;
 - con movimento, e senza;

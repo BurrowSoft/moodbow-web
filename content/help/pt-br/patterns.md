@@ -4,7 +4,7 @@ summary: Veja como seu humor costuma andar junto com sono, movimento e estresse.
 topic: Your journal
 pt-BR-draft: true
 ---
-{pending:app_patterns|patterns_live}Em **Insights**, depois dos gráficos, **Padrões nos seus check-ins** coloca seus próprios check-ins lado a lado. Ele compara seu humor médio nos dias:
+{pending:app_patterns|patterns_live}{pending:plus|app_plus}Com o **Moodbow Plus**, **Padrões nos seus check-ins**, em **Insights** depois dos gráficos, coloca seus próprios check-ins lado a lado.{/pending}{pending:!plus}{pending:!app_plus}Em **Insights**, depois dos gráficos, **Padrões nos seus check-ins** coloca seus próprios check-ins lado a lado.{/pending}{/pending} Ele compara seu humor médio nos dias:
 
 - depois de 7 horas de sono ou mais, e depois de dormir menos;
 - em que você se movimentou, e em que não;
