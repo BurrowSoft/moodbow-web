@@ -8,7 +8,7 @@ topic: Settings
 Wajahnya mengikuti suasana hatimu. Di Hari ini dan Linimasa, peliharaan adalah gambar dengan kalimat tetap, bukan AI, jadi tetap ada walaupun kamu mematikan AI. Mengobrol dengannya berarti mengobrol dengan Bo, AI Moodbow: lihat **Mengobrol dengan Bo**.
 
 **Memilih peliharaan lain**
-**Saya → Pilih peliharaanmu** menampilkan ke-{pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} peliharaan. Di versi yang lebih baru, kamu juga bisa mengetuk ikon tapak kaki hewan pada peliharaanmu di Hari ini. Siapa pun bisa melihat-lihat: ketuk peliharaan untuk melihatnya dalam ukuran besar, dan ketuk suasana hati untuk melihat reaksinya. Untuk menjadikannya milikmu, ketuk tombol di bawahnya.{pending:paws_live} Di bagian atas, **Semua peliharaan** dan **Peliharaanku** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}peliharaan pertamamu{/pending} dan peliharaan yang sudah kamu adopsi) ada di samping menu urutan: **Populer**, **Harga**, atau **Nama**. Peliharaan yang baru di Moodbow punya label **Baru**. Di **Peliharaanku**, dan dengan Plus (tanpa tab), kamu bisa mengurutkan menurut **Populer** atau **Nama**.{/pending}
+**Saya → Pilih peliharaanmu** menampilkan ke-{pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} peliharaan. Di versi yang lebih baru,{pending:app_pet_room} tanpa Plus,{/pending} kamu juga bisa mengetuk ikon tapak kaki hewan pada peliharaanmu di Hari ini. Siapa pun bisa melihat-lihat: ketuk peliharaan untuk melihatnya dalam ukuran besar, dan ketuk suasana hati untuk melihat reaksinya. Untuk menjadikannya milikmu, ketuk tombol di bawahnya.{pending:paws_live} Di bagian atas, **Semua peliharaan** dan **Peliharaanku** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}peliharaan pertamamu{/pending} dan peliharaan yang sudah kamu adopsi) ada di samping menu urutan: **Populer**, **Harga**, atau **Nama**. Peliharaan yang baru di Moodbow punya label **Baru**. Di **Peliharaanku**, dan dengan Plus (tanpa tab), kamu bisa mengurutkan menurut **Populer** atau **Nama**.{/pending}
 
 {pending:!paws_live}Memilih peliharaan selain Bo adalah bagian dari **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi{pending:app_two_two}, Arco, Yuzu, Wisp, Sunny, Tsuki, Hazel, Otto, Kiki, Rosie, Juni, Suki, Mango, dan Hachi{/pending}{pending:!app_two_two}, dan Arco{/pending}. Tanpa Plus, tombol itu membuka Moodbow Plus.{/pending}{pending:paws_live}**Mengadopsi peliharaan dengan tapak**
 {pending:!app_two_two}Bo selalu menjadi peliharaan pertamamu. Peliharaan lainnya bisa kamu adopsi dengan tapak.{/pending}{pending:app_two_two}Peliharaan pertamamu selalu menjadi milikmu. Peliharaan lainnya bisa kamu adopsi dengan tapak. Jika kamu sudah memakai Moodbow sebelumnya, kamu mendapat 3 tapak sebagai hadiah saat memperbarui aplikasi.{/pending}
@@ -19,19 +19,19 @@ Satu peliharaan harganya 3, 7, atau 14 tapak. Harga tiap peliharaan tertera pada
 
 Untuk mengadopsi peliharaan, kamu butuh koneksi. Peliharaan yang sudah kamu adopsi tetap milikmu, dan kamu bisa berganti di antara peliharaanmu kapan saja.
 
-Dengan **Moodbow Plus**, kamu langsung punya semua peliharaan.
+Dengan **Moodbow Plus**, kamu langsung punya semua peliharaan{pending:app_pet_room}, dan kamu tidak akan melihat tapak atau harga{/pending}.
 
 Tapak dan peliharaanmu tersimpan di akunmu. Agar tidak hilang jika ponselmu hilang atau kamu ganti ponsel, tambahkan email: lihat **Mencadangkan jurnalmu**.{/pending}
 
 {pending:app_pet_room}**Kamar peliharaanmu**
 Di aplikasi versi yang lebih baru, peliharaanmu punya kamar sendiri. Di obrolan, ketuk tombol bergambar rumah di kanan atas, atau pilih **Kamar …** di menu di sebelahnya.
 
-- **Barang:** tiap peliharaan punya 10 barang sendiri, untuk dipakai, dipegang, atau ditaruh di dekatnya. Barang-barang itu terbagi dalam dua set, dan kamu bisa memadukannya. Harga tiap barang 3 tapak.
-- **Warna:** tiap peliharaan punya 3 warna. Yang pertama gratis, dan dua lainnya harganya masing-masing 7 tapak.
+- **Barang:** tiap peliharaan punya 10 barang sendiri, untuk dipakai, dipegang, atau ditaruh di dekatnya. Barang-barang itu terbagi dalam dua set, dan kamu bisa memadukannya. Tanpa Plus, harga tiap barang 2 tapak.
+- **Warna:** tiap peliharaan punya 3 warna. Yang pertama gratis. Tanpa Plus, dua lainnya harganya masing-masing 7 tapak.
 {pending:app_pet_feelings}- **Perasaan:** dengan Plus, peliharaanmu punya enam perasaan lagi: Disayang, Bangga, Penasaran, Terkejut, Mengantuk, dan Ada untukmu. Perasaan ini bisa muncul saat ia membalas pesanmu.{/pending}
 - **Nada:** dengan Plus, kamu memilih cara peliharaanmu berbicara denganmu: hangat, lugas, atau singkat. Pilihan ini sama dengan **Nada** di **Saya**. Di sana, nada juga menentukan gaya bahasa refleksimu, dengan atau tanpa Plus, dan laporan mingguanmu.
 
-Untuk mendapatkan barang atau warna, ketuk pilihanmu, lalu ketuk tombol yang menyebutkan harganya. Hanya tombol itu yang memakai tapak. Peliharaannya harus jadi milikmu dulu. Yang kamu dapatkan tetap milikmu. Dengan Plus, kamu punya semua peliharaan, tapi barang dan warna tetap butuh tapak.
+Ketuk barang atau warna untuk mencobanya, sebanyak yang kamu mau. Lalu ketuk tombol yang menyebutkan harganya untuk mendapatkan semuanya sekaligus. Hanya tombol itu yang memakai tapak. Peliharaannya harus jadi milikmu dulu. Yang kamu dapatkan tetap milikmu. Dengan Plus, kamu tidak butuh tapak: semua peliharaan tersedia untukmu, dengan semua barang dan warnanya. Cukup ketuk **Pakai**.
 
 Ketuk **Pakai** untuk memakaikan sesuatu pada peliharaanmu. Barang terlihat di kamar, di obrolan, dan di Hari ini. Warna juga terlihat di sana, serta di Linimasa, di bilah bawah, dan di Saya. **Pilih peliharaanmu** selalu menampilkan peliharaan dengan warna biasanya. Yang dipakai peliharaanmu disimpan di ponsel ini, jadi di ponsel baru, ketuk **Pakai** lagi. Tidak ada biayanya.
 
@@ -47,7 +47,7 @@ Wajah peliharaanmu muncul di tengah bilah bawah, dan namanya muncul di obrolan. 
 Di aplikasi versi yang lebih baru, aktifkan **Sembunyikan …** di **Saya**, atau di menu kanan atas obrolan. Hanya gambarnya yang hilang. Teksnya tetap ada.
 
 **Jika Plus berakhir**
-{pending:!paws_live}Peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.{/pending}{pending:paws_live}Tapakmu dan peliharaan yang kamu adopsi dengannya tetap milikmu.{pending:app_pet_room} Begitu juga warna dan barangnya.{/pending} Jika peliharaanmu bukan salah satunya, ia kembali menjadi {pending:!app_two_two}Bo{/pending}{pending:app_two_two}peliharaan pertamamu{/pending}. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.{pending:app_pet_room} Warna dan barang yang kamu dapatkan untuk peliharaanmu yang lain juga tetap tersimpan, dan kembali saat kamu punya peliharaan itu lagi. Tanpa Plus, peliharaanmu kembali ke {pending:app_pet_feelings}perasaannya yang biasa dan {/pending}cara bicaranya yang hangat seperti semula.{/pending}{/pending}
+{pending:!paws_live}Peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.{/pending}{pending:paws_live}Tapakmu dan peliharaan yang kamu adopsi dengannya tetap milikmu.{pending:app_pet_room} Begitu juga warna dan barangnya.{/pending} Jika peliharaanmu bukan salah satunya, ia kembali menjadi {pending:!app_two_two}Bo{/pending}{pending:app_two_two}peliharaan pertamamu{/pending}. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.{pending:app_pet_room} Warna dan barang yang kamu dapatkan untuk peliharaanmu yang lain juga tetap tersimpan, dan kembali saat kamu punya peliharaan itu lagi. Barang dan warna yang kamu punya hanya lewat Plus dilepas dari peliharaanmu, dan terpasang lagi jika Plus kembali. Tanpa Plus, peliharaanmu kembali ke {pending:app_pet_feelings}perasaannya yang biasa dan {/pending}cara bicaranya yang hangat seperti semula.{/pending}{/pending}
 
 Kami menghitung, dalam total harian tanpa kaitan dengan kamu atau ponselmu, peliharaan mana yang dilihat, dipilih, dan ditampilkan setiap hari, serta mana yang mengarah ke Plus, dan berapa kali peliharaan disembunyikan atau ditampilkan lagi.
 

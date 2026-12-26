@@ -19,10 +19,10 @@ vi.mock("@/i18n/navigation", () => ({
 const { PlusScreen } = await import("./PlusScreen");
 const m = messages.plus;
 
-const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans, pets, morePets, paws, price = "US$59.99" }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean; morePets?: boolean; paws?: boolean; price?: string | null } = {}) =>
+const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans, pets, morePets, petRoom, paws, price = "US$59.99" }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean; morePets?: boolean; petRoom?: boolean; paws?: boolean; price?: string | null } = {}) =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <PlusScreen view={view} price={price} started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} pets={pets} morePets={morePets} paws={paws} />
+      <PlusScreen view={view} price={price} started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} pets={pets} morePets={morePets} petRoom={petRoom} paws={paws} />
     </NextIntlClientProvider>,
   );
 const fetchMock = vi.fn();
@@ -483,6 +483,14 @@ describe("the 2.0 pet rows", () => {
     const pets = screen.getByTestId("plus-row-rowPets");
     expect(within(pets).getByRole("rowheader")).toHaveTextContent(m.rowPetsTwoTwo);
     expect(m.rowPetsTwoTwo).toBe("Every pet at once in the app");
+  });
+
+  it("with the pets' Room out (petRoom, app-pet-room): the same row names their things and colours too", () => {
+    show({ kind: "free", trial: true }, { pets: true, morePets: true, petRoom: true, paws: true });
+    const pets = screen.getByTestId("plus-row-rowPets");
+    expect(within(pets).getByRole("rowheader")).toHaveTextContent(m.rowPetsRoom);
+    expect(m.rowPetsRoom).toBe("Every pet, thing and colour in the app");
+    expect(within(within(pets).getAllByRole("cell")[0]).getByTestId("plus-pets-free-paws")).toHaveTextContent(m.rowPetsFreePaws);
   });
 
   it("with paws live (paws-live): the pets row's Free cell says Get with paws, not the lock; Plus still ticked", () => {

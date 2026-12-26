@@ -8,7 +8,7 @@ topic: Settings
 Its face follows your mood. On Today and Timeline it's a drawing with fixed lines, not AI, so it stays even if you turn AI off. Chatting with it is Bo, Moodbow's AI: see **Talking with Bo**.
 
 **Choosing another pet**
-**Me → Choose your pet** shows all {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} pets. In newer versions, you can also tap the paw on your pet on Today. Anyone can look around: tap a pet to see it big, and tap the moods to see how it reacts. To make one yours, tap the button under it.{pending:paws_live} At the top, **All pets** and **My pets** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}your first pet{/pending} and the pets you got) sit next to a sort menu: **Popular**, **Price** or **Name**. Pets that are new in Moodbow have a **New** tag. In **My pets**, and with Plus (which has no tabs), you can sort by **Popular** or **Name**.{/pending}
+**Me → Choose your pet** shows all {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} pets. In newer versions,{pending:app_pet_room} without Plus,{/pending} you can also tap the paw on your pet on Today. Anyone can look around: tap a pet to see it big, and tap the moods to see how it reacts. To make one yours, tap the button under it.{pending:paws_live} At the top, **All pets** and **My pets** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}your first pet{/pending} and the pets you got) sit next to a sort menu: **Popular**, **Price** or **Name**. Pets that are new in Moodbow have a **New** tag. In **My pets**, and with Plus (which has no tabs), you can sort by **Popular** or **Name**.{/pending}
 
 {pending:!paws_live}Choosing a pet other than Bo is part of **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi{pending:app_two_two}, Arco, Yuzu, Wisp, Sunny, Tsuki, Hazel, Otto, Kiki, Rosie, Juni, Suki, Mango and Hachi{/pending}{pending:!app_two_two} and Arco{/pending}. Without Plus, the button opens Moodbow Plus.{/pending}{pending:paws_live}**Getting pets with paws**
 {pending:!app_two_two}Bo is always your first pet. You can get the others with paws.{/pending}{pending:app_two_two}Your first pet is always yours. You can get the others with paws. If you used Moodbow before, you get 3 paws as a gift when you update.{/pending}
@@ -19,19 +19,19 @@ A pet costs 3, 7 or 14 paws. Each pet's price shows on it in **Choose your pet**
 
 Getting a pet needs a connection. A pet you got is yours to keep, and you can switch between your pets at any time.
 
-With **Moodbow Plus**, you have every pet at once.
+With **Moodbow Plus**, you have every pet at once{pending:app_pet_room}, and you don't see paws or prices{/pending}.
 
 Your paws and your pets belong to your account. To keep them if you lose or change your phone, add an email: see **Backing up your journal**.{/pending}
 
 {pending:app_pet_room}**Your pet's Room**
 In newer versions of the app, your pet has a Room of its own. In the chat, tap the house button at the top right, or choose **…'s Room** in the menu next to it.
 
-- **Things:** each pet has 10 of its own, to wear, to hold or to keep nearby. They come in two sets, and you can mix them. Each thing costs 3 paws.
-- **Colours:** each pet has 3. The first is free, and the other two cost 7 paws each.
+- **Things:** each pet has 10 of its own, to wear, to hold or to keep nearby. They come in two sets, and you can mix them. Without Plus, each thing costs 2 paws.
+- **Colours:** each pet has 3. The first is free. Without Plus, the other two cost 7 paws each.
 {pending:app_pet_feelings}- **Feelings:** with Plus, your pet has six more: Loved, Proud, Curious, Surprised, Sleepy and Here for you. They can show when it replies to you.{/pending}
 - **Tone:** with Plus, you choose how your pet talks to you: warm, direct or brief. It's the same choice as **Tone** in **Me**. There it also sets how your reflections sound, with or without Plus, and your weekly report.
 
-To get a thing or a colour, tap it, then tap the button that names the price. Only that button uses paws. The pet has to be yours first. What you get is yours to keep. With Plus you have every pet, and things and colours still cost paws.
+Tap a thing or a colour to try it on, as many as you like. Then tap the button that names the price to get all of them at once. Only that button uses paws. The pet has to be yours first. What you get is yours to keep. With Plus you don't need paws: every pet is there for you, with all its things and colours. Just tap **Wear**.
 
 Tap **Wear** to put something on. Things show in the Room, in the chat and on Today. Colours show there too, on Timeline, in the bottom bar and in Me. **Choose your pet** always shows pets in their usual colours. What your pets have on is kept on this phone, so on a new phone tap **Wear** again. It costs nothing.
 
@@ -47,7 +47,7 @@ Your pet's face shows in the middle of the bottom bar, and its name shows in the
 In newer versions of the app, turn on **Hide …** in **Me**, or in the menu at the top right of the chat. Only the picture goes. The words stay.
 
 **If Plus ends**
-{pending:!paws_live}Your pet goes back to Bo. If Plus comes back, so does the pet you chose.{/pending}{pending:paws_live}Your paws and the pets you got with them stay yours.{pending:app_pet_room} So do their colours and things.{/pending} If your pet isn't one of them, it goes back to {pending:!app_two_two}Bo{/pending}{pending:app_two_two}your first pet{/pending}. If Plus comes back, so does the pet you chose.{pending:app_pet_room} Colours and things you got for your other pets are kept too, and come back when you have that pet again. Without Plus, your pet goes back to {pending:app_pet_feelings}its usual feelings and {/pending}its usual warm way of talking.{/pending}{/pending}
+{pending:!paws_live}Your pet goes back to Bo. If Plus comes back, so does the pet you chose.{/pending}{pending:paws_live}Your paws and the pets you got with them stay yours.{pending:app_pet_room} So do their colours and things.{/pending} If your pet isn't one of them, it goes back to {pending:!app_two_two}Bo{/pending}{pending:app_two_two}your first pet{/pending}. If Plus comes back, so does the pet you chose.{pending:app_pet_room} Colours and things you got for your other pets are kept too, and come back when you have that pet again. Things and colours you only had with Plus come off your pets, and go back on if Plus comes back. Without Plus, your pet goes back to {pending:app_pet_feelings}its usual feelings and {/pending}its usual warm way of talking.{/pending}{/pending}
 
 We count, in daily totals with no link to you or your phone, which pets are looked at, chosen and shown each day, and which ones lead to Plus, and how many times the pet is hidden or shown again.
 
