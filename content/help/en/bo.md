@@ -12,11 +12,11 @@ Bo is Moodbow's AI. You can talk to it about your day or whatever is on your min
 {pending:app_bo_two}{pending:plus|app_plus}**Your pet**
 With Plus{pending:paws_live}, or with paws{/pending}, you can choose another pet in the app (see **Your pet**). Its face then shows in the middle of the bottom bar, and its name in the chat. It's the same AI, and everything on this page still applies.
 
-{/pending}In the chat, tap your pet to move it to the corner and give your messages more room. Tap it again to move it back. Its face, and the colours around it, follow the mood of the conversation.
+{/pending}In the chat, tap your pet to move it to the corner and give your messages more room. Tap it again to move it back. Its face, and the colors around it, follow the mood of the conversation.
 
 In newer versions of the app:
-- The menu at the top right of the chat has these options: **Show feelings**, **Keep … at the top**, **Hide …** and **Change pet**.{pending:app_save_chat} It also has **Save today's chat**.{/pending}{pending:app_two_two} You can also turn **Let … read my recent check-ins and entries** on or off there.{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- The house button next to it opens your pet's Room: its things and colours and, with Plus, {pending:app_pet_feelings}its feelings and {/pending}how it talks. See **Your pet**.{/pending}{/pending}
+- The menu at the top right of the chat has these options: **Show feelings**, **Keep … at the top**, **Hide …** and **Change pet**.{pending:app_save_chat} It also has **Save today's chat**.{/pending}{pending:app_two_two} You can also turn **Let … read my recent check-ins and entries** on or off there.{/pending}{pending:app_pet_room}{pending:plus|app_plus} With Plus, **Tone** is there too: how your pet talks to you.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- The house button next to it opens your pet's Room: its things, colors and moods and, with Plus, its feelings. See **Your pet**.{/pending}{/pending}
 {pending:app_two_two}- Tap a message to see its day and time.{/pending}
 - Double-tap a message to put a heart on it, and again to remove it. Hearts stay on this phone only and aren't part of your export. If you sign out, they're removed.{/pending}
 
@@ -27,7 +27,7 @@ Bo is an AI, not a person or a therapist. It isn't there to diagnose anything or
 Tap "Want to talk to someone?". It shows helplines and emergency numbers where we have them.{pending:bo_live} On the web, it's always on Bo's screen.{/pending}{pending:app_bo_two} In the app, it's always at the top of **Me**{pending:!app_two_two} and behind the lifebuoy on **Today**{/pending}. In Bo's chat, it also shows under the message box when your pet looks very sad, or when something in the conversation suggests you might need it.{/pending} If you're in danger right now, call your local emergency number.
 
 {pending:bo_tone_live}{pending:plus|app_plus}**How Bo talks**
-With Plus, Bo talks in the tone you chose in **Me**: warm, direct or brief. Without Plus, it's always warm. The tone never changes the help you see.{/pending}{/pending}
+With Plus, Bo talks in the tone you choose: warm, direct or brief. Choose it under **Tone** in the menu at the top right of the chat in newer versions of the app, or in **Me**. In **Me** it also sets how your reflections sound, with or without Plus, and your weekly report. Without Plus, Bo is always warm. The tone never changes the help you see.{/pending}{/pending}
 
 **How your conversation is handled**
 - Your messages go to Anthropic, the company whose AI writes Bo's replies, with an ID we create for you, not your name or email.{pending:bo_tone_live}{pending:plus|app_plus} With Plus, the tone you chose goes with them.{/pending}{/pending} Anthropic normally deletes them within 30 days and may keep them longer if its safety systems flag them. Those systems may report illegal material to the authorities.

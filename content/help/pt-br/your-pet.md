@@ -29,8 +29,8 @@ Nas versões mais recentes do app, seu pet tem um quarto só dele. Em **Hoje**, 
 
 - **Itens:** cada pet tem 10 só dele, para vestir, segurar ou deixar por perto. Os itens vêm em dois conjuntos, e você pode misturar os dois. Sem o Plus, cada item custa 2 patinhas.
 - **Cores:** cada pet tem 3. A primeira é grátis. Sem o Plus, as outras duas custam 7 patinhas cada.
-{pending:app_pet_feelings}- **Emoções:** com o Plus, seu pet ganha mais seis: Amor, Orgulho, Curiosidade, Surpresa, Sono e Aqui com você. Elas podem aparecer quando ele responde a você.{/pending}
-- **Tom:** com o Plus, você escolhe como seu pet fala com você: em um tom acolhedor, direto ou breve. É a mesma escolha de **Tom** em **Perfil**. Ali, o tom também define como soam suas reflexões, com ou sem o Plus, e seu relatório semanal.
+- **Humores:** toque em Muito mal, Mal, Normal, Bem ou Muito bem para ver como seu pet fica em cada um. É só para experimentar: seus próprios check-ins não mudam.
+- **Emoções:** com o Plus, são seis: Amor, Orgulho, Curiosidade, Surpresa, Sono e Aqui com você. Toque em uma e seu pet mostra essa emoção.{pending:app_pet_feelings} Elas também podem aparecer por conta própria quando ele responde a você.{/pending}
 
 Toque em itens e cores para provar, quantos você quiser. Depois toque no botão que mostra o preço para conseguir todos de uma vez. Só esse botão usa patinhas. Primeiro, o pet precisa ser seu. O que você conseguir fica com você. Com o Plus, você não precisa de patinhas: todos os pets estão lá para você, com todos os itens e cores deles. É só tocar em **Usar**.
 
@@ -38,9 +38,11 @@ Toque em **Usar** para colocar algo no seu pet. Os itens aparecem no quarto, na 
 
 Para conseguir algo, você precisa de internet. Para colocar no pet, não.
 
-Quando um dia é difícil, o quarto mostra só o seu pet e, com o Plus, {pending:app_pet_feelings}**Emoções** e {/pending}**Tom**. Em um dia assim, o botão da casinha fica só na conversa.
+**A luminária:** toque nela para apagar a luz. O app muda para o modo escuro, e seu pet pega no sono. Ele acorda quando você escreve para ele, toca nele no quarto, escolhe um humor em **Hoje**, escolhe outro pet ou acende a luz de novo. A luminária e **Aparência** em **Perfil** são a mesma configuração.
 
-Os itens e as cores funcionam também com a IA desativada. Para o resto do quarto, a IA precisa estar ativada.{/pending}
+Quando um dia é difícil, o quarto mostra só o seu pet, a luminária, **Humores** e, com o Plus, **Emoções**. Nesse dia, seu pet continua acordado, mesmo com a luz apagada. Em um dia assim, o botão da casinha fica só na conversa.
+
+Tudo isso funciona também com a IA desativada.{/pending}
 
 O rosto do seu pet aparece no meio da barra de baixo, e o nome dele aparece na conversa. {pending:!paws_live}Sua escolha fica guardada para a sua conta neste celular. Em um celular novo, você começa com o Bo até escolher de novo.{/pending}{pending:paws_live}Sua escolha fica guardada para a sua conta neste celular. Em um celular novo, você começa com {pending:!app_two_two}o Bo{/pending}{pending:app_two_two}seu primeiro pet{/pending}. Os pets que você adotou com patinhas continuam seus, então você pode escolhê-los de novo sem custo.{/pending}
 

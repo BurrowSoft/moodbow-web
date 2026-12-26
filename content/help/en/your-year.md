@@ -8,7 +8,7 @@ topic: Your journal
 It appears once you've checked in on at least 30 days that year.
 
 **What it shows:**
-- **Your year in colours:** each month, the moods you checked in with.
+- **Your year in colors:** each month, the moods you checked in with.
 - **Days you showed up:** how many days you checked in.
 - **Your moments:** how many moments you marked (★), and the dates of your first, a middle one and your last.
 - **Things that help you:** a few of your own things that help, in your order, and the tags you often used on good days.
@@ -18,4 +18,4 @@ If low moods filled much of your year, the moments, things that help and pattern
 
 It's worked out from your check-ins with fixed rules, with no AI, and nothing new is stored. It never reads what you write.
 
-**Share your year** makes an image with your year's colours, the number of days you showed up and the year. Your entries, tags, moments and dates are never on it; you can add a line of your own if you like. It's shared only if you choose to, through your phone's or browser's own share options.{/pending}
+**Share your year** makes an image with your year's colors, the number of days you showed up and the year. Your entries, tags, moments and dates are never on it; you can add a line of your own if you like. It's shared only if you choose to, through your phone's or browser's own share options.{/pending}

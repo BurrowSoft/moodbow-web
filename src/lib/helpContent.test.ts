@@ -405,9 +405,10 @@ describe("Help for 2.3: each text only with its own condition", () => {
 
   // What each condition brings, in English: once with it, never without it.
   const BRINGS: [string, New, string][] = [
-    ["bo", "app_pet_room", "The house button next to it opens your pet's Room: its things and colours and, with Plus, its feelings and how it talks. See Your pet."],
-    ["bo", "app_pet_feelings", "its things and colours and, with Plus, its feelings and how it talks. See Your pet."],
-    ["bo", "bo_tone_live", "With Plus, Bo talks in the tone you chose in Me: warm, direct or brief. Without Plus, it's always warm. The tone never changes the help you see."],
+    ["bo", "app_pet_room", "The house button next to it opens your pet's Room: its things, colors and moods and, with Plus, its feelings. See Your pet."],
+    ["bo", "app_pet_room", "With Plus, Tone is there too: how your pet talks to you."],
+    ["bo", "bo_tone_live", "Choose it under Tone in the menu at the top right of the chat in newer versions of the app, or in Me."],
+    ["bo", "bo_tone_live", "Without Plus, Bo is always warm. The tone never changes the help you see."],
     ["bo", "bo_tone_live", "not your name or email. With Plus, the tone you chose goes with them. Anthropic normally deletes them within 30 days"],
     ["bo", "app_bo_pictures", "In the app, a picture you send goes to Bo for that reply only. It isn't kept on our servers. Your phone keeps its own copy until you clear the chat."],
     ["letters", "letter_pictures_live", "Pictures: you can add up to 3 pictures while you write. They're added when you save, and they stay hidden with your letter until it opens. Once a letter is saved, you can't add more."],
@@ -415,25 +416,28 @@ describe("Help for 2.3: each text only with its own condition", () => {
     ["letters", "letter_pictures_live", "Moodbow's AI never reads them or sees their pictures. They're included with their pictures when you export your data, locked ones too."],
     ["moodbow-plus", "letter_pictures_live", "letters to future me, pictures in your entries and letters, up to 10 goals"],
     ["moodbow-plus", "bo_tone_live", "With Plus, Bo also talks in the tone you chose in Me: warm, direct or brief."],
-    ["moodbow-plus", "app_pet_feelings", "In the app, Plus also adds six new feelings for your pet. See Your pet."],
-    ["moodbow-plus", "app_pet_room", "Your paws, and the pets, colours and things you got with them, stay yours."],
-    ["moodbow-plus", "app_pet_room", "Colours and things you got for your other pets are kept too, and come back when you have that pet again."],
+    ["moodbow-plus", "app_pet_room", "In the app, Plus also adds six new feelings for your pet. See Your pet."],
+    ["moodbow-plus", "app_pet_room", "Your paws, and the pets, colors and things you got with them, stay yours."],
+    ["moodbow-plus", "app_pet_room", "Colors and things you got for your other pets are kept too, and come back when you have that pet again."],
     ["your-pet", "app_pet_room", "On Today, tap the house button next to your pet. In the chat, it's at the top right, and …'s Room is in the menu next to it. In Choose your pet, tap a pet of yours, then the house button on its picture. With Plus, that works for every pet."],
-    ["your-pet", "app_pet_room", "The small pictures in Choose your pet always show pets in their usual colours."],
+    ["your-pet", "app_pet_room", "The small pictures in Choose your pet always show pets in their usual colors."],
     ["your-pet", "app_pet_room", "On such a day, the house button is only in the chat."],
-    ["your-pet", "app_pet_room", "Things and colours work with AI off too. For the rest of the Room, AI has to be on."],
+    ["your-pet", "app_pet_room", "All of this works with AI off too."],
     ["your-pet", "app_pet_room", "Without Plus, each thing costs 2 paws."],
     ["your-pet", "app_pet_room", "With Moodbow Plus, you have every pet at once, and you don't see paws or prices."],
-    ["your-pet", "app_pet_room", "Tap a thing or a colour to try it on, as many as you like. Then tap the button that names the price to get all of them at once. Only that button uses paws."],
-    ["your-pet", "app_pet_room", "With Plus you don't need paws: every pet is there for you, with all its things and colours. Just tap Wear."],
-    ["your-pet", "app_pet_room", "Things and colours you only had with Plus come off your pets, and go back on if Plus comes back."],
-    ["moodbow-plus", "app_pet_room", "Things and colours you only had with Plus come off your pets, and go back on if Plus comes back."],
-    ["moodbow-plus", "app_pet_room", "every pet at once, with all their things and colours, and app icons"],
+    ["your-pet", "app_pet_room", "Tap a thing or a color to try it on, as many as you like. Then tap the button that names the price to get all of them at once. Only that button uses paws."],
+    ["your-pet", "app_pet_room", "With Plus you don't need paws: every pet is there for you, with all its things and colors. Just tap Wear."],
+    ["your-pet", "app_pet_room", "Things and colors you only had with Plus come off your pets, and go back on if Plus comes back."],
+    ["moodbow-plus", "app_pet_room", "Things and colors you only had with Plus come off your pets, and go back on if Plus comes back."],
+    ["moodbow-plus", "app_pet_room", "every pet at once, with all their things and colors, and app icons"],
     ["your-pet", "app_pet_room", "The first is free. Without Plus, the other two cost 7 paws each."],
-    ["your-pet", "app_pet_feelings", "Feelings: with Plus, your pet has six more: Loved, Proud, Curious, Surprised, Sleepy and Here for you."],
-    ["your-pet", "app_pet_feelings", "the Room shows only your pet and, with Plus, Feelings and Tone."],
-    ["your-pet", "app_pet_room", "Tone: with Plus, you choose how your pet talks to you: warm, direct or brief."],
-    ["your-pet", "app_pet_room", "stay yours. So do their colours and things. If your pet isn't one of them"],
+    ["your-pet", "app_pet_room", "Feelings: with Plus, there are six: Loved, Proud, Curious, Surprised, Sleepy and Here for you. Tap one and your pet shows it."],
+    ["your-pet", "app_pet_feelings", "It can also show them by itself when it replies to you."],
+    ["your-pet", "app_pet_room", "the Room shows only your pet, the lamp, Moods and, with Plus, Feelings."],
+    ["your-pet", "app_pet_room", "Your pet stays awake then, also with the lights off."],
+    ["your-pet", "app_pet_room", "It's only to try: your own check-ins don't change."],
+    ["your-pet", "app_pet_room", "The lamp: tap it to turn off the lights. The app changes to dark mode, and your pet falls asleep."],
+    ["your-pet", "app_pet_room", "stay yours. So do their colors and things. If your pet isn't one of them"],
     ["your-pet", "app_pet_feelings", "Without Plus, your pet goes back to its usual feelings and its usual warm way of talking."],
     ["pictures", "entry_pictures_live", "You can add up to 3 pictures to any entry, while you write it or later. Tap Add a picture under the text."],
     ["pictures", "entry_pictures_live", "A draft keeps your words, not your pictures."],
@@ -449,8 +453,6 @@ describe("Help for 2.3: each text only with its own condition", () => {
   ];
   // What each condition retires: there without it, gone with it.
   const RETIRES: [string, New, string][] = [
-    ["bo", "app_pet_feelings", "its things and colours and, with Plus, how it talks. See Your pet."],
-    ["your-pet", "app_pet_feelings", "the Room shows only your pet and, with Plus, Tone."],
     ["your-pet", "app_pet_feelings", "Without Plus, your pet goes back to its usual warm way of talking."],
     ["letters", "letter_pictures_live", "The letter is gone for good."],
     ["letters", "letter_pictures_live", "Moodbow's AI never reads them. They're included when you export your data, locked ones too."],
@@ -486,8 +488,8 @@ describe("Help for 2.3: each text only with its own condition", () => {
         changed++;
       }
     }
-    // bo 4, goals 1, letters 1, moodbow-plus 6, offline 1, pictures 3, your-pet 2.
-    expect(changed).toBe(18);
+    // bo 3, goals 1, letters 1, moodbow-plus 5, offline 1, pictures 3, your-pet 2.
+    expect(changed).toBe(16);
   });
 
   // "The chat" and the pet's Room are two places: no page calls the chat a room any more.

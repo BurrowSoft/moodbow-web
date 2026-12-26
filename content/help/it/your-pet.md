@@ -29,8 +29,8 @@ Nelle versioni più recenti dell'app, la tua mascotte ha una stanza tutta sua. I
 
 - **Cose:** ogni mascotte ne ha 10 tutte sue, da indossare, da tenere in mano o da avere accanto. Sono divise in due set, e puoi combinarle. Senza Plus, ogni cosa costa 2 zampette.
 - **Colori:** ogni mascotte ne ha 3. Il primo è gratis. Senza Plus, gli altri due costano 7 zampette ciascuno.
-{pending:app_pet_feelings}- **Emozioni:** con Plus, la tua mascotte ne ha altre sei: Amore, Orgoglio, Curiosità, Sorpresa, Sonno e Qui per te. Possono comparire quando ti risponde.{/pending}
-- **Tono:** con Plus, scegli come ti parla la tua mascotte: con un tono caloroso, diretto o breve. È la stessa scelta di **Tono** in **Profilo**. Lì stabilisce anche il tono delle tue riflessioni, con o senza Plus, e quello del tuo resoconto settimanale.
+- **Umori:** tocca Malissimo, Male, Così così, Bene o Benissimo per vedere come appare la tua mascotte in quel caso. È solo per provare: i tuoi check-in non cambiano.
+- **Emozioni:** con Plus, ce ne sono sei: Amore, Orgoglio, Curiosità, Sorpresa, Sonno e Qui per te. Toccane una e la tua mascotte la mostra.{pending:app_pet_feelings} Possono anche comparire da sole quando ti risponde.{/pending}
 
 Tocca cose e colori per provarli, quanti ne vuoi. Poi tocca il pulsante che indica il prezzo per ottenerli tutti insieme. Solo quel pulsante usa le zampette. La mascotte deve prima essere tua. Quello che ottieni resta tuo. Con Plus non ti servono zampette: hai tutte le mascotte, con tutte le loro cose e tutti i loro colori. Ti basta toccare **Usa**.
 
@@ -38,9 +38,11 @@ Tocca **Usa** per mettere qualcosa alla tua mascotte. Le cose si vedono nella st
 
 Per ottenere qualcosa serve una connessione. Per usarlo, no.
 
-Quando una giornata è difficile, la stanza mostra solo la tua mascotte e, con Plus, {pending:app_pet_feelings}**Emozioni** e {/pending}**Tono**. In una giornata così, il pulsante con la casetta è solo nella chat.
+**La lampada:** toccala per spegnere la luce. L'app passa alla modalità scura e la tua mascotte si addormenta. Si sveglia quando le scrivi, la tocchi nella sua stanza, scegli un umore in **Oggi**, scegli un'altra mascotte o riaccendi la luce. La lampada e **Aspetto** in **Profilo** sono la stessa impostazione.
 
-Le cose e i colori funzionano anche con l'IA disattivata.{/pending}
+Quando una giornata è difficile, la stanza mostra solo la tua mascotte, la lampada, **Umori** e, con Plus, **Emozioni**. Quel giorno la tua mascotte resta sveglia, anche a luce spenta. In una giornata così, il pulsante con la casetta è solo nella chat.
+
+Tutto questo funziona anche con l'IA disattivata.{/pending}
 
 Il viso della tua mascotte compare al centro della barra in basso, e il suo nome nella chat. {pending:!paws_live}La tua scelta viene salvata per il tuo account su questo telefono. Su un telefono nuovo inizi con Bo finché non scegli di nuovo.{/pending}{pending:paws_live}La tua scelta viene salvata per il tuo account su questo telefono. Su un telefono nuovo inizi con {pending:!app_two_two}Bo{/pending}{pending:app_two_two}la tua prima mascotte{/pending}. Le mascotte adottate con le zampette restano tue, quindi puoi sceglierle di nuovo senza costi.{/pending}
 

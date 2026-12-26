@@ -15,8 +15,8 @@ Con Plus{pending:paws_live} o con le zampette{/pending} puoi scegliere un'altra 
 {/pending}Nella chat, tocca la tua mascotte per spostarla nell'angolo e lasciare più spazio ai tuoi messaggi. Toccala di nuovo per riportarla su. Il suo viso e i colori intorno a lei seguono l'umore della conversazione.
 
 Nelle versioni più recenti dell'app:
-- Il menu in alto a destra nella chat ha queste opzioni: **Vedi le sue emozioni**, **Tieni … in alto**, **Nascondi …** e **Cambia mascotte**.{pending:app_save_chat} Ha anche **Salva la chat di oggi**.{/pending}{pending:app_two_two} Lì puoi anche attivare o disattivare **Lascia che … legga i miei check-in e le mie pagine recenti**.{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- Accanto, il pulsante con la casetta apre la stanza della tua mascotte: le sue cose e i suoi colori e, con Plus, {pending:app_pet_feelings}le sue emozioni e {/pending}il suo modo di parlare. Vedi **La tua mascotte**.{/pending}{/pending}
+- Il menu in alto a destra nella chat ha queste opzioni: **Vedi le sue emozioni**, **Tieni … in alto**, **Nascondi …** e **Cambia mascotte**.{pending:app_save_chat} Ha anche **Salva la chat di oggi**.{/pending}{pending:app_two_two} Lì puoi anche attivare o disattivare **Lascia che … legga i miei check-in e le mie pagine recenti**.{/pending}{pending:app_pet_room}{pending:plus|app_plus} Con Plus, c'è anche **Tono**: come ti parla la tua mascotte.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- Accanto, il pulsante con la casetta apre la stanza della tua mascotte: le sue cose, i suoi colori e i suoi umori e, con Plus, le sue emozioni. Vedi **La tua mascotte**.{/pending}{/pending}
 {pending:app_two_two}- Tocca un messaggio per vedere il giorno e l'ora.{/pending}
 - Tocca due volte un messaggio per metterci un cuore, e altre due per toglierlo. I cuori restano solo su questo telefono e non fanno parte della tua esportazione. Se esci dall'account, vengono rimossi.{/pending}
 
@@ -27,7 +27,7 @@ Bo è un'IA, non una persona né un terapeuta. Non serve a fare diagnosi né a d
 Tocca "Vuoi parlare con qualcuno?". Mostra linee di ascolto e numeri di emergenza dove li abbiamo.{pending:bo_live} Sul web è sempre sullo schermo di Bo.{/pending}{pending:app_bo_two} Nell'app è sempre in alto in **Profilo**{pending:!app_two_two} e si apre anche dal salvagente in **Oggi**{/pending}. Nella chat di Bo compare inoltre sotto la casella del messaggio quando la tua mascotte sembra molto triste, o quando qualcosa nella conversazione fa pensare che potresti averne bisogno.{/pending} Se sei in pericolo in questo momento, chiama il numero di emergenza locale.
 
 {pending:bo_tone_live}{pending:plus|app_plus}**Come parla Bo**
-Con Plus, Bo parla con il tono che hai scelto in **Profilo**: caloroso, diretto o breve. Senza Plus, il tono è sempre caloroso. Il tono non cambia mai l'aiuto che vedi.{/pending}{/pending}
+Con Plus, Bo parla con il tono che scegli: caloroso, diretto o breve. Sceglilo in **Tono** nel menu in alto a destra nella chat, nelle versioni più recenti dell'app, oppure in **Profilo**. In **Profilo** stabilisce anche il tono delle tue riflessioni, con o senza Plus, e quello del tuo resoconto settimanale. Senza Plus, Bo parla sempre con un tono caloroso. Il tono non cambia mai l'aiuto che vedi.{/pending}{/pending}
 
 **Come viene trattata la tua conversazione**
 - I tuoi messaggi vanno ad Anthropic, l'azienda la cui IA scrive le risposte di Bo, con un identificativo che creiamo per te, non con il tuo nome o la tua email.{pending:bo_tone_live}{pending:plus|app_plus} Con Plus, insieme ai messaggi viene inviato anche il tono che hai scelto.{/pending}{/pending} Anthropic normalmente li elimina entro 30 giorni e può conservarli più a lungo se i suoi sistemi di sicurezza li segnalano. Questi sistemi possono segnalare materiale illegale alle autorità.

@@ -29,8 +29,8 @@ Dans les versions plus récentes de l'app, votre compagnon a sa propre chambre. 
 
 - **Accessoires :** chaque compagnon en a 10 bien à lui, à porter, à tenir ou à garder tout près. Ils sont répartis en deux collections, et vous pouvez les mélanger. Sans Plus, chaque accessoire coûte 2 pattes.
 - **Couleurs :** chaque compagnon en a 3. La première est gratuite. Sans Plus, les deux autres coûtent 7 pattes chacune.
-{pending:app_pet_feelings}- **Émotions :** avec Plus, votre compagnon en a six de plus : Amour, Fierté, Curiosité, Surprise, Sommeil et Là pour vous. Elles peuvent apparaître quand il vous répond.{/pending}
-- **Ton :** avec Plus, vous choisissez comment votre compagnon vous parle : d'un ton chaleureux, direct ou bref. C'est le même réglage que **Ton** dans **Moi**. Là, il définit aussi le ton de vos réflexions, avec ou sans Plus, et celui de votre bilan de la semaine.
+- **Humeurs :** appuyez sur Très mal, Pas bien, Ça va, Bien ou Super pour voir à quoi ressemble alors votre compagnon. C'est seulement pour essayer : vos propres bilans ne changent pas.
+- **Émotions :** avec Plus, il y en a six : Amour, Fierté, Curiosité, Surprise, Sommeil et Là pour vous. Appuyez sur l'une d'elles et votre compagnon la montre.{pending:app_pet_feelings} Il peut aussi les montrer de lui-même quand il vous répond.{/pending}
 
 Appuyez sur les accessoires et les couleurs pour en essayer autant que vous voulez. Appuyez ensuite sur le bouton qui indique le prix pour tout obtenir d'un coup. Seul ce bouton utilise des pattes. Le compagnon doit d'abord être à vous. Ce que vous obtenez reste à vous. Avec Plus, vous n'avez pas besoin de pattes : vous avez tous les compagnons, avec tous leurs accessoires et toutes leurs couleurs. Appuyez simplement sur **Mettre**.
 
@@ -38,9 +38,11 @@ Appuyez sur **Mettre** pour mettre quelque chose à votre compagnon. Les accesso
 
 Pour obtenir quelque chose, il faut une connexion. Pour le mettre, non.
 
-Quand une journée est difficile, la chambre ne montre que votre compagnon et, avec Plus, {pending:app_pet_feelings}**Émotions** et {/pending}**Ton**. Un jour comme celui-là, le bouton avec la petite maison se trouve seulement dans la discussion.
+**La lampe :** appuyez dessus pour éteindre la lumière. L'app passe en mode sombre et votre compagnon s'endort. Il se réveille quand vous lui écrivez, quand vous appuyez sur lui dans sa chambre, quand vous choisissez une humeur dans **Aujourd'hui**, quand vous choisissez un autre compagnon ou quand vous rallumez la lumière. La lampe et **Apparence** dans **Moi** sont un seul et même réglage.
 
-Les accessoires et les couleurs fonctionnent aussi quand l'IA est désactivée. Pour le reste de la chambre, l'IA doit être activée.{/pending}
+Quand une journée est difficile, la chambre ne montre que votre compagnon, la lampe, **Humeurs** et, avec Plus, **Émotions**. Ce jour-là, votre compagnon reste éveillé, même lumière éteinte. Un jour comme celui-là, le bouton avec la petite maison se trouve seulement dans la discussion.
+
+Tout cela fonctionne aussi quand l'IA est désactivée.{/pending}
 
 Le visage de votre compagnon s'affiche au milieu de la barre du bas, et son nom dans la discussion. {pending:!paws_live}Votre choix est gardé pour votre compte sur ce téléphone. Sur un nouveau téléphone, vous commencez avec Bo jusqu'à ce que vous choisissiez à nouveau.{/pending}{pending:paws_live}Votre choix est gardé pour votre compte sur ce téléphone. Sur un nouveau téléphone, vous commencez avec {pending:!app_two_two}Bo{/pending}{pending:app_two_two}votre premier compagnon{/pending}. Les compagnons adoptés avec des pattes restent à vous : vous pouvez donc les choisir à nouveau sans frais.{/pending}
 

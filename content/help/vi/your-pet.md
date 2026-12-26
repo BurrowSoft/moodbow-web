@@ -28,8 +28,8 @@ Trong các phiên bản mới hơn của ứng dụng, thú cưng của bạn c�
 
 - **Phụ kiện:** mỗi thú cưng có 10 món riêng, để đeo, cầm hoặc đặt bên cạnh. Các món này chia thành hai bộ, và bạn có thể kết hợp cả hai. Nếu không có Plus, mỗi món có giá 2 dấu chân.
 - **Màu sắc:** mỗi thú cưng có 3 màu. Màu đầu tiên miễn phí. Nếu không có Plus, hai màu còn lại có giá 7 dấu chân mỗi màu.
-{pending:app_pet_feelings}- **Cảm xúc:** với Plus, thú cưng của bạn có thêm sáu cảm xúc: Được yêu thương, Tự hào, Tò mò, Ngạc nhiên, Buồn ngủ và Ở bên bạn. Những cảm xúc này có thể hiện ra khi nó trả lời bạn.{/pending}
-- **Giọng điệu:** với Plus, bạn chọn cách thú cưng trò chuyện với bạn: ấm áp, thẳng thắn hoặc ngắn gọn. Đây cũng chính là lựa chọn **Giọng điệu** trong **Tôi**. Ở đó, lựa chọn này còn quyết định giọng điệu của lời phản hồi, dù có Plus hay không, và của báo cáo hằng tuần.
+- **Tâm trạng:** chạm vào Rất tệ, Tệ, Tạm ổn, Tốt hoặc Rất tốt để xem khi đó thú cưng của bạn trông thế nào. Chỉ để thử thôi: các check-in của bạn không thay đổi.
+- **Cảm xúc:** với Plus, có sáu cảm xúc: Được yêu thương, Tự hào, Tò mò, Ngạc nhiên, Buồn ngủ và Ở bên bạn. Chạm vào một cảm xúc, thú cưng của bạn sẽ thể hiện cảm xúc đó.{pending:app_pet_feelings} Thú cưng cũng có thể tự thể hiện những cảm xúc này khi nó trả lời bạn.{/pending}
 
 Chạm vào một phụ kiện hoặc một màu để thử, bao nhiêu tùy thích. Sau đó, chạm vào nút ghi rõ giá để nhận tất cả cùng lúc. Chỉ nút đó mới dùng dấu chân. Trước hết, thú cưng phải là của bạn. Những gì bạn đã nhận luôn là của bạn. Với Plus, bạn không cần dấu chân: mọi thú cưng đều có sẵn cho bạn, cùng tất cả phụ kiện và màu sắc của chúng. Chỉ cần chạm **Dùng**.
 
@@ -37,9 +37,11 @@ Chạm **Dùng** để thú cưng mang một phụ kiện hoặc đổi màu. Ph
 
 Cần có kết nối để nhận một phụ kiện hoặc một màu. Để dùng thì không cần.
 
-Vào một ngày khó khăn, căn phòng chỉ hiện thú cưng của bạn, và nếu có Plus thì có thêm {pending:app_pet_feelings}**Cảm xúc** và {/pending}**Giọng điệu**. Vào những ngày như vậy, nút hình ngôi nhà chỉ có trong cuộc trò chuyện.
+**Chiếc đèn:** chạm vào đó để tắt đèn. Ứng dụng chuyển sang chế độ tối, và thú cưng của bạn ngủ thiếp đi. Nó thức dậy khi bạn nhắn cho nó, chạm vào nó trong phòng của nó, chọn một tâm trạng trên **Hôm nay**, chọn một thú cưng khác hoặc bật đèn trở lại. Chiếc đèn và **Giao diện** trong **Tôi** là cùng một cài đặt.
 
-Phụ kiện và màu sắc vẫn dùng được khi bạn tắt AI. Với những phần còn lại của căn phòng, AI phải được bật.{/pending}
+Vào một ngày khó khăn, căn phòng chỉ hiện thú cưng của bạn, chiếc đèn và **Tâm trạng**, và nếu có Plus thì có thêm **Cảm xúc**. Thú cưng của bạn vẫn thức, kể cả khi đã tắt đèn. Vào những ngày như vậy, nút hình ngôi nhà chỉ có trong cuộc trò chuyện.
+
+Tất cả những phần này vẫn dùng được khi bạn tắt AI.{/pending}
 
 Khuôn mặt thú cưng của bạn hiện ở giữa thanh dưới cùng, còn tên hiện trong cuộc trò chuyện. {pending:!paws_live}Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với Bo cho đến khi chọn lại.{/pending}{pending:paws_live}Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với {pending:!app_two_two}Bo{/pending}{pending:app_two_two}thú cưng đầu tiên của bạn{/pending}. Những thú cưng bạn đã nhận nuôi bằng dấu chân vẫn là của bạn, nên bạn có thể chọn lại chúng mà không mất phí.{/pending}
 

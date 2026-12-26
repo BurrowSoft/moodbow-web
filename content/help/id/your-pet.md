@@ -28,8 +28,8 @@ Di aplikasi versi yang lebih baru, peliharaanmu punya kamar sendiri. Di **Hari i
 
 - **Barang:** tiap peliharaan punya 10 barang sendiri, untuk dipakai, dipegang, atau ditaruh di dekatnya. Barang-barang itu terbagi dalam dua set, dan kamu bisa memadukannya. Tanpa Plus, harga tiap barang 2 tapak.
 - **Warna:** tiap peliharaan punya 3 warna. Yang pertama gratis. Tanpa Plus, dua lainnya harganya masing-masing 7 tapak.
-{pending:app_pet_feelings}- **Perasaan:** dengan Plus, peliharaanmu punya enam perasaan lagi: Disayang, Bangga, Penasaran, Terkejut, Mengantuk, dan Ada untukmu. Perasaan ini bisa muncul saat ia membalas pesanmu.{/pending}
-- **Nada:** dengan Plus, kamu memilih cara peliharaanmu berbicara denganmu: hangat, lugas, atau singkat. Pilihan ini sama dengan **Nada** di **Saya**. Di sana, nada juga menentukan gaya bahasa refleksimu, dengan atau tanpa Plus, dan laporan mingguanmu.
+- **Suasana hati:** ketuk Sangat buruk, Buruk, Biasa saja, Baik, atau Sangat baik untuk melihat seperti apa peliharaanmu saat itu. Ini hanya untuk mencoba: check-in milikmu sendiri tidak berubah.
+- **Perasaan:** dengan Plus, ada enam: Disayang, Bangga, Penasaran, Terkejut, Mengantuk, dan Ada untukmu. Ketuk salah satu, dan peliharaanmu akan menunjukkannya.{pending:app_pet_feelings} Perasaan ini juga bisa muncul dengan sendirinya saat ia membalas pesanmu.{/pending}
 
 Ketuk barang atau warna untuk mencobanya, sebanyak yang kamu mau. Lalu ketuk tombol yang menyebutkan harganya untuk mendapatkan semuanya sekaligus. Hanya tombol itu yang memakai tapak. Peliharaannya harus jadi milikmu dulu. Yang kamu dapatkan tetap milikmu. Dengan Plus, kamu tidak butuh tapak: semua peliharaan tersedia untukmu, dengan semua barang dan warnanya. Cukup ketuk **Pakai**.
 
@@ -37,9 +37,11 @@ Ketuk **Pakai** untuk memakaikan sesuatu pada peliharaanmu. Barang terlihat di k
 
 Untuk mendapatkan sesuatu, kamu butuh koneksi. Untuk memakaikannya, tidak perlu.
 
-Saat harimu berat, kamar hanya menampilkan peliharaanmu dan, dengan Plus, {pending:app_pet_feelings}**Perasaan** dan {/pending}**Nada**. Pada hari seperti itu, tombol bergambar rumah hanya ada di obrolan.
+**Lampu:** ketuk untuk mematikan lampu. Aplikasi berubah ke mode gelap, dan peliharaanmu tertidur. Ia bangun saat kamu mengiriminya pesan, mengetuknya di kamarnya, memilih suasana hati di **Hari ini**, memilih peliharaan lain, atau menyalakan lampu lagi. Lampu ini dan **Tampilan** di **Saya** adalah pengaturan yang sama.
 
-Barang dan warna juga berfungsi saat AI mati. Untuk bagian lain dari kamar, AI harus menyala.{/pending}
+Saat harimu berat, kamar hanya menampilkan peliharaanmu, lampu, **Suasana hati** dan, dengan Plus, **Perasaan**. Peliharaanmu tetap bangun, juga saat lampu dimatikan. Pada hari seperti itu, tombol bergambar rumah hanya ada di obrolan.
+
+Semua ini juga berfungsi saat AI mati.{/pending}
 
 Wajah peliharaanmu muncul di tengah bilah bawah, dan namanya muncul di obrolan. {pending:!paws_live}Pilihanmu disimpan untuk akunmu di ponsel ini. Di ponsel baru, kamu mulai dengan Bo sampai kamu memilih lagi.{/pending}{pending:paws_live}Pilihanmu disimpan untuk akunmu di ponsel ini. Di ponsel baru, kamu mulai dengan {pending:!app_two_two}Bo{/pending}{pending:app_two_two}peliharaan pertamamu{/pending}. Peliharaan yang kamu adopsi dengan tapak tetap milikmu, jadi kamu bisa memilihnya lagi tanpa biaya.{/pending}
 

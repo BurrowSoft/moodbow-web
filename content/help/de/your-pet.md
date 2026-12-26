@@ -29,8 +29,8 @@ In neueren Versionen der App hat dein Begleiter ein eigenes Zimmer. Tippe unter 
 
 - **Sachen:** jeder Begleiter hat 10 eigene, zum Anziehen, zum Festhalten oder zum Danebenstellen. Es gibt sie in zwei Sets, und du kannst sie mischen. Ohne Plus kostet jede Sache 2 Pfoten.
 - **Farben:** jeder Begleiter hat 3. Die erste ist kostenlos. Ohne Plus kosten die anderen beiden je 7 Pfoten.
-{pending:app_pet_feelings}- **Gefühle:** mit Plus hat dein Begleiter sechs weitere: Geliebt, Stolz, Neugierig, Überrascht, Schläfrig und Für dich da. Sie können sich zeigen, wenn er dir antwortet.{/pending}
-- **Ton:** mit Plus wählst du, wie dein Begleiter mit dir spricht: herzlich, direkt oder kurz. Es ist dieselbe Einstellung wie **Ton** unter **Ich**. Dort bestimmt sie auch, wie deine Reflexionen klingen, mit oder ohne Plus, und wie dein Wochenbericht klingt.
+- **Stimmungen:** tippe auf Furchtbar, Schlecht, Geht so, Gut oder Super, um zu sehen, wie dein Begleiter dann aussieht. Das ist nur zum Ausprobieren: Deine eigenen Check-ins ändern sich nicht.
+- **Gefühle:** mit Plus gibt es sechs: Geliebt, Stolz, Neugierig, Überrascht, Schläfrig und Für dich da. Tippe auf eines davon, und dein Begleiter zeigt es.{pending:app_pet_feelings} Er kann sie auch von selbst zeigen, wenn er dir antwortet.{/pending}
 
 Tippe auf Sachen oder Farben und probiere so viele an, wie du magst. Tippe dann auf den Knopf, der den Preis nennt, um alles auf einmal zu holen. Nur dieser Knopf verbraucht Pfoten. Der Begleiter muss dir schon gehören. Was du geholt hast, behältst du. Mit Plus brauchst du keine Pfoten: Du hast alle Begleiter, mit all ihren Sachen und Farben. Tippe einfach auf **Verwenden**.
 
@@ -38,9 +38,11 @@ Tippe auf **Verwenden**, um deinem Begleiter etwas anzulegen. Sachen siehst du i
 
 Um etwas zu holen, brauchst du eine Verbindung. Zum Anlegen nicht.
 
-An einem schweren Tag zeigt das Zimmer nur deinen Begleiter und, mit Plus, {pending:app_pet_feelings}**Gefühle** und {/pending}**Ton**. An so einem Tag gibt es den Knopf mit dem Haus nur im Chat.
+**Die Lampe:** tippe darauf, um das Licht auszuschalten. Die App wechselt in den dunklen Modus, und dein Begleiter schläft ein. Er wacht auf, wenn du ihm schreibst, ihn in seinem Zimmer antippst, unter **Heute** eine Stimmung auswählst, einen anderen Begleiter wählst oder das Licht wieder einschaltest. Die Lampe und **Darstellung** unter **Ich** sind dieselbe Einstellung.
 
-Sachen und Farben funktionieren auch, wenn die KI aus ist. Für alles andere im Zimmer muss die KI eingeschaltet sein.{/pending}
+An einem schweren Tag zeigt das Zimmer nur deinen Begleiter, die Lampe, **Stimmungen** und, mit Plus, **Gefühle**. Dein Begleiter bleibt dann wach, auch wenn das Licht aus ist. An so einem Tag gibt es den Knopf mit dem Haus nur im Chat.
+
+All das funktioniert auch, wenn die KI aus ist.{/pending}
 
 Das Gesicht deines Begleiters siehst du in der Mitte der unteren Leiste, seinen Namen im Chat. {pending:!paws_live}Deine Wahl wird für dein Konto auf diesem Handy gespeichert. Auf einem neuen Handy fängst du mit Bo an, bis du neu wählst.{/pending}{pending:paws_live}Deine Wahl wird für dein Konto auf diesem Handy gespeichert. Auf einem neuen Handy fängst du mit {pending:!app_two_two}Bo{/pending}{pending:app_two_two}deinem ersten Begleiter{/pending} an. Begleiter, die du mit Pfoten geholt hast, gehören weiter dir, also kannst du sie ohne Kosten wieder wählen.{/pending}
 
