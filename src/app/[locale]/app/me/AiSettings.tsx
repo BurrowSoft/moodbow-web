@@ -1,12 +1,17 @@
 "use client";
 
-import { useCallback, useRef, useState, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import type { AiOffAnswer } from "@/app/api/ai-off/route";
 import { AiConsentSheet } from "@/components/AiConsentSheet";
 import { type PlanState, showCredits } from "@/lib/journal/aiPlan";
 import { FOCUS_AREAS, FOCUS_KEYS, TONE_KEYS, TONES, type FocusArea, type Tone } from "@/lib/journal/ai";
+import { aiOffJustSaved, forgetAiOff, sendAiOff, useAiChange } from "@/lib/journal/aiOff";
+import type { AiSwitchResult } from "@/lib/journal/aiOffWrite";
 import { POLICY_VERSIONS } from "@/lib/legalVersions";
-import { recordAiWithdrawal, saveFocusAreas, saveTone, setAiEnabled, type AiSaveResult, type AiSwitchResult } from "./actions";
+import { afterHelpCard, keepHelpCard } from "@/lib/safety/helpCardShown";
+import { languageUrl } from "@/lib/savedLanguage";
+import { saveFocusAreas, saveTone, setAiEnabled, type AiSaveResult } from "./actions";
 import { useUntilLoaded } from "@/lib/ui/untilLoaded";
 import { wholeNames } from "@/lib/wholeNames";
 import { SWITCH_CONTROL, SWITCH_LABEL, SWITCH_ROW } from "@/lib/ui/switchRow";
@@ -24,33 +29,58 @@ type Field = keyof Values;
 // word for word. Only its "Turn on AI" records the consent; "Not now", Escape or a tap outside records
 // nothing and leaves AI off. With a current consent (an Off whose withdrawal didn't go through) there's
 // no sheet. Without scripts the switch does nothing (no form), so nothing is recorded that way either.
+// Off goes as a plain request that outlives the page (lib/journal/aiOff); the rest are server actions.
 // plan: AI plans (specs/ai-plans.md §4) while they're on: this week's counts, and the credits only above 0, in
 // place of the Lite line. Null: today's section.
 export function AiSettings({ initial, consented, credits, plan = null }: { initial: Values; consented: boolean; credits: { balance: number }; plan?: PlanState | null }) {
   const untilLoaded = useUntilLoaded();
+  const locale = useLocale();
   const t = useTranslations("ai");
   const ta = useTranslations("app");
   const tt = useTranslations("today");
-  const [values, setValues] = useState(initial);
+  // An off answered while they were away from Me: this page may have been read before it.
+  const [justOff] = useState(aiOffJustSaved);
+  const [values, setValues] = useState<Values>(justOff ? { ...initial, on: false } : initial);
   // What the account has (the last successful save of each field).
-  const saved = useRef(initial);
+  const saved = useRef<Values>(values);
   // Whether the account's AI consent is current: set by a successful On (from the sheet), cleared by a
   // recorded withdrawal.
-  const current = useRef(consented);
+  const current = useRef(consented && !justOff?.withdrawn);
   const [asking, setAsking] = useState(false);
   // The failed save, for Try again: the field and value tried, or (AI
   // switched off but its withdrawal not yet recorded) just the withdrawal.
   // confirmed: the failed save came from the sheet's Turn on AI, so Try again carries its confirm too.
   const [failed, setFailed] = useState<{ field: Field; tried: Values[Field]; withdrawal?: boolean; confirmed?: boolean } | null>(null);
-  const [pending, startTransition] = useTransition();
+  const [saving, startTransition] = useTransition();
+  // An off still out: this press's, or one from before they left Me and came back. The account may still say on.
+  const change = useAiChange();
+  const off = change === "on" ? null : change;
+  const aiOn = values.on && !off;
+  const pending = saving || change !== null;
 
   // confirmed: the sheet's "Turn on AI", the only call that records the consent (at this build's version;
   // the action checks it again).
-  const send = (field: Field, next: Values[Field], withdrawalOnly = false, confirmed = false): Promise<AiSaveResult | AiSwitchResult> => {
-    if (withdrawalOnly) return recordAiWithdrawal();
-    if (field === "on") return confirmed ? setAiEnabled(next as boolean, { version: POLICY_VERSIONS.ai }) : setAiEnabled(next as boolean);
+  const send = (field: Field, next: Values[Field], confirmed: boolean): Promise<AiSaveResult | AiSwitchResult> => {
+    if (field === "on") {
+      forgetAiOff();
+      return confirmed ? setAiEnabled(true, { version: POLICY_VERSIONS.ai }) : setAiEnabled(true);
+    }
     return field === "tone" ? saveTone(next as Tone) : saveFocusAreas(next as FocusArea[]);
   };
+
+  // A save's answer, whichever way it went out.
+  const settle = useCallback((field: Field, next: Values[Field], result: AiSaveResult | AiOffAnswer, withdrawalOnly = false, confirmed = false) => {
+    if (result.ok) {
+      saved.current = { ...saved.current, [field]: next };
+      if (field === "on") current.current = next === true;
+    } else {
+      // The switch takes what the server says it has (two steps: one may
+      // have gone through); everything else goes back to the last save.
+      if (field === "on" && "aiEnabled" in result) saved.current = { ...saved.current, on: result.aiEnabled };
+      setFailed({ field, tried: next, withdrawal: withdrawalOnly || ("pending" in result && result.pending === "withdrawal"), confirmed });
+    }
+    setValues((v) => ({ ...v, [field]: saved.current[field] }));
+  }, []);
 
   // While a save is in flight, input is ignored (not disabled: disabling
   // the focused radio or switch would drop keyboard focus; a11y pass).
@@ -58,26 +88,44 @@ export function AiSettings({ initial, consented, credits, plan = null }: { initi
     if (pending) return;
     setFailed(null);
     setValues((v) => ({ ...v, [field]: next }));
+    if (field === "on" && next === false) return sendAiOff(locale, withdrawalOnly);
     startTransition(async () => {
       let result: AiSaveResult | AiSwitchResult;
       try {
-        result = await send(field, next, withdrawalOnly, confirmed);
+        result = await send(field, next, confirmed);
       } catch (e) {
+        keepHelpCard(e);
         if (typeof (e as { digest?: unknown })?.digest === "string" && (e as { digest: string }).digest.startsWith("NEXT_REDIRECT")) throw e;
         result = { ok: false };
       }
-      if (result.ok) {
-        saved.current = { ...saved.current, [field]: next };
-        if (field === "on") current.current = next === true;
-        return;
-      }
-      // The switch takes what the server says it has (two steps: one may
-      // have gone through); everything else goes back to the last save.
-      if (field === "on" && "aiEnabled" in result) saved.current = { ...saved.current, on: result.aiEnabled };
-      setValues((v) => ({ ...v, [field]: saved.current[field] }));
-      setFailed({ field, tried: next, withdrawal: withdrawalOnly || ("pending" in result && result.pending === "withdrawal"), confirmed });
+      settle(field, next, result, false, confirmed);
     });
   };
+
+  // Whether Me is still on screen. A layout effect, so it's already false when the page that goes takes its help card along.
+  const here = useRef(true);
+  useLayoutEffect(() => {
+    here.current = true;
+    return () => {
+      here.current = false;
+    };
+  }, []);
+
+  // Off's answer. An ended session goes to sign-in, as the proxy sends a server action's; a request can't do that itself.
+  // A full load, as there. Only while Me is on screen: another page may hold unsaved words, and its own next call says so.
+  useEffect(() => {
+    if (!off) return;
+    void off.answer.then((result) => {
+      settle("on", false, result, off.withdrawalOnly);
+      if (!("code" in result && result.code === "signed_out")) return;
+      // An open help card can also close because Me is going: looked at once that's done.
+      afterHelpCard(() =>
+        queueMicrotask(() => {
+          if (here.current) window.location.replace(languageUrl(locale, "/sign-in?signed_out=session"));
+        }),
+      );
+    });
+  }, [off, settle, locale]);
 
   // The switch: On without a current consent asks first; everything else saves at once.
   const toggle = (on: boolean) => {
@@ -112,7 +160,7 @@ export function AiSettings({ initial, consented, credits, plan = null }: { initi
           type="checkbox"
           role="switch"
           data-testid="me-ai-on"
-          checked={values.on}
+          checked={aiOn}
           aria-disabled={pending}
           onChange={(e) => toggle(e.target.checked)}
           className={`${SWITCH_CONTROL} h-6 w-6 accent-[var(--color-accent)] aria-disabled:opacity-60`}
@@ -124,7 +172,7 @@ export function AiSettings({ initial, consented, credits, plan = null }: { initi
       {/* The same sheet as Insights → AI's invitation (decision 258). */}
       {asking && <AiConsentSheet testId="me-ai-sheet" onNotNow={notNow} onTurnOn={turnOn} />}
 
-      {!values.on ? (
+      {!aiOn ? (
         <p className="mt-4 text-sm text-muted" data-testid="me-ai-off">
           {t("meAiOffHint")}
         </p>

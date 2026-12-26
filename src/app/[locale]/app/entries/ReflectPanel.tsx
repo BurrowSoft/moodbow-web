@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { GetHelpNow } from "@/components/SafetyCard";
+import { useAiChange } from "@/lib/journal/aiOff";
 import { lastQuestion } from "@/lib/journal/answer";
 import { type PlanState, showCredits } from "@/lib/journal/aiPlan";
 import { IN_PROGRESS_LIMIT_MS, IN_PROGRESS_RETRY_MS, namesGetHelp, REFLECT_CLIENT_DEADLINE_MS, type Reflection, type ReflectErrorKey, type ReflectResult } from "@/lib/journal/reflect";
@@ -57,6 +58,8 @@ const isRedirect = (e: unknown) => typeof (e as { digest?: unknown })?.digest ==
 type Props = { entryId: string; initial: Reflection | null; balance: number; plan?: PlanState | null; plusOn?: boolean; country?: string | null; onAnswer?: (question: string) => void };
 export function ReflectPanel({ entryId, initial, balance, plan = null, plusOn = false, country, onAnswer }: Props) {
   const router = useRouter();
+  // Me's AI off may still be on its way (lib/journal/aiOff): nothing is sent to the AI until it's answered.
+  const aiChanging = useAiChange() !== null;
   // The counts, as the last answer left them (a reply's `plan`), or as the page read them.
   const [planNow, setPlanNow] = useState(plan);
   const [planOut, setPlanOut] = useState(false);
@@ -87,6 +90,7 @@ export function ReflectPanel({ entryId, initial, balance, plan = null, plusOn = 
   );
 
   const run = async (key: string) => {
+    if (aiChanging) return;
     tapKey.current = key;
     setSaid(null);
     setPhase({ kind: "loading" });
@@ -293,7 +297,7 @@ export function ReflectPanel({ entryId, initial, balance, plan = null, plusOn = 
             data-testid="reflect-button"
             onClick={tap}
             // Focusable while a tap runs (disabling it dropped focus).
-            aria-disabled={loading || deleting}
+            aria-disabled={loading || deleting || aiChanging}
             className={`${dialogButton(true)} aria-disabled:opacity-50`}
           >
             {t("reflectButton")}

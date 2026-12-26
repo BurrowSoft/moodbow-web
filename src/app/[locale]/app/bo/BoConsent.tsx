@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { useAiChange, whileTurningAiOn } from "@/lib/journal/aiOff";
 import { PRIMARY_SAVE } from "@/lib/ui/journalLayout";
 import { giveBoConsent } from "./actions";
 import { forgetBoStatus } from "./useBoStatus";
@@ -16,10 +17,13 @@ export function BoConsent({ onGiven }: { onGiven: () => void }) {
   const t = useTranslations("bo");
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
+  // While Me's off is still on its way, a yes could arrive before it; and this yes keeps Me's off waiting, as this page
+  // can be left before it's answered (lib/journal/aiOff).
+  const changing = useAiChange() !== null;
   const give = async () => {
     setPending(true);
     setFailed(false);
-    const { ok } = await giveBoConsent().catch(() => ({ ok: false }));
+    const { ok } = await whileTurningAiOn(giveBoConsent()).catch(() => ({ ok: false }));
     setPending(false);
     if (ok) {
       // A consent clears bo_off: the button's kept answer may say otherwise.
@@ -41,7 +45,7 @@ export function BoConsent({ onGiven }: { onGiven: () => void }) {
           {t("consentFailed")}
         </p>
       )}
-      <button type="button" data-testid="bo-consent-accept" disabled={pending} onClick={() => void give()} className={PRIMARY_SAVE}>
+      <button type="button" data-testid="bo-consent-accept" disabled={pending || changing} onClick={() => void give()} className={PRIMARY_SAVE}>
         {t("consentAccept")}
       </button>
       <Link href="/app" data-testid="bo-consent-decline" className="inline-flex min-h-12 max-w-full items-center self-start rounded-full px-[12px] font-medium text-accent underline underline-offset-4 [overflow-wrap:anywhere]">

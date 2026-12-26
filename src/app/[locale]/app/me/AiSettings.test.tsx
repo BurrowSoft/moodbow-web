@@ -3,15 +3,15 @@ import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
 import aiPlan from "../../../../../content/contracts/ai-plan.json";
+import { forgetAiOff } from "@/lib/journal/aiOff";
 import { parsePlanState } from "@/lib/journal/aiPlan";
+import { helpCardOpened, takeHelpCardMark } from "@/lib/safety/helpCardShown";
 
 const setAiEnabled = vi.fn();
 const saveTone = vi.fn();
 const saveFocusAreas = vi.fn();
-const recordAiWithdrawal = vi.fn();
 vi.mock("./actions", () => ({
   setAiEnabled: (...a: unknown[]) => setAiEnabled(...a),
-  recordAiWithdrawal: (...a: unknown[]) => recordAiWithdrawal(...a),
   saveTone: (...a: unknown[]) => saveTone(...a),
   saveFocusAreas: (...a: unknown[]) => saveFocusAreas(...a),
 }));
@@ -19,19 +19,40 @@ const { AiSettings } = await import("./AiSettings");
 const { POLICY_VERSIONS } = await import("@/lib/legalVersions");
 const m = messages.ai;
 
+// Off goes as a request of its own (api/ai-off), never through Next's queue of server actions.
+const fetchMock = vi.fn();
+const answered = (body: unknown) => ({ json: async () => body });
+const sent = () => fetchMock.mock.calls.map(([url, init]) => [url, JSON.parse((init as { body: string }).body)]);
+const OFF = ["/api/ai-off", { locale: "en", withdrawalOnly: false }];
+const WITHDRAWAL = ["/api/ai-off", { locale: "en", withdrawalOnly: true }];
+// The next off stays out until it's answered here. Every one is, inside its test: what's out is kept for the whole tab.
+const hold = () => {
+  let finish!: (answer: unknown) => void;
+  fetchMock.mockReturnValueOnce(new Promise((r) => (finish = r)));
+  return (body: unknown) => act(async () => finish(answered(body)));
+};
+
 // consented: the account's AI consent is current (by default, exactly when AI is on).
-const renderIt = (on = false, balance = 700, consented = on) =>
+const renderIt = (on = false, balance = 700, consented = on, locale = "en") =>
   render(
-    <NextIntlClientProvider locale="en" messages={messages}>
+    <NextIntlClientProvider locale={locale} messages={messages}>
       <AiSettings initial={{ on, tone: "warm", focus: ["sleep"] }} consented={consented} credits={{ balance }} />
     </NextIntlClientProvider>,
   );
 const sheet = () => screen.queryByRole("dialog", { name: m.aiConfirmTitle });
+const ready = () => waitFor(() => expect(screen.getByTestId("me-ai-on")).not.toHaveAttribute("aria-disabled", "true"));
 
 beforeEach(() => {
-  for (const fn of [setAiEnabled, recordAiWithdrawal, saveTone, saveFocusAreas]) fn.mockReset().mockResolvedValue({ ok: true });
+  // A saved off is kept for the whole tab for a minute.
+  forgetAiOff();
+  for (const fn of [setAiEnabled, saveTone, saveFocusAreas]) fn.mockReset().mockResolvedValue({ ok: true });
+  fetchMock.mockReset().mockImplementation(async () => answered({ ok: true }));
+  vi.stubGlobal("fetch", fetchMock);
 });
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe("Me → AI", () => {
   it("off: the switch, the consent text and the off hint; no tone or focus", () => {
@@ -74,7 +95,7 @@ describe("Me → AI", () => {
       cleanup();
     }
     expect(setAiEnabled).not.toHaveBeenCalled();
-    expect(recordAiWithdrawal).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("a tap inside the sheet doesn't close it", () => {
@@ -163,39 +184,202 @@ describe("Me → AI", () => {
     expect(screen.queryByTestId("me-ai-retry")).toBeNull();
   });
 
-  it("Off records the withdrawal; the next On asks again (the consent is no longer current)", async () => {
+  it("Off goes to api/ai-off with keepalive, so closing the tab doesn't lose it, and never as a server action; the next On asks again (the consent is no longer current)", async () => {
     renderIt(true);
     fireEvent.click(screen.getByTestId("me-ai-on"));
-    await waitFor(() => expect(setAiEnabled).toHaveBeenCalledWith(false));
-    await waitFor(() => expect(screen.getByTestId("me-ai-on")).not.toHaveAttribute("aria-disabled", "true"));
+    expect(screen.getByTestId("me-ai-on")).not.toBeChecked();
+    expect(sent()).toEqual([OFF]);
+    expect(fetchMock.mock.calls[0][1]).toMatchObject({ method: "POST", keepalive: true });
+    await ready();
+    expect(screen.queryByTestId("me-ai-error")).toBeNull();
     fireEvent.click(screen.getByTestId("me-ai-on"));
     expect(sheet()).toBeInTheDocument();
-    expect(setAiEnabled).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(setAiEnabled).not.toHaveBeenCalled();
+  });
+
+  it("Off says the page's language, for the withdrawal's record", async () => {
+    renderIt(true, 700, true, "pt-br");
+    fireEvent.click(screen.getByTestId("me-ai-on"));
+    expect(sent()).toEqual([["/api/ai-off", { locale: "pt-br", withdrawalOnly: false }]]);
+    await ready();
   });
 
   it("off, and only the withdrawal failed: the switch stays off (the account is off); Try again records just the withdrawal (reviewer #33)", async () => {
-    setAiEnabled.mockResolvedValueOnce({ ok: false, aiEnabled: false, pending: "withdrawal" });
+    fetchMock.mockResolvedValueOnce(answered({ ok: false, aiEnabled: false, pending: "withdrawal" }));
     renderIt(true);
     fireEvent.click(screen.getByTestId("me-ai-on"));
     expect(await screen.findByTestId("me-ai-error")).toBeInTheDocument();
     expect(screen.getByTestId("me-ai-on")).not.toBeChecked();
     expect(screen.getByTestId("me-ai-off")).toBeInTheDocument();
     fireEvent.click(screen.getByTestId("me-ai-retry"));
-    await waitFor(() => expect(recordAiWithdrawal).toHaveBeenCalledTimes(1));
-    expect(setAiEnabled).toHaveBeenCalledTimes(1);
-    await waitFor(() => expect(screen.queryByTestId("me-ai-error")).toBeNull());
+    expect(sent()).toEqual([OFF, WITHDRAWAL]);
+    expect(fetchMock.mock.calls[1][1]).toMatchObject({ method: "POST", keepalive: true });
+    await ready();
+    expect(screen.queryByTestId("me-ai-error")).toBeNull();
     expect(screen.getByTestId("me-ai-on")).not.toBeChecked();
+    expect(setAiEnabled).not.toHaveBeenCalled();
+    // Recorded now: the next On asks.
+    fireEvent.click(screen.getByTestId("me-ai-on"));
+    expect(sheet()).toBeInTheDocument();
   });
 
-  it("off, and switching off itself failed: back on (the account is still on)", async () => {
-    setAiEnabled.mockResolvedValueOnce({ ok: false, aiEnabled: true });
+  it("off, and switching off itself failed: back on (the account is still on); Try again sends off again", async () => {
+    fetchMock.mockResolvedValueOnce(answered({ ok: false, aiEnabled: true }));
     renderIt(true);
     fireEvent.click(screen.getByTestId("me-ai-on"));
     expect(await screen.findByTestId("me-ai-error")).toBeInTheDocument();
     expect(screen.getByTestId("me-ai-on")).toBeChecked();
     fireEvent.click(screen.getByTestId("me-ai-retry"));
-    await waitFor(() => expect(setAiEnabled).toHaveBeenLastCalledWith(false));
-    expect(recordAiWithdrawal).not.toHaveBeenCalled();
+    expect(sent()).toEqual([OFF, OFF]);
+    await ready();
+    expect(screen.queryByTestId("me-ai-error")).toBeNull();
+    expect(screen.getByTestId("me-ai-on")).not.toBeChecked();
+  });
+
+  it("off, and no answer that can be read (a dropped connection, a page instead of JSON, a refusal): back on, with the error", async () => {
+    for (const fail of [
+      () => fetchMock.mockRejectedValueOnce(new TypeError("Failed to fetch")),
+      () => fetchMock.mockResolvedValueOnce({ json: async () => JSON.parse("<html>") }),
+      () => fetchMock.mockResolvedValueOnce(answered({ ok: false })),
+    ]) {
+      fail();
+      renderIt(true);
+      fireEvent.click(screen.getByTestId("me-ai-on"));
+      expect(await screen.findByTestId("me-ai-error")).toHaveTextContent(messages.today.errGeneric);
+      expect(screen.getByTestId("me-ai-on")).toBeChecked();
+      expect(screen.getByTestId("me-ai-retry")).toBeInTheDocument();
+      cleanup();
+    }
+  });
+
+  it("off, on, off pressed quickly: one at a time, so they can't reach the server in the wrong order; the switch keeps focus", async () => {
+    const answer = hold();
+    renderIt(true);
+    const toggle = screen.getByTestId("me-ai-on");
+    toggle.focus();
+    for (let press = 0; press < 3; press++) fireEvent.click(toggle);
+    expect(sent()).toEqual([OFF]);
+    expect(setAiEnabled).not.toHaveBeenCalled();
+    expect(sheet()).toBeNull();
+    expect(toggle).not.toBeChecked();
+    expect(toggle).toHaveAttribute("aria-disabled", "true");
+    expect(toggle).toBeEnabled();
+    expect(toggle).toHaveFocus();
+    // Answered: now an on, through its sheet, and only after it the next off.
+    await answer({ ok: true });
+    fireEvent.click(toggle);
+    fireEvent.click(screen.getByTestId("me-ai-sheet-turn-on"));
+    fireEvent.click(toggle);
+    expect(sent()).toEqual([OFF]);
+    await ready();
+    fireEvent.click(toggle);
+    expect(sent()).toEqual([OFF, OFF]);
+    expect(setAiEnabled.mock.calls).toEqual([[true, { version: POLICY_VERSIONS.ai }]]);
+    const [on] = setAiEnabled.mock.invocationCallOrder;
+    const [first, second] = fetchMock.mock.invocationCallOrder;
+    expect(first).toBeLessThan(on);
+    expect(on).toBeLessThan(second);
+    await ready();
+  });
+
+  it("leaving Me doesn't stop an off that's out; back on Me, the switch says off and waits for its answer", async () => {
+    for (const [body, on] of [[{ ok: true }, false], [{ ok: false, aiEnabled: true }, true]] as const) {
+      forgetAiOff();
+      fetchMock.mockClear();
+      const answer = hold();
+      renderIt(true);
+      fireEvent.click(screen.getByTestId("me-ai-on"));
+      cleanup();
+      expect((fetchMock.mock.calls[0][1] as RequestInit).signal?.aborted).toBe(false);
+      // Me read the account again before the off was saved: still on there.
+      renderIt(true);
+      const toggle = screen.getByTestId<HTMLInputElement>("me-ai-on");
+      expect(toggle).not.toBeChecked();
+      expect(toggle).toHaveAttribute("aria-disabled", "true");
+      fireEvent.click(toggle);
+      expect(sent()).toEqual([OFF]);
+      await answer(body);
+      expect(toggle.checked).toBe(on);
+      expect(toggle).not.toHaveAttribute("aria-disabled", "true");
+      expect(screen.queryAllByTestId("me-ai-error")).toHaveLength(on ? 1 : 0);
+      expect(setAiEnabled).not.toHaveBeenCalled();
+      cleanup();
+    }
+  });
+
+  it("off, and the session is over: the switch goes back with the error and the page goes to sign-in, once an open help card is closed", async () => {
+    const replace = vi.fn();
+    vi.stubGlobal("location", { replace });
+    fetchMock.mockResolvedValueOnce(answered({ ok: false, code: "signed_out" }));
+    const close = helpCardOpened();
+    renderIt(true, 700, true, "pt-br");
+    fireEvent.click(screen.getByTestId("me-ai-on"));
+    expect(await screen.findByTestId("me-ai-error")).toBeInTheDocument();
+    expect(screen.getByTestId("me-ai-on")).toBeChecked();
+    expect(replace).not.toHaveBeenCalled();
+    await act(async () => close());
+    expect(replace.mock.calls).toEqual([["/pt-br/sign-in?signed_out=session"]]);
+  });
+
+  it("the session is over with a help card open, and they leave Me before closing it: that page stays", async () => {
+    const replace = vi.fn();
+    vi.stubGlobal("location", { replace });
+    fetchMock.mockResolvedValueOnce(answered({ ok: false, code: "signed_out" }));
+    const close = helpCardOpened();
+    renderIt(true);
+    fireEvent.click(screen.getByTestId("me-ai-on"));
+    expect(await screen.findByTestId("me-ai-error")).toBeInTheDocument();
+    cleanup();
+    await act(async () => close());
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { body: { ok: true }, asks: true },
+    { body: { ok: false, aiEnabled: false, pending: "withdrawal" }, asks: false },
+  ])("an off answered while they were away: a Me read before it still says off ($body)", async ({ body, asks }) => {
+    const answer = hold();
+    renderIt(true);
+    fireEvent.click(screen.getByTestId("me-ai-on"));
+    cleanup();
+    await answer(body);
+    renderIt(true);
+    const toggle = screen.getByTestId("me-ai-on");
+    expect(toggle).not.toBeChecked();
+    expect(toggle).not.toHaveAttribute("aria-disabled", "true");
+    // Withdrawn: the next on asks. Not withdrawn: the consent is still current.
+    fireEvent.click(toggle);
+    expect(sheet() !== null).toBe(asks);
+    await ready();
+  });
+
+  it("the session is over, but they've left Me: that page stays, as it may hold unsaved words", async () => {
+    const replace = vi.fn();
+    vi.stubGlobal("location", { replace });
+    const answer = hold();
+    renderIt(true);
+    fireEvent.click(screen.getByTestId("me-ai-on"));
+    cleanup();
+    await answer({ ok: false, code: "signed_out" });
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it("a server action's save that finds the session over: an open help card goes on at sign-in (keepHelpCard)", async () => {
+    // The redirect is rethrown for Next: here it ends in React's own report.
+    const report = vi.spyOn(console, "error").mockImplementation(() => {});
+    const swallow = (e: Event) => e.preventDefault();
+    window.addEventListener("error", swallow);
+    const close = helpCardOpened();
+    saveTone.mockRejectedValueOnce(Object.assign(new Error("NEXT_REDIRECT"), { digest: "NEXT_REDIRECT;replace;/sign-in?signed_out=session;307;" }));
+    renderIt(true);
+    fireEvent.click(screen.getByTestId("me-ai-tone-brief"));
+    await waitFor(() => expect(screen.queryByTestId("me-ai-on")).toBeNull());
+    expect(window.sessionStorage.getItem("moodbow.help-open")).toBe("1");
+    close();
+    takeHelpCardMark();
+    window.removeEventListener("error", swallow);
+    report.mockRestore();
   });
 
   it("a thrown save (network off) also reverts", async () => {

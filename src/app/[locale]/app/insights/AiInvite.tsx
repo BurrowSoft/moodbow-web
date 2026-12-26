@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { AiConsentSheet } from "@/components/AiConsentSheet";
 import { dialogButton } from "@/components/Dialog";
 import { useRouter } from "@/i18n/navigation";
+import { forgetAiOff, useAiChange } from "@/lib/journal/aiOff";
 import { POLICY_VERSIONS } from "@/lib/legalVersions";
 import { JOURNAL_CARD } from "@/lib/ui/journalLayout";
 import { wholeNames } from "@/lib/wholeNames";
@@ -22,11 +23,15 @@ export function AiInvite() {
   const router = useRouter();
   const [asking, setAsking] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [pending, startTransition] = useTransition();
+  const [saving, startTransition] = useTransition();
+  // Also while Me's off is still on its way (lib/journal/aiOff): an on sent now could arrive before it.
+  const changing = useAiChange() !== null;
+  const pending = saving || changing;
   const notNow = useCallback(() => setAsking(false), []);
   const turnOn = () => {
     setAsking(false);
     setFailed(false);
+    forgetAiOff();
     startTransition(async () => {
       let ok = false;
       try {

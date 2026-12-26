@@ -10,6 +10,7 @@ import { boAnsweredLate } from "./BoLateCard";
 import { BoReply } from "./BoReply";
 import { ClearBo } from "./ClearBo";
 import { Link } from "@/i18n/navigation";
+import { useAiChange } from "@/lib/journal/aiOff";
 import { BO_CLIENT_WAIT_MS, BO_DEFAULT_MAX_CHARS, BO_ERROR_TEXT, BO_WAIT_RETRY_MS, boCardMayOpen, boReasonProblem, type BoMessage, type BoProblem, type BoSend, type BoStatus } from "@/lib/journal/bo";
 import { BO_PICTURE_ACCEPT, preparePicture } from "@/lib/journal/boPicture";
 import { flagsCrisis } from "@/lib/safety/crisis";
@@ -270,9 +271,11 @@ export function BoConversation({ uid, initial, country, back, healthData = false
     placed.current = { noticeShows, full, reply: last?.id };
   }, [messages, sending, problem, noticeShows, full]);
 
+  // Me's AI off may still be on its way (lib/journal/aiOff): nothing is sent to the AI until it's answered.
+  const aiChanging = useAiChange() !== null;
   const tooLong = [...text].length > maxChars;
   const closed = problem !== null && CLOSED.includes(problem);
-  const canSend = (text.trim() !== "" || picture !== null) && !tooLong && !sending && !closed && pictureState !== "reading";
+  const canSend = (text.trim() !== "" || picture !== null) && !tooLong && !sending && !closed && pictureState !== "reading" && !aiChanging;
 
   // Over the limit the server stops before its crisis check, and Send is off, so
   // this is the only check that text gets: once, when it crosses (Mobile Dev, H10).

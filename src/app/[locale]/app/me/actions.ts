@@ -7,8 +7,9 @@ import { deleteWordTyped, localDay } from "@/lib/journal/account";
 import { aiShown, isFocusArea, isTone } from "@/lib/journal/ai";
 import { EXTRA_REMINDERS, extraReminderError, parseExtraTimes, toHHMM, type ExtraReminderError } from "@/lib/journal/extraReminders";
 import { recordAiConsentAndTurnOn } from "@/lib/journal/aiConsentWrite";
+import { turnAiOff, type AiSwitchResult } from "@/lib/journal/aiOffWrite";
 import { getMe, hasCurrentConsent } from "@/lib/journal/me";
-import { consentItem, POLICY_VERSIONS, withLanguage } from "@/lib/legalVersions";
+import { POLICY_VERSIONS } from "@/lib/legalVersions";
 import { cancelStripeBeforeDelete } from "@/lib/plus/cancelOnDelete";
 import { isCountry, isTimeZoneName } from "@/lib/region/countries";
 import { dataLocale, offeredLocales } from "@/i18n/routing";
@@ -160,14 +161,9 @@ const settingsFailed = async (message: string | undefined): Promise<AiSaveResult
   return { ok: false };
 };
 
-// The AI switch reports what the account has after a failure (it takes two
-// steps), and whether the withdrawal is still to be recorded.
-export type AiSwitchResult = { ok: true } | { ok: false; aiEnabled: boolean; pending?: "withdrawal" };
-
 // On: record the AI consent, then switch AI on; a failure in either leaves
-// AI off. Off: switch AI off, then record the withdrawal (a consent row
-// with granted false). If only the withdrawal failed, AI IS off: say so,
-// and the retry records just the withdrawal (reviewer #33).
+// AI off. Off (turnAiOff) comes through api/ai-off; it's still taken here for
+// a page that was open before that route was.
 // The consent is recorded only from Me → AI's sheet (UX, 23 Nov, the AI go-live; the Reviewer's
 // conditions), checked again here whatever the call carries: only where AI is shown for this account
 // (aiShown, read again), and only with the sheet's confirm at the version this build asks for. Without
@@ -191,22 +187,8 @@ export async function setAiEnabled(on: boolean, confirm?: { version?: unknown } 
     if (setting.error) return failed(setting.error.message, { ok: false, aiEnabled: false });
     return { ok: true };
   }
-  const setting = await supabase.rpc("update_settings", { p_ai_enabled: false });
-  if (setting.error) return failed(setting.error.message, { ok: false, aiEnabled: true });
-  return recordAiWithdrawal();
-}
-
-// The AI consent withdrawal alone (Try again after it failed; AI is
-// already off).
-export async function recordAiWithdrawal(): Promise<AiSwitchResult> {
-  const supabase = await createSupabaseServerClient();
-  if (!supabase) return { ok: false, aiEnabled: false, pending: "withdrawal" };
-  const { error } = await supabase.rpc("record_consents", { p_items: withLanguage([consentItem("ai", false)], dataLocale(await getLocale())) });
-  if (error) {
-    await settingsFailed(error.message);
-    return { ok: false, aiEnabled: false, pending: "withdrawal" };
-  }
-  return { ok: true };
+  const error = await turnAiOff(supabase, await getLocale());
+  return error ? failed(error.message, error.result) : { ok: true };
 }
 
 export async function saveTone(tone: string): Promise<AiSaveResult> {
