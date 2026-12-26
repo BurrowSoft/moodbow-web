@@ -417,10 +417,11 @@ test.describe("the live legal pages and account deletion (decision 164)", () => 
     if (conditions["ai-live"].met) await expect(article).toContainText("withdraw your AI consent");
     else await expect(article).not.toContainText("Me → AI");
     // What stays on the device, as the 0.9 app has it (Vitor's "ok device
-    // sentences"): the app-lock PIN and the share cards. 2.3 puts two more things in the middle
-    // of the list, each behind its own condition.
+    // sentences"): the app-lock PIN and the share cards; the store's age answer since 26 Dec. Two
+    // more things go in the middle of the list, each behind its own condition.
     const onDevice = [
       "unsent drafts, your app-lock PIN, the hearts you put on messages",
+      "your app store's answer about whether you're 18 or older, if it gives one",
       ...(conditions["app-pet-room"].met ? ["which colours and things your pets have on"] : []),
       ...(conditions["app-bo-pictures"].met ? ["the copies your phone keeps of pictures you sent Bo (§4)"] : []),
       "and the share cards you create.",

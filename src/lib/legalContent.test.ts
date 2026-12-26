@@ -487,9 +487,9 @@ describe("the 1.4.0 privacy lines", () => {
   });
 });
 
-// The app's 3.0, planned as 2.3 (the owner's OK, 25 and 26 Dec): each new piece shows only with its own condition, in English
-// and Spanish, whatever else is live. Each is checked with the words around it, so a piece in the wrong place fails too.
-describe("the 3.0 privacy lines", () => {
+// The lines for the app's next features (the owner's OK, 25 and 26 Dec): each new piece shows only with its own condition, in
+// English and Spanish, whatever else is live. Each is checked with the words around it, so a piece in the wrong place fails too.
+describe("the privacy lines that wait for their feature", () => {
   // As text: the name spans out, and the renderer's &#39; back to an apostrophe.
   const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("").split("&#39;").join("'");
 
@@ -497,7 +497,7 @@ describe("the 3.0 privacy lines", () => {
   const PIECES: Record<"en" | "es", { id: "app_pet_room" | "app_bo_pictures" | "app_my_year"; on: string; off?: string }[]> = {
     en: [
       { id: "app_pet_room", on: "the pets you've got with paws, the colours and things you've got for them, and your paws:", off: "the pets you've got with paws, and your paws:" },
-      { id: "app_pet_room", on: "the hearts you put on messages, which colours and things your pets have on" },
+      { id: "app_pet_room", on: "the hearts you put on messages, your app store's answer about whether you're 18 or older, if it gives one, which colours and things your pets have on" },
       { id: "app_bo_pictures", on: ", the copies your phone keeps of pictures you sent Bo (§4)" },
       {
         id: "app_bo_pictures",
@@ -510,7 +510,7 @@ describe("the 3.0 privacy lines", () => {
     ],
     es: [
       { id: "app_pet_room", on: "las mascotas que conseguiste con patitas, los colores y las cosas que conseguiste para ellas, y tus patitas:", off: "las mascotas que conseguiste con patitas, y tus patitas:" },
-      { id: "app_pet_room", on: "los corazones que pones en los mensajes, qué colores y cosas llevan tus mascotas" },
+      { id: "app_pet_room", on: "los corazones que pones en los mensajes, la respuesta de tu tienda de apps sobre si tienes 18 años o más, si la da, qué colores y cosas llevan tus mascotas" },
       { id: "app_bo_pictures", on: ", las copias que tu teléfono guarda de las fotos que enviaste a Bo (§4)" },
       {
         id: "app_bo_pictures",
