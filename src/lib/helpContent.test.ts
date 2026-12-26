@@ -397,7 +397,7 @@ describe("Moodbow Plus's Free list and the safety plan", () => {
 // The app's 2.3 (UX, 25 Dec): your pet's Room, the tone, pictures sent to Bo, and pictures in entries and in letters. Each
 // text waits for its own condition, whatever else is live.
 describe("Help for 2.3: each text only with its own condition", () => {
-  const NEW = ["bo_tone_live", "app_bo_pictures", "app_pet_room", "app_pet_feelings", "entry_pictures_live", "letter_pictures_live"] as const;
+  const NEW = ["bo_tone_live", "app_bo_pictures", "app_pet_room", "app_pet_feelings", "entry_pictures_live", "letter_pictures_live", "app_my_year"] as const;
   type New = (typeof NEW)[number];
   const text = (html: string) => html.replace(/<[^>]+>/g, "").split("&#39;").join("'").split("&quot;").join('"').split("&amp;").join("&");
   // Everything on but `id`, which is as the case says.
@@ -413,7 +413,7 @@ describe("Help for 2.3: each text only with its own condition", () => {
     ["letters", "letter_pictures_live", "Pictures: you can add up to 3 pictures while you write. They're added when you save, and they stay hidden with your letter until it opens. Once a letter is saved, you can't add more."],
     ["letters", "letter_pictures_live", "The letter and its pictures are gone for good."],
     ["letters", "letter_pictures_live", "Moodbow's AI never reads them or sees their pictures. They're included with their pictures when you export your data, locked ones too."],
-    ["moodbow-plus", "letter_pictures_live", "letters to future me, pictures in your entries and letters, more themes"],
+    ["moodbow-plus", "letter_pictures_live", "letters to future me, pictures in your entries and letters, up to 10 goals"],
     ["moodbow-plus", "bo_tone_live", "With Plus, Bo also talks in the tone you chose in Me: warm, direct or brief."],
     ["moodbow-plus", "app_pet_feelings", "In the app, Plus also adds six new feelings for your pet. See Your pet."],
     ["moodbow-plus", "app_pet_room", "Your paws, and the pets, colours and things you got with them, stay yours."],
@@ -433,6 +433,10 @@ describe("Help for 2.3: each text only with its own condition", () => {
     ["pictures", "letter_pictures_live", "You can also add up to 3 pictures to a letter to future you while you write it. They stay hidden with the letter until it opens. See Letters to future me."],
     ["pictures", "letter_pictures_live", "Limits: up to 3 pictures in an entry or a letter, and one monthly amount for both."],
     ["pictures", "app_bo_pictures", "Pictures you send to Bo in the chat are the only ones it sees, for that reply only."],
+    ["goals", "app_my_year", "My 2027 is a night sky for your year, in newer versions of the app."],
+    ["offline", "app_my_year", "tags you add, small steps for your goals and routine items you tick while offline"],
+    ["moodbow-plus", "app_my_year", "the appointment summary, up to 3 goals for the year at a time in the app, export"],
+    ["moodbow-plus", "app_my_year", "letters, up to 10 goals for the year at a time in the app, more themes"],
   ];
   // What each condition retires: there without it, gone with it.
   const RETIRES: [string, New, string][] = [
@@ -471,8 +475,8 @@ describe("Help for 2.3: each text only with its own condition", () => {
         changed++;
       }
     }
-    // bo 4, letters 1, moodbow-plus 5, pictures 3, your-pet 2.
-    expect(changed).toBe(15);
+    // bo 4, goals 1, letters 1, moodbow-plus 6, offline 1, pictures 3, your-pet 2.
+    expect(changed).toBe(18);
   });
 
   // "The chat" and the pet's Room are two places: no page calls the chat a room any more.

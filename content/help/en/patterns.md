@@ -9,7 +9,7 @@ topic: Your journal
 - when you moved, and when you didn't;
 - with low stress (1–2), and with high stress (4–5).
 
-It always looks at the last 3 months, whichever range you're viewing. A comparison appears once you have at least 14 check-ins in that time, with at least 5 days on each side, so a handful of days can't paint the wrong picture. Until then you'll see: "Patterns show up here once you have more check-ins with sleep, movement or stress."
+It always looks at the last 3 months, whichever range you're viewing. A comparison appears once you have at least 14 check-ins in that time, with at least 5 days on each side, so a handful of days can't paint the wrong picture. Until then you'll see: "Patterns show up here once you have more check-ins with sleep, movement or stress."
 
 When the two averages are close (less than half a point apart), Moodbow says your mood was **about the same** and shows both numbers.
 

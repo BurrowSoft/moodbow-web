@@ -10,7 +10,7 @@ pt-BR-draft: true
 - em que você se movimentou, e em que não;
 - com estresse baixo (1–2), e com estresse alto (4–5).
 
-Ele sempre olha para os últimos 3 meses, qualquer que seja o período que você está vendo. Uma comparação aparece quando você tem pelo menos 14 check-ins nesse tempo, com pelo menos 5 dias de cada lado, para que poucos dias não deem uma ideia errada. Até lá, você verá: "Os padrões aparecem aqui quando você tiver mais check-ins com sono, movimento ou estresse."
+Ele sempre olha para os últimos 3 meses, qualquer que seja o período que você está vendo. Uma comparação aparece quando você tem pelo menos 14 check-ins nesse tempo, com pelo menos 5 dias de cada lado, para que poucos dias não deem uma ideia errada. Até lá, você verá: "Os padrões aparecem aqui quando você tiver mais check-ins com sono, movimento ou estresse."
 
 Quando as duas médias estão próximas (menos de meio ponto de diferença), o Moodbow diz que seu humor ficou **mais ou menos igual** e mostra os dois números.
 
