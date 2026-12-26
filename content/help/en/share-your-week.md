@@ -1,11 +1,11 @@
 ---
 title: Share your week with someone you trust
-summary: A private link that shows someone your mood colours, never what you write.
+summary: A private link that shows someone your mood colors, never what you write.
 topic: Your journal
 ---
 {pending:trusted_share_live|app_trusted_share}In **Me → Share your week**, you can make a private link for someone you trust, like your therapist or a friend. It's read-only, and they don't need an account to open it.
 
-**What they see:** a week at a time: the mood colour of each day you checked in, and how many check-ins you made. If you choose, also how often you ticked your **Routine** items, as a percentage of your check-in days. They never see what you write, your tags, moments, sleep, movement or stress.
+**What they see:** a week at a time: the mood color of each day you checked in, and how many check-ins you made. If you choose, also how often you ticked your **Routine** items, as a percentage of your check-in days. They never see what you write, your tags, moments, sleep, movement or stress.
 
 **From today on:** a link never shows anything from before the day you make it. They see the current week and can go back up to 3 weeks, but never past that day.
 

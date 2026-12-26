@@ -27,19 +27,21 @@ Your paws and your pets belong to your account. To keep them if you lose or chan
 In newer versions of the app, your pet has a Room of its own. On **Today**, tap the house button next to your pet. In the chat, it's at the top right, and **…'s Room** is in the menu next to it. In **Choose your pet**, tap a pet of yours, then the house button on its picture. With Plus, that works for every pet.
 
 - **Things:** each pet has 10 of its own, to wear, to hold or to keep nearby. They come in two sets, and you can mix them. Without Plus, each thing costs 2 paws.
-- **Colours:** each pet has 3. The first is free. Without Plus, the other two cost 7 paws each.
-{pending:app_pet_feelings}- **Feelings:** with Plus, your pet has six more: Loved, Proud, Curious, Surprised, Sleepy and Here for you. They can show when it replies to you.{/pending}
-- **Tone:** with Plus, you choose how your pet talks to you: warm, direct or brief. It's the same choice as **Tone** in **Me**. There it also sets how your reflections sound, with or without Plus, and your weekly report.
+- **Colors:** each pet has 3. The first is free. Without Plus, the other two cost 7 paws each.
+- **Moods:** tap Awful, Bad, Okay, Good or Great to see how your pet looks then. It's only to try: your own check-ins don't change.
+- **Feelings:** with Plus, there are six: Loved, Proud, Curious, Surprised, Sleepy and Here for you. Tap one and your pet shows it.{pending:app_pet_feelings} It can also show them by itself when it replies to you.{/pending}
 
-Tap a thing or a colour to try it on, as many as you like. Then tap the button that names the price to get all of them at once. Only that button uses paws. The pet has to be yours first. What you get is yours to keep. With Plus you don't need paws: every pet is there for you, with all its things and colours. Just tap **Wear**.
+Tap a thing or a color to try it on, as many as you like. Then tap the button that names the price to get all of them at once. Only that button uses paws. The pet has to be yours first. What you get is yours to keep. With Plus you don't need paws: every pet is there for you, with all its things and colors. Just tap **Wear**.
 
-Tap **Wear** to put something on. Things show in the Room, in the chat and on Today. Colours show there too, on Timeline, in the bottom bar and in Me. The small pictures in **Choose your pet** always show pets in their usual colours. What your pets have on is kept on this phone, so on a new phone tap **Wear** again. It costs nothing.
+Tap **Wear** to put something on. Things show in the Room, in the chat and on Today. Colors show there too, on Timeline, in the bottom bar and in Me. The small pictures in **Choose your pet** always show pets in their usual colors. What your pets have on is kept on this phone, so on a new phone tap **Wear** again. It costs nothing.
 
 Getting something needs a connection. Putting it on doesn't.
 
-When a day is hard, the Room shows only your pet and, with Plus, {pending:app_pet_feelings}**Feelings** and {/pending}**Tone**. On such a day, the house button is only in the chat.
+**The lamp:** tap it to turn off the lights. The app changes to dark mode, and your pet falls asleep. It wakes up when you write to it, tap it in its Room, pick a mood on **Today**, choose another pet or turn the lights on again. The lamp and **Appearance** in **Me** are the same setting.
 
-Things and colours work with AI off too. For the rest of the Room, AI has to be on.{/pending}
+When a day is hard, the Room shows only your pet, the lamp, **Moods** and, with Plus, **Feelings**. On such a day, the house button is only in the chat.
+
+All of this works with AI off too.{/pending}
 
 Your pet's face shows in the middle of the bottom bar, and its name shows in the chat. {pending:!paws_live}Your choice is kept for your account on this phone. On a new phone you start with Bo until you choose again.{/pending}{pending:paws_live}Your choice is kept for your account on this phone. On a new phone you start with {pending:!app_two_two}Bo{/pending}{pending:app_two_two}your first pet{/pending}. Pets you got with paws are still yours, so you can choose them again at no cost.{/pending}
 
@@ -47,7 +49,7 @@ Your pet's face shows in the middle of the bottom bar, and its name shows in the
 In newer versions of the app, turn on **Hide …** in **Me**, or in the menu at the top right of the chat. Only the picture goes. The words stay.
 
 **If Plus ends**
-{pending:!paws_live}Your pet goes back to Bo. If Plus comes back, so does the pet you chose.{/pending}{pending:paws_live}Your paws and the pets you got with them stay yours.{pending:app_pet_room} So do their colours and things.{/pending} If your pet isn't one of them, it goes back to {pending:!app_two_two}Bo{/pending}{pending:app_two_two}your first pet{/pending}. If Plus comes back, so does the pet you chose.{pending:app_pet_room} Colours and things you got for your other pets are kept too, and come back when you have that pet again. Things and colours you only had with Plus come off your pets, and go back on if Plus comes back. Without Plus, your pet goes back to {pending:app_pet_feelings}its usual feelings and {/pending}its usual warm way of talking.{/pending}{/pending}
+{pending:!paws_live}Your pet goes back to Bo. If Plus comes back, so does the pet you chose.{/pending}{pending:paws_live}Your paws and the pets you got with them stay yours.{pending:app_pet_room} So do their colors and things.{/pending} If your pet isn't one of them, it goes back to {pending:!app_two_two}Bo{/pending}{pending:app_two_two}your first pet{/pending}. If Plus comes back, so does the pet you chose.{pending:app_pet_room} Colors and things you got for your other pets are kept too, and come back when you have that pet again. Things and colors you only had with Plus come off your pets, and go back on if Plus comes back. Without Plus, your pet goes back to {pending:app_pet_feelings}its usual feelings and {/pending}its usual warm way of talking.{/pending}{/pending}
 
 We count, in daily totals with no link to you or your phone, which pets are looked at, chosen and shown each day, and which ones lead to Plus, and how many times the pet is hidden or shown again.
 

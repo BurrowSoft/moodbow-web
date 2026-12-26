@@ -15,8 +15,8 @@ Với Plus{pending:paws_live} hoặc bằng dấu chân{/pending}, bạn có th�
 {/pending}Trong cuộc trò chuyện, chạm vào thú cưng để chuyển nó xuống góc và dành thêm chỗ cho tin nhắn. Chạm lần nữa để đưa nó trở lại. Khuôn mặt của thú cưng và màu sắc xung quanh nó thay đổi theo tâm trạng của cuộc trò chuyện.
 
 Trong các phiên bản mới hơn của ứng dụng:
-- Menu ở góc trên bên phải của cuộc trò chuyện có các tùy chọn sau: **Cảm xúc thú cưng**, **Giữ … ở trên**, **Ẩn …** và **Đổi thú cưng**.{pending:app_save_chat} Trong đó cũng có **Lưu cuộc trò chuyện hôm nay**.{/pending}{pending:app_two_two} Ở đó bạn cũng có thể bật hoặc tắt **Cho … đọc các check-in và bài viết gần đây của mình**.{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- Nút hình ngôi nhà bên cạnh menu đó mở phòng của thú cưng: phụ kiện và màu sắc của nó, và nếu có Plus thì có thêm {pending:app_pet_feelings}cảm xúc và {/pending}cách nó trò chuyện. Xem **Thú cưng của bạn**.{/pending}{/pending}
+- Menu ở góc trên bên phải của cuộc trò chuyện có các tùy chọn sau: **Cảm xúc thú cưng**, **Giữ … ở trên**, **Ẩn …** và **Đổi thú cưng**.{pending:app_save_chat} Trong đó cũng có **Lưu cuộc trò chuyện hôm nay**.{/pending}{pending:app_two_two} Ở đó bạn cũng có thể bật hoặc tắt **Cho … đọc các check-in và bài viết gần đây của mình**.{/pending}{pending:app_pet_room}{pending:plus|app_plus} Với Plus, ở đó còn có **Giọng điệu**: cách thú cưng trò chuyện với bạn.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- Nút hình ngôi nhà bên cạnh menu đó mở phòng của thú cưng: phụ kiện, màu sắc và tâm trạng của nó, và nếu có Plus thì có thêm cảm xúc. Xem **Thú cưng của bạn**.{/pending}{/pending}
 {pending:app_two_two}- Chạm vào một tin nhắn để xem ngày và giờ của tin nhắn đó.{/pending}
 - Chạm hai lần vào một tin nhắn để thêm trái tim, và chạm hai lần nữa để xóa. Trái tim chỉ có trên điện thoại này và không nằm trong bản xuất dữ liệu của bạn. Nếu bạn đăng xuất, trái tim sẽ bị xóa.{/pending}
 
@@ -27,7 +27,7 @@ Bo là một AI, không phải con người hay nhà trị liệu. Bo không ở
 Chạm “Bạn muốn nói chuyện với ai đó?”. Nút này hiển thị các đường dây trợ giúp và số khẩn cấp ở những nơi chúng tôi có.{pending:bo_live} Trên web, nút luôn có trên màn hình của Bo.{/pending}{pending:app_bo_two} Trong ứng dụng, nút luôn ở đầu mục **Tôi**{pending:!app_two_two}, và có thể mở qua biểu tượng phao cứu sinh trên **Hôm nay**{/pending}. Trong cuộc trò chuyện với Bo, nút cũng hiện dưới ô nhập tin nhắn khi thú cưng của bạn trông rất buồn, hoặc khi điều gì đó trong cuộc trò chuyện cho thấy bạn có thể cần đến nó.{/pending} Nếu bạn đang gặp nguy hiểm ngay lúc này, hãy gọi số khẩn cấp tại nơi bạn ở.
 
 {pending:bo_tone_live}{pending:plus|app_plus}**Cách Bo trò chuyện**
-Với Plus, Bo trò chuyện theo giọng điệu bạn đã chọn trong **Tôi**: ấm áp, thẳng thắn hoặc ngắn gọn. Khi không có Plus, giọng điệu luôn ấm áp. Giọng điệu không bao giờ làm thay đổi sự hỗ trợ mà bạn thấy.{/pending}{/pending}
+Với Plus, Bo trò chuyện theo giọng điệu bạn chọn: ấm áp, thẳng thắn hoặc ngắn gọn. Hãy chọn trong mục **Giọng điệu** ở menu góc trên bên phải của cuộc trò chuyện trong các phiên bản mới hơn của ứng dụng, hoặc trong **Tôi**. Trong **Tôi**, lựa chọn này còn quyết định giọng điệu của lời phản hồi, dù có Plus hay không, và của báo cáo hằng tuần. Khi không có Plus, giọng điệu của Bo luôn ấm áp. Giọng điệu không bao giờ làm thay đổi sự hỗ trợ mà bạn thấy.{/pending}{/pending}
 
 **Cuộc trò chuyện của bạn được xử lý thế nào**
 - Tin nhắn của bạn được gửi đến Anthropic, công ty có AI viết câu trả lời của Bo, kèm một mã định danh do chúng tôi tạo cho bạn, không phải tên hay email của bạn.{pending:bo_tone_live}{pending:plus|app_plus} Với Plus, giọng điệu bạn đã chọn cũng được gửi kèm tin nhắn.{/pending}{/pending} Anthropic thường xóa chúng trong vòng 30 ngày và có thể giữ lâu hơn nếu hệ thống an toàn của họ gắn cờ chúng. Các hệ thống đó có thể báo cáo nội dung bất hợp pháp cho cơ quan chức năng.

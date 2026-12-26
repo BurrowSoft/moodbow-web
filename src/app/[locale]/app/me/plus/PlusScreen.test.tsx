@@ -489,7 +489,7 @@ describe("the 2.0 pet rows", () => {
     show({ kind: "free", trial: true }, { pets: true, morePets: true, petRoom: true, paws: true });
     const pets = screen.getByTestId("plus-row-rowPets");
     expect(within(pets).getByRole("rowheader")).toHaveTextContent(m.rowPetsRoom);
-    expect(m.rowPetsRoom).toBe("Every pet, thing and colour in the app");
+    expect(m.rowPetsRoom).toBe("Every pet, thing and color in the app");
     expect(within(within(pets).getAllByRole("cell")[0]).getByTestId("plus-pets-free-paws")).toHaveTextContent(m.rowPetsFreePaws);
   });
 

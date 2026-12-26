@@ -158,7 +158,7 @@ describe("ShareMonth: My year's moodbow (1.1 J, decision 184)", () => {
     expect(screen.getByTestId("share-type-year")).toHaveTextContent(m.shareYear);
     await download();
     const drawn = lastDraw();
-    expect(drawn).toMatchObject({ monthLabel: "My 2026 in colour", daysLabel: daysLine(15) });
+    expect(drawn).toMatchObject({ monthLabel: "My 2026 in color", daysLabel: daysLine(15) });
     expect(drawn.colours).toHaveLength(12);
     expect(drawn.colours[0]).toBe(MOOD_HEX[3]);
     expect(names).toEqual(["moodbow-2026.png"]);

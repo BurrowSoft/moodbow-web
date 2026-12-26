@@ -15,8 +15,8 @@ Dengan Plus{pending:paws_live} atau dengan tapak{/pending}, kamu bisa memilih pe
 {/pending}Di obrolan, ketuk peliharaanmu untuk memindahkannya ke pojok dan memberi lebih banyak ruang untuk pesanmu. Ketuk lagi untuk mengembalikannya. Wajahnya dan warna-warna di sekitarnya mengikuti suasana hati obrolan.
 
 Di aplikasi versi yang lebih baru:
-- Menu di kanan atas obrolan berisi opsi berikut: **Lihat perasaannya**, **Biarkan … di atas**, **Sembunyikan …**, dan **Ganti peliharaan**.{pending:app_save_chat} Ada juga **Simpan obrolan hari ini**.{/pending}{pending:app_two_two} Di sana kamu juga bisa menyalakan atau mematikan **Izinkan … membaca check-in dan catatan terbaruku**.{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- Tombol bergambar rumah di sebelah menu itu membuka kamar peliharaanmu: barang dan warnanya serta, dengan Plus, {pending:app_pet_feelings}perasaan dan {/pending}cara bicaranya. Lihat **Peliharaanmu**.{/pending}{/pending}
+- Menu di kanan atas obrolan berisi opsi berikut: **Lihat perasaannya**, **Biarkan … di atas**, **Sembunyikan …**, dan **Ganti peliharaan**.{pending:app_save_chat} Ada juga **Simpan obrolan hari ini**.{/pending}{pending:app_two_two} Di sana kamu juga bisa menyalakan atau mematikan **Izinkan … membaca check-in dan catatan terbaruku**.{/pending}{pending:app_pet_room}{pending:plus|app_plus} Dengan Plus, **Nada** juga ada di sana: cara peliharaanmu berbicara denganmu.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- Tombol bergambar rumah di sebelah menu itu membuka kamar peliharaanmu: barang, warna, dan suasana hatinya serta, dengan Plus, perasaannya. Lihat **Peliharaanmu**.{/pending}{/pending}
 {pending:app_two_two}- Ketuk pesan untuk melihat hari dan jamnya.{/pending}
 - Ketuk pesan dua kali untuk memberinya tanda hati, dan dua kali lagi untuk menghapusnya. Tanda hati hanya ada di ponsel ini dan tidak ikut dalam ekspormu. Jika kamu keluar dari akunmu, tanda hati akan dihapus.{/pending}
 
@@ -27,7 +27,7 @@ Bo adalah AI, bukan manusia atau terapis. Bo tidak ada untuk mendiagnosis apa pu
 Ketuk "Ingin bicara dengan seseorang?". Tombol ini menampilkan layanan bantuan dan nomor darurat jika kami memilikinya.{pending:bo_live} Di web, tombol ini selalu ada di layar Bo.{/pending}{pending:app_bo_two} Di aplikasi, tombol ini selalu ada di bagian atas **Saya**{pending:!app_two_two}, dan bisa dibuka lewat pelampung di **Hari ini**{/pending}. Di obrolan Bo, tombol ini juga muncul di bawah kotak pesan saat peliharaanmu terlihat sangat sedih, atau saat sesuatu dalam percakapan menunjukkan kamu mungkin membutuhkannya.{/pending} Jika kamu dalam bahaya saat ini, hubungi nomor darurat setempat.
 
 {pending:bo_tone_live}{pending:plus|app_plus}**Cara Bo berbicara**
-Dengan Plus, Bo berbicara dengan nada yang kamu pilih di **Saya**: hangat, lugas, atau singkat. Tanpa Plus, nadanya selalu hangat. Nada tidak pernah mengubah bantuan yang kamu lihat.{/pending}{/pending}
+Dengan Plus, Bo berbicara dengan nada yang kamu pilih: hangat, lugas, atau singkat. Pilih nadanya di **Nada** pada menu di kanan atas obrolan di aplikasi versi yang lebih baru, atau di **Saya**. Di **Saya**, nada juga menentukan gaya bahasa refleksimu, dengan atau tanpa Plus, dan laporan mingguanmu. Tanpa Plus, nada Bo selalu hangat. Nada tidak pernah mengubah bantuan yang kamu lihat.{/pending}{/pending}
 
 **Bagaimana percakapanmu ditangani**
 - Pesanmu dikirim ke Anthropic, perusahaan yang AI-nya menulis balasan Bo, dengan ID yang kami buat untukmu, bukan nama atau emailmu.{pending:bo_tone_live}{pending:plus|app_plus} Dengan Plus, nada yang kamu pilih ikut dikirim bersama pesanmu.{/pending}{/pending} Anthropic biasanya menghapusnya dalam 30 hari dan mungkin menyimpannya lebih lama jika sistem keamanannya menandainya. Sistem itu mungkin melaporkan materi ilegal kepada pihak berwenang.

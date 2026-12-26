@@ -29,8 +29,8 @@ En las versiones más recientes de la app, tu mascota tiene su propia habitació
 
 - **Cosas:** cada mascota tiene 10 propias, para ponerse, sostener o tener cerca. Vienen en dos conjuntos, y puedes combinarlos. Sin Plus, cada cosa cuesta 2 patitas.
 - **Colores:** cada mascota tiene 3. El primero es gratis. Sin Plus, los otros dos cuestan 7 patitas cada uno.
-{pending:app_pet_feelings}- **Emociones:** con Plus, tu mascota tiene seis más: Amor, Orgullo, Curiosidad, Sorpresa, Sueño y Aquí contigo. Pueden aparecer cuando te responde.{/pending}
-- **Tono:** con Plus, eliges cómo te habla tu mascota: con un tono cálido, directo o breve. Es la misma opción que **Tono** en **Yo**. Ahí, el tono también define cómo suenan tus reflexiones, con o sin Plus, y tu informe semanal.
+- **Ánimo:** toca Muy mal, Mal, Regular, Bien o Muy bien para ver cómo se ve tu mascota en cada caso. Es solo para probar: tus propios registros no cambian.
+- **Emociones:** con Plus, hay seis: Amor, Orgullo, Curiosidad, Sorpresa, Sueño y Aquí contigo. Toca una y tu mascota la muestra.{pending:app_pet_feelings} También puede mostrarlas por sí sola cuando te responde.{/pending}
 
 Toca cosas y colores para probarlos, todos los que quieras. Luego toca el botón que indica el precio para conseguirlos todos a la vez. Solo ese botón usa patitas. Primero, la mascota tiene que ser tuya. Lo que consigues se queda contigo. Con Plus no necesitas patitas: todas las mascotas están ahí para ti, con todas sus cosas y sus colores. Solo toca **Usar**.
 
@@ -38,9 +38,11 @@ Toca **Usar** para ponerle algo a tu mascota. Las cosas se ven en la habitación
 
 Para conseguir algo necesitas conexión. Para ponérselo, no.
 
-Cuando un día es difícil, la habitación muestra solo a tu mascota y, con Plus, {pending:app_pet_feelings}**Emociones** y {/pending}**Tono**. En un día así, el botón de la casita solo está en el chat.
+**La lámpara:** tócala para apagar la luz. La app cambia al modo oscuro y tu mascota se duerme. Se despierta cuando le escribes, la tocas en su habitación, eliges un estado de ánimo en **Hoy**, eliges otra mascota o vuelves a encender la luz. La lámpara y **Apariencia** en **Yo** son la misma opción.
 
-Las cosas y los colores funcionan también con la IA desactivada. Para el resto de la habitación, la IA tiene que estar activada.{/pending}
+Cuando un día es difícil, la habitación muestra solo a tu mascota, la lámpara, **Ánimo** y, con Plus, **Emociones**. En un día así, el botón de la casita solo está en el chat.
+
+Todo esto funciona también con la IA desactivada.{/pending}
 
 La cara de tu mascota aparece en el centro de la barra inferior, y su nombre aparece en el chat. {pending:!paws_live}Tu elección se guarda para tu cuenta en este teléfono. En un teléfono nuevo empiezas con Bo hasta que vuelvas a elegir.{/pending}{pending:paws_live}Tu elección se guarda para tu cuenta en este teléfono. En un teléfono nuevo empiezas con {pending:!app_two_two}Bo{/pending}{pending:app_two_two}tu primera mascota{/pending}. Las mascotas que adoptaste con patitas siguen siendo tuyas, así que puedes volver a elegirlas sin coste.{/pending}
 

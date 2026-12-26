@@ -15,8 +15,8 @@ Com o Plus{pending:paws_live} ou com patinhas{/pending}, você pode escolher out
 {/pending}Na conversa, toque no seu pet para movê-lo para o canto e dar mais espaço às suas mensagens. Toque de novo para trazê-lo de volta. O rosto dele e as cores em volta acompanham o humor da conversa.
 
 Nas versões mais recentes do app:
-- O menu no alto da conversa, à direita, tem estas opções: **Ver emoções do pet**, **Manter … no topo**, **Ocultar …** e **Trocar de pet**.{pending:app_save_chat} Ele também tem **Salvar a conversa de hoje**.{/pending}{pending:app_two_two} Ali você também pode ativar ou desativar **Deixar … ler meus check-ins e anotações recentes**.{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- O botão da casinha, ao lado do menu, abre o quarto do seu pet: os itens e as cores dele e, com o Plus, {pending:app_pet_feelings}as emoções e {/pending}o jeito de falar. Veja **Seu pet**.{/pending}{/pending}
+- O menu no alto da conversa, à direita, tem estas opções: **Ver emoções do pet**, **Manter … no topo**, **Ocultar …** e **Trocar de pet**.{pending:app_save_chat} Ele também tem **Salvar a conversa de hoje**.{/pending}{pending:app_two_two} Ali você também pode ativar ou desativar **Deixar … ler meus check-ins e anotações recentes**.{/pending}{pending:app_pet_room}{pending:plus|app_plus} Com o Plus, **Tom** também fica ali: é como seu pet fala com você.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- O botão da casinha, ao lado do menu, abre o quarto do seu pet: os itens, as cores e os humores dele e, com o Plus, as emoções. Veja **Seu pet**.{/pending}{/pending}
 {pending:app_two_two}- Toque em uma mensagem para ver o dia e a hora dela.{/pending}
 - Toque duas vezes em uma mensagem para colocar um coração, e mais duas para tirar. Os corações ficam só neste celular e não entram na sua exportação. Se você sair da conta, eles são removidos.{/pending}
 
@@ -27,7 +27,7 @@ O Bo é uma IA, não uma pessoa nem um terapeuta. Ele não está aqui para fazer
 Toque em "Quer conversar com alguém?". Ele mostra linhas de apoio e números de emergência onde os temos.{pending:bo_live} Na web, ele está sempre na tela do Bo.{/pending}{pending:app_bo_two} No app, ele está sempre no topo de **Perfil**{pending:!app_two_two} e também pela boia em **Hoje**{/pending}. Na conversa com o Bo, ele aparece ainda embaixo da caixa de mensagem quando seu pet parece muito triste, ou quando algo na conversa sugere que você pode precisar dele.{/pending} Se você está em perigo agora, ligue para o número de emergência local.
 
 {pending:bo_tone_live}{pending:plus|app_plus}**Como o Bo fala**
-Com o Plus, o Bo fala no tom que você escolheu em **Perfil**: acolhedor, direto ou breve. Sem o Plus, o tom é sempre acolhedor. O tom nunca muda a ajuda que você vê.{/pending}{/pending}
+Com o Plus, o Bo fala no tom que você escolher: acolhedor, direto ou breve. Escolha em **Tom**, no menu no alto da conversa, à direita, nas versões mais recentes do app, ou em **Perfil**. Em **Perfil**, o tom também define como soam suas reflexões, com ou sem o Plus, e seu relatório semanal. Sem o Plus, o Bo sempre fala em um tom acolhedor. O tom nunca muda a ajuda que você vê.{/pending}{/pending}
 
 **Como a sua conversa é tratada**
 - Suas mensagens vão para a Anthropic, a empresa cuja IA escreve as respostas do Bo, com um identificador que criamos para você, sem seu nome nem seu e-mail.{pending:bo_tone_live}{pending:plus|app_plus} Com o Plus, o tom que você escolheu vai junto com elas.{/pending}{/pending} A Anthropic normalmente as apaga em 30 dias e pode mantê-las por mais tempo se os sistemas de segurança dela as sinalizarem. Esses sistemas podem denunciar material ilegal às autoridades.
