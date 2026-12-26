@@ -9,7 +9,7 @@ es-draft: true
 Su cara sigue tu ánimo. En Hoy y en Cronología es un dibujo con frases fijas, no IA, así que se queda aunque desactives la IA. Chatear con ella es hablar con Bo, la IA de Moodbow: consulta **Hablar con Bo**.
 
 **Elegir otra mascota**
-**Yo → Elige tu mascota** muestra las {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} mascotas. En las versiones más recientes,{pending:app_pet_room} si no tienes Plus,{/pending} también puedes tocar la huella que aparece sobre tu mascota en Hoy. Cualquiera puede echar un vistazo: toca una mascota para verla en grande, y toca los ánimos para ver cómo reacciona. Para hacerla tuya, toca el botón de debajo.{pending:paws_live} Arriba, **Todas las mascotas** y **Mis mascotas** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}tu primera mascota{/pending} y las que adoptaste) están junto a un menú para ordenar: **Popularidad**, **Precio** o **Nombre**. Las mascotas nuevas en Moodbow llevan la etiqueta **Nueva**. En **Mis mascotas**, y con Plus (que no tiene pestañas), puedes ordenar por **Popularidad** o **Nombre**.{/pending}
+**Yo → Elige tu mascota** muestra las {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} mascotas. En las versiones más recientes, también puedes tocar la huella que aparece junto a tu mascota en Hoy. Cualquiera puede echar un vistazo: toca una mascota para verla en grande, y toca los ánimos para ver cómo reacciona. Para hacerla tuya, toca el botón de debajo.{pending:paws_live} Arriba, **Todas las mascotas** y **Mis mascotas** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}tu primera mascota{/pending} y las que adoptaste) están junto a un menú para ordenar: **Popularidad**, **Precio** o **Nombre**. Las mascotas nuevas en Moodbow llevan la etiqueta **Nueva**. En **Mis mascotas**, y con Plus (que no tiene pestañas), puedes ordenar por **Popularidad** o **Nombre**.{/pending}
 
 {pending:!paws_live}Elegir una mascota distinta de Bo es parte de **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi{pending:app_two_two}, Arco, Yuzu, Wisp, Sunny, Tsuki, Hazel, Otto, Kiki, Rosie, Juni, Suki, Mango y Hachi{/pending}{pending:!app_two_two} y Arco{/pending}. Sin Plus, el botón abre Moodbow Plus.{/pending}{pending:paws_live}**Adoptar mascotas con patitas**
 {pending:!app_two_two}Bo es siempre tu primera mascota. A las demás puedes adoptarlas con patitas.{/pending}{pending:app_two_two}Tu primera mascota siempre es tuya. A las demás puedes adoptarlas con patitas. Si ya usabas Moodbow, recibes 3 patitas de regalo al actualizar.{/pending}
@@ -25,7 +25,7 @@ Con **Moodbow Plus** tienes todas las mascotas a la vez{pending:app_pet_room}, y
 Tus patitas y tus mascotas pertenecen a tu cuenta. Para no perderlas si pierdes o cambias de teléfono, añade un correo: consulta **Guardar una copia de tu diario**.{/pending}
 
 {pending:app_pet_room}**La habitación de tu mascota**
-En las versiones más recientes de la app, tu mascota tiene su propia habitación. En el chat, toca el botón de la casita, arriba a la derecha, o elige **La habitación de …** en el menú de al lado.
+En las versiones más recientes de la app, tu mascota tiene su propia habitación. En **Hoy**, toca el botón de la casita, junto a tu mascota. En el chat, el botón está arriba a la derecha, y **La habitación de …** está en el menú de al lado. En **Elige tu mascota**, toca una de tus mascotas y luego el botón de la casita en su imagen. Con Plus, esto funciona con todas las mascotas.
 
 - **Cosas:** cada mascota tiene 10 propias, para ponerse, sostener o tener cerca. Vienen en dos conjuntos, y puedes combinarlos. Sin Plus, cada cosa cuesta 2 patitas.
 - **Colores:** cada mascota tiene 3. El primero es gratis. Sin Plus, los otros dos cuestan 7 patitas cada uno.
@@ -34,13 +34,13 @@ En las versiones más recientes de la app, tu mascota tiene su propia habitació
 
 Toca cosas y colores para probarlos, todos los que quieras. Luego toca el botón que indica el precio para conseguirlos todos a la vez. Solo ese botón usa patitas. Primero, la mascota tiene que ser tuya. Lo que consigues se queda contigo. Con Plus no necesitas patitas: todas las mascotas están ahí para ti, con todas sus cosas y sus colores. Solo toca **Usar**.
 
-Toca **Usar** para ponerle algo a tu mascota. Las cosas se ven en la habitación, en el chat y en Hoy. Los colores también se ven ahí, y además en Cronología, en la barra inferior y en Yo. **Elige tu mascota** siempre muestra las mascotas con sus colores habituales. Lo que llevan puesto tus mascotas se guarda en este teléfono, así que en un teléfono nuevo toca **Usar** otra vez. No cuesta nada.
+Toca **Usar** para ponerle algo a tu mascota. Las cosas se ven en la habitación, en el chat y en Hoy. Los colores también se ven ahí, y además en Cronología, en la barra inferior y en Yo. Las imágenes pequeñas de **Elige tu mascota** siempre muestran las mascotas con sus colores habituales. Lo que llevan puesto tus mascotas se guarda en este teléfono, así que en un teléfono nuevo toca **Usar** otra vez. No cuesta nada.
 
 Para conseguir algo necesitas conexión. Para ponérselo, no.
 
-Cuando un día es difícil, la habitación muestra solo a tu mascota y, con Plus, {pending:app_pet_feelings}**Emociones** y {/pending}**Tono**.
+Cuando un día es difícil, la habitación muestra solo a tu mascota y, con Plus, {pending:app_pet_feelings}**Emociones** y {/pending}**Tono**. En un día así, el botón de la casita solo está en el chat.
 
-La habitación se abre desde el chat, así que la IA tiene que estar activada. Lo que lleva puesto tu mascota se sigue viendo con la IA desactivada.{/pending}
+Las cosas y los colores funcionan también con la IA desactivada. Para el resto de la habitación, la IA tiene que estar activada.{/pending}
 
 La cara de tu mascota aparece en el centro de la barra inferior, y su nombre aparece en el chat. {pending:!paws_live}Tu elección se guarda para tu cuenta en este teléfono. En un teléfono nuevo empiezas con Bo hasta que vuelvas a elegir.{/pending}{pending:paws_live}Tu elección se guarda para tu cuenta en este teléfono. En un teléfono nuevo empiezas con {pending:!app_two_two}Bo{/pending}{pending:app_two_two}tu primera mascota{/pending}. Las mascotas que adoptaste con patitas siguen siendo tuyas, así que puedes volver a elegirlas sin coste.{/pending}
 
