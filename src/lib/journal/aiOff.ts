@@ -7,7 +7,7 @@ import { SAVE_WAIT_MS, withTimeout } from "@/lib/ui/withTimeout";
 // - nothing here turns AI on (Me's switch, Insights' invitation, Bo's yes), so an on and an off can't overtake each other;
 // - nothing here sends anything to the AI (Reflect, Your week, Bo): the server refuses that only once the off is saved.
 // In this tab's memory only.
-export type AiOff = { withdrawalOnly: boolean; answer: Promise<AiOffAnswer> };
+export type AiOff = { uid: string; withdrawalOnly: boolean; answer: Promise<AiOffAnswer> };
 type Change = AiOff | "on" | null;
 let out: Change = null;
 const listeners = new Set<() => void>();
@@ -24,10 +24,11 @@ const subscribe = (l: () => void) => {
 export const useAiChange = () => useSyncExternalStore<Change>(subscribe, () => out, () => null);
 
 // The off this tab just saved, for a minute: Me reads the account first and then waits on Plus and Bo, so a page read
-// before the off can still arrive after its answer. withdrawn: its withdrawal was recorded too.
+// before the off can still arrive after its answer. withdrawn: its withdrawal was recorded too. uid: whose it is, as
+// signing out and in again is a page change in the same tab.
 const JUST_SAVED_MS = 60_000;
-let lastOff: { at: number; withdrawn: boolean } | null = null;
-export const aiOffJustSaved = () => (lastOff && performance.now() - lastOff.at < JUST_SAVED_MS ? lastOff : null);
+let lastOff: { uid: string; at: number; withdrawn: boolean } | null = null;
+export const aiOffJustSaved = (uid: string) => (lastOff?.uid === uid && performance.now() - lastOff.at < JUST_SAVED_MS ? lastOff : null);
 // Called as an on is sent, not when it's answered: one whose answer is lost may still have been saved.
 export const forgetAiOff = () => {
   lastOff = null;
@@ -51,12 +52,12 @@ async function ask(locale: string, withdrawalOnly: boolean): Promise<AiOffAnswer
 }
 
 // Off; withdrawalOnly: AI is off already, only its withdrawal is still to be recorded. Me reads the answer (AiSettings).
-export function sendAiOff(locale: string, withdrawalOnly: boolean): void {
+export function sendAiOff(uid: string, locale: string, withdrawalOnly: boolean): void {
   const answer = ask(locale, withdrawalOnly);
-  set({ withdrawalOnly, answer });
+  set({ uid, withdrawalOnly, answer });
   void answer.then((result) => {
     // AI is off also when only the withdrawal failed.
-    if (result.ok || ("aiEnabled" in result && !result.aiEnabled)) lastOff = { at: performance.now(), withdrawn: result.ok };
+    if (result.ok || ("aiEnabled" in result && !result.aiEnabled)) lastOff = { uid, at: performance.now(), withdrawn: result.ok };
     set(null);
   });
 }
