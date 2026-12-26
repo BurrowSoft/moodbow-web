@@ -16,7 +16,7 @@ Với Plus{pending:paws_live} hoặc bằng dấu chân{/pending}, bạn có th�
 
 Trong các phiên bản mới hơn của ứng dụng:
 - Menu ở góc trên bên phải của cuộc trò chuyện có các tùy chọn sau: **Cảm xúc thú cưng**, **Giữ … ở trên**, **Ẩn …** và **Đổi thú cưng**.{pending:app_save_chat} Trong đó cũng có **Lưu cuộc trò chuyện hôm nay**.{/pending}{pending:app_two_two} Ở đó bạn cũng có thể bật hoặc tắt **Cho … đọc các check-in và bài viết gần đây của mình**.{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- Nút hình ngôi nhà bên cạnh menu đó mở phòng của thú cưng: phụ kiện và màu sắc của nó, và nếu có Plus thì có thêm cảm xúc và cách nó trò chuyện. Xem **Thú cưng của bạn**.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- Nút hình ngôi nhà bên cạnh menu đó mở phòng của thú cưng: phụ kiện và màu sắc của nó, và nếu có Plus thì có thêm {pending:app_pet_feelings}cảm xúc và {/pending}cách nó trò chuyện. Xem **Thú cưng của bạn**.{/pending}{/pending}
 {pending:app_two_two}- Chạm vào một tin nhắn để xem ngày và giờ của tin nhắn đó.{/pending}
 - Chạm hai lần vào một tin nhắn để thêm trái tim, và chạm hai lần nữa để xóa. Trái tim chỉ có trên điện thoại này và không nằm trong bản xuất dữ liệu của bạn. Nếu bạn đăng xuất, trái tim sẽ bị xóa.{/pending}
 

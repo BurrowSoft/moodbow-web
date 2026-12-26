@@ -16,7 +16,7 @@ Avec Plus{pending:paws_live}, ou avec des pattes{/pending}, vous pouvez choisir 
 
 Dans les versions plus récentes de l'app :
 - Le menu en haut à droite de la discussion contient ces options : **Afficher ses émotions**, **Garder … en haut**, **Masquer …** et **Changer de compagnon**.{pending:app_save_chat} Il propose aussi **Enregistrer la discussion du jour**.{/pending}{pending:app_two_two} Vous pouvez aussi y activer ou désactiver **Laisser … lire mes derniers bilans et notes**.{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- À côté, le bouton avec la petite maison ouvre la chambre de votre compagnon : ses accessoires et ses couleurs et, avec Plus, ses émotions et sa façon de parler. Voir **Votre compagnon**.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- À côté, le bouton avec la petite maison ouvre la chambre de votre compagnon : ses accessoires et ses couleurs et, avec Plus, {pending:app_pet_feelings}ses émotions et {/pending}sa façon de parler. Voir **Votre compagnon**.{/pending}{/pending}
 {pending:app_two_two}- Touchez un message pour voir son jour et son heure.{/pending}
 - Touchez deux fois un message pour y mettre un cœur, et encore deux fois pour le retirer. Les cœurs restent uniquement sur ce téléphone et ne font pas partie de votre export. Si vous vous déconnectez, ils sont supprimés.{/pending}
 

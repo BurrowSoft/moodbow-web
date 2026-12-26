@@ -16,7 +16,7 @@ Con Plus{pending:paws_live}, o con patitas{/pending}, puedes elegir otra mascota
 
 En las versiones más recientes de la app:
 - El menú de arriba a la derecha del chat tiene estas opciones: **Ver sus emociones**, **Mantener a … arriba**, **Ocultar a …** y **Cambiar de mascota**.{pending:app_save_chat} También tiene **Guardar el chat de hoy**.{/pending}{pending:app_two_two} Ahí también puedes activar o desactivar **Dejar que … lea mis registros y entradas recientes**.{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- El botón de la casita, al lado del menú, abre la habitación de tu mascota: sus cosas y sus colores y, con Plus, sus emociones y su forma de hablar. Consulta **Tu mascota**.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- El botón de la casita, al lado del menú, abre la habitación de tu mascota: sus cosas y sus colores y, con Plus, {pending:app_pet_feelings}sus emociones y {/pending}su forma de hablar. Consulta **Tu mascota**.{/pending}{/pending}
 {pending:app_two_two}- Toca un mensaje para ver su día y su hora.{/pending}
 - Toca dos veces un mensaje para ponerle un corazón, y otras dos para quitarlo. Los corazones se quedan solo en este teléfono y no forman parte de tu exportación. Si cierras sesión, se borran.{/pending}
 

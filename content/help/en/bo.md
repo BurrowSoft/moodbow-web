@@ -16,7 +16,7 @@ With Plus{pending:paws_live}, or with paws{/pending}, you can choose another pet
 
 In newer versions of the app:
 - The menu at the top right of the chat has these options: **Show feelings**, **Keep … at the top**, **Hide …** and **Change pet**.{pending:app_save_chat} It also has **Save today's chat**.{/pending}{pending:app_two_two} You can also turn **Let … read my recent check-ins and entries** on or off there.{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- The house button next to it opens your pet's Room: its things and colours and, with Plus, its feelings and how it talks. See **Your pet**.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- The house button next to it opens your pet's Room: its things and colours and, with Plus, {pending:app_pet_feelings}its feelings and {/pending}how it talks. See **Your pet**.{/pending}{/pending}
 {pending:app_two_two}- Tap a message to see its day and time.{/pending}
 - Double-tap a message to put a heart on it, and again to remove it. Hearts stay on this phone only and aren't part of your export. If you sign out, they're removed.{/pending}
 

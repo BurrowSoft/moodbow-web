@@ -16,7 +16,7 @@ Con Plus{pending:paws_live} o con le zampette{/pending} puoi scegliere un'altra 
 
 Nelle versioni più recenti dell'app:
 - Il menu in alto a destra nella chat ha queste opzioni: **Vedi le sue emozioni**, **Tieni … in alto**, **Nascondi …** e **Cambia mascotte**.{pending:app_save_chat} Ha anche **Salva la chat di oggi**.{/pending}{pending:app_two_two} Lì puoi anche attivare o disattivare **Lascia che … legga i miei check-in e le mie pagine recenti**.{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- Accanto, il pulsante con la casetta apre la stanza della tua mascotte: le sue cose e i suoi colori e, con Plus, le sue emozioni e il suo modo di parlare. Vedi **La tua mascotte**.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- Accanto, il pulsante con la casetta apre la stanza della tua mascotte: le sue cose e i suoi colori e, con Plus, {pending:app_pet_feelings}le sue emozioni e {/pending}il suo modo di parlare. Vedi **La tua mascotte**.{/pending}{/pending}
 {pending:app_two_two}- Tocca un messaggio per vedere il giorno e l'ora.{/pending}
 - Tocca due volte un messaggio per metterci un cuore, e altre due per toglierlo. I cuori restano solo su questo telefono e non fanno parte della tua esportazione. Se esci dall'account, vengono rimossi.{/pending}
 
