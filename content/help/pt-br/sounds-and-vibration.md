@@ -4,7 +4,7 @@ summary: Um som suave e uma vibração leve quando você faz o check-in, e como 
 topic: Settings
 pt-BR-draft: true
 ---
-{pending:app_two_two}No app, o Moodbow toca um som suave com uma vibração leve quando você salva um check-in{pending:app_bo_two} e, onde o Bo está disponível, no cantinho do seu pet quando ele responde e quando você coloca um coração em uma mensagem{/pending}.
+{pending:app_two_two}No app, o Moodbow toca um som suave com uma vibração leve quando você salva um check-in{pending:app_bo_two} e, onde o Bo está disponível, na conversa quando seu pet responde e quando você coloca um coração em uma mensagem{/pending}.
 
 Para desligar, abra **Perfil**: **Sons e vibração** tem um card próprio, logo abaixo de **Lembrete diário**. Uma só chave vale para os dois, e ela começa ligada.
 

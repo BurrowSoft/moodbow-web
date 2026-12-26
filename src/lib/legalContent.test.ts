@@ -486,3 +486,91 @@ describe("the 1.4.0 privacy lines", () => {
     expect(appOnly).not.toContain("to work out the tax");
   });
 });
+
+// The app's 2.3 (the owner's OK, 25 Dec): each new piece shows only with its own condition, in English and Spanish, whatever
+// else is live. Each is checked with the words around it, so a piece in the wrong place fails too.
+describe("the 2.3 privacy lines", () => {
+  // As text: the name spans out, and the renderer's &#39; back to an apostrophe.
+  const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("").split("&#39;").join("'");
+
+  // on: with the condition; off: what stands there without it, where that's one fixed sentence.
+  const PIECES: Record<"en" | "es", { id: "app_pet_room" | "app_bo_pictures"; on: string; off?: string }[]> = {
+    en: [
+      { id: "app_pet_room", on: "the pets you've got with paws, the colours and things you've got for them, and your paws:", off: "the pets you've got with paws, and your paws:" },
+      { id: "app_pet_room", on: "the hearts you put on messages, which colours and things your pets have on" },
+      { id: "app_bo_pictures", on: ", the copies your phone keeps of pictures you sent Bo (§4)" },
+      {
+        id: "app_bo_pictures",
+        on: "it goes to Anthropic for that reply only. Location and other hidden details are removed before it's sent. We don't keep the picture on our servers; your conversation only shows that a message had one. In the app, the phone you sent it from keeps its own copy, so you can still see it in the chat.",
+        off: "it goes to Anthropic for that reply only. We don't keep the picture; your conversation only shows that a message had one.",
+      },
+      { id: "app_bo_pictures", on: "Signing out doesn't delete it, but the app shows it only to your account." },
+    ],
+    es: [
+      { id: "app_pet_room", on: "las mascotas que conseguiste con patitas, los colores y las cosas que conseguiste para ellas, y tus patitas:", off: "las mascotas que conseguiste con patitas, y tus patitas:" },
+      { id: "app_pet_room", on: "los corazones que pones en los mensajes, qué colores y cosas llevan tus mascotas" },
+      { id: "app_bo_pictures", on: ", las copias que tu teléfono guarda de las fotos que enviaste a Bo (§4)" },
+      {
+        id: "app_bo_pictures",
+        on: "va a Anthropic solo para esa respuesta. La ubicación y otros datos ocultos se quitan antes de enviarla. No guardamos la foto en nuestros servidores; tu conversación solo muestra que un mensaje tenía una. En la app, el teléfono desde el que la enviaste guarda su propia copia, para que puedas seguir viéndola en el chat.",
+        off: "va a Anthropic solo para esa respuesta. No guardamos la foto; tu conversación solo muestra que un mensaje tenía una.",
+      },
+      { id: "app_bo_pictures", on: "Cerrar sesión no la elimina, pero la app solo la muestra a tu cuenta." },
+    ],
+  };
+  it.each(["en", "es"] as const)("%s: what the Room keeps, and the copies of pictures sent to Bo, only with their own condition", (language) => {
+    const text = legalSource("privacy", language);
+    for (const { id, on, off } of PIECES[language]) {
+      // Whatever else is live: nothing, or everything.
+      for (const rest of [false, true]) {
+        const at = (met: boolean) => words(renderLegal(text, (one) => (one === id ? met : rest), null).html);
+        expect(at(true).split(on), `${id}, the rest ${rest}: ${on}`).toHaveLength(2);
+        expect(at(false), `${id}, the rest ${rest}: ${on}`).not.toContain(on);
+        if (!off) continue;
+        expect(at(false).split(off), `${id}, the rest ${rest}: ${off}`).toHaveLength(2);
+        expect(at(true), `${id}, the rest ${rest}: ${off}`).not.toContain(off);
+      }
+      expect(words(renderLegal(text, undefined, null).html).includes(on), `today: ${on}`).toBe(isPendingMet(id));
+    }
+  });
+
+  // Pictures in the journal: one paragraph in three versions, never two at once. Letters' never comes without entries'
+  // (conditions.test).
+  const PICTURES = {
+    en: {
+      moments: "<strong>Pictures in your moments (Moodbow Plus):</strong> If you add pictures to a moment, they're stored with your journal",
+      entries: "<strong>Pictures in your entries (Moodbow Plus):</strong> If you add pictures to an entry, they're stored with your journal",
+      letters: "<strong>Pictures in your entries and letters (Moodbow Plus):</strong> If you add pictures to an entry or a letter to future you, they're stored with your journal",
+      gone: "When you delete a picture, its entry or your account, it disappears",
+      goneLetter: "When you delete a picture, its entry, its letter or your account, it disappears",
+    },
+    es: {
+      moments: "<strong>Fotos en tus momentos (Moodbow Plus):</strong> si añades fotos a un momento, se guardan con tu diario",
+      entries: "<strong>Fotos en tus entradas (Moodbow Plus):</strong> si añades fotos a una entrada, se guardan con tu diario",
+      letters: "<strong>Fotos en tus entradas y cartas (Moodbow Plus):</strong> si añades fotos a una entrada o a una carta para tu yo del futuro, se guardan con tu diario",
+      gone: "Cuando eliminas una foto, su entrada o tu cuenta, desaparece",
+      goneLetter: "Cuando eliminas una foto, su entrada, su carta o tu cuenta, desaparece",
+    },
+  };
+  it.each(["en", "es"] as const)("%s: the pictures' paragraph is about moments, then entries, then entries and letters", (language) => {
+    const text = legalSource("privacy", language);
+    const c = PICTURES[language];
+    const versions = [c.moments, c.entries, c.letters];
+    const goneLines = [c.gone, c.goneLetter];
+    const shows = (met?: (id: string) => boolean) => {
+      const html = words(renderLegal(text, met, null).html);
+      return [versions.filter((v) => html.includes(v)), goneLines.filter((g) => html.includes(g))];
+    };
+    // Whatever else is live: nothing but the pictures themselves, or everything.
+    for (const rest of [false, true]) {
+      const at = (entries: boolean, letters: boolean) =>
+        shows((id) => (id === "entry_pictures_live" ? entries : id === "letter_pictures_live" ? letters : rest || id === "app_pictures"));
+      expect(at(false, false), `the rest ${rest}`).toEqual([[c.moments], [c.gone]]);
+      expect(at(true, false), `the rest ${rest}`).toEqual([[c.entries], [c.gone]]);
+      expect(at(true, true), `the rest ${rest}`).toEqual([[c.letters], [c.goneLetter]]);
+    }
+    // Today, by the flags.
+    const entries = conditionMet("entry-pictures-live"), letters = conditionMet("letter-pictures-live");
+    expect(shows()).toEqual([[letters ? c.letters : entries ? c.entries : c.moments], [letters ? c.goneLetter : c.gone]]);
+  });
+});

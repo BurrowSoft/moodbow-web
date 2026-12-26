@@ -4,7 +4,7 @@ summary: Un sonido suave y una vibración ligera al hacer un registro, y cómo d
 topic: Settings
 es-draft: true
 ---
-{pending:app_two_two}En la app, Moodbow reproduce un sonido suave con una vibración ligera cuando guardas un registro{pending:app_bo_two} y, donde Bo está disponible, en el espacio de tu mascota cuando responde y cuando pones un corazón en un mensaje{/pending}.
+{pending:app_two_two}En la app, Moodbow reproduce un sonido suave con una vibración ligera cuando guardas un registro{pending:app_bo_two} y, donde Bo está disponible, en el chat cuando tu mascota responde y cuando pones un corazón en un mensaje{/pending}.
 
 Para desactivarlos, abre **Yo**: **Sonidos y vibración** tiene su propia tarjeta, justo debajo de **Recordatorio diario**. Un solo interruptor controla los dos, y al principio está activado.
 

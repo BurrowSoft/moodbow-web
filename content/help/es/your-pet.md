@@ -24,13 +24,31 @@ Con **Moodbow Plus** tienes todas las mascotas a la vez.
 
 Tus patitas y tus mascotas pertenecen a tu cuenta. Para no perderlas si pierdes o cambias de teléfono, añade un correo: consulta **Guardar una copia de tu diario**.{/pending}
 
+{pending:app_pet_room}**La habitación de tu mascota**
+En las versiones más recientes de la app, tu mascota tiene su propia habitación. En el chat, toca el botón de la casita, arriba a la derecha, o elige **La habitación de …** en el menú de al lado.
+
+- **Cosas:** cada mascota tiene 10 propias, para ponerse, sostener o tener cerca. Vienen en dos conjuntos, y puedes combinarlos. Cada cosa cuesta 3 patitas.
+- **Colores:** cada mascota tiene 3. El primero es gratis, y los otros dos cuestan 7 patitas cada uno.
+- **Emociones:** con Plus, tu mascota tiene seis más: Amor, Orgullo, Curiosidad, Sorpresa, Sueño y Aquí contigo. Pueden aparecer cuando te responde.
+- **Tono:** con Plus, eliges cómo te habla tu mascota: con un tono cálido, directo o breve. Es la misma opción que **Tono** en **Yo**. Ahí, el tono también define cómo suenan tus reflexiones, con o sin Plus, y tu informe semanal.
+
+Para conseguir una cosa o un color, tócalo y luego toca el botón que indica el precio. Solo ese botón usa patitas. Primero, la mascota tiene que ser tuya. Lo que consigues se queda contigo. Con Plus tienes todas las mascotas, pero las cosas y los colores siguen costando patitas.
+
+Toca **Usar** para ponerle algo a tu mascota. Las cosas se ven en la habitación, en el chat y en Hoy. Los colores también se ven ahí, y además en Cronología, en la barra inferior y en Yo. **Elige tu mascota** siempre muestra las mascotas con sus colores habituales. Lo que llevan puesto tus mascotas se guarda en este teléfono, así que en un teléfono nuevo toca **Usar** otra vez. No cuesta nada.
+
+Para conseguir algo necesitas conexión. Para ponérselo, no.
+
+Cuando un día es difícil, la habitación muestra solo a tu mascota y, con Plus, **Emociones** y **Tono**.
+
+La habitación se abre desde el chat, así que la IA tiene que estar activada. Lo que lleva puesto tu mascota se sigue viendo con la IA desactivada.{/pending}
+
 La cara de tu mascota aparece en el centro de la barra inferior, y su nombre aparece en el chat. {pending:!paws_live}Tu elección se guarda para tu cuenta en este teléfono. En un teléfono nuevo empiezas con Bo hasta que vuelvas a elegir.{/pending}{pending:paws_live}Tu elección se guarda para tu cuenta en este teléfono. En un teléfono nuevo empiezas con {pending:!app_two_two}Bo{/pending}{pending:app_two_two}tu primera mascota{/pending}. Las mascotas que adoptaste con patitas siguen siendo tuyas, así que puedes volver a elegirlas sin coste.{/pending}
 
 **Ocultar a tu mascota**
-En las versiones más recientes de la app, activa **Ocultar a …** en **Yo** o en el menú de arriba a la derecha de su espacio. Solo desaparece la imagen. Los textos se quedan.
+En las versiones más recientes de la app, activa **Ocultar a …** en **Yo** o en el menú de arriba a la derecha del chat. Solo desaparece la imagen. Los textos se quedan.
 
 **Si Plus termina**
-{pending:!paws_live}Tu mascota vuelve a ser Bo. Si Plus vuelve, también vuelve la mascota que elegiste.{/pending}{pending:paws_live}Tus patitas y las mascotas que adoptaste con ellas siguen siendo tuyas. Si tu mascota no es una de ellas, vuelve a ser {pending:!app_two_two}Bo{/pending}{pending:app_two_two}tu primera mascota{/pending}. Si Plus vuelve, también vuelve la mascota que elegiste.{/pending}
+{pending:!paws_live}Tu mascota vuelve a ser Bo. Si Plus vuelve, también vuelve la mascota que elegiste.{/pending}{pending:paws_live}Tus patitas y las mascotas que adoptaste con ellas siguen siendo tuyas.{pending:app_pet_room} Sus colores y sus cosas también.{/pending} Si tu mascota no es una de ellas, vuelve a ser {pending:!app_two_two}Bo{/pending}{pending:app_two_two}tu primera mascota{/pending}. Si Plus vuelve, también vuelve la mascota que elegiste.{pending:app_pet_room} Los colores y las cosas que conseguiste para tus otras mascotas también se conservan, y los recuperarás cuando vuelvas a tener esa mascota. Sin Plus, tu mascota vuelve a sus emociones habituales y a su tono cálido de siempre.{/pending}{/pending}
 
 Contamos, en totales diarios sin ningún vínculo contigo ni con tu teléfono, qué mascotas se miran, se eligen y se muestran cada día, y cuáles llevan a Plus, y cuántas veces se oculta la mascota o se vuelve a mostrar.
 

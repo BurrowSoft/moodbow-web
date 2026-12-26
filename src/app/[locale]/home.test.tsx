@@ -148,6 +148,24 @@ describe("Home page", () => {
     }
   });
 
+  // Moodbow 2.3: the same line, on the same gates, names your pet's Room once app-pet-room is met.
+  it("2.3: the line names your pet's Room once app-pet-room is met, in place of 2.0's words", async () => {
+    const shown = ["web-journal-live", "play-live", "appstore-live", "app-bo-two", "ai-live"];
+    met = [...shown, "app-pet-room"];
+    await renderHome();
+    const line = screen.getByTestId("home-new-bo2");
+    expect(line).toHaveTextContent(h.newRoom);
+    expect(line).not.toHaveTextContent(h.newBo2);
+    expect(screen.getByTestId("home-stores").contains(line), "under the badges").toBe(true);
+    // AI off, or 2.0 not out: no line, the Room or not.
+    for (const off of ["app-bo-two", "ai-live"]) {
+      cleanup();
+      met = [...shown.filter((id) => id !== off), "app-pet-room"];
+      await renderHome();
+      expect(screen.queryByTestId("home-new-bo2"), off).toBeNull();
+    }
+  });
+
   // Meet Bo (UX, 14 Dec): on the same gates as 2.0's line, between the hero and the feature blocks.
   it("Meet Bo: only with 2.0's line, after the hero and before the features", async () => {
     const launched = ["web-journal-live", "play-live", "appstore-live"];

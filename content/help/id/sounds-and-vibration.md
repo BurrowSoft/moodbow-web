@@ -3,7 +3,7 @@ title: Suara dan getaran
 summary: Suara lembut dan getaran ringan saat kamu check-in, dan cara mematikannya.
 topic: Settings
 ---
-{pending:app_two_two}Di aplikasi, Moodbow memutar suara lembut dengan getaran ringan saat kamu menyimpan check-in{pending:app_bo_two}, dan, di tempat Bo tersedia, di ruang peliharaanmu saat ia membalas dan saat kamu memberi tanda hati pada pesan{/pending}.
+{pending:app_two_two}Di aplikasi, Moodbow memutar suara lembut dengan getaran ringan saat kamu menyimpan check-in{pending:app_bo_two}, dan, di tempat Bo tersedia, di obrolan saat peliharaanmu membalas dan saat kamu memberi tanda hati pada pesan{/pending}.
 
 Untuk mematikannya, buka **Saya**: **Suara dan getaran** punya kartunya sendiri, tepat di bawah **Pengingat harian**. Satu tombol untuk keduanya, dan awalnya aktif.
 

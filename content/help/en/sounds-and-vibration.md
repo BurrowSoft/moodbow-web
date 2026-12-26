@@ -3,7 +3,7 @@ title: Sounds and vibration
 summary: A soft sound and a light vibration when you check in, and how to turn them off.
 topic: Settings
 ---
-{pending:app_two_two}In the app, Moodbow plays a soft sound with a light vibration when you save a check-in{pending:app_bo_two}, and, where Bo is available, in your pet's room when it replies and when you put a heart on a message{/pending}.
+{pending:app_two_two}In the app, Moodbow plays a soft sound with a light vibration when you save a check-in{pending:app_bo_two}, and, where Bo is available, in the chat when your pet replies and when you put a heart on a message{/pending}.
 
 To turn them off, open **Me**: **Sounds and vibration** has its own card, just below **Daily reminder**. One switch covers both, and it's on to start with.
 

@@ -4,7 +4,7 @@ summary: Un suono leggero e una breve vibrazione quando fai il check-in, e come 
 topic: Settings
 it-draft: true
 ---
-{pending:app_two_two}Nell'app, Moodbow riproduce un suono leggero con una breve vibrazione quando salvi un check-in{pending:app_bo_two} e, dove Bo è disponibile, nella stanza della tua mascotte quando risponde e quando metti un cuore su un messaggio{/pending}.
+{pending:app_two_two}Nell'app, Moodbow riproduce un suono leggero con una breve vibrazione quando salvi un check-in{pending:app_bo_two} e, dove Bo è disponibile, nella chat quando la tua mascotte risponde e quando metti un cuore su un messaggio{/pending}.
 
 Per disattivarli, apri **Profilo**: **Suoni e vibrazione** ha una sua scheda, subito sotto **Promemoria giornaliero**. Un solo interruttore vale per entrambi, ed è attivo all'inizio.
 

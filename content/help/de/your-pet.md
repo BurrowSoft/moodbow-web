@@ -24,13 +24,31 @@ Mit **Moodbow Plus** hast du alle Begleiter auf einmal.
 
 Deine Pfoten und deine Begleiter gehören zu deinem Konto. Damit du sie behältst, wenn du dein Handy verlierst oder wechselst, füge eine E-Mail hinzu: siehe **Dein Tagebuch sichern**.{/pending}
 
+{pending:app_pet_room}**Das Zimmer deines Begleiters**
+In neueren Versionen der App hat dein Begleiter ein eigenes Zimmer. Tippe im Chat oben rechts auf den Knopf mit dem Haus oder wähle im Menü daneben **…s Zimmer**.
+
+- **Sachen:** jeder Begleiter hat 10 eigene, zum Anziehen, zum Festhalten oder zum Danebenstellen. Es gibt sie in zwei Sets, und du kannst sie mischen. Jede Sache kostet 3 Pfoten.
+- **Farben:** jeder Begleiter hat 3. Die erste ist kostenlos, die anderen beiden kosten je 7 Pfoten.
+- **Gefühle:** mit Plus hat dein Begleiter sechs weitere: Geliebt, Stolz, Neugierig, Überrascht, Schläfrig und Für dich da. Sie können sich zeigen, wenn er dir antwortet.
+- **Ton:** mit Plus wählst du, wie dein Begleiter mit dir spricht: herzlich, direkt oder kurz. Es ist dieselbe Einstellung wie **Ton** unter **Ich**. Dort bestimmt sie auch, wie deine Reflexionen klingen, mit oder ohne Plus, und wie dein Wochenbericht klingt.
+
+Um eine Sache oder eine Farbe zu holen, tippe darauf und dann auf den Knopf, der den Preis nennt. Nur dieser Knopf verbraucht Pfoten. Der Begleiter muss dir schon gehören. Was du geholt hast, behältst du. Mit Plus hast du alle Begleiter, aber Sachen und Farben kosten trotzdem Pfoten.
+
+Tippe auf **Verwenden**, um deinem Begleiter etwas anzulegen. Sachen siehst du im Zimmer, im Chat und unter Heute. Farben siehst du auch dort und außerdem im Verlauf, in der unteren Leiste und unter Ich. **Wähle deinen Begleiter** zeigt die Begleiter immer in ihren gewohnten Farben. Was deine Begleiter tragen, wird auf diesem Handy gespeichert. Auf einem neuen Handy tippst du also noch einmal auf **Verwenden**. Das kostet nichts.
+
+Um etwas zu holen, brauchst du eine Verbindung. Zum Anlegen nicht.
+
+An einem schweren Tag zeigt das Zimmer nur deinen Begleiter und, mit Plus, **Gefühle** und **Ton**.
+
+Das Zimmer öffnest du vom Chat aus, deshalb muss die KI eingeschaltet sein. Was dein Begleiter trägt, siehst du auch, wenn die KI aus ist.{/pending}
+
 Das Gesicht deines Begleiters siehst du in der Mitte der unteren Leiste, seinen Namen im Chat. {pending:!paws_live}Deine Wahl wird für dein Konto auf diesem Handy gespeichert. Auf einem neuen Handy fängst du mit Bo an, bis du neu wählst.{/pending}{pending:paws_live}Deine Wahl wird für dein Konto auf diesem Handy gespeichert. Auf einem neuen Handy fängst du mit {pending:!app_two_two}Bo{/pending}{pending:app_two_two}deinem ersten Begleiter{/pending} an. Begleiter, die du mit Pfoten geholt hast, gehören weiter dir, also kannst du sie ohne Kosten wieder wählen.{/pending}
 
 **Deinen Begleiter ausblenden**
-In neueren Versionen der App schaltest du **… ausblenden** unter **Ich** ein, oder im Menü oben rechts in seinem Raum. Nur das Bild verschwindet. Die Texte bleiben.
+In neueren Versionen der App schaltest du **… ausblenden** unter **Ich** ein, oder im Menü oben rechts im Chat. Nur das Bild verschwindet. Die Texte bleiben.
 
 **Wenn Plus endet**
-{pending:!paws_live}Dein Begleiter wird wieder zu Bo. Wenn Plus zurückkommt, kommt auch der Begleiter zurück, den du gewählt hast.{/pending}{pending:paws_live}Deine Pfoten und die Begleiter, die du damit geholt hast, bleiben dir. Ist dein Begleiter keiner davon, wird er wieder zu {pending:!app_two_two}Bo{/pending}{pending:app_two_two}deinem ersten Begleiter{/pending}. Wenn Plus zurückkommt, kommt auch der Begleiter zurück, den du gewählt hast.{/pending}
+{pending:!paws_live}Dein Begleiter wird wieder zu Bo. Wenn Plus zurückkommt, kommt auch der Begleiter zurück, den du gewählt hast.{/pending}{pending:paws_live}Deine Pfoten und die Begleiter, die du damit geholt hast, bleiben dir.{pending:app_pet_room} Ihre Farben und Sachen auch.{/pending} Ist dein Begleiter keiner davon, wird er wieder zu {pending:!app_two_two}Bo{/pending}{pending:app_two_two}deinem ersten Begleiter{/pending}. Wenn Plus zurückkommt, kommt auch der Begleiter zurück, den du gewählt hast.{pending:app_pet_room} Auch Farben und Sachen, die du für deine anderen Begleiter geholt hast, bleiben erhalten und sind wieder da, sobald du den jeweiligen Begleiter wieder hast. Ohne Plus hat dein Begleiter wieder seine gewohnten Gefühle und spricht wieder in seinem gewohnten, herzlichen Ton.{/pending}{/pending}
 
 Wir zählen, in täglichen Summen ohne Verbindung zu dir oder deinem Handy, welche Begleiter jeden Tag angesehen, gewählt und gezeigt werden und welche zu Plus führen, und wie oft der Begleiter ausgeblendet oder wieder eingeblendet wird.
 
