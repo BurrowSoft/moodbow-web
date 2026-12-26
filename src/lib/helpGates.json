@@ -90,6 +90,14 @@
   ],
   "get-help-now": true,
   "getting-started": true,
+  "goals": [
+   {
+    "ids": [
+     "app_my_year"
+    ],
+    "then": true
+   }
+  ],
   "import": [
    {
     "ids": [
@@ -469,6 +477,14 @@
   ],
   "get-help-now": true,
   "getting-started": true,
+  "goals": [
+   {
+    "ids": [
+     "app_my_year"
+    ],
+    "then": true
+   }
+  ],
   "import": [
    {
     "ids": [
@@ -848,6 +864,14 @@
   ],
   "get-help-now": true,
   "getting-started": true,
+  "goals": [
+   {
+    "ids": [
+     "app_my_year"
+    ],
+    "then": true
+   }
+  ],
   "import": [
    {
     "ids": [
@@ -1227,6 +1251,14 @@
   ],
   "get-help-now": true,
   "getting-started": true,
+  "goals": [
+   {
+    "ids": [
+     "app_my_year"
+    ],
+    "then": true
+   }
+  ],
   "import": [
    {
     "ids": [
@@ -1606,6 +1638,14 @@
   ],
   "get-help-now": true,
   "getting-started": true,
+  "goals": [
+   {
+    "ids": [
+     "app_my_year"
+    ],
+    "then": true
+   }
+  ],
   "import": [
    {
     "ids": [
@@ -1985,6 +2025,14 @@
   ],
   "get-help-now": true,
   "getting-started": true,
+  "goals": [
+   {
+    "ids": [
+     "app_my_year"
+    ],
+    "then": true
+   }
+  ],
   "import": [
    {
     "ids": [
@@ -2364,6 +2412,14 @@
   ],
   "get-help-now": true,
   "getting-started": true,
+  "goals": [
+   {
+    "ids": [
+     "app_my_year"
+    ],
+    "then": true
+   }
+  ],
   "import": [
    {
     "ids": [
@@ -2743,6 +2799,14 @@
   ],
   "get-help-now": true,
   "getting-started": true,
+  "goals": [
+   {
+    "ids": [
+     "app_my_year"
+    ],
+    "then": true
+   }
+  ],
   "import": [
    {
     "ids": [
@@ -3122,6 +3186,14 @@
   ],
   "get-help-now": true,
   "getting-started": true,
+  "goals": [
+   {
+    "ids": [
+     "app_my_year"
+    ],
+    "then": true
+   }
+  ],
   "import": [
    {
     "ids": [
