@@ -474,5 +474,9 @@
   "letter-pictures-live": {
     "met": false,
     "what": "Privacy and Help (plans/evidence/photos/ux-photos-p2p3.md; plans/legal-photos-app-store-lines.md 3b, the owner's OK 25 Dec): pictures can be added to letters to future me too, on the web and in the app build people have (moodbow-app 082 on Production). Never met before entry-pictures-live: its texts sit inside that one's (conditions.test enforces it). Met in its own small PR, with the dated note at the top of the policy and its last-updated day."
+  },
+  "app-my-year": {
+    "met": false,
+    "what": "Privacy, the health data policy and Help (plans/legal-goals-lines.md part B, the owner's OK 26 Dec): the app version with the goals for the year (My 2027 and the years after it) is the build people have, and this is met before the app's my_year switch goes on in Production, so the text is there before anyone can make a goal. Shows the policy's paragraph after Letters to future you (en and es) and one item in the health data policy. Met in the release's own small PR, with the dated note at the top of the policy (B2) and its last-updated day."
   }
 }

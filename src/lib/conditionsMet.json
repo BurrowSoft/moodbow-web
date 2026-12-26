@@ -117,5 +117,6 @@
   "app-pet-room": false,
   "app-pet-feelings": false,
   "entry-pictures-live": false,
-  "letter-pictures-live": false
+  "letter-pictures-live": false,
+  "app-my-year": false
 }
