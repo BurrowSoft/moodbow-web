@@ -16,7 +16,7 @@ Mit Plus{pending:paws_live} oder mit Pfoten{/pending} kannst du in der App einen
 
 In neueren Versionen der App:
 - Das Menü oben rechts im Chat hat diese Optionen: **Seine Gefühle zeigen**, **… oben behalten**, **… ausblenden** und **Begleiter wechseln**.{pending:app_save_chat} Dort findest du auch **Heutigen Chat speichern**.{/pending}{pending:app_two_two} Dort kannst du auch **… meine letzten Check-ins und Einträge lesen lassen** ein- oder ausschalten.{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- Daneben öffnet der Knopf mit dem Haus das Zimmer deines Begleiters: seine Sachen und Farben und, mit Plus, seine Gefühle und wie er spricht. Siehe **Dein Begleiter**.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- Daneben öffnet der Knopf mit dem Haus das Zimmer deines Begleiters: seine Sachen und Farben und, mit Plus, {pending:app_pet_feelings}seine Gefühle und {/pending}wie er spricht. Siehe **Dein Begleiter**.{/pending}{/pending}
 {pending:app_two_two}- Tippe auf eine Nachricht, um ihren Tag und ihre Uhrzeit zu sehen.{/pending}
 - Tippe doppelt auf eine Nachricht, um ihr ein Herz zu geben, und noch einmal doppelt, um es zu entfernen. Herzen bleiben nur auf diesem Handy und sind nicht in deinem Export. Wenn du dich abmeldest, werden sie entfernt.{/pending}
 

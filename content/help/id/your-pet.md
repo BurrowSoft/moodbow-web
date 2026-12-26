@@ -28,7 +28,7 @@ Di aplikasi versi yang lebih baru, peliharaanmu punya kamar sendiri. Di obrolan,
 
 - **Barang:** tiap peliharaan punya 10 barang sendiri, untuk dipakai, dipegang, atau ditaruh di dekatnya. Barang-barang itu terbagi dalam dua set, dan kamu bisa memadukannya. Harga tiap barang 3 tapak.
 - **Warna:** tiap peliharaan punya 3 warna. Yang pertama gratis, dan dua lainnya harganya masing-masing 7 tapak.
-- **Perasaan:** dengan Plus, peliharaanmu punya enam perasaan lagi: Disayang, Bangga, Penasaran, Terkejut, Mengantuk, dan Ada untukmu. Perasaan ini bisa muncul saat ia membalas pesanmu.
+{pending:app_pet_feelings}- **Perasaan:** dengan Plus, peliharaanmu punya enam perasaan lagi: Disayang, Bangga, Penasaran, Terkejut, Mengantuk, dan Ada untukmu. Perasaan ini bisa muncul saat ia membalas pesanmu.{/pending}
 - **Nada:** dengan Plus, kamu memilih cara peliharaanmu berbicara denganmu: hangat, lugas, atau singkat. Pilihan ini sama dengan **Nada** di **Saya**. Di sana, nada juga menentukan gaya bahasa refleksimu, dengan atau tanpa Plus, dan laporan mingguanmu.
 
 Untuk mendapatkan barang atau warna, ketuk pilihanmu, lalu ketuk tombol yang menyebutkan harganya. Hanya tombol itu yang memakai tapak. Peliharaannya harus jadi milikmu dulu. Yang kamu dapatkan tetap milikmu. Dengan Plus, kamu punya semua peliharaan, tapi barang dan warna tetap butuh tapak.
@@ -37,7 +37,7 @@ Ketuk **Pakai** untuk memakaikan sesuatu pada peliharaanmu. Barang terlihat di k
 
 Untuk mendapatkan sesuatu, kamu butuh koneksi. Untuk memakaikannya, tidak perlu.
 
-Saat harimu berat, kamar hanya menampilkan peliharaanmu dan, dengan Plus, **Perasaan** dan **Nada**.
+Saat harimu berat, kamar hanya menampilkan peliharaanmu dan, dengan Plus, {pending:app_pet_feelings}**Perasaan** dan {/pending}**Nada**.
 
 Kamar dibuka dari obrolan, jadi AI harus menyala. Yang dipakai peliharaanmu tetap terlihat saat AI mati.{/pending}
 
@@ -47,7 +47,7 @@ Wajah peliharaanmu muncul di tengah bilah bawah, dan namanya muncul di obrolan. 
 Di aplikasi versi yang lebih baru, aktifkan **Sembunyikan …** di **Saya**, atau di menu kanan atas obrolan. Hanya gambarnya yang hilang. Teksnya tetap ada.
 
 **Jika Plus berakhir**
-{pending:!paws_live}Peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.{/pending}{pending:paws_live}Tapakmu dan peliharaan yang kamu adopsi dengannya tetap milikmu.{pending:app_pet_room} Begitu juga warna dan barangnya.{/pending} Jika peliharaanmu bukan salah satunya, ia kembali menjadi {pending:!app_two_two}Bo{/pending}{pending:app_two_two}peliharaan pertamamu{/pending}. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.{pending:app_pet_room} Warna dan barang yang kamu dapatkan untuk peliharaanmu yang lain juga tetap tersimpan, dan kembali saat kamu punya peliharaan itu lagi. Tanpa Plus, peliharaanmu kembali ke perasaannya yang biasa dan cara bicaranya yang hangat seperti semula.{/pending}{/pending}
+{pending:!paws_live}Peliharaanmu kembali menjadi Bo. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.{/pending}{pending:paws_live}Tapakmu dan peliharaan yang kamu adopsi dengannya tetap milikmu.{pending:app_pet_room} Begitu juga warna dan barangnya.{/pending} Jika peliharaanmu bukan salah satunya, ia kembali menjadi {pending:!app_two_two}Bo{/pending}{pending:app_two_two}peliharaan pertamamu{/pending}. Jika Plus kembali, peliharaan yang kamu pilih juga kembali.{pending:app_pet_room} Warna dan barang yang kamu dapatkan untuk peliharaanmu yang lain juga tetap tersimpan, dan kembali saat kamu punya peliharaan itu lagi. Tanpa Plus, peliharaanmu kembali ke {pending:app_pet_feelings}perasaannya yang biasa dan {/pending}cara bicaranya yang hangat seperti semula.{/pending}{/pending}
 
 Kami menghitung, dalam total harian tanpa kaitan dengan kamu atau ponselmu, peliharaan mana yang dilihat, dipilih, dan ditampilkan setiap hari, serta mana yang mengarah ke Plus, dan berapa kali peliharaan disembunyikan atau ditampilkan lagi.
 

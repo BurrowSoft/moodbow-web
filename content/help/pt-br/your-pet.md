@@ -29,7 +29,7 @@ Nas versões mais recentes do app, seu pet tem um quarto só dele. Na conversa, 
 
 - **Itens:** cada pet tem 10 só dele, para vestir, segurar ou deixar por perto. Os itens vêm em dois conjuntos, e você pode misturar os dois. Cada item custa 3 patinhas.
 - **Cores:** cada pet tem 3. A primeira é grátis, e as outras duas custam 7 patinhas cada.
-- **Emoções:** com o Plus, seu pet ganha mais seis: Amor, Orgulho, Curiosidade, Surpresa, Sono e Aqui com você. Elas podem aparecer quando ele responde a você.
+{pending:app_pet_feelings}- **Emoções:** com o Plus, seu pet ganha mais seis: Amor, Orgulho, Curiosidade, Surpresa, Sono e Aqui com você. Elas podem aparecer quando ele responde a você.{/pending}
 - **Tom:** com o Plus, você escolhe como seu pet fala com você: em um tom acolhedor, direto ou breve. É a mesma escolha de **Tom** em **Perfil**. Ali, o tom também define como soam suas reflexões, com ou sem o Plus, e seu relatório semanal.
 
 Para conseguir um item ou uma cor, toque no que você quer e depois no botão que mostra o preço. Só esse botão usa patinhas. Primeiro, o pet precisa ser seu. O que você conseguir fica com você. Com o Plus, você tem todos os pets, mas os itens e as cores continuam custando patinhas.
@@ -38,7 +38,7 @@ Toque em **Usar** para colocar algo no seu pet. Os itens aparecem no quarto, na 
 
 Para conseguir algo, você precisa de internet. Para colocar no pet, não.
 
-Quando um dia é difícil, o quarto mostra só o seu pet e, com o Plus, **Emoções** e **Tom**.
+Quando um dia é difícil, o quarto mostra só o seu pet e, com o Plus, {pending:app_pet_feelings}**Emoções** e {/pending}**Tom**.
 
 O quarto abre pela conversa, então a IA precisa estar ativada. O que seu pet está usando continua aparecendo com a IA desativada.{/pending}
 
@@ -48,7 +48,7 @@ O rosto do seu pet aparece no meio da barra de baixo, e o nome dele aparece na c
 Nas versões mais recentes do app, ative **Ocultar …** em **Perfil** ou no menu no alto da conversa, à direita. Só a imagem some. Os textos continuam.
 
 **Se o Plus terminar**
-{pending:!paws_live}Seu pet volta a ser o Bo. Se o Plus voltar, o pet que você escolheu volta também.{/pending}{pending:paws_live}Suas patinhas e os pets que você adotou com elas continuam seus.{pending:app_pet_room} As cores e os itens deles também.{/pending} Se o seu pet não for um deles, ele volta a ser {pending:!app_two_two}o Bo{/pending}{pending:app_two_two}seu primeiro pet{/pending}. Se o Plus voltar, o pet que você escolheu volta também.{pending:app_pet_room} As cores e os itens que você conseguiu para seus outros pets também ficam guardados e voltam quando você tiver esse pet de novo. Sem o Plus, seu pet volta às emoções habituais e ao tom acolhedor de sempre.{/pending}{/pending}
+{pending:!paws_live}Seu pet volta a ser o Bo. Se o Plus voltar, o pet que você escolheu volta também.{/pending}{pending:paws_live}Suas patinhas e os pets que você adotou com elas continuam seus.{pending:app_pet_room} As cores e os itens deles também.{/pending} Se o seu pet não for um deles, ele volta a ser {pending:!app_two_two}o Bo{/pending}{pending:app_two_two}seu primeiro pet{/pending}. Se o Plus voltar, o pet que você escolheu volta também.{pending:app_pet_room} As cores e os itens que você conseguiu para seus outros pets também ficam guardados e voltam quando você tiver esse pet de novo. Sem o Plus, seu pet volta {pending:app_pet_feelings}às emoções habituais e {/pending}ao tom acolhedor de sempre.{/pending}{/pending}
 
 Contamos, em totais diários sem ligação com você ou com seu celular, quais pets são vistos, escolhidos e mostrados a cada dia, e quais levam ao Plus, e quantas vezes o pet é ocultado ou mostrado de novo.
 

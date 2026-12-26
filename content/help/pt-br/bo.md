@@ -16,7 +16,7 @@ Com o Plus{pending:paws_live} ou com patinhas{/pending}, você pode escolher out
 
 Nas versões mais recentes do app:
 - O menu no alto da conversa, à direita, tem estas opções: **Ver emoções do pet**, **Manter … no topo**, **Ocultar …** e **Trocar de pet**.{pending:app_save_chat} Ele também tem **Salvar a conversa de hoje**.{/pending}{pending:app_two_two} Ali você também pode ativar ou desativar **Deixar … ler meus check-ins e anotações recentes**.{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- O botão da casinha, ao lado do menu, abre o quarto do seu pet: os itens e as cores dele e, com o Plus, as emoções e o jeito de falar. Veja **Seu pet**.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- O botão da casinha, ao lado do menu, abre o quarto do seu pet: os itens e as cores dele e, com o Plus, {pending:app_pet_feelings}as emoções e {/pending}o jeito de falar. Veja **Seu pet**.{/pending}{/pending}
 {pending:app_two_two}- Toque em uma mensagem para ver o dia e a hora dela.{/pending}
 - Toque duas vezes em uma mensagem para colocar um coração, e mais duas para tirar. Os corações ficam só neste celular e não entram na sua exportação. Se você sair da conta, eles são removidos.{/pending}
 

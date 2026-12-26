@@ -16,7 +16,7 @@ Dengan Plus{pending:paws_live} atau dengan tapak{/pending}, kamu bisa memilih pe
 
 Di aplikasi versi yang lebih baru:
 - Menu di kanan atas obrolan berisi opsi berikut: **Lihat perasaannya**, **Biarkan … di atas**, **Sembunyikan …**, dan **Ganti peliharaan**.{pending:app_save_chat} Ada juga **Simpan obrolan hari ini**.{/pending}{pending:app_two_two} Di sana kamu juga bisa menyalakan atau mematikan **Izinkan … membaca check-in dan catatan terbaruku**.{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- Tombol bergambar rumah di sebelah menu itu membuka kamar peliharaanmu: barang dan warnanya serta, dengan Plus, perasaan dan cara bicaranya. Lihat **Peliharaanmu**.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- Tombol bergambar rumah di sebelah menu itu membuka kamar peliharaanmu: barang dan warnanya serta, dengan Plus, {pending:app_pet_feelings}perasaan dan {/pending}cara bicaranya. Lihat **Peliharaanmu**.{/pending}{/pending}
 {pending:app_two_two}- Ketuk pesan untuk melihat hari dan jamnya.{/pending}
 - Ketuk pesan dua kali untuk memberinya tanda hati, dan dua kali lagi untuk menghapusnya. Tanda hati hanya ada di ponsel ini dan tidak ikut dalam ekspormu. Jika kamu keluar dari akunmu, tanda hati akan dihapus.{/pending}
 

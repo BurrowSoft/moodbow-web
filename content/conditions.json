@@ -461,7 +461,11 @@
   },
   "app-pet-room": {
     "met": false,
-    "what": "Privacy, Help and the home line (plans/legal-room-lines.md part B, the owner's OK 25 Dec; plans/help-2.3-room.md): the 2.3 app with the pet's Room (things, colours and feelings, for all 27 pets) is the build people have, and this is met before the app's pet_room switch goes on in Production, so the text is there before anyone can get a thing or a colour. Met in its own small PR, with the dated note at the top of the policy and its last-updated day. If the Room ever comes out in parts, this is split first."
+    "what": "Privacy, Help and the home line (plans/legal-room-lines.md part B, the owner's OK 25 Dec; plans/help-2.3-room.md): the 2.3 app with the pet's Room (things and colours, for all 27 pets; the feelings have their own, app-pet-feelings) is the build people have, and this is met before the app's pet_room switch goes on in Production, so the text is there before anyone can get a thing or a colour. Met in its own small PR, with the dated note at the top of the policy and its last-updated day. If the Room ever comes out in more parts, this is split first."
+  },
+  "app-pet-feelings": {
+    "met": false,
+    "what": "Help only: the pet's six feelings with Plus are switched on in Production (bo_feelings) for the app build people have. The Room can come out before them (UX, 26 Dec). Its texts sit inside app-pet-room's: never met before that one (conditions.test enforces it). Met in its own small PR, or in the Room's if both come out on the same day. The privacy policy has no words about them."
   },
   "entry-pictures-live": {
     "met": false,
