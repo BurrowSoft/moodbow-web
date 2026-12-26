@@ -4,7 +4,7 @@ summary: Mira cómo suele ir tu ánimo junto con el sueño, el movimiento y el e
 topic: Your journal
 es-draft: true
 ---
-{pending:app_patterns|patterns_live}En **Resumen**, después de los gráficos, **Patrones en tus registros** pone tus propios registros uno al lado del otro. Compara tu ánimo promedio en los días:
+{pending:app_patterns|patterns_live}Con **Moodbow Plus**, **Patrones en tus registros**, en **Resumen** después de los gráficos, pone tus propios registros uno al lado del otro. Compara tu ánimo promedio en los días:
 
 - después de dormir 7 horas o más, y después de dormir menos;
 - en que te moviste, y en que no;

@@ -4,7 +4,7 @@ summary: Voyez comment votre humeur va souvent de pair avec le sommeil, l'activi
 topic: Your journal
 fr-draft: true
 ---
-{pending:app_patterns|patterns_live}Dans **Statistiques**, après les graphiques, **Tendances dans vos bilans** met vos propres bilans côte à côte. On y compare votre humeur moyenne les jours :
+{pending:app_patterns|patterns_live}Avec **Moodbow Plus**, **Tendances dans vos bilans**, dans **Statistiques** après les graphiques, met vos propres bilans côte à côte. On y compare votre humeur moyenne les jours :
 
 - après 7 heures de sommeil ou plus, et après moins ;
 - où vous avez bougé, et où vous n'avez pas bougé ;

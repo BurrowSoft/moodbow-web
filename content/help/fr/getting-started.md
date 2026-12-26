@@ -4,10 +4,10 @@ summary: Ce qu'est Moodbow, et comment l'adapter à vous en une minute.
 topic: Basics
 fr-draft: true
 ---
-Moodbow est un journal privé pour votre histoire. Chaque jour, vous pouvez noter ce que vous ressentez en quelques secondes, et raconter votre journée quand vous en avez envie. Avec le temps, **Chronologie** et **Statistiques** montrent comment votre sommeil, votre activité et votre stress se rapprochent de votre humeur.
+Moodbow est un journal privé pour votre histoire. Chaque jour, vous pouvez noter ce que vous ressentez en quelques secondes, et raconter votre journée quand vous en avez envie. Avec le temps, **Chronologie** montre vos journées en couleur et, avec Plus, **Statistiques** montre comment votre sommeil, votre activité et votre stress se rapprochent de votre humeur.
 
 **Votre première minute**
-- Dans l'app, écrivez quelques mots sur votre journée, ou appuyez sur **Passer pour l'instant**. L'inscription est facultative : votre journal est enregistré dans un compte lié à ce téléphone.{pending:web_journal_live} Sur le web, connectez-vous avec un e-mail.{/pending}
+- Dans l'app, choisissez votre premier compagnon, et écrivez quelques mots sur votre journée ou appuyez sur **Passer pour l'instant**. L'inscription est facultative : votre journal est enregistré dans un compte lié à ce téléphone.{pending:web_journal_live} Sur le web, connectez-vous avec un e-mail.{/pending}
 - Quand vous le souhaitez, ajoutez un e-mail dans **Moi → Sauvegarder votre journal**, pour vous connecter sur un autre téléphone{pending:web_journal_live} ou sur le web{/pending}.
 {pending:ai_live}- Choisissez ce à quoi Moodbow doit prêter attention, et sur quel ton il doit vous parler.{/pending}
 {pending:app_reminders}- Choisissez une heure de rappel quotidien sur votre téléphone, ou désactivez les rappels.{pending:app_two_two} Pour un nouveau compte, si vous laissez le rappel activé sans choisir d'heure, votre premier bilan la fixe.{/pending}{/pending}

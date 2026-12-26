@@ -4,10 +4,10 @@ summary: O que é o Moodbow e como deixá-lo do seu jeito em um minuto.
 topic: Basics
 pt-BR-draft: true
 ---
-O Moodbow é um diário privado para a sua história. Todo dia você pode registrar como está em poucos segundos, e escrever sobre o seu dia quando tiver vontade. Com o tempo, a **Linha do tempo** e os **Insights** mostram como seu sono, movimento e estresse se relacionam com o seu humor.
+O Moodbow é um diário privado para a sua história. Todo dia você pode registrar como está em poucos segundos, e escrever sobre o seu dia quando tiver vontade. Com o tempo, a **Linha do tempo** mostra seus dias em cores e, com o Plus, os **Insights** mostram como seu sono, movimento e estresse se relacionam com o seu humor.
 
 **Seu primeiro minuto**
-- No app, escreva algumas palavras sobre o seu dia ou toque em **Pular por enquanto**. Criar conta é opcional: seu diário fica salvo em uma conta ligada a este celular.{pending:web_journal_live} Na web, entre com um e-mail.{/pending}
+- No app, escolha seu primeiro pet e escreva algumas palavras sobre o seu dia ou toque em **Pular por enquanto**. Criar conta é opcional: seu diário fica salvo em uma conta ligada a este celular.{pending:web_journal_live} Na web, entre com um e-mail.{/pending}
 - Quando quiser, adicione um e-mail em **Perfil → Faça backup do seu diário**, para entrar em outro celular{pending:web_journal_live} ou na web{/pending}.
 {pending:ai_live}- Escolha no que o Moodbow deve prestar atenção e como ele deve falar com você.{/pending}
 {pending:app_reminders}- Escolha um horário para o lembrete diário no celular, ou desative os lembretes.{pending:app_two_two} Em uma conta nova, se você deixar o lembrete ligado sem escolher um horário, seu primeiro check-in define o horário.{/pending}{/pending}

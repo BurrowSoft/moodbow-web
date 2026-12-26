@@ -478,11 +478,11 @@ describe("the 2.0 pet rows", () => {
     expect(m.rowPets).toMatch(/in the app$/);
   });
 
-  it("with 2.2 out (morePets, app-two-two): the same row counts 26", () => {
+  it("with 2.2 out (morePets, app-two-two): the same row says every pet at once, without a number", () => {
     show({ kind: "free", trial: true }, { pets: true, morePets: true });
     const pets = screen.getByTestId("plus-row-rowPets");
     expect(within(pets).getByRole("rowheader")).toHaveTextContent(m.rowPetsTwoTwo);
-    expect(m.rowPetsTwoTwo).toBe(m.rowPets.replace("14", "26"));
+    expect(m.rowPetsTwoTwo).toBe("Every pet at once in the app");
   });
 
   it("with paws live (paws-live): the pets row's Free cell says Get with paws, not the lock; Plus still ticked", () => {

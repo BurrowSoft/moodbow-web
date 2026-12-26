@@ -4,7 +4,7 @@ summary: Sieh, wie deine Stimmung oft mit Schlaf, Bewegung und Stress zusammenge
 topic: Your journal
 de-draft: true
 ---
-{pending:app_patterns|patterns_live}Unter **Einblicke** stellt **Muster in deinen Check-ins** nach den Diagrammen deine eigenen Check-ins nebeneinander. Es vergleicht deine durchschnittliche Stimmung an Tagen:
+{pending:app_patterns|patterns_live}Mit **Moodbow Plus** stellt **Muster in deinen Check-ins** unter **Einblicke** nach den Diagrammen deine eigenen Check-ins nebeneinander. Es vergleicht deine durchschnittliche Stimmung an Tagen:
 
 - nach 7 oder mehr Stunden Schlaf und nach weniger;
 - an denen du dich bewegt hast und an denen nicht;
