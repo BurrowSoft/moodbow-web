@@ -4,7 +4,7 @@ summary: Une question pour écrire, adaptée à votre bilan.
 topic: Your journal
 ---
 {pending:mood_prompts_live|app_mood_prompts}Quand vous commencez une nouvelle note, Moodbow peut afficher une question douce au-dessus, tant qu'elle est vide. Si vous avez fait votre bilan ce jour-là, la question correspond à votre humeur :
-- **Très mal** ou **Pas bien** : une question pour les jours difficiles, avec **Envie de parler à quelqu'un ?** en dessous ;
+- **Très mal** ou **Pas bien** : une question pour les jours difficiles ;
 - **Ça va** : une question pour remarquer les choses ;
 - **Bien** ou **Super** : une question sur la gratitude.
 

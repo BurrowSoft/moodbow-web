@@ -11,6 +11,6 @@ Sie sagt ein oder zwei kurze Dinge:
 - **Wie die Woche aussah:** „Deine Woche war meist ausgeglichen.“, „Deine Woche hatte mehr gute als schlechte Tage.“ oder „Deine Woche hatte gute und schlechte Tage.“
 - **Ein Moment aus dieser Woche,** wenn du einen markiert hast, mit seinem Datum. Tippe darauf, um den Eintrag zu öffnen.
 
-Wenn die meisten deiner Tage schlecht waren, oder die Hälfte und keiner gut, sagt die Karte nur **„Das sah nach einer schweren Woche aus.“**, mit **Möchtest du mit jemandem reden?**{pending:safety_plan_live}, und **Mein Sicherheitsplan**, wenn in deinem Plan etwas steht{/pending}. Nichts davon wird gespeichert.
+Wenn die meisten deiner Tage schlecht waren, oder die Hälfte und keiner gut, sagt die Karte nur **„Das sah nach einer schweren Woche aus.“**{pending:safety_plan_live} Im Web steht darunter **Mein Sicherheitsplan**, wenn in deinem Plan etwas steht.{/pending} Nichts davon wird gespeichert.
 
 Deine Woche ist für alle da{pending:plus|app_plus}, mit oder ohne Plus{/pending}. Sie ist kein Rat und keine Diagnose.{/pending}

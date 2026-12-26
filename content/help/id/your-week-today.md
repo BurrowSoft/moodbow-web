@@ -10,6 +10,6 @@ Kartu ini menyampaikan satu atau dua hal singkat:
 - **Seperti apa minggumu:** "Minggumu sebagian besar stabil.", "Minggumu punya lebih banyak hari baik daripada hari yang muram." atau "Minggumu punya hari-hari baik dan hari-hari muram."
 - **Sebuah momen dari minggu itu,** jika kamu memberi bintang pada salah satunya, beserta tanggalnya. Ketuk untuk membuka catatannya.
 
-Jika sebagian besar harimu kurang baik, atau separuhnya begitu dan tidak ada yang baik, kartu hanya mengatakan **"Ini tampaknya minggu yang berat."**, dengan **Ingin bicara dengan seseorang?**{pending:safety_plan_live}, dan **Rencana keselamatanku** jika rencanamu berisi sesuatu{/pending}. Tidak ada yang dicatat tentang hal ini.
+Jika sebagian besar harimu kurang baik, atau separuhnya begitu dan tidak ada yang baik, kartu hanya mengatakan **"Ini tampaknya minggu yang berat."**{pending:safety_plan_live} Di web, **Rencana keselamatanku** ada di bawahnya jika rencanamu berisi sesuatu.{/pending} Tidak ada yang dicatat tentang hal ini.
 
 Mingguanmu untuk semua orang{pending:plus|app_plus}, dengan atau tanpa Plus{/pending}. Ini bukan nasihat atau diagnosis.{/pending}

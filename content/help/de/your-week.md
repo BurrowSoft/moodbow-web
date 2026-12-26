@@ -8,4 +8,4 @@ de-draft: true
 
 Dafür brauchst du in dieser Woche Check-ins an mindestens 3 Tagen und eingeschaltete KI unter **Ich → KI**. Jede Woche hat einen Bericht; lösche ihn, wenn du einen neuen möchtest. Moodbow liest nur die Check-ins und Einträge dieser Woche und, zum Vergleich, die der Woche davor.
 
-Wie Reflexionen ist auch Deine Woche weder ein Rat noch eine Diagnose. Wenn etwas, das du in dieser Woche geschrieben hast, darauf hindeutet, dass es dir schlecht geht, schreibt Moodbow keinen Bericht; stattdessen zeigt es **Möchtest du mit jemandem reden?**.{/pending}
+Wie Reflexionen ist auch Deine Woche weder ein Rat noch eine Diagnose. Wenn etwas, das du in dieser Woche geschrieben hast, darauf hindeutet, dass es dir schlecht geht, schreibt Moodbow keinen Bericht; stattdessen sagt es dir, wo du Hilfe findest.{/pending}

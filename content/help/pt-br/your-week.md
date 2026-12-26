@@ -8,4 +8,4 @@ pt-BR-draft: true
 
 É preciso ter check-ins em pelo menos 3 dias daquela semana e a IA ativada em **Perfil → IA**. Cada semana tem um relatório; apague-o se quiser um novo. O Moodbow lê só os check-ins e as anotações daquela semana, e a semana anterior para comparar.
 
-Assim como as reflexões, Sua semana não é conselho nem diagnóstico. Se algo que você escreveu naquela semana indicar que as coisas estão difíceis, o Moodbow não escreve o relatório; em vez disso, mostra **Quer conversar com alguém?**.{/pending}
+Assim como as reflexões, Sua semana não é conselho nem diagnóstico. Se algo que você escreveu naquela semana indicar que as coisas estão difíceis, o Moodbow não escreve o relatório; em vez disso, diz onde encontrar ajuda.{/pending}

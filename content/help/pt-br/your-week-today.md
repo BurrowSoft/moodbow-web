@@ -11,6 +11,6 @@ Ela diz uma ou duas coisas curtas:
 - **Como foi a semana:** "Sua semana foi bem estável.", "Sua semana teve mais dias bons do que dias mais para baixo." ou "Sua semana teve dias bons e dias mais para baixo."
 - **Um momento daquela semana,** se você marcou algum, com a data. Toque nele para abrir a anotação.
 
-Se a maioria dos seus dias foi para baixo, ou metade foi e nenhum foi bom, o card diz só **"Esta semana pareceu difícil."**, com **Quer conversar com alguém?**{pending:safety_plan_live}, e **Meu plano de segurança** se o seu plano tiver algo{/pending}. Nada disso fica registrado.
+Se a maioria dos seus dias foi para baixo, ou metade foi e nenhum foi bom, o card diz só **"Esta semana pareceu difícil."**{pending:safety_plan_live} Na web, **Meu plano de segurança** fica embaixo se o seu plano tiver algo.{/pending} Nada disso fica registrado.
 
 Sua semana é para todo mundo{pending:plus|app_plus}, com ou sem Plus{/pending}. Não é um conselho nem um diagnóstico.{/pending}

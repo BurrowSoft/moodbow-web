@@ -4,7 +4,7 @@ summary: Una domanda per scrivere, adatta al tuo check-in.
 topic: Your journal
 ---
 {pending:mood_prompts_live|app_mood_prompts}Quando inizi una nuova pagina, Moodbow può mostrare sopra una domanda delicata, finché è vuota. Se quel giorno hai fatto il check-in, la domanda si adatta al tuo umore:
-- **Malissimo** o **Male**: una per i giorni difficili, con **Vuoi parlare con qualcuno?** sotto;
+- **Malissimo** o **Male**: una per i giorni difficili;
 - **Così così**: una sul notare le cose;
 - **Bene** o **Benissimo**: una sulla gratitudine.
 

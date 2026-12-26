@@ -8,4 +8,4 @@ it-draft: true
 
 Servono check-in in almeno 3 giorni di quella settimana e l'IA attiva in **Profilo → IA**. Ogni settimana ha un solo resoconto; eliminalo se ne vuoi uno nuovo. Moodbow legge solo i check-in e le pagine di quella settimana, più la settimana precedente per il confronto.
 
-Come le riflessioni, La tua settimana non è un consiglio né una diagnosi. Se qualcosa che hai scritto quella settimana fa pensare che tu stia attraversando un momento difficile, Moodbow non scrive il resoconto e mostra invece **Vuoi parlare con qualcuno?**.{/pending}
+Come le riflessioni, La tua settimana non è un consiglio né una diagnosi. Se qualcosa che hai scritto quella settimana fa pensare che tu stia attraversando un momento difficile, Moodbow non scrive il resoconto e ti dice invece dove trovare aiuto.{/pending}

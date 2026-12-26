@@ -4,7 +4,7 @@ summary: Uma pergunta para escrever que combina com o seu check-in.
 topic: Your journal
 ---
 {pending:mood_prompts_live|app_mood_prompts}Quando você começa uma anotação nova, o Moodbow pode mostrar uma pergunta gentil acima dela enquanto ela está vazia. Se você fez check-in naquele dia, a pergunta combina com o seu humor:
-- **Muito mal** ou **Mal**: uma para dias difíceis, com **Quer conversar com alguém?** embaixo;
+- **Muito mal** ou **Mal**: uma para dias difíceis;
 - **Normal**: uma sobre reparar nas coisas;
 - **Bem** ou **Muito bem**: uma sobre gratidão.
 

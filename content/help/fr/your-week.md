@@ -8,4 +8,4 @@ fr-draft: true
 
 Il faut des bilans sur au moins 3 jours cette semaine-là, et l'IA activée dans **Moi → IA**. Chaque semaine a un seul rapport ; supprimez-le si vous en voulez un nouveau. Moodbow lit seulement les bilans et les notes de cette semaine-là, et ceux de la semaine précédente pour comparer.
 
-Comme les réflexions, Votre semaine n'est ni un conseil ni un diagnostic. Si quelque chose que vous avez écrit cette semaine-là laisse penser que c'est difficile pour vous, Moodbow n'écrit pas de rapport ; il affiche **Envie de parler à quelqu'un ?** à la place.{/pending}
+Comme les réflexions, Votre semaine n'est ni un conseil ni un diagnostic. Si quelque chose que vous avez écrit cette semaine-là laisse penser que c'est difficile pour vous, Moodbow n'écrit pas de rapport ; il vous indique plutôt où trouver de l'aide.{/pending}

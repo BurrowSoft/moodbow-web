@@ -11,7 +11,7 @@ topic: Your journal
 
 Cho đến ngày đó, thư bị khóa: **Dòng thời gian** hiển thị **Một lá thư từ bạn · mở vào** ngày của thư, không bao giờ hiện bạn đã viết gì. Khóa nghĩa là Moodbow giữ thư khuất tầm mắt cho đến lúc đó; thư được lưu riêng tư như phần còn lại của nhật ký.
 
-Vào đúng ngày, Hôm nay hiển thị **Một lá thư từ bạn, viết vào** ngày bạn viết. Nếu có nhiều hơn một lá thư đến hạn, lá bạn viết trước sẽ hiện trước. Chạm **Mở** để đọc, hoặc **Để sau**: lá thư đó sẽ quay lại sau một tuần, và Hôm nay không hiện thẻ thư nào nữa trong ngày đó trên thiết bị này. Nếu **Bạn muốn nói chuyện với ai đó?** đang hiển thị phía trên, mục đó vẫn ở trên Hôm nay suốt phần còn lại của ngày.{pending:app_letters} Trong ứng dụng, nếu lời nhắc hằng ngày đang bật, bạn cũng nhận được thông báo vào ngày đó. Thông báo không bao giờ hiển thị nội dung thư.{/pending}
+Vào đúng ngày, Hôm nay hiển thị **Một lá thư từ bạn, viết vào** ngày bạn viết. Nếu có nhiều hơn một lá thư đến hạn, lá bạn viết trước sẽ hiện trước. Chạm **Mở** để đọc, hoặc **Để sau**: lá thư đó sẽ quay lại sau một tuần, và Hôm nay không hiện thẻ thư nào nữa trong ngày đó trên thiết bị này. Trên web, nếu **Bạn muốn nói chuyện với ai đó?** đang hiển thị phía trên, mục đó vẫn ở trên Hôm nay suốt phần còn lại của ngày.{pending:app_letters} Trong ứng dụng, nếu lời nhắc hằng ngày đang bật, bạn cũng nhận được thông báo vào ngày đó. Thông báo không bao giờ hiển thị nội dung thư.{/pending}
 
 **Mở sớm:** mở một lá thư từ **Tôi → Thư gửi mình của tương lai** trước ngày của nó, và chọn **Mở ngay** hoặc **Để dành sau**.
 

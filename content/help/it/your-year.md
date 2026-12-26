@@ -15,7 +15,7 @@ Appare dopo che hai fatto il check-in in almeno 30 giorni di quell'anno.
 - **Ciò che ti aiuta:** alcune delle tue cose che aiutano, nel tuo ordine, e i tag che usavi spesso nei giorni buoni.
 - **Un legame,** quando ne spicca uno, come "Nei giorni in cui hai dormito di più, il tuo umore era migliore." Può mostrare cosa tende ad andare insieme, non cosa causa cosa.
 
-Se gli umori bassi hanno riempito gran parte del tuo anno, le schermate dei momenti, di cosa aiuta e del legame sono sostituite da una sola riga, **"Quest'anno ti ha chiesto molto. Hai continuato a tornare."**, con **Vuoi parlare con qualcuno?**.
+Se gli umori bassi hanno riempito gran parte del tuo anno, le schermate dei momenti, di cosa aiuta e del legame sono sostituite da una sola riga, **"Quest'anno ti ha chiesto molto. Hai continuato a tornare."**
 
 È calcolato dai tuoi check-in con regole fisse, senza IA, e non viene salvato niente di nuovo. Non legge mai quello che scrivi.
 

@@ -11,6 +11,6 @@ Elle dit une ou deux choses courtes :
 - **L'allure de la semaine :** « Votre semaine a été plutôt stable. », « Votre semaine a compté plus de bons jours que de jours moins bons. » ou « Votre semaine a eu de bons jours et des jours moins bons. »
 - **Un moment fort de cette semaine,** si vous en avez marqué un, avec sa date. Touchez-le pour ouvrir la note.
 
-Si la plupart de vos jours ont été difficiles, ou la moitié et aucun bon, la carte dit seulement **« Cette semaine a semblé difficile. »**, avec **Envie de parler à quelqu'un ?**{pending:safety_plan_live}, et **Mon plan de sécurité** si votre plan contient quelque chose{/pending}. Rien de tout cela n'est enregistré.
+Si la plupart de vos jours ont été difficiles, ou la moitié et aucun bon, la carte dit seulement **« Cette semaine a semblé difficile. »**{pending:safety_plan_live} Sur le web, **Mon plan de sécurité** se trouve en dessous si votre plan contient quelque chose.{/pending} Rien de tout cela n'est enregistré.
 
 Votre semaine est pour tout le monde{pending:plus|app_plus}, avec ou sans Plus{/pending}. Ce n'est ni un conseil ni un diagnostic.{/pending}
