@@ -4,7 +4,7 @@ summary: O que é o Moodbow e como deixá-lo do seu jeito em um minuto.
 topic: Basics
 pt-BR-draft: true
 ---
-O Moodbow é um diário privado para a sua história. Todo dia você pode registrar como está em poucos segundos, e escrever sobre o seu dia quando tiver vontade. Com o tempo, a **Linha do tempo** mostra seus dias em cores e, com o Plus, os **Insights** mostram como seu sono, movimento e estresse se relacionam com o seu humor.
+O Moodbow é um diário privado para a sua história. Todo dia você pode registrar como está em poucos segundos, e escrever sobre o seu dia quando tiver vontade. {pending:plus|app_plus}Com o tempo, a **Linha do tempo** mostra seus dias em cores e, com o Plus, os **Insights** mostram como seu sono, movimento e estresse se relacionam com o seu humor.{/pending}{pending:!plus}{pending:!app_plus}Com o tempo, a **Linha do tempo** e os **Insights** mostram como seu sono, movimento e estresse se relacionam com o seu humor.{/pending}{/pending}
 
 **Seu primeiro minuto**
 - No app, escolha seu primeiro pet e escreva algumas palavras sobre o seu dia ou toque em **Pular por enquanto**. Criar conta é opcional: seu diário fica salvo em uma conta ligada a este celular.{pending:web_journal_live} Na web, entre com um e-mail.{/pending}

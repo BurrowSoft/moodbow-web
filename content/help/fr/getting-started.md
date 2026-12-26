@@ -4,7 +4,7 @@ summary: Ce qu'est Moodbow, et comment l'adapter à vous en une minute.
 topic: Basics
 fr-draft: true
 ---
-Moodbow est un journal privé pour votre histoire. Chaque jour, vous pouvez noter ce que vous ressentez en quelques secondes, et raconter votre journée quand vous en avez envie. Avec le temps, **Chronologie** montre vos journées en couleur et, avec Plus, **Statistiques** montre comment votre sommeil, votre activité et votre stress se rapprochent de votre humeur.
+Moodbow est un journal privé pour votre histoire. Chaque jour, vous pouvez noter ce que vous ressentez en quelques secondes, et raconter votre journée quand vous en avez envie. {pending:plus|app_plus}Avec le temps, **Chronologie** montre vos journées en couleur et, avec Plus, **Statistiques** montre comment votre sommeil, votre activité et votre stress se rapprochent de votre humeur.{/pending}{pending:!plus}{pending:!app_plus}Avec le temps, **Chronologie** et **Statistiques** montrent comment votre sommeil, votre activité et votre stress se rapprochent de votre humeur.{/pending}{/pending}
 
 **Votre première minute**
 - Dans l'app, choisissez votre premier compagnon, et écrivez quelques mots sur votre journée ou appuyez sur **Passer pour l'instant**. L'inscription est facultative : votre journal est enregistré dans un compte lié à ce téléphone.{pending:web_journal_live} Sur le web, connectez-vous avec un e-mail.{/pending}

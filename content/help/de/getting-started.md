@@ -4,7 +4,7 @@ summary: Was Moodbow ist und wie du es in einer Minute zu deinem machst.
 topic: Basics
 de-draft: true
 ---
-Moodbow ist ein privates Tagebuch für deine Geschichte. Jeden Tag kannst du in wenigen Sekunden festhalten, wie du dich fühlst, und über deinen Tag schreiben, wann immer dir danach ist. Mit der Zeit zeigt **Verlauf** deine Tage in Farbe, und mit Plus zeigt **Einblicke**, wie dein Schlaf, deine Bewegung und dein Stress mit deiner Stimmung zusammenhängen.
+Moodbow ist ein privates Tagebuch für deine Geschichte. Jeden Tag kannst du in wenigen Sekunden festhalten, wie du dich fühlst, und über deinen Tag schreiben, wann immer dir danach ist. {pending:plus|app_plus}Mit der Zeit zeigt **Verlauf** deine Tage in Farbe, und mit Plus zeigt **Einblicke**, wie dein Schlaf, deine Bewegung und dein Stress mit deiner Stimmung zusammenhängen.{/pending}{pending:!plus}{pending:!app_plus}Mit der Zeit zeigen **Verlauf** und **Einblicke**, wie dein Schlaf, deine Bewegung und dein Stress mit deiner Stimmung zusammenhängen.{/pending}{/pending}
 
 **Deine erste Minute**
 - Wähle in der App deinen ersten Begleiter, und schreib ein paar Worte über deinen Tag oder tippe auf **Jetzt nicht**. Registrieren ist freiwillig: Dein Tagebuch wird in einem Konto für dieses Handy gespeichert.{pending:web_journal_live} Im Web meldest du dich mit einer E-Mail an.{/pending}

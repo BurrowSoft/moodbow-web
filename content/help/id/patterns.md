@@ -3,7 +3,7 @@ title: Pola dalam check-in-mu
 summary: Lihat bagaimana suasana hatimu cenderung berjalan bersama tidur, gerak, dan stres.
 topic: Your journal
 ---
-{pending:app_patterns|patterns_live}Dengan **Moodbow Plus**, **Pola dalam check-in-mu** di **Wawasan**, setelah grafik, menyandingkan check-in-mu sendiri. Fitur ini membandingkan rata-rata suasana hatimu pada hari-hari:
+{pending:app_patterns|patterns_live}{pending:plus|app_plus}Dengan **Moodbow Plus**, **Pola dalam check-in-mu** di **Wawasan**, setelah grafik, menyandingkan check-in-mu sendiri.{/pending}{pending:!plus}{pending:!app_plus}Di **Wawasan**, setelah grafik, **Pola dalam check-in-mu** menyandingkan check-in-mu sendiri.{/pending}{/pending} Fitur ini membandingkan rata-rata suasana hatimu pada hari-hari:
 
 - setelah tidur 7 jam atau lebih, dan setelah tidur kurang dari itu;
 - saat kamu bergerak, dan saat tidak;

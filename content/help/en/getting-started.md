@@ -3,7 +3,7 @@ title: Getting started with Moodbow
 summary: What Moodbow is and how to make it yours in a minute.
 topic: Basics
 ---
-Moodbow is a private journal for your story. Each day you can log how you feel in a few seconds, and write about your day when you feel like it. Over time, **Timeline** shows your days in colour, and with Plus **Insights** shows how your sleep, movement and stress line up with your mood.
+Moodbow is a private journal for your story. Each day you can log how you feel in a few seconds, and write about your day when you feel like it. {pending:plus|app_plus}Over time, **Timeline** shows your days in colour, and with Plus **Insights** shows how your sleep, movement and stress line up with your mood.{/pending}{pending:!plus}{pending:!app_plus}Over time, **Timeline** and **Insights** show how your sleep, movement and stress line up with your mood.{/pending}{/pending}
 
 **Your first minute**
 - In the app, choose your first pet, and write a few words about your day or tap **Skip for now**. Signing up is optional: your journal is saved to an account for this phone.{pending:web_journal_live} On the web, sign in with an email.{/pending}

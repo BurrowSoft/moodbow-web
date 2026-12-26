@@ -3,7 +3,7 @@ title: Memulai dengan Moodbow
 summary: Apa itu Moodbow dan cara menjadikannya milikmu dalam semenit.
 topic: Basics
 ---
-Moodbow adalah jurnal pribadi untuk ceritamu. Setiap hari kamu bisa mencatat perasaanmu dalam beberapa detik, dan menulis tentang harimu kapan pun kamu mau. Seiring waktu, **Linimasa** menunjukkan hari-harimu dalam warna, dan dengan Plus, **Wawasan** menunjukkan bagaimana tidur, gerak, dan stresmu sejalan dengan suasana hatimu.
+Moodbow adalah jurnal pribadi untuk ceritamu. Setiap hari kamu bisa mencatat perasaanmu dalam beberapa detik, dan menulis tentang harimu kapan pun kamu mau. {pending:plus|app_plus}Seiring waktu, **Linimasa** menunjukkan hari-harimu dalam warna, dan dengan Plus, **Wawasan** menunjukkan bagaimana tidur, gerak, dan stresmu sejalan dengan suasana hatimu.{/pending}{pending:!plus}{pending:!app_plus}Seiring waktu, **Linimasa** dan **Wawasan** menunjukkan bagaimana tidur, gerak, dan stresmu sejalan dengan suasana hatimu.{/pending}{/pending}
 
 **Menit pertamamu**
 - Di aplikasi, pilih peliharaan pertamamu, dan tulis beberapa kata tentang harimu atau ketuk **Lewati dulu**. Mendaftar itu opsional: jurnalmu disimpan ke akun untuk ponsel ini.{pending:web_journal_live} Di web, masuk dengan email.{/pending}

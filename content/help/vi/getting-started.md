@@ -3,7 +3,7 @@ title: Bắt đầu với Moodbow
 summary: Moodbow là gì và cách biến nó thành của bạn trong một phút.
 topic: Basics
 ---
-Moodbow là cuốn nhật ký riêng tư cho câu chuyện của bạn. Mỗi ngày, bạn có thể ghi lại cảm xúc trong vài giây, và viết về ngày của mình khi bạn muốn. Theo thời gian, **Dòng thời gian** hiển thị các ngày của bạn bằng màu sắc, và với Plus, **Thống kê** cho thấy giấc ngủ, vận động và căng thẳng của bạn liên quan thế nào với tâm trạng.
+Moodbow là cuốn nhật ký riêng tư cho câu chuyện của bạn. Mỗi ngày, bạn có thể ghi lại cảm xúc trong vài giây, và viết về ngày của mình khi bạn muốn. Theo thời gian, {pending:plus|app_plus}**Dòng thời gian** hiển thị các ngày của bạn bằng màu sắc, và với Plus, **Thống kê** cho thấy{/pending}{pending:!plus}{pending:!app_plus}**Dòng thời gian** và **Thống kê** cho thấy{/pending}{/pending} giấc ngủ, vận động và căng thẳng của bạn liên quan thế nào với tâm trạng.
 
 **Phút đầu tiên của bạn**
 - Trong ứng dụng, chọn thú cưng đầu tiên của bạn, và viết vài chữ về ngày của bạn hoặc chạm **Bỏ qua lúc này**. Đăng ký là tùy chọn: nhật ký của bạn được lưu vào một tài khoản cho điện thoại này.{pending:web_journal_live} Trên web, hãy đăng nhập bằng email.{/pending}
