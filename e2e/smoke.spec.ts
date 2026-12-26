@@ -417,8 +417,15 @@ test.describe("the live legal pages and account deletion (decision 164)", () => 
     if (conditions["ai-live"].met) await expect(article).toContainText("withdraw your AI consent");
     else await expect(article).not.toContainText("Me → AI");
     // What stays on the device, as the 0.9 app has it (Vitor's "ok device
-    // sentences"): the app-lock PIN and the share cards.
-    await expect(article).toContainText("unsent drafts, your app-lock PIN, the hearts you put on messages, and the share cards you create.");
+    // sentences"): the app-lock PIN and the share cards. 2.3 puts two more things in the middle
+    // of the list, each behind its own condition.
+    const onDevice = [
+      "unsent drafts, your app-lock PIN, the hearts you put on messages",
+      ...(conditions["app-pet-room"].met ? ["which colours and things your pets have on"] : []),
+      ...(conditions["app-bo-pictures"].met ? ["the copies your phone keeps of pictures you sent Bo (§4)"] : []),
+      "and the share cards you create.",
+    ].join(", ");
+    await expect(article).toContainText(onDevice);
     // UX resolved every to-confirm mark (decision 67).
     await expect(article.locator("mark.legal-todo")).toHaveCount(0);
     // The draft panel (unmet pending blocks) exists only while it's a draft.
