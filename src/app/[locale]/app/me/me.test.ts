@@ -22,7 +22,7 @@ vi.mock("@/i18n/navigation", () => ({
     throw new Redirect(args);
   },
 }));
-const { exportMyData, deleteMyAccount, saveReminder, setAiEnabled, recordAiWithdrawal, saveTone, saveFocusAreas, saveRegion, signOut: signOutAction } = await import("./actions");
+const { exportMyData, deleteMyAccount, saveReminder, setAiEnabled, saveTone, saveFocusAreas, saveRegion, signOut: signOutAction } = await import("./actions");
 
 const UID = "0b5f2c1e-7d3a-4e8b-9c41-2a6f8e1d3b70";
 const confirm = (word: string) => {
@@ -252,16 +252,15 @@ describe("Me → AI actions (M9; reflect.md, Me → AI)", () => {
     await expect(saveTone("brief")).rejects.toBeInstanceOf(Redirect);
   });
 
-  it("off: switching off failed → still on; only the withdrawal failed → off, withdrawal pending; the retry records only it (reviewer #33)", async () => {
+  // The retry of the withdrawal alone is api/ai-off's (its route.test).
+  it("off: switching off failed → still on; only the withdrawal failed → off, withdrawal pending (reviewer #33); a lost session goes to sign-in", async () => {
     rpc.mockResolvedValueOnce({ data: null, error: { message: "boom" } });
     expect(await setAiEnabled(false)).toEqual({ ok: false, aiEnabled: true });
     rpc.mockReset();
     rpc.mockResolvedValueOnce({ data: null, error: null }).mockResolvedValueOnce({ data: null, error: { message: "boom" } });
     expect(await setAiEnabled(false)).toEqual({ ok: false, aiEnabled: false, pending: "withdrawal" });
-    rpc.mockReset();
-    rpc.mockResolvedValue({ data: null, error: null });
-    expect(await recordAiWithdrawal()).toEqual({ ok: true });
-    expect(rpc.mock.calls).toEqual([["record_consents", { p_items: [{ ...AI, granted: false }] }]]);
+    rpc.mockResolvedValueOnce({ data: null, error: { message: "not_authenticated" } });
+    await expect(setAiEnabled(false)).rejects.toBeInstanceOf(Redirect);
   });
 
   it("tone and focus: only known values reach the database", async () => {

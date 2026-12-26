@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { GetHelpNow } from "@/components/SafetyCard";
+import { useAiChange } from "@/lib/journal/aiOff";
 import { IN_PROGRESS_LIMIT_MS, IN_PROGRESS_RETRY_MS, REFLECT_CLIENT_DEADLINE_MS } from "@/lib/journal/reflect";
 import { isCrisis, weekRange, type ReportErrorKey, type ReportResult, type WeeklyReport as Report } from "@/lib/journal/report";
 import { deleteWeeklyReport, requestWeeklyReport } from "./reportActions";
@@ -53,6 +54,8 @@ type Props = { initial: Report | null; weekStart: string; weekLabel: string; dat
 export function WeeklyReport({ initial, weekStart, weekLabel, dateLocaleTag, balance, country }: Props) {
   const rangeOf = (start: string) => (start === weekStart ? weekLabel : weekRange(start, dateLocaleTag));
   const router = useRouter();
+  // Me's AI off may still be on its way (lib/journal/aiOff): nothing is sent to the AI until it's answered.
+  const aiChanging = useAiChange() !== null;
   const t = useTranslations("ai");
   const ta = useTranslations("app");
   const tt = useTranslations("today");
@@ -79,6 +82,7 @@ export function WeeklyReport({ initial, weekStart, weekLabel, dateLocaleTag, bal
   );
 
   const run = async (key: string) => {
+    if (aiChanging) return;
     tapKey.current = key;
     setSaid(null);
     setPhase({ kind: "loading" });
@@ -256,7 +260,7 @@ export function WeeklyReport({ initial, weekStart, weekLabel, dateLocaleTag, bal
             ref={button}
             data-testid="weekly-report-button"
             onClick={tap}
-            aria-disabled={loading || deleting}
+            aria-disabled={loading || deleting || aiChanging}
             className={`${dialogButton(true)} aria-disabled:opacity-50`}
           >
             {t("reportButton")}
