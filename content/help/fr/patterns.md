@@ -10,7 +10,7 @@ fr-draft: true
 - où vous avez bougé, et où vous n'avez pas bougé ;
 - de stress faible (1–2), et de stress élevé (4–5).
 
-On regarde toujours les 3 derniers mois, quelle que soit la période affichée. Une comparaison apparaît dès que vous avez au moins 14 bilans sur cette période, avec au moins 5 jours de chaque côté, pour qu'une poignée de jours ne donne pas une image fausse. D'ici là, vous verrez : « Les tendances apparaîtront ici quand vous aurez plus de bilans avec le sommeil, l'activité ou le stress. »
+On regarde toujours les 3 derniers mois, quelle que soit la période affichée. Une comparaison apparaît dès que vous avez au moins 14 bilans sur cette période, avec au moins 5 jours de chaque côté, pour qu'une poignée de jours ne donne pas une image fausse. D'ici là, vous verrez : « Les tendances apparaîtront ici quand vous aurez plus de bilans avec le sommeil, l'activité ou le stress. »
 
 Quand les deux moyennes sont proches (moins d'un demi-point d'écart), Moodbow indique que votre humeur était **à peu près la même** et affiche les deux chiffres.
 

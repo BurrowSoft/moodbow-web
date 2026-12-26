@@ -10,7 +10,7 @@ de-draft: true
 - an denen du dich bewegt hast und an denen nicht;
 - mit wenig Stress (1–2) und mit viel Stress (4–5).
 
-Dabei geht es immer um die letzten 3 Monate, egal welchen Zeitraum du gerade ansiehst. Ein Vergleich erscheint, sobald du in dieser Zeit mindestens 14 Check-ins hast, mit mindestens 5 Tagen auf jeder Seite, damit ein paar einzelne Tage kein falsches Bild ergeben. Bis dahin siehst du: „Muster erscheinen hier, sobald du mehr Check-ins mit Schlaf, Bewegung oder Stress hast.“
+Dabei geht es immer um die letzten 3 Monate, egal welchen Zeitraum du gerade ansiehst. Ein Vergleich erscheint, sobald du in dieser Zeit mindestens 14 Check-ins hast, mit mindestens 5 Tagen auf jeder Seite, damit ein paar einzelne Tage kein falsches Bild ergeben. Bis dahin siehst du: „Muster erscheinen hier, sobald du mehr Check-ins mit Schlaf, Bewegung oder Stress hast.“
 
 Liegen die beiden Durchschnitte nah beieinander (weniger als einen halben Punkt auseinander), sagt Moodbow, dass deine Stimmung **etwa gleich** war, und zeigt beide Zahlen.
 

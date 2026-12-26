@@ -10,7 +10,7 @@ es-draft: true
 - en que te moviste, y en que no;
 - con estrés bajo (1–2), y con estrés alto (4–5).
 
-Siempre mira los últimos 3 meses, sea cual sea el periodo que estés viendo. Una comparación aparece cuando tienes al menos 14 registros en ese tiempo, con al menos 5 días en cada lado, para que un puñado de días no dé una idea equivocada. Hasta entonces verás: "Los patrones aparecerán aquí cuando tengas más registros con sueño, movimiento o estrés."
+Siempre mira los últimos 3 meses, sea cual sea el periodo que estés viendo. Una comparación aparece cuando tienes al menos 14 registros en ese tiempo, con al menos 5 días en cada lado, para que un puñado de días no dé una idea equivocada. Hasta entonces verás: "Los patrones aparecerán aquí cuando tengas más registros con sueño, movimiento o estrés."
 
 Cuando los dos promedios están cerca (a menos de medio punto), Moodbow dice que tu ánimo fue **más o menos igual** y muestra ambos números.
 
