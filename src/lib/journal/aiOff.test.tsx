@@ -73,7 +73,7 @@ const show = (page: ReactNode) =>
       {page}
     </NextIntlClientProvider>,
   );
-const showMe = () => show(<AiSettings initial={{ on: true, tone: "warm", focus: [] }} consented credits={{ balance: 5 }} />);
+const showMe = () => show(<AiSettings uid="u1" initial={{ on: true, tone: "warm", focus: [] }} consented credits={{ balance: 5 }} />);
 const turnOffAndLeave = () => {
   showMe();
   fireEvent.click(screen.getByTestId("me-ai-on"));

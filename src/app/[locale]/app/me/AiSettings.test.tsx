@@ -33,10 +33,10 @@ const hold = () => {
 };
 
 // consented: the account's AI consent is current (by default, exactly when AI is on).
-const renderIt = (on = false, balance = 700, consented = on, locale = "en") =>
+const renderIt = (on = false, balance = 700, consented = on, locale = "en", uid = "u1") =>
   render(
     <NextIntlClientProvider locale={locale} messages={messages}>
-      <AiSettings initial={{ on, tone: "warm", focus: ["sleep"] }} consented={consented} credits={{ balance }} />
+      <AiSettings uid={uid} initial={{ on, tone: "warm", focus: ["sleep"] }} consented={consented} credits={{ balance }} />
     </NextIntlClientProvider>,
   );
 const sheet = () => screen.queryByRole("dialog", { name: m.aiConfirmTitle });
@@ -354,6 +354,21 @@ describe("Me → AI", () => {
     await ready();
   });
 
+  it("someone else signs in on this tab: their Me shows what their account has, whether the off before it is still out or saved", async () => {
+    const answer = hold();
+    renderIt(true);
+    fireEvent.click(screen.getByTestId("me-ai-on"));
+    cleanup();
+    renderIt(true, 700, true, "en", "u2");
+    expect(screen.getByTestId("me-ai-on")).toBeChecked();
+    await answer({ ok: true });
+    expect(screen.getByTestId("me-ai-on")).toBeChecked();
+    cleanup();
+    renderIt(true, 700, true, "en", "u2");
+    expect(screen.getByTestId("me-ai-on")).toBeChecked();
+    await ready();
+  });
+
   it("the session is over, but they've left Me: that page stays, as it may hold unsaved words", async () => {
     const replace = vi.fn();
     vi.stubGlobal("location", { replace });
@@ -440,7 +455,7 @@ describe("Me → AI with AI plans", () => {
   const renderPlan = (p: ReturnType<typeof plan>) =>
     render(
       <NextIntlClientProvider locale="en" messages={messages}>
-        <AiSettings initial={{ on: true, tone: "warm", focus: ["sleep"] }} consented credits={{ balance: 0 }} plan={p} />
+        <AiSettings uid="u1" initial={{ on: true, tone: "warm", focus: ["sleep"] }} consented credits={{ balance: 0 }} plan={p} />
       </NextIntlClientProvider>,
     );
   it("the counts, no Lite line; the credits only above 0", () => {

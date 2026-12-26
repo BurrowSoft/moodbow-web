@@ -134,6 +134,7 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
 
       {aiShown(me) && (
         <AiSettings
+          uid={user.id}
           initial={{
             on: me.settings?.ai_enabled === true && hasCurrentConsent(me, "ai"),
             tone: isTone(me.settings?.tone) ? me.settings.tone : "warm",
