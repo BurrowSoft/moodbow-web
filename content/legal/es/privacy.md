@@ -1,12 +1,14 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 8f2388ffb42b07e9aeb79c3ec4f5d57f33c373958276faf0d67f6c429d3ffdd8
+  en-sha256: 1fd9dddcce734ab07b735cbe35958fc6a1410dd2ab2f848c9ad934fc805d3213
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
 ## Política de privacidad de Moodbow
-Última actualización: 26 de diciembre de 2026
+Última actualización: 27 de diciembre de 2026
+
+{pending:bo_tone_live|app_pet_room|app_bo_pictures|entry_pictures_live|letter_pictures_live|app_my_year}**Qué ha cambiado el 27 de diciembre de 2026:**{pending:bo_tone_live} con Moodbow Plus, tu mascota ahora te habla con el tono que elegiste (§4). Para eso, el tono se envía a Anthropic con tus mensajes.{/pending}{pending:app_pet_room} Ahora puedes conseguir colores y cosas para tus mascotas con patitas (§1). Lo que conseguiste se guarda con tu cuenta. Lo que llevan tus mascotas se queda en tu teléfono.{/pending}{pending:app_bo_pictures} Ahora puedes enviar una foto a tu mascota en el chat (§4). Va a Anthropic solo para esa respuesta, y no la guardamos en nuestros servidores. El teléfono desde el que la enviaste guarda su propia copia hasta que borres la conversación.{/pending}{pending:entry_pictures_live} Ahora puedes añadir fotos a cualquier entrada, no solo a los momentos (§1).{/pending}{pending:letter_pictures_live} Ahora puedes añadir fotos a tus cartas para tu yo del futuro (§1).{/pending}{pending:app_my_year} La app ahora tiene metas del año, como Mi 2027 (§1). Tus metas, los días que marcas y las palabras que añades se guardan con tu cuenta. Ninguna IA lee nada de esto.{/pending}{/pending}
 
 {pending:comeback_count_live}**Qué ha cambiado el 26 de diciembre de 2026:** ahora describimos los totales que miramos (§1), como cuántas cuentas hay, cuántas hacen un registro, cuántas tienen Moodbow Plus y qué mascotas tiene la gente. Solo totales, nunca lo que escribiste ni cómo te sentías. También explicamos con más exactitud qué se envía a Anthropic cuando hablas con Bo (§4). También añadimos las patitas que te regalamos y la respuesta de tu tienda de apps sobre tu edad (§1); en el resumen, los mensajes y las fotos que envías a Bo; y que se vuelve a enviar una reflexión anterior cuando le pides a la IA que reflexione sobre tu respuesta (§4). No hemos cambiado cómo usamos nada de esto.{/pending}
 
