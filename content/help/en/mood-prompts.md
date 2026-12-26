@@ -4,7 +4,7 @@ summary: A writing prompt that fits how you checked in.
 topic: Your journal
 ---
 {pending:mood_prompts_live|app_mood_prompts}When you start a new entry, Moodbow may show one gentle prompt above it while it's empty. If you've checked in that day, the prompt fits your mood:
-- **Awful** or **Bad**: one for hard days, with **Want to talk to someone?** under it;
+- **Awful** or **Bad**: one for hard days;
 - **Okay**: one about noticing things;
 - **Good** or **Great**: one about gratitude.
 

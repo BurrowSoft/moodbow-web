@@ -4,7 +4,7 @@ summary: Pemantik menulis yang sesuai dengan check-in-mu.
 topic: Your journal
 ---
 {pending:mood_prompts_live|app_mood_prompts}Saat kamu memulai catatan baru, Moodbow mungkin menampilkan satu pemantik lembut di atasnya selama catatan masih kosong. Jika kamu sudah check-in hari itu, pemantiknya sesuai dengan suasana hatimu:
-- **Sangat buruk** atau **Buruk**: satu untuk hari-hari yang berat, dengan **Ingin bicara dengan seseorang?** di bawahnya;
+- **Sangat buruk** atau **Buruk**: satu untuk hari-hari yang berat;
 - **Biasa saja**: satu tentang memperhatikan hal-hal di sekitarmu;
 - **Baik** atau **Sangat baik**: satu tentang rasa syukur.
 

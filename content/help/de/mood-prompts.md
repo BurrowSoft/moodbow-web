@@ -4,7 +4,7 @@ summary: Eine Frage zum Schreiben, passend zu deinem Check-in.
 topic: Your journal
 ---
 {pending:mood_prompts_live|app_mood_prompts}Wenn du einen neuen Eintrag beginnst, zeigt Moodbow darüber vielleicht eine behutsame Frage, solange er leer ist. Wenn du an dem Tag eingecheckt hast, passt die Frage zu deiner Stimmung:
-- **Furchtbar** oder **Schlecht**: eine für schwere Tage, mit **Möchtest du mit jemandem reden?** darunter;
+- **Furchtbar** oder **Schlecht**: eine für schwere Tage;
 - **Geht so**: eine dazu, Dinge wahrzunehmen;
 - **Gut** oder **Super**: eine zur Dankbarkeit.
 

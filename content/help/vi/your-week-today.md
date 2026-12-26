@@ -10,6 +10,6 @@ Thẻ nói một hoặc hai điều ngắn:
 - **Tuần của bạn trông thế nào:** “Tuần của bạn khá ổn định.”, “Tuần của bạn có nhiều ngày vui hơn ngày buồn.” hoặc “Tuần của bạn có cả ngày vui lẫn ngày buồn.”
 - **Một khoảnh khắc trong tuần đó,** nếu bạn đã gắn sao, kèm ngày. Chạm vào để mở bài viết.
 
-Nếu phần lớn các ngày của bạn có tâm trạng thấp, hoặc một nửa số ngày như vậy và không có ngày nào tốt, thẻ chỉ nói **“Tuần này có vẻ là một tuần khó khăn.”**, kèm **Bạn muốn nói chuyện với ai đó?**{pending:safety_plan_live}, và **Kế hoạch an toàn của mình** nếu kế hoạch của bạn đã có nội dung{/pending}. Không có gì về điều này được ghi lại.
+Nếu phần lớn các ngày của bạn có tâm trạng thấp, hoặc một nửa số ngày như vậy và không có ngày nào tốt, thẻ chỉ nói **“Tuần này có vẻ là một tuần khó khăn.”**{pending:safety_plan_live} Trên web, bên dưới có **Kế hoạch an toàn của mình** nếu kế hoạch của bạn đã có nội dung.{/pending} Không có gì về điều này được ghi lại.
 
 Tuần của bạn dành cho mọi người{pending:plus|app_plus}, dù có Plus hay không{/pending}. Đây không phải lời khuyên hay chẩn đoán.{/pending}

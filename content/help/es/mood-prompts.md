@@ -4,7 +4,7 @@ summary: Una pregunta para escribir que encaja con tu registro.
 topic: Your journal
 ---
 {pending:mood_prompts_live|app_mood_prompts}Cuando empiezas una entrada nueva, Moodbow puede mostrar una pregunta suave encima mientras está vacía. Si has hecho tu registro ese día, la pregunta encaja con tu ánimo:
-- **Muy mal** o **Mal**: una para los días difíciles, con **¿Quieres hablar con alguien?** debajo;
+- **Muy mal** o **Mal**: una para los días difíciles;
 - **Regular**: una sobre fijarte en las cosas;
 - **Bien** o **Muy bien**: una sobre la gratitud.
 

@@ -8,4 +8,4 @@ es-draft: true
 
 Necesita registros de al menos 3 días de esa semana y la IA activada en **Yo → IA**. Cada semana tiene un informe; elimínalo si quieres uno nuevo. Moodbow solo lee los registros y las entradas de esa semana, y los de la semana anterior para comparar.
 
-Igual que las reflexiones, Tu semana no es un consejo ni un diagnóstico. Si algo que escribiste esa semana sugiere que lo estás pasando mal, Moodbow no escribirá un informe; en su lugar muestra **¿Quieres hablar con alguien?**.{/pending}
+Igual que las reflexiones, Tu semana no es un consejo ni un diagnóstico. Si algo que escribiste esa semana sugiere que lo estás pasando mal, Moodbow no escribirá un informe; en su lugar te dice dónde encontrar ayuda.{/pending}

@@ -11,7 +11,7 @@ topic: Your journal
 
 Sampai harinya tiba, surat terkunci: **Linimasa** menampilkan **Surat darimu · terbuka pada** tanggalnya, tidak pernah isi tulisanmu. Terkunci berarti Moodbow menyembunyikannya sampai saat itu; surat disimpan sama pribadinya dengan bagian lain jurnalmu.
 
-Pada harinya, Hari ini menampilkan **Surat darimu, ditulis pada** hari kamu menulisnya. Jika lebih dari satu surat jatuh tempo, yang kamu tulis pertama muncul lebih dulu. Ketuk **Buka** untuk membacanya, atau **Nanti saja**: surat itu muncul lagi dalam seminggu, dan Hari ini tidak menampilkan kartu surat lagi hari itu di perangkat ini. Jika **Ingin bicara dengan seseorang?** sedang tampil di atasnya, itu tetap ada di Hari ini selama sisa hari itu.{pending:app_letters} Di aplikasi, jika pengingat harianmu menyala, kamu juga mendapat notifikasi hari itu. Notifikasinya tidak pernah menampilkan isi surat.{/pending}
+Pada harinya, Hari ini menampilkan **Surat darimu, ditulis pada** hari kamu menulisnya. Jika lebih dari satu surat jatuh tempo, yang kamu tulis pertama muncul lebih dulu. Ketuk **Buka** untuk membacanya, atau **Nanti saja**: surat itu muncul lagi dalam seminggu, dan Hari ini tidak menampilkan kartu surat lagi hari itu di perangkat ini. Di web, jika **Ingin bicara dengan seseorang?** sedang tampil di atasnya, itu tetap ada di Hari ini selama sisa hari itu.{pending:app_letters} Di aplikasi, jika pengingat harianmu menyala, kamu juga mendapat notifikasi hari itu. Notifikasinya tidak pernah menampilkan isi surat.{/pending}
 
 **Buka lebih awal:** buka surat dari **Saya → Surat untuk diriku nanti** sebelum harinya, lalu pilih **Buka sekarang** atau **Simpan untuk nanti**.
 

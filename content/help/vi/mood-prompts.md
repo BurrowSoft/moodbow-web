@@ -4,7 +4,7 @@ summary: Một gợi ý viết phù hợp với check-in của bạn.
 topic: Your journal
 ---
 {pending:mood_prompts_live|app_mood_prompts}Khi bạn bắt đầu một bài viết mới, Moodbow có thể hiện một gợi ý nhẹ nhàng phía trên khi bài viết còn trống. Nếu bạn đã check-in trong ngày, gợi ý sẽ hợp với tâm trạng của bạn:
-- **Rất tệ** hoặc **Tệ**: một gợi ý cho những ngày khó khăn, với **Bạn muốn nói chuyện với ai đó?** bên dưới;
+- **Rất tệ** hoặc **Tệ**: một gợi ý cho những ngày khó khăn;
 - **Tạm ổn**: một gợi ý về việc để ý mọi thứ xung quanh;
 - **Tốt** hoặc **Rất tốt**: một gợi ý về lòng biết ơn.
 
