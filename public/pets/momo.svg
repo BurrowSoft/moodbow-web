@@ -3,8 +3,8 @@
 <ellipse cx="100" cy="209" rx="42.421" ry="6" fill="#2A1F3D" opacity="0.13"/>
 <g transform="translate(100 102) scale(0.743590) translate(-120 -100)"><g transform="translate(99 42) scale(0.76) translate(-99 -42)"><g transform="rotate(-8 94 -6)"><ellipse cx="94" cy="-6" rx="17" ry="50" fill="#F3EFF6" filter="url(#nfMomoear)"/><ellipse cx="94" cy="-2" rx="8" ry="37" fill="#F7B7C3"/></g></g><g transform="translate(141 42) scale(0.76) translate(-141 -42)"><g transform="translate(240 0) scale(-1 1)"><g transform="rotate(-8 94 -6)"><ellipse cx="94" cy="-6" rx="17" ry="50" fill="#F3EFF6" filter="url(#nfMomoear)"/><ellipse cx="94" cy="-2" rx="8" ry="37" fill="#F7B7C3"/></g></g></g></g>
 <circle cx="136.436" cy="186" r="13" fill="#FFFFFF" filter="url(#nfMomofur)"/>
-<ellipse cx="82.667" cy="200" rx="15.696" ry="10" fill="#E9E3F0"/><ellipse cx="117.333" cy="200" rx="15.696" ry="10" fill="#E9E3F0"/>
-<g transform="rotate(11 58.333 170)"><ellipse cx="58.333" cy="170" rx="12.353" ry="21" fill="#F3EFF6" filter="url(#nfMomofur)"/><ellipse cx="58.523" cy="186.79" rx="9.059" ry="6.222" fill="#D4C8E6"/></g><g transform="rotate(-11 141.667 170)"><ellipse cx="141.667" cy="170" rx="12.353" ry="21" fill="#F3EFF6" filter="url(#nfMomofur)"/><ellipse cx="141.477" cy="186.79" rx="9.059" ry="6.222" fill="#D4C8E6"/></g>
+<ellipse cx="82.667" cy="200" rx="15.696" ry="10" fill="#FFFFFF"/><ellipse cx="117.333" cy="200" rx="15.696" ry="10" fill="#FFFFFF"/>
+<g transform="rotate(11 58.333 170)"><ellipse cx="58.333" cy="170" rx="12.353" ry="21" fill="#F3EFF6" filter="url(#nfMomofur)"/><ellipse cx="58.523" cy="186.79" rx="9.059" ry="6.222" fill="#FFFFFF"/></g><g transform="rotate(-11 141.667 170)"><ellipse cx="141.667" cy="170" rx="12.353" ry="21" fill="#F3EFF6" filter="url(#nfMomofur)"/><ellipse cx="141.477" cy="186.79" rx="9.059" ry="6.222" fill="#FFFFFF"/></g>
 <ellipse cx="100" cy="172" rx="39.063" ry="34" fill="url(#nfMomog)" filter="url(#nfMomofur)"/>
 <ellipse cx="100" cy="178.8" rx="22.105" ry="19" fill="#FFFFFF"/>
 <circle cx="100" cy="102" r="58" fill="url(#nfMomog)" filter="url(#nfMomofur)"/>

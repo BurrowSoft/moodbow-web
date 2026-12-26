@@ -5,7 +5,7 @@
   age signal sends anything, or Your week stores anything.
 -->
 ## Moodbow: Consumer Health Data Privacy Policy
-Last updated: 26 December 2026
+Last updated: 27 December 2026
 
 **What changed on 26 December 2026:** this page said that AI features were off. That was out of date. It now describes the optional AI features, the totals we count and the other things you can write or add.
 
