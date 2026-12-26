@@ -487,17 +487,17 @@ describe("the 1.4.0 privacy lines", () => {
   });
 });
 
-// The app's 2.3 (the owner's OK, 25 Dec): each new piece shows only with its own condition, in English and Spanish, whatever
-// else is live. Each is checked with the words around it, so a piece in the wrong place fails too.
-describe("the 2.3 privacy lines", () => {
+// The lines for the app's next features (the owner's OK, 25 and 26 Dec): each new piece shows only with its own condition, in
+// English and Spanish, whatever else is live. Each is checked with the words around it, so a piece in the wrong place fails too.
+describe("the privacy lines that wait for their feature", () => {
   // As text: the name spans out, and the renderer's &#39; back to an apostrophe.
   const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("").split("&#39;").join("'");
 
   // on: with the condition; off: what stands there without it, where that's one fixed sentence.
-  const PIECES: Record<"en" | "es", { id: "app_pet_room" | "app_bo_pictures"; on: string; off?: string }[]> = {
+  const PIECES: Record<"en" | "es", { id: "app_pet_room" | "app_bo_pictures" | "app_my_year"; on: string; off?: string }[]> = {
     en: [
       { id: "app_pet_room", on: "the pets you've got with paws, the colours and things you've got for them, and your paws:", off: "the pets you've got with paws, and your paws:" },
-      { id: "app_pet_room", on: "the hearts you put on messages, which colours and things your pets have on" },
+      { id: "app_pet_room", on: "the hearts you put on messages, your app store's answer about whether you're 18 or older, if it gives one, which colours and things your pets have on" },
       { id: "app_bo_pictures", on: ", the copies your phone keeps of pictures you sent Bo (§4)" },
       {
         id: "app_bo_pictures",
@@ -505,10 +505,12 @@ describe("the 2.3 privacy lines", () => {
         off: "it goes to Anthropic for that reply only. We don't keep the picture; your conversation only shows that a message had one.",
       },
       { id: "app_bo_pictures", on: "Signing out doesn't delete it, but the app shows it only to your account." },
+      { id: "app_my_year", on: "<strong>Your goals for the year (such as My 2027):</strong> the goals you pick (your words, a colour, when each one fits, the day you made it and the day you reached it), the days you tap" },
+      { id: "app_my_year", on: "If you let a goal go, it's deleted together with its days. Everything is deleted when you delete your account." },
     ],
     es: [
       { id: "app_pet_room", on: "las mascotas que conseguiste con patitas, los colores y las cosas que conseguiste para ellas, y tus patitas:", off: "las mascotas que conseguiste con patitas, y tus patitas:" },
-      { id: "app_pet_room", on: "los corazones que pones en los mensajes, qué colores y cosas llevan tus mascotas" },
+      { id: "app_pet_room", on: "los corazones que pones en los mensajes, la respuesta de tu tienda de apps sobre si tienes 18 años o más, si la da, qué colores y cosas llevan tus mascotas" },
       { id: "app_bo_pictures", on: ", las copias que tu teléfono guarda de las fotos que enviaste a Bo (§4)" },
       {
         id: "app_bo_pictures",
@@ -516,9 +518,11 @@ describe("the 2.3 privacy lines", () => {
         off: "va a Anthropic solo para esa respuesta. No guardamos la foto; tu conversación solo muestra que un mensaje tenía una.",
       },
       { id: "app_bo_pictures", on: "Cerrar sesión no la elimina, pero la app solo la muestra a tu cuenta." },
+      { id: "app_my_year", on: "<strong>Tus metas del año (como Mi 2027):</strong> las metas que eliges (tus palabras, un color, cuándo te va bien cada una, el día en que la creaste y el día en que la cumpliste), los días en que tocas «Hecho hoy»" },
+      { id: "app_my_year", on: "Si dejas ir una meta, se elimina junto con sus días. Todo se elimina cuando eliminas tu cuenta." },
     ],
   };
-  it.each(["en", "es"] as const)("%s: what the Room keeps, and the copies of pictures sent to Bo, only with their own condition", (language) => {
+  it.each(["en", "es"] as const)("%s: what the Room keeps, the copies of pictures sent to Bo and the goals for the year, only with their own condition", (language) => {
     const text = legalSource("privacy", language);
     for (const { id, on, off } of PIECES[language]) {
       // Whatever else is live: nothing, or everything.
@@ -532,6 +536,13 @@ describe("the 2.3 privacy lines", () => {
       }
       expect(words(renderLegal(text, undefined, null).html).includes(on), `today: ${on}`).toBe(isPendingMet(id));
     }
+  });
+
+  it.each([["en", "<strong>Letters to future you:</strong>", "<strong>Your goals for the year"], ["es", "<strong>Cartas para tu yo del futuro:</strong>", "<strong>Tus metas del año"]] as const)("%s: the goals stand right after the letters", (language, letters, goals) => {
+    const html = words(renderLegal(legalSource("privacy", language), () => true, null).html);
+    const from = html.indexOf(letters);
+    expect(from).toBeGreaterThan(0);
+    expect(html.indexOf("<strong>", from + 1)).toBe(html.indexOf(goals));
   });
 
   // Pictures in the journal: one paragraph in three versions, never two at once. Letters' never comes without entries'
@@ -572,5 +583,44 @@ describe("the 2.3 privacy lines", () => {
     // Today, by the flags.
     const entries = conditionMet("entry-pictures-live"), letters = conditionMet("letter-pictures-live");
     expect(shows()).toEqual([[letters ? c.letters : entries ? c.entries : c.moments], [letters ? c.goneLetter : c.gone]]);
+  });
+});
+
+// The health data policy said until 26 Dec that AI features were off (the owner's OK on the new text, 26 Dec).
+describe("the health data policy", () => {
+  const source = legalSource("consumer-health-data", "en");
+  const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("").split("&#39;").join("'");
+  const at = (met?: (id: string) => boolean) => words(renderLegal(source, met, null).html);
+
+  it("says that the AI features exist and stay off until the person turns them on", () => {
+    expect(at()).not.toContain("AI features are off today");
+    expect(at().split("They stay off until you turn them on and agree to them separately.")).toHaveLength(2);
+    expect(at().split("<strong>Anthropic, USA:</strong> only if you turn on the AI features.")).toHaveLength(2);
+  });
+
+  it("names the tone among what goes to Anthropic only once it goes there", () => {
+    const today = "with parts of your conversation, your pet's name and your language. If you also turn on";
+    const withTone = "with parts of your conversation, your pet's name, your language and, with Moodbow Plus, the tone you chose. If you also turn on";
+    for (const rest of [false, true]) {
+      const tone = (met: boolean) => at((id) => (id === "bo_tone_live" ? met : rest));
+      expect(tone(false).split(today)).toHaveLength(2);
+      expect(tone(false)).not.toContain("the tone you chose");
+      expect(tone(true).split(withTone)).toHaveLength(2);
+      expect(tone(true)).not.toContain(today);
+    }
+  });
+
+  it("names the goals for a year only once the app has them", () => {
+    const line = "The goals you pick for a year, the days you tick them and the words you add.";
+    for (const rest of [false, true]) {
+      expect(at((id) => (id === "app_my_year" ? true : rest)).split(line)).toHaveLength(2);
+      expect(at((id) => (id === "app_my_year" ? false : rest))).not.toContain(line);
+    }
+    expect(at().includes(line)).toBe(isPendingMet("app_my_year"));
+  });
+
+  it("its note names the day it was last updated", () => {
+    const day = source.match(/^Last updated: (.+)$/m)?.[1];
+    expect(source).toContain(`**What changed on ${day}:** this page said that AI features were off.`);
   });
 });
