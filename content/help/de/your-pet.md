@@ -9,7 +9,7 @@ de-draft: true
 Sein Gesicht folgt deiner Stimmung. Unter Heute und im Verlauf ist er eine Zeichnung mit festen Sätzen, keine KI, deshalb bleibt er auch, wenn du KI ausschaltest. Mit ihm zu chatten ist Bo, die KI von Moodbow: siehe **Mit Bo sprechen**.
 
 **Einen anderen Begleiter wählen**
-**Ich → Wähle deinen Begleiter** zeigt alle {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} Begleiter. In neueren Versionen kannst du auch unter Heute auf die Pfote an deinem Begleiter tippen. Alle können sich umsehen: Tippe auf einen Begleiter, um ihn groß zu sehen, und tippe auf die Stimmungen, um zu sehen, wie er reagiert. Um einen zu deinem zu machen, tippe auf den Knopf darunter.{pending:paws_live} Oben stehen **Alle Begleiter** und **Meine Begleiter** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}dein erster Begleiter{/pending} und die, die du geholt hast) neben einem Menü zum Sortieren: **Beliebtheit**, **Preis** oder **Name**. Begleiter, die neu in Moodbow sind, tragen das Schild **Neu**. Unter **Meine Begleiter** und mit Plus (ohne Tabs) sortierst du nach **Beliebtheit** oder **Name**.{/pending}
+**Ich → Wähle deinen Begleiter** zeigt alle {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} Begleiter. In neueren Versionen kannst du{pending:app_pet_room} ohne Plus{/pending} auch unter Heute auf die Pfote an deinem Begleiter tippen. Alle können sich umsehen: Tippe auf einen Begleiter, um ihn groß zu sehen, und tippe auf die Stimmungen, um zu sehen, wie er reagiert. Um einen zu deinem zu machen, tippe auf den Knopf darunter.{pending:paws_live} Oben stehen **Alle Begleiter** und **Meine Begleiter** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}dein erster Begleiter{/pending} und die, die du geholt hast) neben einem Menü zum Sortieren: **Beliebtheit**, **Preis** oder **Name**. Begleiter, die neu in Moodbow sind, tragen das Schild **Neu**. Unter **Meine Begleiter** und mit Plus (ohne Tabs) sortierst du nach **Beliebtheit** oder **Name**.{/pending}
 
 {pending:!paws_live}Einen anderen Begleiter als Bo zu wählen gehört zu **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi{pending:app_two_two}, Arco, Yuzu, Wisp, Sunny, Tsuki, Hazel, Otto, Kiki, Rosie, Juni, Suki, Mango und Hachi{/pending}{pending:!app_two_two} und Arco{/pending}. Ohne Plus öffnet der Knopf Moodbow Plus.{/pending}{pending:paws_live}**Begleiter mit Pfoten holen**
 {pending:!app_two_two}Bo ist immer dein erster Begleiter. Die anderen kannst du mit Pfoten holen.{/pending}{pending:app_two_two}Dein erster Begleiter gehört immer dir. Die anderen kannst du mit Pfoten holen. Wenn du Moodbow schon vorher genutzt hast, bekommst du beim Update 3 Pfoten geschenkt.{/pending}
@@ -20,19 +20,19 @@ Ein Begleiter kostet 3, 7 oder 14 Pfoten. Der Preis steht bei jedem Begleiter un
 
 Um einen Begleiter zu holen, brauchst du eine Verbindung. Einen Begleiter, den du geholt hast, behältst du, und du kannst jederzeit zwischen deinen Begleitern wechseln.
 
-Mit **Moodbow Plus** hast du alle Begleiter auf einmal.
+Mit **Moodbow Plus** hast du alle Begleiter auf einmal{pending:app_pet_room} und siehst weder Pfoten noch Preise{/pending}.
 
 Deine Pfoten und deine Begleiter gehören zu deinem Konto. Damit du sie behältst, wenn du dein Handy verlierst oder wechselst, füge eine E-Mail hinzu: siehe **Dein Tagebuch sichern**.{/pending}
 
 {pending:app_pet_room}**Das Zimmer deines Begleiters**
 In neueren Versionen der App hat dein Begleiter ein eigenes Zimmer. Tippe im Chat oben rechts auf den Knopf mit dem Haus oder wähle im Menü daneben **…s Zimmer**.
 
-- **Sachen:** jeder Begleiter hat 10 eigene, zum Anziehen, zum Festhalten oder zum Danebenstellen. Es gibt sie in zwei Sets, und du kannst sie mischen. Jede Sache kostet 3 Pfoten.
-- **Farben:** jeder Begleiter hat 3. Die erste ist kostenlos, die anderen beiden kosten je 7 Pfoten.
+- **Sachen:** jeder Begleiter hat 10 eigene, zum Anziehen, zum Festhalten oder zum Danebenstellen. Es gibt sie in zwei Sets, und du kannst sie mischen. Ohne Plus kostet jede Sache 2 Pfoten.
+- **Farben:** jeder Begleiter hat 3. Die erste ist kostenlos. Ohne Plus kosten die anderen beiden je 7 Pfoten.
 {pending:app_pet_feelings}- **Gefühle:** mit Plus hat dein Begleiter sechs weitere: Geliebt, Stolz, Neugierig, Überrascht, Schläfrig und Für dich da. Sie können sich zeigen, wenn er dir antwortet.{/pending}
 - **Ton:** mit Plus wählst du, wie dein Begleiter mit dir spricht: herzlich, direkt oder kurz. Es ist dieselbe Einstellung wie **Ton** unter **Ich**. Dort bestimmt sie auch, wie deine Reflexionen klingen, mit oder ohne Plus, und wie dein Wochenbericht klingt.
 
-Um eine Sache oder eine Farbe zu holen, tippe darauf und dann auf den Knopf, der den Preis nennt. Nur dieser Knopf verbraucht Pfoten. Der Begleiter muss dir schon gehören. Was du geholt hast, behältst du. Mit Plus brauchst du keine Pfoten: Du hast alle Begleiter, mit all ihren Sachen und Farben. Tippe einfach auf **Verwenden**.
+Tippe auf Sachen oder Farben und probiere so viele an, wie du magst. Tippe dann auf den Knopf, der den Preis nennt, um alles auf einmal zu holen. Nur dieser Knopf verbraucht Pfoten. Der Begleiter muss dir schon gehören. Was du geholt hast, behältst du. Mit Plus brauchst du keine Pfoten: Du hast alle Begleiter, mit all ihren Sachen und Farben. Tippe einfach auf **Verwenden**.
 
 Tippe auf **Verwenden**, um deinem Begleiter etwas anzulegen. Sachen siehst du im Zimmer, im Chat und unter Heute. Farben siehst du auch dort und außerdem im Verlauf, in der unteren Leiste und unter Ich. **Wähle deinen Begleiter** zeigt die Begleiter immer in ihren gewohnten Farben. Was deine Begleiter tragen, wird auf diesem Handy gespeichert. Auf einem neuen Handy tippst du also noch einmal auf **Verwenden**. Das kostet nichts.
 

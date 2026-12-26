@@ -9,7 +9,7 @@ fr-draft: true
 Son visage suit votre humeur. Dans Aujourd'hui et Chronologie, c'est un dessin avec des phrases fixes, pas de l'IA : il reste donc même si vous désactivez l'IA. Discuter avec lui, c'est parler à Bo, l'IA de Moodbow : voir **Parler avec Bo**.
 
 **Choisir un autre compagnon**
-**Moi → Choisissez votre compagnon** montre les {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} compagnons. Dans les versions plus récentes, vous pouvez aussi appuyer sur la patte affichée sur votre compagnon dans Aujourd'hui. Tout le monde peut les découvrir : appuyez sur un compagnon pour le voir en grand, et sur les humeurs pour voir comment il réagit. Pour en faire le vôtre, appuyez sur le bouton en dessous.{pending:paws_live} En haut, **Tous les compagnons** et **Mes compagnons** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}votre premier compagnon{/pending} et ceux que vous avez adoptés) sont à côté d'un menu de tri (**Popularité**, **Prix** ou **Nom**). Les compagnons nouveaux dans Moodbow portent l'étiquette **Nouveau**. Dans **Mes compagnons**, et avec Plus (sans onglets), vous pouvez trier par **Popularité** ou **Nom**.{/pending}
+**Moi → Choisissez votre compagnon** montre les {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} compagnons. Dans les versions plus récentes,{pending:app_pet_room} sans Plus,{/pending} vous pouvez aussi appuyer sur la patte affichée sur votre compagnon dans Aujourd'hui. Tout le monde peut les découvrir : appuyez sur un compagnon pour le voir en grand, et sur les humeurs pour voir comment il réagit. Pour en faire le vôtre, appuyez sur le bouton en dessous.{pending:paws_live} En haut, **Tous les compagnons** et **Mes compagnons** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}votre premier compagnon{/pending} et ceux que vous avez adoptés) sont à côté d'un menu de tri (**Popularité**, **Prix** ou **Nom**). Les compagnons nouveaux dans Moodbow portent l'étiquette **Nouveau**. Dans **Mes compagnons**, et avec Plus (sans onglets), vous pouvez trier par **Popularité** ou **Nom**.{/pending}
 
 {pending:!paws_live}Choisir un autre compagnon que Bo fait partie de **Moodbow Plus** : Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi{pending:app_two_two}, Arco, Yuzu, Wisp, Sunny, Tsuki, Hazel, Otto, Kiki, Rosie, Juni, Suki, Mango et Hachi{/pending}{pending:!app_two_two} et Arco{/pending}. Sans Plus, le bouton ouvre Moodbow Plus.{/pending}{pending:paws_live}**Adopter des compagnons avec des pattes**
 {pending:!app_two_two}Bo est toujours votre premier compagnon. Vous pouvez adopter les autres avec des pattes.{/pending}{pending:app_two_two}Votre premier compagnon reste toujours à vous. Vous pouvez adopter les autres avec des pattes. Si vous utilisiez déjà Moodbow, vous recevez 3 pattes en cadeau lors de la mise à jour.{/pending}
@@ -20,19 +20,19 @@ Un compagnon coûte 3, 7 ou 14 pattes. Le prix de chaque compagnon s'affiche sur
 
 Pour adopter un compagnon, il faut une connexion. Un compagnon adopté reste à vous, et vous pouvez passer de l'un à l'autre à tout moment.
 
-Avec **Moodbow Plus**, vous avez tous les compagnons d'un coup.
+Avec **Moodbow Plus**, vous avez tous les compagnons d'un coup{pending:app_pet_room}, et vous ne voyez ni pattes ni prix{/pending}.
 
 Vos pattes et vos compagnons sont liés à votre compte. Pour les garder si vous perdez ou changez de téléphone, ajoutez un e-mail : voir **Sauvegarder votre journal**.{/pending}
 
 {pending:app_pet_room}**La chambre de votre compagnon**
 Dans les versions plus récentes de l'app, votre compagnon a sa propre chambre. Dans la discussion, appuyez sur le bouton avec la petite maison en haut à droite, ou choisissez **La chambre de …** dans le menu à côté.
 
-- **Accessoires :** chaque compagnon en a 10 bien à lui, à porter, à tenir ou à garder tout près. Ils sont répartis en deux collections, et vous pouvez les mélanger. Chaque accessoire coûte 3 pattes.
-- **Couleurs :** chaque compagnon en a 3. La première est gratuite, et les deux autres coûtent 7 pattes chacune.
+- **Accessoires :** chaque compagnon en a 10 bien à lui, à porter, à tenir ou à garder tout près. Ils sont répartis en deux collections, et vous pouvez les mélanger. Sans Plus, chaque accessoire coûte 2 pattes.
+- **Couleurs :** chaque compagnon en a 3. La première est gratuite. Sans Plus, les deux autres coûtent 7 pattes chacune.
 {pending:app_pet_feelings}- **Émotions :** avec Plus, votre compagnon en a six de plus : Amour, Fierté, Curiosité, Surprise, Sommeil et Là pour vous. Elles peuvent apparaître quand il vous répond.{/pending}
 - **Ton :** avec Plus, vous choisissez comment votre compagnon vous parle : d'un ton chaleureux, direct ou bref. C'est le même réglage que **Ton** dans **Moi**. Là, il définit aussi le ton de vos réflexions, avec ou sans Plus, et celui de votre bilan de la semaine.
 
-Pour obtenir un accessoire ou une couleur, appuyez dessus, puis sur le bouton qui indique le prix. Seul ce bouton utilise des pattes. Le compagnon doit d'abord être à vous. Ce que vous obtenez reste à vous. Avec Plus, vous n'avez pas besoin de pattes : vous avez tous les compagnons, avec tous leurs accessoires et toutes leurs couleurs. Appuyez simplement sur **Mettre**.
+Appuyez sur les accessoires et les couleurs pour en essayer autant que vous voulez. Appuyez ensuite sur le bouton qui indique le prix pour tout obtenir d'un coup. Seul ce bouton utilise des pattes. Le compagnon doit d'abord être à vous. Ce que vous obtenez reste à vous. Avec Plus, vous n'avez pas besoin de pattes : vous avez tous les compagnons, avec tous leurs accessoires et toutes leurs couleurs. Appuyez simplement sur **Mettre**.
 
 Appuyez sur **Mettre** pour mettre quelque chose à votre compagnon. Les accessoires s'affichent dans la chambre, dans la discussion et dans Aujourd'hui. Les couleurs s'y affichent aussi, ainsi que dans Chronologie, dans la barre du bas et dans Moi. **Choisissez votre compagnon** montre toujours les compagnons dans leurs couleurs habituelles. Ce que portent vos compagnons est gardé sur ce téléphone : sur un nouveau téléphone, appuyez donc à nouveau sur **Mettre**. Cela ne coûte rien.
 

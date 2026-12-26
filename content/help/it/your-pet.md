@@ -9,7 +9,7 @@ it-draft: true
 Il suo viso segue il tuo umore. In Oggi e in Cronologia è un disegno con frasi fisse, non IA, quindi resta anche se disattivi l'IA. Chattare con lei è parlare con Bo, l'IA di Moodbow: vedi **Parlare con Bo**.
 
 **Scegliere un'altra mascotte**
-**Profilo → Scegli la tua mascotte** mostra tutte le {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} mascotte. Nelle versioni più recenti puoi anche toccare la zampa sulla tua mascotte in Oggi. Chiunque può dare un'occhiata: tocca una mascotte per vederla in grande e tocca gli umori per vedere come reagisce. Per farla tua, tocca il pulsante sotto.{pending:paws_live} In alto, **Tutte le mascotte** e **Le mie mascotte** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}la tua prima mascotte{/pending} e quelle che hai adottato) stanno accanto a un menu per ordinare: **Popolarità**, **Prezzo** o **Nome**. Le mascotte nuove su Moodbow hanno l'etichetta **Nuova**. In **Le mie mascotte**, e con Plus (senza schede), puoi ordinare per **Popolarità** o **Nome**.{/pending}
+**Profilo → Scegli la tua mascotte** mostra tutte le {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} mascotte. Nelle versioni più recenti{pending:app_pet_room}, senza Plus,{/pending} puoi anche toccare la zampa sulla tua mascotte in Oggi. Chiunque può dare un'occhiata: tocca una mascotte per vederla in grande e tocca gli umori per vedere come reagisce. Per farla tua, tocca il pulsante sotto.{pending:paws_live} In alto, **Tutte le mascotte** e **Le mie mascotte** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}la tua prima mascotte{/pending} e quelle che hai adottato) stanno accanto a un menu per ordinare: **Popolarità**, **Prezzo** o **Nome**. Le mascotte nuove su Moodbow hanno l'etichetta **Nuova**. In **Le mie mascotte**, e con Plus (senza schede), puoi ordinare per **Popolarità** o **Nome**.{/pending}
 
 {pending:!paws_live}Scegliere una mascotte diversa da Bo fa parte di **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi{pending:app_two_two}, Arco, Yuzu, Wisp, Sunny, Tsuki, Hazel, Otto, Kiki, Rosie, Juni, Suki, Mango e Hachi{/pending}{pending:!app_two_two} e Arco{/pending}. Senza Plus, il pulsante apre Moodbow Plus.{/pending}{pending:paws_live}**Adottare mascotte con le zampette**
 {pending:!app_two_two}Bo è sempre la tua prima mascotte. Le altre puoi adottarle con le zampette.{/pending}{pending:app_two_two}La tua prima mascotte è sempre tua. Le altre puoi adottarle con le zampette. Se usavi già Moodbow, ricevi 3 zampette in regalo con l'aggiornamento.{/pending}
@@ -20,19 +20,19 @@ Una mascotte costa 3, 7 o 14 zampette. Il prezzo di ogni mascotte compare su di 
 
 Per adottare una mascotte serve una connessione. Una mascotte che hai adottato resta tua, e puoi passare da una mascotte all'altra quando vuoi.
 
-Con **Moodbow Plus** hai subito tutte le mascotte.
+Con **Moodbow Plus** hai subito tutte le mascotte{pending:app_pet_room} e non vedi né zampette né prezzi{/pending}.
 
 Le tue zampette e le tue mascotte appartengono al tuo account. Per non perderle se perdi o cambi telefono, aggiungi un'email: vedi **Fare il backup del diario**.{/pending}
 
 {pending:app_pet_room}**La stanza della tua mascotte**
 Nelle versioni più recenti dell'app, la tua mascotte ha una stanza tutta sua. Nella chat, tocca il pulsante con la casetta in alto a destra, oppure scegli **La stanza di …** nel menu accanto.
 
-- **Cose:** ogni mascotte ne ha 10 tutte sue, da indossare, da tenere in mano o da avere accanto. Sono divise in due set, e puoi combinarle. Ogni cosa costa 3 zampette.
-- **Colori:** ogni mascotte ne ha 3. Il primo è gratis, gli altri due costano 7 zampette ciascuno.
+- **Cose:** ogni mascotte ne ha 10 tutte sue, da indossare, da tenere in mano o da avere accanto. Sono divise in due set, e puoi combinarle. Senza Plus, ogni cosa costa 2 zampette.
+- **Colori:** ogni mascotte ne ha 3. Il primo è gratis. Senza Plus, gli altri due costano 7 zampette ciascuno.
 {pending:app_pet_feelings}- **Emozioni:** con Plus, la tua mascotte ne ha altre sei: Amore, Orgoglio, Curiosità, Sorpresa, Sonno e Qui per te. Possono comparire quando ti risponde.{/pending}
 - **Tono:** con Plus, scegli come ti parla la tua mascotte: con un tono caloroso, diretto o breve. È la stessa scelta di **Tono** in **Profilo**. Lì stabilisce anche il tono delle tue riflessioni, con o senza Plus, e quello del tuo resoconto settimanale.
 
-Per ottenere una cosa o un colore, tocca quello che vuoi, poi tocca il pulsante che indica il prezzo. Solo quel pulsante usa le zampette. La mascotte deve prima essere tua. Quello che ottieni resta tuo. Con Plus non ti servono zampette: hai tutte le mascotte, con tutte le loro cose e tutti i loro colori. Ti basta toccare **Usa**.
+Tocca cose e colori per provarli, quanti ne vuoi. Poi tocca il pulsante che indica il prezzo per ottenerli tutti insieme. Solo quel pulsante usa le zampette. La mascotte deve prima essere tua. Quello che ottieni resta tuo. Con Plus non ti servono zampette: hai tutte le mascotte, con tutte le loro cose e tutti i loro colori. Ti basta toccare **Usa**.
 
 Tocca **Usa** per mettere qualcosa alla tua mascotte. Le cose si vedono nella stanza, nella chat e in Oggi. I colori si vedono lì e anche in Cronologia, nella barra in basso e in Profilo. **Scegli la tua mascotte** mostra sempre le mascotte nei loro colori abituali. Quello che le tue mascotte indossano viene salvato su questo telefono, quindi su un telefono nuovo tocca di nuovo **Usa**. Non costa nulla.
 
