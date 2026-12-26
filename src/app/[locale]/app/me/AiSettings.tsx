@@ -32,14 +32,14 @@ type Field = keyof Values;
 // Off goes as a plain request that outlives the page (lib/journal/aiOff); the rest are server actions.
 // plan: AI plans (specs/ai-plans.md §4) while they're on: this week's counts, and the credits only above 0, in
 // place of the Lite line. Null: today's section.
-export function AiSettings({ initial, consented, credits, plan = null }: { initial: Values; consented: boolean; credits: { balance: number }; plan?: PlanState | null }) {
+export function AiSettings({ uid, initial, consented, credits, plan = null }: { uid: string; initial: Values; consented: boolean; credits: { balance: number }; plan?: PlanState | null }) {
   const untilLoaded = useUntilLoaded();
   const locale = useLocale();
   const t = useTranslations("ai");
   const ta = useTranslations("app");
   const tt = useTranslations("today");
   // An off answered while they were away from Me: this page may have been read before it.
-  const [justOff] = useState(aiOffJustSaved);
+  const [justOff] = useState(() => aiOffJustSaved(uid));
   const [values, setValues] = useState<Values>(justOff ? { ...initial, on: false } : initial);
   // What the account has (the last successful save of each field).
   const saved = useRef<Values>(values);
@@ -54,7 +54,7 @@ export function AiSettings({ initial, consented, credits, plan = null }: { initi
   const [saving, startTransition] = useTransition();
   // An off still out: this press's, or one from before they left Me and came back. The account may still say on.
   const change = useAiChange();
-  const off = change === "on" ? null : change;
+  const off = change !== null && change !== "on" && change.uid === uid ? change : null;
   const aiOn = values.on && !off;
   const pending = saving || change !== null;
 
@@ -88,7 +88,7 @@ export function AiSettings({ initial, consented, credits, plan = null }: { initi
     if (pending) return;
     setFailed(null);
     setValues((v) => ({ ...v, [field]: next }));
-    if (field === "on" && next === false) return sendAiOff(locale, withdrawalOnly);
+    if (field === "on" && next === false) return sendAiOff(uid, locale, withdrawalOnly);
     startTransition(async () => {
       let result: AiSaveResult | AiSwitchResult;
       try {
