@@ -8,7 +8,7 @@ topic: Settings
 Khuôn mặt của thú cưng thay đổi theo tâm trạng của bạn. Trên Hôm nay và Dòng thời gian, thú cưng là một hình vẽ với các câu cố định, không phải AI, nên vẫn ở đó kể cả khi bạn tắt AI. Trò chuyện với thú cưng là trò chuyện với Bo, AI của Moodbow: xem **Trò chuyện với Bo**.
 
 **Chọn thú cưng khác**
-**Tôi → Chọn thú cưng của bạn** hiện cả {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} thú cưng. Trong các phiên bản mới hơn,{pending:app_pet_room} nếu không có Plus,{/pending} bạn cũng có thể chạm vào dấu chân trên thú cưng của bạn ở Hôm nay. Ai cũng có thể xem: chạm vào một thú cưng để xem lớn, và chạm vào các tâm trạng để xem nó phản ứng thế nào. Để chọn một thú cưng làm của bạn, chạm vào nút bên dưới.{pending:paws_live} Ở trên cùng, **Tất cả thú cưng** và **Thú cưng của tôi** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}thú cưng đầu tiên của bạn{/pending} và những thú cưng bạn đã nhận nuôi) nằm cạnh một menu sắp xếp: **Phổ biến**, **Giá** hoặc **Tên**. Những thú cưng mới trong Moodbow có nhãn **Mới**. Trong **Thú cưng của tôi**, và với Plus (không có tab), bạn có thể sắp xếp theo **Phổ biến** hoặc **Tên**.{/pending}
+**Tôi → Chọn thú cưng của bạn** hiện cả {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} thú cưng. Trong các phiên bản mới hơn, bạn cũng có thể chạm vào dấu chân bên cạnh thú cưng của bạn ở Hôm nay. Ai cũng có thể xem: chạm vào một thú cưng để xem lớn, và chạm vào các tâm trạng để xem nó phản ứng thế nào. Để chọn một thú cưng làm của bạn, chạm vào nút bên dưới.{pending:paws_live} Ở trên cùng, **Tất cả thú cưng** và **Thú cưng của tôi** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}thú cưng đầu tiên của bạn{/pending} và những thú cưng bạn đã nhận nuôi) nằm cạnh một menu sắp xếp: **Phổ biến**, **Giá** hoặc **Tên**. Những thú cưng mới trong Moodbow có nhãn **Mới**. Trong **Thú cưng của tôi**, và với Plus (không có tab), bạn có thể sắp xếp theo **Phổ biến** hoặc **Tên**.{/pending}
 
 {pending:!paws_live}Chọn thú cưng khác Bo là một phần của **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi{pending:app_two_two}, Arco, Yuzu, Wisp, Sunny, Tsuki, Hazel, Otto, Kiki, Rosie, Juni, Suki, Mango và Hachi{/pending}{pending:!app_two_two} và Arco{/pending}. Nếu không có Plus, nút đó sẽ mở Moodbow Plus.{/pending}{pending:paws_live}**Nhận nuôi thú cưng bằng dấu chân**
 {pending:!app_two_two}Bo luôn là thú cưng đầu tiên của bạn. Bạn có thể nhận nuôi những thú cưng khác bằng dấu chân.{/pending}{pending:app_two_two}Thú cưng đầu tiên của bạn luôn là của bạn. Bạn có thể nhận nuôi những thú cưng khác bằng dấu chân. Nếu bạn đã dùng Moodbow trước đây, bạn nhận 3 dấu chân làm quà khi cập nhật ứng dụng.{/pending}
@@ -24,7 +24,7 @@ Với **Moodbow Plus**, bạn có tất cả thú cưng cùng lúc{pending:app_p
 Dấu chân và thú cưng của bạn thuộc về tài khoản của bạn. Để giữ chúng nếu bạn mất hoặc đổi điện thoại, hãy thêm email: xem **Sao lưu nhật ký**.{/pending}
 
 {pending:app_pet_room}**Phòng của thú cưng**
-Trong các phiên bản mới hơn của ứng dụng, thú cưng của bạn có phòng riêng. Trong cuộc trò chuyện, chạm vào nút hình ngôi nhà ở góc trên bên phải, hoặc chọn **Phòng của …** trong menu bên cạnh.
+Trong các phiên bản mới hơn của ứng dụng, thú cưng của bạn có phòng riêng. Trên **Hôm nay**, chạm vào nút hình ngôi nhà bên cạnh thú cưng của bạn. Trong cuộc trò chuyện, nút này ở góc trên bên phải, và **Phòng của …** nằm trong menu bên cạnh. Trong **Chọn thú cưng của bạn**, chạm vào một thú cưng của bạn, rồi chạm vào nút hình ngôi nhà trên hình của nó. Với Plus, bạn làm được vậy với mọi thú cưng.
 
 - **Phụ kiện:** mỗi thú cưng có 10 món riêng, để đeo, cầm hoặc đặt bên cạnh. Các món này chia thành hai bộ, và bạn có thể kết hợp cả hai. Nếu không có Plus, mỗi món có giá 2 dấu chân.
 - **Màu sắc:** mỗi thú cưng có 3 màu. Màu đầu tiên miễn phí. Nếu không có Plus, hai màu còn lại có giá 7 dấu chân mỗi màu.
@@ -33,13 +33,13 @@ Trong các phiên bản mới hơn của ứng dụng, thú cưng của bạn c�
 
 Chạm vào một phụ kiện hoặc một màu để thử, bao nhiêu tùy thích. Sau đó, chạm vào nút ghi rõ giá để nhận tất cả cùng lúc. Chỉ nút đó mới dùng dấu chân. Trước hết, thú cưng phải là của bạn. Những gì bạn đã nhận luôn là của bạn. Với Plus, bạn không cần dấu chân: mọi thú cưng đều có sẵn cho bạn, cùng tất cả phụ kiện và màu sắc của chúng. Chỉ cần chạm **Dùng**.
 
-Chạm **Dùng** để thú cưng mang một phụ kiện hoặc đổi màu. Phụ kiện hiện trong căn phòng, trong cuộc trò chuyện và trên Hôm nay. Màu sắc cũng hiện ở những nơi đó, và cả trên Dòng thời gian, ở thanh dưới cùng và trong Tôi. **Chọn thú cưng của bạn** luôn hiện thú cưng với màu thường ngày. Những gì thú cưng của bạn đang dùng được lưu trên điện thoại này, nên trên điện thoại mới, hãy chạm lại **Dùng**. Việc này không mất phí.
+Chạm **Dùng** để thú cưng mang một phụ kiện hoặc đổi màu. Phụ kiện hiện trong căn phòng, trong cuộc trò chuyện và trên Hôm nay. Màu sắc cũng hiện ở những nơi đó, và cả trên Dòng thời gian, ở thanh dưới cùng và trong Tôi. Các hình nhỏ trong **Chọn thú cưng của bạn** luôn hiện thú cưng với màu thường ngày. Những gì thú cưng của bạn đang dùng được lưu trên điện thoại này, nên trên điện thoại mới, hãy chạm lại **Dùng**. Việc này không mất phí.
 
 Cần có kết nối để nhận một phụ kiện hoặc một màu. Để dùng thì không cần.
 
-Vào một ngày khó khăn, căn phòng chỉ hiện thú cưng của bạn, và nếu có Plus thì có thêm {pending:app_pet_feelings}**Cảm xúc** và {/pending}**Giọng điệu**.
+Vào một ngày khó khăn, căn phòng chỉ hiện thú cưng của bạn, và nếu có Plus thì có thêm {pending:app_pet_feelings}**Cảm xúc** và {/pending}**Giọng điệu**. Vào những ngày như vậy, nút hình ngôi nhà chỉ có trong cuộc trò chuyện.
 
-Căn phòng mở từ cuộc trò chuyện, nên AI phải được bật. Những gì thú cưng của bạn đang dùng vẫn hiện khi bạn tắt AI.{/pending}
+Phụ kiện và màu sắc vẫn dùng được khi bạn tắt AI. Với những phần còn lại của căn phòng, AI phải được bật.{/pending}
 
 Khuôn mặt thú cưng của bạn hiện ở giữa thanh dưới cùng, còn tên hiện trong cuộc trò chuyện. {pending:!paws_live}Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với Bo cho đến khi chọn lại.{/pending}{pending:paws_live}Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với {pending:!app_two_two}Bo{/pending}{pending:app_two_two}thú cưng đầu tiên của bạn{/pending}. Những thú cưng bạn đã nhận nuôi bằng dấu chân vẫn là của bạn, nên bạn có thể chọn lại chúng mà không mất phí.{/pending}
 
