@@ -1,9 +1,11 @@
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { GetHelpNow } from "@/components/SafetyCard";
 import messages from "@/messages/en.json";
 import { takeHelpCardMark } from "@/lib/safety/helpCardShown";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { leaveThen } from "@/lib/ui/leaveGuard";
 import { dateLine } from "@/lib/journal/today";
 import type { Letter } from "@/lib/journal/letters";
 
@@ -16,6 +18,8 @@ vi.mock("./actions", () => ({
   deleteLetter: (...a: unknown[]) => remove(...a),
   letterNotNow: vi.fn(),
 }));
+const push = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 vi.mock("@/i18n/navigation", () => ({
   Link: ({ href, prefetch, children, ...rest }: { href: string; prefetch?: boolean; children: React.ReactNode }) => (
     <a href={href} data-prefetch={String(prefetch)} {...rest}>
@@ -324,5 +328,248 @@ describe("LettersEditor: reminders, like alarms (Vitor, 14 Nov; 033)", () => {
     await act(async () => fireEvent.click(screen.getByTestId("letter-save")));
     expect(screen.getByTestId("letter-reminders-invalid")).toHaveTextContent(m.remindersInvalid);
     expect(save).not.toHaveBeenCalled();
+  });
+});
+
+describe("LettersEditor: leaving with a letter that isn't saved asks first (UX, 25 Dec)", () => {
+  const p = messages.safetyPlan;
+  const write = (text: string) => fireEvent.change(screen.getByTestId("letter-text"), { target: { value: text } });
+  const question = () => screen.queryByTestId("letter-leave");
+  // A link elsewhere in the page (a tab, Back). Its own listener stands in for the router: it sees the click only when it
+  // wasn't held.
+  const links: HTMLAnchorElement[] = [];
+  const link = (href: string) => {
+    const a = document.createElement("a");
+    a.href = href;
+    const reached = vi.fn((e: Event) => e.preventDefault());
+    a.addEventListener("click", reached);
+    document.body.append(a);
+    links.push(a);
+    return { a, reached };
+  };
+  afterEach(() => links.splice(0).forEach((a) => a.remove()));
+  // Whether the browser would ask before the tab closes or reloads.
+  const closingAsks = () => {
+    const event = new Event("beforeunload", { cancelable: true });
+    window.dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+  // A server action whose answer comes when the test gives it.
+  const later = (action: typeof save) => {
+    let answer: (result: unknown) => void = () => {};
+    action.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    return (result: unknown) => act(async () => answer(result));
+  };
+  // Every way out, with nothing to ask.
+  const leavesFreely = () => {
+    const { a, reached } = link("/app/me");
+    const go = vi.fn();
+    fireEvent.click(a);
+    act(() => leaveThen(go));
+    expect(question()).toBeNull();
+    expect(reached).toHaveBeenCalledTimes(1);
+    expect(go).toHaveBeenCalledTimes(1);
+    expect(closingAsks()).toBe(false);
+  };
+
+  it.each([
+    ["the page's Back", "/app/me"],
+    ["a tab", "/app/timeline"],
+    ["an address with a filter", "/app/timeline?view=moments"],
+    ["the footer's Moodbow Plus, a Help article that isn't help now", "/help/moodbow-plus"],
+  ])("%s: the safety plan's question, and Leave goes where they were going", async (_, href) => {
+    page();
+    const { a, reached } = link(href);
+    write("Dear me, hello.");
+    fireEvent.click(a);
+    expect(question()).toHaveAccessibleName(p.leaveTitle);
+    expect(within(question()!).getAllByRole("button").map((b) => b.textContent)).toEqual([p.keepEditing, p.leave]);
+    expect(reached).not.toHaveBeenCalled();
+    expect(push).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId("letter-leave-anyway"));
+    expect(question()).toBeNull();
+    await waitFor(() => expect(push).toHaveBeenCalledWith(href));
+    expect(push).toHaveBeenCalledTimes(1);
+    // They've answered: the browser doesn't ask again if the way there is a full page load.
+    expect(closingAsks()).toBe(false);
+  });
+
+  it.each([
+    ["Keep editing", () => fireEvent.click(screen.getByTestId("letter-keep-editing"))],
+    ["Escape", () => fireEvent.keyDown(document, { key: "Escape" })],
+  ])("%s: the words stay, the focus goes back to where it was, and the next way out asks again", (_, stay) => {
+    page();
+    const { a, reached } = link("/app/me");
+    write("Dear me, hello.");
+    a.focus();
+    fireEvent.click(a);
+    expect(screen.getByTestId("letter-keep-editing")).toHaveFocus();
+    stay();
+    expect(question()).toBeNull();
+    expect(a).toHaveFocus();
+    expect(screen.getByTestId("letter-text")).toHaveValue("Dear me, hello.");
+    expect(push).not.toHaveBeenCalled();
+    fireEvent.click(a);
+    expect(question()).toBeInTheDocument();
+    expect(reached).not.toHaveBeenCalled();
+  });
+
+  it("a keyboard shortcut asks too: Keep editing stays; Leave goes, once the question has closed", async () => {
+    page();
+    write("Dear me, hello.");
+    const asking: boolean[] = [];
+    const go = vi.fn(() => {
+      asking.push(question() !== null);
+    });
+    act(() => leaveThen(go));
+    expect(question()).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("letter-keep-editing"));
+    expect(go).not.toHaveBeenCalled();
+    act(() => leaveThen(go));
+    fireEvent.click(screen.getByTestId("letter-leave-anyway"));
+    await waitFor(() => expect(go).toHaveBeenCalledTimes(1));
+    expect(asking).toEqual([false]);
+    expect(push).not.toHaveBeenCalled();
+  });
+
+  it("closing or reloading the tab: the browser's own question", () => {
+    page();
+    write("Dear me, hello.");
+    expect(closingAsks()).toBe(true);
+    expect(question()).toBeNull();
+  });
+
+  it("the page's loading bar, which listens on the document, doesn't hear a click that's held", () => {
+    const heard = vi.fn();
+    document.addEventListener("click", heard, true);
+    try {
+      page();
+      write("Dear me, hello.");
+      fireEvent.click(link("/app/me").a);
+      expect(question()).toBeInTheDocument();
+      expect(heard).not.toHaveBeenCalled();
+    } finally {
+      document.removeEventListener("click", heard, true);
+    }
+  });
+
+  it.each([
+    ["nothing in the field", ""],
+    ["only spaces", " \n "],
+  ])("%s: no question, whatever the way out", (_, text) => {
+    page();
+    leavesFreely();
+    write("Dear me, hello.");
+    write(text);
+    leavesFreely();
+  });
+
+  it("a saved letter: no question, whatever the way out", async () => {
+    save.mockReturnValueOnce(Promise.resolve({ status: "ok", letters: [{ ...locked, id: "new", opensOn: "2027-05-09" }] }));
+    page();
+    write("Dear me, hello.");
+    await act(async () => fireEvent.click(screen.getByTestId("letter-save")));
+    expect(screen.getByTestId("letter-saved")).toHaveTextContent(m.savedLine.replace("{date}", dateLine("2027-05-09", TAG)));
+    leavesFreely();
+  });
+
+  it("the help page, or a new tab (Ctrl/⌘): the link just works", () => {
+    page();
+    write("Dear me, hello.");
+    const help = link("/help/get-help-now");
+    fireEvent.click(help.a);
+    const tab = link("/app/me");
+    fireEvent.click(tab.a, { ctrlKey: true });
+    fireEvent.click(tab.a, { metaKey: true });
+    expect(question()).toBeNull();
+    expect(help.reached).toHaveBeenCalledTimes(1);
+    expect(tab.reached).toHaveBeenCalledTimes(2);
+  });
+
+  it("its save still out: it's on its way, so leaving doesn't ask, and only closing the tab does; the save failed: it asks", async () => {
+    const answer = later(save);
+    page();
+    const { a, reached } = link("/app/me");
+    write("Dear me, hello.");
+    await act(async () => fireEvent.click(screen.getByTestId("letter-save")));
+    fireEvent.click(a);
+    expect(question()).toBeNull();
+    expect(reached).toHaveBeenCalledTimes(1);
+    expect(closingAsks()).toBe(true);
+    await answer({ status: "error" });
+    expect(screen.getByTestId("letters-failed")).toBeInTheDocument();
+    fireEvent.click(a);
+    expect(question()).toBeInTheDocument();
+    expect(reached).toHaveBeenCalledTimes(1);
+  });
+
+  it("typed on while its save is out: that isn't on its way, so it asks; the letter saved, the words and the question stay", async () => {
+    const answer = later(save);
+    page();
+    write("Dear me, hello.");
+    await act(async () => fireEvent.click(screen.getByTestId("letter-save")));
+    write("Dear me, hello. One more thing.");
+    const { a, reached } = link("/app/me");
+    fireEvent.click(a);
+    expect(question()).toBeInTheDocument();
+    await answer({ status: "ok", letters: [locked] });
+    expect(question()).toBeInTheDocument();
+    expect(screen.getByTestId("letter-text")).toHaveValue("Dear me, hello. One more thing.");
+    fireEvent.click(screen.getByTestId("letter-keep-editing"));
+    expect(question()).toBeNull();
+    fireEvent.click(a);
+    expect(question()).toBeInTheDocument();
+    expect(reached).not.toHaveBeenCalled();
+  });
+
+  describe("and the help card", () => {
+    const help = () =>
+      render(
+        <NextIntlClientProvider locale="en" messages={messages}>
+          <GetHelpNow country="NZ" testId="letters-get-help" neutral />
+        </NextIntlClientProvider>,
+      );
+
+    it("the help button opens it at once, and while it's open nothing asks, not even for a link in it; closed, leaving asks again", () => {
+      help();
+      page();
+      write("Dear me, hello.");
+      fireEvent.click(screen.getByTestId("letters-get-help"));
+      expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+      expect(question()).toBeNull();
+      expect(screen.getByTestId("letter-text")).toHaveValue("Dear me, hello.");
+      // As its My safety plan does.
+      const plan = link("/app/me/safety-plan");
+      fireEvent.click(plan.a);
+      expect(plan.reached).toHaveBeenCalledTimes(1);
+      expect(question()).toBeNull();
+      expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+      // Chrome takes a tap on one of its phone numbers for leaving the page.
+      expect(closingAsks()).toBe(false);
+      fireEvent.click(screen.getByTestId("safety-close"));
+      expect(closingAsks()).toBe(true);
+      fireEvent.click(plan.a);
+      expect(plan.reached).toHaveBeenCalledTimes(1);
+      expect(question()).toBeInTheDocument();
+    });
+
+    it("one that comes while the question is open takes its place, with the focus on its title", async () => {
+      const phrase = CRISIS_KEYWORDS?.languages.en.phrases[0] as string;
+      const answer = later(open);
+      page([{ ...locked, opensOn: "2026-11-01" }]);
+      write("Dear me, hello.");
+      await act(async () => fireEvent.click(screen.getByTestId("letter-open")));
+      const { a } = link("/app/me");
+      a.focus();
+      fireEvent.click(a);
+      expect(question()).toBeInTheDocument();
+      await answer({ status: "ok", body: `Dear me, ${phrase}` });
+      expect(question()).toBeNull();
+      expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: messages.safety.safetyTitle })).toHaveFocus();
+      fireEvent.click(screen.getByTestId("safety-close"));
+      expect(question()).toBeNull();
+      expect(screen.getByTestId("letter-text")).toHaveValue("Dear me, hello.");
+    });
   });
 });

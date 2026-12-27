@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { GetHelpNow, SafetyCard } from "@/components/SafetyCard";
 import { LETTER_RULES, type Letter, type LetterMonths } from "@/lib/journal/letters";
@@ -9,8 +10,9 @@ import { DEFAULT_REMINDERS, opensOn, remindersValid, type LetterReminder } from 
 import { LetterReminders } from "./LetterReminders";
 import { dateLine } from "@/lib/journal/today";
 import { flagsCrisis } from "@/lib/safety/crisis";
-import { afterHelpCard, keepHelpCard } from "@/lib/safety/helpCardShown";
+import { afterHelpCard, helpCardShown, keepHelpCard } from "@/lib/safety/helpCardShown";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { holdLeaving, holdLinks } from "@/lib/ui/leaveGuard";
 import { LockedItem } from "../../PlusSheet";
 import { deleteLetter, openLetter, saveLetter, type LetterResult } from "./actions";
 
@@ -41,6 +43,8 @@ export function LettersEditor({
 }) {
   const t = useTranslations("letters");
   const tt = useTranslations("today");
+  const tp = useTranslations("safetyPlan");
+  const router = useRouter();
   const [lapsed, setLapsed] = useState(false);
   const [copied, setCopied] = useState(false);
   const [letters, setLetters] = useState(initial);
@@ -58,6 +62,40 @@ export function LettersEditor({
   const closeCard = useCallback(() => setCard(false), []);
   const [confirm, setConfirm] = useState<{ kind: "open" | "delete"; letter: Letter } | null>(null);
   const date = (iso: string) => dateLine(iso, dateLocaleTag);
+
+  // The text a save has sent, until its answer comes.
+  const [sent, setSent] = useState<string | null>(null);
+  // "Leave without saving?" is open; go: where they were going.
+  const [leaving, setLeaving] = useState<{ go: () => void } | null>(null);
+  const keepEditing = useCallback(() => setLeaving(null), []);
+  const written = body.trim() !== "";
+  // Not a letter that's on its way: its save finishes on the next page too. What was typed after Save isn't in it.
+  const unsaved = written && body !== sent;
+
+  // Leaving would drop the words: a link or a tab asks first, and so does a keyboard shortcut.
+  useEffect(() => {
+    if (!unsaved) return;
+    const freeLinks = holdLinks((to) => setLeaving({ go: () => router.push(to) }));
+    const freeShortcuts = holdLeaving((go) => setLeaving({ go }));
+    return () => {
+      freeLinks();
+      freeShortcuts();
+    };
+  }, [unsaved, router]);
+  // Closing or reloading the tab: the browser's own question (it can't show ours). While a save is out too: closing can
+  // cut it off.
+  useEffect(() => {
+    if (!written) return;
+    const onUnload = (e: BeforeUnloadEvent) => {
+      // Not with the help card open: Chrome takes a tap on one of its phone numbers for leaving the page, and would
+      // ask before calling (the entry editor does the same).
+      if (helpCardShown()) return;
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onUnload);
+    return () => window.removeEventListener("beforeunload", onUnload);
+  }, [written]);
 
   const run = async <T,>(call: Promise<T>): Promise<T | null> => {
     setBusy(true);
@@ -78,7 +116,9 @@ export function LettersEditor({
     // Only reminders that differ from the default travel (p_reminders): a database without 033 has
     // no such argument, and the default is what it does anyway (the Reviewer, #319).
     const custom = JSON.stringify(reminders) !== JSON.stringify(DEFAULT_REMINDERS);
+    setSent(body);
     const result: LetterResult | null = await run(custom ? saveLetter(body, months, reminders) : saveLetter(body, months));
+    setSent(null);
     // The server's own check (its today can differ from the page's near midnight): the same line.
     if (result?.status === "invalid_reminders") return setBadReminders(true);
     // Plus ended and its one save is used: keep the text on screen to copy.
@@ -87,7 +127,9 @@ export function LettersEditor({
     setLetters(result.letters);
     const made = result.letters.find((l) => !before.has(l.id));
     setSaved(made ? made.opensOn : null);
-    setBody("");
+    // Only the text that was saved goes. Words typed while the save was out aren't in the letter: they stay, and so does
+    // a question about them.
+    setBody((now) => (now === body ? "" : now));
     setReminders(DEFAULT_REMINDERS);
   };
   const open = async (letter: Letter) => {
@@ -96,7 +138,11 @@ export function LettersEditor({
     if (result?.status !== "ok") return setFailed(true);
     setLetters((list) => list.map((l) => (l.id === letter.id ? { ...l, body: result.body, opened: true } : l)));
     // Opened outside Today's card (which the server matched first): matched here, as at saving.
-    if (flagsCrisis(result.body, CRISIS_KEYWORDS)) setCard(true);
+    if (flagsCrisis(result.body, CRISIS_KEYWORDS)) {
+      // Help first: a leave question opened meanwhile makes way, in the same step, so the card gets the focus.
+      setLeaving(null);
+      setCard(true);
+    }
   };
   const remove = async (letter: Letter) => {
     const result = await run(deleteLetter(letter.id));
@@ -268,6 +314,28 @@ export function LettersEditor({
           </button>
           <button type="button" data-testid="letter-delete-yes" disabled={busy} onClick={() => void remove(confirm.letter)} className={dialogButton()}>
             {t("delete")}
+          </button>
+        </Dialog>
+      )}
+      {/* The safety plan's question, with its words and its buttons. */}
+      {leaving && (
+        <Dialog title={tp("leaveTitle")} onCancel={keepEditing} testId="letter-leave">
+          <button type="button" data-testid="letter-keep-editing" onClick={keepEditing} className={dialogButton(true)}>
+            {tp("keepEditing")}
+          </button>
+          <button
+            type="button"
+            data-testid="letter-leave-anyway"
+            onClick={() => {
+              setBody("");
+              setLeaving(null);
+              // Once the question has closed, as in the entry editor: closing puts the focus back, and would undo where a
+              // shortcut puts it.
+              window.setTimeout(leaving.go, 0);
+            }}
+            className={dialogButton()}
+          >
+            {tp("leave")}
           </button>
         </Dialog>
       )}
