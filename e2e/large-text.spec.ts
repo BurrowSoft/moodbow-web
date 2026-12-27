@@ -11,7 +11,7 @@ import viMessages from "../src/messages/vi.json";
 import idMessages from "../src/messages/id.json";
 import { dialogButton } from "../src/lib/ui/dialogButton";
 import { PLUS_CARD_OFFER_SMALL, PLUS_CARD_OFFER_TAG_TEXT, PLUS_CARD_PRICE, PLUS_CARD_PRICE_TITLE, PLUS_CARD_TRIAL, PRICE_LINE, SECONDARY_LINE, TODAY_CARD_PRICE, TODAY_CARD_TRIAL } from "../src/lib/ui/priceFirst";
-import { BO_HEADING, CALENDAR_ARROW, CALENDAR_TITLE, CALENDAR_TITLE_ROW, DAY_ADD_ENTRY, INSIGHTS_TABLIST, insightsTab, LABEL_TRACKING, LOCKED_ROW_LABEL, ME_LOCKED_ROW, OFFER_STRIP_LIGHTS, PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE, WEEK_DAY, WEEK_DAY_LABEL, WEEK_DAYS, WEEK_HEADING, WEEK_SUMMARY, YEAR_MONTH, YEAR_MONTH_LABEL, YEAR_STRIP, YEAR_STRIP_BOX } from "../src/lib/ui/largeText";
+import { BO_HEADING, CALENDAR_ARROW, CALENDAR_TITLE, CALENDAR_TITLE_ROW, DAY_ADD_ENTRY, INSIGHTS_TABLIST, insightsTab, LABEL_TRACKING, LOCKED_ROW_LABEL, ME_LOCKED_ROW, OFFER_STRIP_LIGHTS, PLUS_CARD, PLUS_CARD_OFFER_TAG, PLUS_CARD_PLUS_TAG, PLUS_CARD_TAG, PLUS_CARD_TAG_ROW, PLUS_CARD_TITLE, PLUS_TABLE, PLUS_TABLE_CELL, PLUS_TABLE_HEAD, PLUS_TABLE_NAME, PLUS_TABLE_WORDS, PLUS_TABLE_WORDS_CELL, WEEK_DAY, WEEK_DAY_LABEL, WEEK_DAYS, WEEK_HEADING, WEEK_SUMMARY, YEAR_MONTH, YEAR_MONTH_LABEL, YEAR_STRIP, YEAR_STRIP_BOX } from "../src/lib/ui/largeText";
 
 // The browser's own text setting on a 320 px phone, on the pages someone with large
 // text needs first. Sign in's button scrolled /sign-in sideways by up to 194 px (Web
@@ -1203,5 +1203,73 @@ test("price first: Plus's buttons never name the trial, free or the offer, in an
     if (language === "th") for (const label of [p.seePlus, p.start]) expect(label, `th "${label}"`).not.toMatch(/ฟรี|ทดลอง|ข้อเสนอ/);
     expect(p.seePlus, language).not.toMatch(/\d/);
     expect(p.start, language).not.toMatch(/\d/);
+  }
+});
+
+// Me → Plus's comparison: "Adopta / r con / patitas" in the Free column at 390 px, and Thai letter by letter. The page
+// needs a session, so this builds its table from the same classes. A cell's words are whole when the cell is at least as
+// wide as the widest piece the browser won't break by itself, which holds for Thai too, whose words have no spaces. Only
+// a piece wider than the whole row may break (names at 300 % on a 320 px phone).
+test("the Plus table: every word whole in every language, 320–390 px and wide, and at large text", async ({ page, browserName }, testInfo) => {
+  test.skip(browserName !== "chromium" || testInfo.project.name !== "desktop", "Page.setFontSizes is Chromium's; once is enough");
+  test.setTimeout(240_000);
+  const cdp = await page.context().newCDPSession(page);
+  const icon = '<svg width="18" height="18" class="mx-auto" aria-hidden="true"></svg>';
+  const free = ["rowNoAds", "rowJournal", "rowBoPet", "rowTimeline", "rowHelpNoPlan", "rowHelp", "rowAppointment", "rowData"] as const;
+  const plus = ["rowInsights", "rowAiWeek", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes", "rowPets", "rowPetsTwoTwo", "rowPetsRoom"] as const;
+  const table = (p: typeof en.plus, words: string) => {
+    const row = (name: string, cell: string, content: string) =>
+      `<tr><th scope="row" data-words="name" class="${PLUS_TABLE_NAME}">${name}</th><td data-label="${p.colFree}" class="${cell}">${content}</td><td data-label="${p.colPlus}" data-plus-col class="${PLUS_TABLE_CELL}">${icon}</td></tr>`;
+    return `<table data-plus-table class="${PLUS_TABLE}"><thead><tr class="bg-pill"><th class="px-[12px] py-2"></th><th class="${PLUS_TABLE_HEAD}">${p.colFree}</th><th class="${PLUS_TABLE_HEAD}">${p.colPlus}</th></tr></thead><tbody>${[...free, ...plus]
+      .map((k) => (k.startsWith("rowPets") ? row(p[k], PLUS_TABLE_WORDS_CELL, `<span data-words="free" class="${words}">${p.rowPetsFreePaws}</span>`) : row(p[k], PLUS_TABLE_CELL, icon)))
+      .join("")}</tbody></table>`;
+  };
+  // What's too narrow for its widest piece though the row has room for it, and what sticks out of the table or is cut.
+  const look = () =>
+    page.evaluate(async () => {
+      await document.fonts.ready;
+      const box = document.querySelector("[data-plus-table]")!.getBoundingClientRect();
+      const room = (e: Element) => {
+        const cs = getComputedStyle(e);
+        return e.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      };
+      const cells = [...document.querySelectorAll<HTMLElement>("[data-words]")];
+      const narrow = cells.flatMap((e) => {
+        const piece = document.createElement("div");
+        piece.style.cssText = "position:absolute;visibility:hidden;width:min-content;overflow-wrap:normal";
+        piece.textContent = e.textContent;
+        e.append(piece);
+        const widest = piece.getBoundingClientRect().width;
+        piece.remove();
+        // The row's own room: the table less its 12 px at each side.
+        return widest > room(e) + 0.5 && widest <= box.width - 24 ? [`${e.dataset.words}: ${Math.round(widest)} px in ${Math.round(room(e))}`] : [];
+      });
+      const out = [...document.querySelectorAll<HTMLElement>("[data-plus-table] :is(th, td, span)")]
+        .filter((e) => e.getClientRects().length > 0 && (e.getBoundingClientRect().right > box.right + 0.5 || e.scrollWidth > e.clientWidth + 1))
+        .map((e) => `${e.tagName.toLowerCase()} past the table or cut`);
+      return { cells: cells.length, narrow, out, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    });
+  const all = [["/", en], ["/fr", fr], ["/es", es], ["/pt-br", pt], ["/de", de], ["/it", it], ["/th", th], ["/vi", viMessages], ["/id", idMessages]] as const;
+  // The width of the page, the table's width on it (the app's gutters; 48rem at most), the text size.
+  for (const [viewport, width, percent] of [[390, 358, 100], [360, 328, 100], [320, 296, 100], [1280, 768, 100], [390, 358, 200], [320, 296, 300]] as const) {
+    await page.setViewportSize({ width: viewport, height: 800 });
+    await cdp.send("Page.setFontSizes", { fontSizes: { standard: (16 * percent) / 100, fixed: (13 * percent) / 100 } });
+    for (const [language, m] of all) {
+      await mountIn(page, language, width, table(m.plus, PLUS_TABLE_WORDS));
+      const where = `${language === "/" ? "/en" : language} at ${viewport} px, ${percent} %`;
+      expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), where).toBe(`${(16 * percent) / 100}px`);
+      const got = await look();
+      expect(got.cells, where).toBe(free.length + plus.length + 3);
+      expect.soft(got.narrow, `${where}: words whole`).toEqual([]);
+      expect.soft(got.out, `${where}: inside the table`).toEqual([]);
+      expect.soft(got.sideways, `${where}: nothing scrolls sideways`).toBe(0);
+    }
+  }
+  // The check itself: with the wrapping it had before, the same measure finds the Free column too narrow.
+  await page.setViewportSize({ width: 390, height: 800 });
+  await cdp.send("Page.setFontSizes", { fontSizes: { standard: 16, fixed: 13 } });
+  for (const [language, m] of [["/pt-br", pt], ["/th", th]] as const) {
+    await mountIn(page, language, 358, table(m.plus, `${PLUS_TABLE_WORDS} [overflow-wrap:anywhere]`));
+    expect((await look()).narrow.filter((n) => n.startsWith("free")).length, `${language}: the old wrapping is found`).toBe(3);
   }
 });
