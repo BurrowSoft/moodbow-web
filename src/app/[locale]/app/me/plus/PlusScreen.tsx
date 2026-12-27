@@ -10,7 +10,7 @@ import type { PlusView } from "@/lib/plus/view";
 import { FESTIVE_CARD, Lights, Tree } from "../../PlusSheet";
 import { SAVE_WAIT_MS } from "@/lib/ui/withTimeout";
 import { countTap } from "@/lib/analyticsEvents";
-import { LABEL_TRACKING, OFFER_STRIP_LIGHTS } from "@/lib/ui/largeText";
+import { LABEL_TRACKING, OFFER_STRIP_LIGHTS, PLUS_TABLE, PLUS_TABLE_CELL, PLUS_TABLE_HEAD, PLUS_TABLE_NAME, PLUS_TABLE_WORDS, PLUS_TABLE_WORDS_CELL } from "@/lib/ui/largeText";
 import { PRICE_LINE, SECONDARY_LINE } from "@/lib/ui/priceFirst";
 
 // Free rows, then what Plus adds: "your journal is free, Insights come with Plus" (Vitor, 14 Nov;
@@ -431,7 +431,7 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
         )}
         {/* At about 22em wide or narrower each row stacks, its name on its own line and Free and Plus named under
             it (globals.css, [data-plus-table]); the explicit roles keep it a table for screen readers then. */}
-        <table data-testid="plus-table" data-plus-table="" role="table" className="w-full border-collapse overflow-hidden rounded-2xl bg-surface text-sm">
+        <table data-testid="plus-table" data-plus-table="" role="table" className={PLUS_TABLE}>
           <caption className="sr-only">{t("tableCaption")}</caption>
           <thead role="rowgroup">
             <tr role="row" className="bg-pill">
@@ -440,10 +440,10 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
               </th>
               {/* Free and Plus take their own width, whole and never hyphenated (UX, 20 Nov: "Kos- / ten- / los" in a
                   3.5em column at 100 % on 390 px, de); the feature names give up the room. Stacked, this row goes. */}
-              <th scope="col" role="columnheader" className="w-px whitespace-nowrap px-[6px] py-2 font-medium">
+              <th scope="col" role="columnheader" className={PLUS_TABLE_HEAD}>
                 {t("colFree")}
               </th>
-              <th scope="col" role="columnheader" className="w-px whitespace-nowrap px-[6px] py-2 font-medium text-accent">
+              <th scope="col" role="columnheader" className={`${PLUS_TABLE_HEAD} text-accent`}>
                 {t("colPlus")}
               </th>
             </tr>
@@ -451,13 +451,13 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
           <tbody role="rowgroup">
             {[...rows, ...plusRows].map(({ k, free }) => (
               <tr key={k} role="row" data-testid={`plus-row-${k}`} className="border-t border-border">
-                <th scope="row" role="rowheader" className="px-[12px] py-2 text-left font-normal [overflow-wrap:anywhere]">
+                <th scope="row" role="rowheader" className={PLUS_TABLE_NAME}>
                   {t(k === "rowHelp" && !safetyPlan ? "rowHelpNoPlan" : k === "rowPets" && petRoom ? "rowPetsRoom" : k === "rowPets" && morePets ? "rowPetsTwoTwo" : k)}
                 </th>
-                <td role="cell" data-label={t("colFree")} className="px-1 py-2">
-                  {VALUES[k] ? <span className="block text-center font-medium tabular-nums">{VALUES[k][0]}</span> : k === "rowPets" && paws ? <span data-testid="plus-pets-free-paws" className="block text-center text-xs font-medium [overflow-wrap:anywhere]">{t("rowPetsFreePaws")}</span> : free ? <Tick label={t("included")} /> : <Lock label={t("plusOnly")} />}
+                <td role="cell" data-label={t("colFree")} className={k === "rowPets" && paws ? PLUS_TABLE_WORDS_CELL : PLUS_TABLE_CELL}>
+                  {VALUES[k] ? <span className="block text-center font-medium tabular-nums">{VALUES[k][0]}</span> : k === "rowPets" && paws ? <span data-testid="plus-pets-free-paws" className={PLUS_TABLE_WORDS}>{t("rowPetsFreePaws")}</span> : free ? <Tick label={t("included")} /> : <Lock label={t("plusOnly")} />}
                 </td>
-                <td role="cell" data-label={t("colPlus")} data-plus-col="" className="px-1 py-2">
+                <td role="cell" data-label={t("colPlus")} data-plus-col="" className={PLUS_TABLE_CELL}>
                   {VALUES[k] ? <span className="block text-center font-medium tabular-nums text-accent">{VALUES[k][1]}</span> : <Tick label={t("included")} plus />}
                 </td>
               </tr>
