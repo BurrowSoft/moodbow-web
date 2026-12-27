@@ -9,6 +9,7 @@ import { HelpNumberText } from "@/components/HelpNumberText";
 import { canCall, personProblem, SAFETY_PLAN_RULES, type PlanPeopleSection, type PlanPerson, type PlanText, type SafetyPlan } from "@/lib/journal/safetyPlan";
 import { helplinesFor, isShortCode, telHref } from "@/lib/safety/helplines";
 import type { ToolboxItem } from "@/lib/journal/toolbox";
+import { holdLinks } from "@/lib/ui/leaveGuard";
 import { ToolboxEditor } from "../toolbox/ToolboxEditor";
 import { addSafetyPlanPerson, deleteSafetyPlanPerson, saveSafetyPlanText, updateSafetyPlanPerson, type PlanResult } from "./actions";
 
@@ -57,24 +58,11 @@ export function SafetyPlanEditor({ initial, toolbox, country }: { initial: Safet
   useEffect(() => {
     if (dirty.size === 0) return;
     const onUnload = (e: BeforeUnloadEvent) => e.preventDefault();
-    const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
-      if (!a || a.target === "_blank" || a.href.startsWith("tel:")) return;
-      const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || url.pathname === location.pathname) return;
-      // Help is never held up by a question (the Reviewer's read): the help button opens its
-      // card, and any help page is left to open as usual. Unsaved text stays in the box.
-      if (/\/help(\/|$)/.test(url.pathname)) return;
-      e.preventDefault();
-      e.stopPropagation();
-      setLeaving(url.pathname + url.search);
-    };
     window.addEventListener("beforeunload", onUnload);
-    document.addEventListener("click", onClick, true);
+    const freeLinks = holdLinks(setLeaving);
     return () => {
       window.removeEventListener("beforeunload", onUnload);
-      document.removeEventListener("click", onClick, true);
+      freeLinks();
     };
   }, [dirty]);
 
