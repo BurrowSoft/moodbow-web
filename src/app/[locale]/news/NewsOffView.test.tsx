@@ -64,6 +64,18 @@ describe("the way out of the news", () => {
     expect(fetchMock.mock.calls.map(([, init]) => JSON.parse(init.body))).toEqual([{ do: "out", token: TOKEN }]);
   });
 
+  it("Skip to content: the token goes back into the address, and the button still works", async () => {
+    render(<NewsOffView strings={strings} />);
+    act(() => {
+      window.history.replaceState(null, "", "#main");
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    expect(window.location.hash).toBe(`#${TOKEN}`);
+    answer("off");
+    tap();
+    await waitFor(() => expect(card()).toHaveAttribute("data-state", "done"));
+  });
+
   it("a late answer for the link before never counts for the next one", async () => {
     let finish = (_: unknown) => {};
     fetchMock.mockReturnValueOnce(new Promise((r) => (finish = r)));

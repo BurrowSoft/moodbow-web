@@ -57,7 +57,17 @@ describe("the token of an e-mail's link stays in the browser", () => {
 
   it("their headers: no referrer, not kept, not for search engines", () => {
     const config = readFileSync("next.config.ts", "utf8");
-    const line = config.split("\n").find((l) => l.includes('"/:locale/s"')) ?? "";
-    for (const path of ["/gift", "/:locale/gift", "/news", "/:locale/news"]) expect(line).toContain(`"${path}"`);
+    const start = config.indexOf('...["/s", "/:locale/s"');
+    const entry = config.slice(start, config.indexOf("})),", start));
+    // After the site's own entry, whose Referrer-Policy it replaces.
+    expect(start).toBeGreaterThan(config.indexOf('source: "/(.*)"'));
+    for (const path of ["/gift", "/:locale/gift", "/news", "/:locale/news"]) expect(entry).toContain(`"${path}"`);
+    for (const [key, value] of [
+      ["Cache-Control", "no-store"],
+      ["Referrer-Policy", "no-referrer"],
+      ["X-Robots-Tag", "noindex, nofollow"],
+    ]) {
+      expect(entry).toContain(`{ key: "${key}", value: "${value}" }`);
+    }
   });
 });
