@@ -134,6 +134,42 @@ describe("EntryScreen: the view", () => {
     }
   });
 
+  it("an entry with marks: drawn without them, and a click opens the editor at that word, stars and all", () => {
+    const body = "**A calm day.**\n- a *long* walk\n- tea";
+    renderIt({ entry: { ...ENTRY, body } });
+    const shown = screen.getByTestId("entry-body");
+    expect(shown.textContent).toBe("A calm day.\n- a long walk\n- tea");
+    expect(shown.querySelector("strong")).toHaveTextContent("A calm day.");
+    const [first] = [...shown.querySelectorAll("[data-testid=entry-list-line]")];
+    // In front of "walk": the last piece of that line.
+    Object.assign(document, { caretPositionFromPoint: () => ({ offsetNode: first.lastChild, offset: 1 }) });
+    try {
+      fireEvent.click(shown);
+      expect(text().value).toBe(body);
+      expect(text().selectionStart).toBe(body.indexOf("walk"));
+    } finally {
+      delete (document as { caretPositionFromPoint?: unknown }).caretPositionFromPoint;
+    }
+  });
+
+  it.each(["\r\n", "\r"])("an entry saved with other line ends: a click opens the editor at that word too", (end) => {
+    const lines = ["**One**", "two *three*", "four five"];
+    renderIt({ entry: { ...ENTRY, body: lines.join(end) } });
+    const shown = screen.getByTestId("entry-body");
+    expect(shown.textContent).toBe("One\ntwo three\nfour five");
+    const words = document.createTreeWalker(shown, NodeFilter.SHOW_TEXT);
+    let last: Node | null = null;
+    for (let n = words.nextNode(); n; n = words.nextNode()) last = n;
+    Object.assign(document, { caretPositionFromPoint: () => ({ offsetNode: last, offset: last!.textContent!.indexOf("five") }) });
+    try {
+      fireEvent.click(shown);
+      expect(text().value).toBe(lines.join("\n"));
+      expect(text().selectionStart).toBe(lines.join("\n").indexOf("five"));
+    } finally {
+      delete (document as { caretPositionFromPoint?: unknown }).caretPositionFromPoint;
+    }
+  });
+
   it("a click where the browser can't say: the caret at the end", () => {
     renderIt();
     fireEvent.click(screen.getByTestId("entry-body"));

@@ -4,6 +4,7 @@ import { JOURNAL_HEADING } from "@/lib/ui/journalLayout";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { BackLink } from "@/components/BackLink";
+import { EntryText } from "@/components/EntryText";
 import { GetHelpNow } from "@/components/SafetyCard";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { useRouter } from "@/i18n/navigation";
@@ -14,6 +15,7 @@ import type { Entry } from "@/lib/journal/entry";
 import type { Origin } from "@/lib/journal/origin";
 import type { PlanState } from "@/lib/journal/aiPlan";
 import type { Reflection } from "@/lib/journal/reflect";
+import { placeInSaved } from "@/lib/journal/textMarks";
 import { dateLine } from "@/lib/journal/today";
 import { checkInChips } from "../../checkInChips";
 import { saveEntry } from "../actions";
@@ -73,8 +75,8 @@ type CaretDocument = {
   caretRangeFromPoint?: (x: number, y: number) => Range | null;
 };
 
-// Where in the entry's text a click landed, as an index into the body (the
-// text is rendered as-is, so the two match); the end when the browser can't say.
+// Where in the entry's drawn text a click landed (EntryText: the text without
+// its marks); the end when the browser can't say.
 function caretOffset(el: HTMLElement, x: number, y: number): number | "end" {
   const doc = document as unknown as CaretDocument;
   const position = doc.caretPositionFromPoint?.(x, y);
@@ -196,11 +198,14 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
   const { remove, failed: deleteFailed } = useDeleteEntry();
   const closeDelete = useCallback(() => setConfirmDelete(false), []);
 
+  // Whatever its line ends were saved as, each is one letter here, as in the editor's box: a click counts them.
+  const body = entry.body.replace(/\r\n?/g, "\n");
   const openAt = (e: React.MouseEvent<HTMLDivElement>) => {
     // The click ended a text selection: copying, not editing.
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed) return;
-    edit({ at: caretOffset(e.currentTarget, e.clientX, e.clientY) });
+    const at = caretOffset(e.currentTarget, e.clientX, e.clientY);
+    edit({ at: at === "end" ? at : placeInSaved(body, at) });
   };
 
   const chips = checkIn ? checkInChips(checkIn, tt, locale) : [];
@@ -340,7 +345,7 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
         onClick={openAt}
         className="-mx-[12px] cursor-text whitespace-pre-wrap rounded-2xl px-[12px] py-2 text-lg leading-relaxed text-text [overflow-wrap:anywhere] hover:bg-pill"
       >
-        {entry.body}
+        <EntryText text={body} />
       </div>
 
       {/* Pictures (035; board 20): under the text. Adding only on a moment, with Plus. */}

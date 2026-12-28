@@ -179,4 +179,16 @@ describe("CheckInCard with tags", () => {
     const copy = JSON.parse(window.localStorage.getItem("mb:pending-checkin:u1:2026-10-02")!);
     expect(copy.tags).toEqual(["Rain"]);
   });
+
+  it("a save that got lost, with a list the rules refuse: the copy has no tags, so the day keeps its own", async () => {
+    saveCheckIn.mockRejectedValue(new TypeError("Failed to fetch"));
+    show(Array.from({ length: 22 }, (_, i) => `tag ${i}`));
+    edit();
+    fireEvent.click(screen.getAllByTestId("checkin-tag-remove")[0]);
+    await save();
+    expect(JSON.parse(sent().tags as string)).toHaveLength(21);
+    const copy = JSON.parse(window.localStorage.getItem("mb:pending-checkin:u1:2026-10-02")!);
+    expect(copy.fields.mood).toBeGreaterThan(0);
+    expect("tags" in copy).toBe(false);
+  });
 });

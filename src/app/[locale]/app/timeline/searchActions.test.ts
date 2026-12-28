@@ -72,6 +72,14 @@ describe("searchEntries", () => {
     expect(JSON.stringify(r)).not.toContain("body");
   });
 
+  it("an entry with marks: found and shown without them, also where the words can't be placed", async () => {
+    rows = [row(0, "**A very** happy day,\n- *with* tea")];
+    const found = await searchEntries("very happy");
+    expect(found.status === "ok" && found.hits[0].snippet).toEqual({ before: "A ", match: "very happy", after: " day, - with tea" });
+    const odd = await searchEntries("zzz");
+    expect(odd.status === "ok" && odd.hits[0].snippet).toEqual({ before: "", match: "", after: "A very happy day, - with tea" });
+  });
+
   it("51 rows: 50 shown and more", async () => {
     rows = Array.from({ length: 51 }, (_, i) => row(i + 1));
     const r = await searchEntries("walk");

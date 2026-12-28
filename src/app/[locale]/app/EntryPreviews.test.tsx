@@ -31,6 +31,15 @@ describe("EntryPreviews (decision 161)", () => {
     expect(within(screen.getByTestId("today-entry-e2")).queryByRole("img")).toBeNull();
   });
 
+  it("marks are taken out before the text is cut, and a heading with nothing under it too", async () => {
+    const body = `**What went well?**\n\n**What was hard?**\n*Nothing* ${"much ".repeat(60)}**at all**`;
+    render(await EntryPreviews({ entries: [{ ...ENTRIES[1], body }], testIdPrefix: "day-entry", from: "/app", timeZone: "Asia/Bangkok", dateLocaleTag: "en-US" }));
+    const text = screen.getByTestId("day-entry-e2").querySelector(".line-clamp-2")!.textContent!;
+    expect(text.startsWith("What was hard?\nNothing much much")).toBe(true);
+    expect(text).not.toContain("*");
+    expect(text).toHaveLength(240);
+  });
+
   it("the region's own format (a 24-hour region: no AM/PM)", async () => {
     render(await EntryPreviews({ entries: [ENTRIES[1]], testIdPrefix: "day-entry", from: "/app", timeZone: "Asia/Bangkok", dateLocaleTag: "en-GB" }));
     const time = screen.getByTestId("day-entry-e2").querySelector("time")!;

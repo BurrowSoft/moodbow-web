@@ -1,15 +1,16 @@
 import { flagsCrisis, type CrisisKeywords } from "@/lib/safety/crisis";
 
 // Tags on a check-in (UX, 11 Nov; free journal data): the person's own
-// words, up to 5 a day, each up to 32 characters. The database keeps the same
+// words, up to 20 a day, each up to 32 characters. The database keeps the same
 // rules (check_in_tags, set_check_in_tags in the app's migration); these are
 // the clients' half, so the field can say why before anything is sent.
 
-export const TAG_RULES = { perDay: 5, maxChars: 32 } as const;
+export const TAG_RULES = { perDay: 20, maxChars: 32 } as const;
 export type TagProblem = "empty" | "too_long" | "too_many" | "duplicate";
 
-// Trimmed, inner whitespace as one space: how a tag is stored.
-export const normalizeTag = (raw: string): string => raw.replace(/\s+/g, " ").trim();
+// Trimmed, inner whitespace as one space: how a tag is stored. Without the joiner that keeps a word on
+// one line, which nobody sees: with it the same word would be another tag (the app does the same).
+export const normalizeTag = (raw: string): string => raw.replaceAll("\u2060", "").replace(/\s+/g, " ").trim();
 const length = (s: string) => [...s].length;
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
@@ -48,7 +49,7 @@ export function parseTags(value: FormDataEntryValue | null): string[] | null {
 export const tagsCsvCell = (tags: readonly string[]): string => tags.map((t) => t.replaceAll("|", "/")).join(" | ");
 
 // A Daylio export's activities, as tags (the CSV import, 1.1 K): split on
-// "|", each trimmed and cut to 32 characters, the first 5 different ones.
+// "|", each trimmed and cut to 32 characters, the first 20 different ones.
 export function activitiesToTags(cell: string): string[] {
   let out: string[] = [];
   for (const part of cell.split("|")) {

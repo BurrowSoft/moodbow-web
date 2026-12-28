@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { dialogButton } from "@/components/Dialog";
+import { EntryText } from "@/components/EntryText";
 import { APPOINTMENT_RULES, checkInCount, firstLine, rangeAverage, routineSection, starredIn, weeksDays, type AppointmentRoutineItem, type StarredEntry, type Weeks } from "@/lib/journal/appointment";
 import { CHARTS, METRICS, type InsightRow, type Metric } from "@/lib/journal/insights";
+import { previewOfMarks } from "@/lib/journal/textMarks";
 import { segment } from "@/lib/ui/journalLayout";
 import { Chart } from "../../insights/Chart";
 
@@ -134,7 +136,7 @@ export function AppointmentSummary({
                   <li key={e.id} data-testid="appointment-entry" className="break-inside-avoid">
                     <p className="text-sm text-muted">{dateLabels[e.entry_date] ?? e.entry_date}</p>
                     <p data-testid="appointment-entry-text" className={`text-text [overflow-wrap:break-word] ${whole ? "whitespace-pre-wrap" : ""}`}>
-                      {whole ? e.body : firstLine(e.body)}
+                      {whole ? <EntryText text={e.body} /> : firstLine(previewOfMarks(e.body))}
                     </p>
                     <label className="mt-1 flex min-h-11 items-center gap-2 text-sm text-text print:hidden">
                       <input

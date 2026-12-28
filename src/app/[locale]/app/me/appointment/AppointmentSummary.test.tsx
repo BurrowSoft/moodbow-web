@@ -71,6 +71,20 @@ describe("AppointmentSummary", () => {
     expect(text).toHaveTextContent("Second line, only in the full text.");
   });
 
+  it("a starred entry with marks: its first line in plain words, the full text drawn", () => {
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <AppointmentSummary today={TODAY} rows={rows} starred={[{ id: "e1", entry_date: "2026-11-08", body: "**Morning**\n\n**Evening**\n- a *long* walk" }]} dateLabels={{}} />
+      </NextIntlClientProvider>,
+    );
+    const text = screen.getByTestId("appointment-entry-text");
+    // A heading with nothing under it says nothing: the next one is the first line.
+    expect(text.textContent).toBe("Evening");
+    fireEvent.click(screen.getByTestId("appointment-full"));
+    expect(text.textContent).toBe("Morning\n\nEvening\n- a long walk");
+    expect(text.querySelector("em")).toHaveTextContent("long");
+  });
+
   it("the box isn't saved anywhere: nothing goes to storage; it prints as typed", () => {
     const local = vi.spyOn(Storage.prototype, "setItem");
     summary();

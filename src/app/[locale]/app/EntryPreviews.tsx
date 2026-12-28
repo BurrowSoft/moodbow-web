@@ -3,6 +3,7 @@ import { MomentStar } from "@/components/MomentStar";
 import { Link } from "@/i18n/navigation";
 import { preview } from "@/lib/journal/entry";
 import { withOrigin, type Origin } from "@/lib/journal/origin";
+import { previewOfMarks } from "@/lib/journal/textMarks";
 
 export type EntrySummary = { id: string; body: string; is_moment: boolean; entry_date: string; created_at: string };
 
@@ -32,7 +33,7 @@ export async function EntryPreviews({ entries, testIdPrefix, from, timeZone, dat
               {localDate.format(new Date(entry.created_at)) === entry.entry_date ? <time dateTime={entry.created_at}>{time.format(new Date(entry.created_at))}</time> : <span />}
               {entry.is_moment && <MomentStar label={t("momentBadge")} />}
             </span>
-            <span className="mt-1 line-clamp-2 whitespace-pre-line">{preview(entry.body)}</span>
+            <span className="mt-1 line-clamp-2 whitespace-pre-line">{preview(previewOfMarks(entry.body))}</span>
           </Link>
         </li>
       ))}

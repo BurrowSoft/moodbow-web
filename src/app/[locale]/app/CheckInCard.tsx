@@ -95,6 +95,8 @@ export function removePending(key: string) {
 // The pending copy for a save whose request failed (the inverse of toFormData).
 function pendingFromForm(form: FormData): Pending {
   const text = (name: string) => String(form.get(name) ?? "");
+  // A list that breaks a rule is left out, never kept as an empty one: that would clear the day's tags.
+  const tags = form.has("tags") ? parseTags(form.get("tags")) : null;
   return {
     fields: {
       mood: Number(text("mood")),
@@ -105,7 +107,7 @@ function pendingFromForm(form: FormData): Pending {
     },
     expected: text("expected_updated_at"),
     date: text("local_date"),
-    ...(form.has("tags") ? { tags: parseTags(form.get("tags")) ?? [] } : {}),
+    ...(tags ? { tags } : {}),
   };
 }
 

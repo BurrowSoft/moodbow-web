@@ -3,7 +3,8 @@
   "path": "supabase/contracts",
   "commit": "7a01c9acb778518b856bd6db6e64800ef1e87f8a",
   "held": {
-    "crisis-keywords.json": "ca63f64de747dc5ffbb1c1d31552bad8659e3491"
+    "crisis-keywords.json": "ca63f64de747dc5ffbb1c1d31552bad8659e3491",
+    "text-marks.json": "7da3c16c497d0a996b3a1fbfb1e8b9c35ffd2958"
   },
   "sha256": {
     "ai-plan.json": "960667ccb339bd8c258b077cd62a509222a4fd5ce95cfa35b100a3d9f6412ea2",
@@ -34,6 +35,7 @@
     "search-fold.json": "0f9aa153ecb2b0d0ce18e574437a82f868320f57e1b8610e2b94df45ee966536",
     "share-cards.json": "f8155ccae9a5815140ef262bf6428879795735f5675ab0e7f6a535c0bd6066be",
     "showed-up.json": "e2c29ac5c265f46d705d595269ef84cccb792b8d47ec8adaeb990378c3c4db8b",
+    "text-marks.json": "ddee375383509907937a9a54c6ad4c0e5d051ea9ee73ba998b9be143f848e3ec",
     "toolbox.json": "97a9bb4ce81ba19d1ae83099b96469b7d0ef6cb73f2706c4b36627518b3b30ba",
     "what-lifts-me.json": "292e98a39567b1cd196ab0187b0630a0d0bff332e4f4c7f24c2efeff52f2b9c9",
     "year-card.json": "afb30fa31ad96fba5c35958cdc97cd2130441c07d29b8d6e0cc12866bac4c031",

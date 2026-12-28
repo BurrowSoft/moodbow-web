@@ -5,11 +5,18 @@ import { activitiesToTags, addTag, normalizeTag, parseTags, TAG_RULES, tagsCsvCe
 describe("a tag: the person's own words, stored tidy", () => {
   it("trimmed, inner spaces as one, case as typed", () => {
     expect(normalizeTag("  Long   walk \n")).toBe("Long walk");
+    // The joiner nobody sees: beside a space, between two spaces, inside a word, alone.
+    expect(normalizeTag("Long\u2060 walk")).toBe("Long walk");
+    expect(normalizeTag("Long \u2060 walk")).toBe("Long walk");
+    expect(normalizeTag("Long wa\u2060lk\u2060")).toBe("Long walk");
+    expect(addTag(["Walk"], "wa\u2060lk")).toEqual({ tags: ["Walk"], problem: "duplicate" });
+    expect(addTag([], "\u2060")).toEqual({ tags: [], problem: "empty" });
   });
-  it("adding: up to 5 a day, each up to 32 characters, no case-insensitive repeat", () => {
+  it("adding: up to 20 a day, each up to 32 characters, no case-insensitive repeat", () => {
     let tags: string[] = [];
-    for (const t of ["Walk", "Friends", "Rain", "Work", "Tea"]) tags = addTag(tags, t).tags;
-    expect(tags).toEqual(["Walk", "Friends", "Rain", "Work", "Tea"]);
+    const twenty = ["Walk", "Friends", "Rain", "Work", "Tea", ...Array.from({ length: 15 }, (_, i) => `More ${i}`)];
+    for (const t of twenty) tags = addTag(tags, t).tags;
+    expect(tags).toEqual(twenty);
     expect(addTag(tags, "Cooking")).toEqual({ tags, problem: "too_many" });
     expect(addTag(["Walk"], "walk")).toEqual({ tags: ["Walk"], problem: "duplicate" });
     expect(addTag([], "   ")).toEqual({ tags: [], problem: "empty" });
@@ -29,7 +36,10 @@ describe("parseTags: the form's field, checked again on the server", () => {
   it("anything that breaks a rule refuses the save", () => {
     expect(parseTags("not json")).toBeNull();
     expect(parseTags('[1,2]')).toBeNull();
-    expect(parseTags(JSON.stringify(["a", "b", "c", "d", "e", "f"]))).toBeNull();
+    const many = Array.from({ length: 21 }, (_, i) => `tag ${i}`);
+    expect(parseTags(JSON.stringify(many))).toBeNull();
+    // The app can put more than 5 on a day: one of 8 taken away here has to save.
+    expect(parseTags(JSON.stringify(many.slice(0, 7)))).toEqual(many.slice(0, 7));
     expect(parseTags(JSON.stringify(["x".repeat(33)]))).toBeNull();
   });
 });
@@ -40,9 +50,10 @@ describe("export and import", () => {
     expect(tagsCsvCell(["A|B"])).toBe("A/B");
     expect(tagsCsvCell([])).toBe("");
   });
-  it("Daylio's activities become tags: split on |, trimmed, cut to 32, the first 5 different", () => {
+  it("Daylio's activities become tags: split on |, trimmed, cut to 32, the first 20 different", () => {
     expect(activitiesToTags("friends | walk | good meal")).toEqual(["friends", "walk", "good meal"]);
-    expect(activitiesToTags("a|b|c|d|e|f|g")).toEqual(["a", "b", "c", "d", "e"]);
+    expect(activitiesToTags("a|b|c|d|e|f|g")).toEqual(["a", "b", "c", "d", "e", "f", "g"]);
+    expect(activitiesToTags(Array.from({ length: 25 }, (_, i) => `t${i}`).join("|"))).toHaveLength(20);
     expect(activitiesToTags("Walk | walk | ")).toEqual(["Walk"]);
     expect(activitiesToTags("y".repeat(40))).toEqual(["y".repeat(32)]);
     expect(activitiesToTags("")).toEqual([]);

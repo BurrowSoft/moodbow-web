@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { EntryText } from "@/components/EntryText";
 import { MomentStar } from "@/components/MomentStar";
 import { dateLine } from "@/lib/journal/today";
 import type { PrintDay } from "@/lib/journal/printMonth";
@@ -40,7 +41,7 @@ export function PrintDayBlock({ day, dateLocaleTag }: { day: PrintDay; dateLocal
       </div>
       {day.entries.map((e) => (
         <p key={e.id} className="mt-3 whitespace-pre-line [overflow-wrap:anywhere]" data-testid="print-entry">
-          {e.body}
+          <EntryText text={e.body} />
         </p>
       ))}
     </section>

@@ -1,8 +1,8 @@
 import { pageGate } from "@/lib/conditions";
-import { readCheckInsSince } from "@/lib/plus/insightsData";
+import { readCheckInsSince, readTagsBetween } from "@/lib/plus/insightsData";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import type { createSupabaseServerClient } from "@/lib/supabase/server";
-import { reviewYear, yearReview, YEAR_REVIEW_RULES, type YearHelp, type YearMoment, type YearReview, type YearTag } from "./yearReview";
+import { reviewYear, yearReview, YEAR_REVIEW_RULES, type YearHelp, type YearMoment, type YearReview } from "./yearReview";
 import { yearOnOffer } from "../share/year";
 
 // Your year in Moodbow's reads (1.4 A), as the person themselves (RLS), nothing written. Check-in
@@ -45,7 +45,7 @@ export async function loadYearReview(supabase: Client, today: string): Promise<Y
   const [moments, helps, tags] = await Promise.all([
     supabase.from("entries").select("id, entry_date").eq("is_moment", true).gte("entry_date", from).lte("entry_date", to),
     supabase.from("toolbox_items").select("text, position").order("position"),
-    tagsOn ? supabase.from("check_in_tags").select("local_date, tag, created_at").gte("local_date", from).lte("local_date", to) : null,
+    tagsOn ? readTagsBetween(supabase, from, to) : null,
   ]);
   if (moments.error) return null;
   return yearReview({
@@ -53,7 +53,7 @@ export async function loadYearReview(supabase: Client, today: string): Promise<Y
     checkIns,
     moments: (moments.data ?? []) as YearMoment[],
     helps: helps.error ? [] : ((helps.data ?? []) as YearHelp[]),
-    tags: !tags || tags.error ? null : ((tags.data ?? []) as YearTag[]),
+    tags,
     keywords: CRISIS_KEYWORDS,
   });
 }

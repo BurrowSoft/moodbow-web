@@ -16,6 +16,7 @@ import { flagsCrisis } from "@/lib/safety/crisis";
 import { helpCardShown, keepHelpCard, useHelpCardShown } from "@/lib/safety/helpCardShown";
 import { holdLeaving } from "@/lib/ui/leaveGuard";
 import { goodThingsBody, goodThingsLines, NO_GOOD_THINGS, type GoodThingsLines } from "@/lib/journal/goodThings";
+import { hasMarks } from "@/lib/journal/textMarks";
 import { JOURNAL_HEADING } from "@/lib/ui/journalLayout";
 import { useUntilLoaded } from "@/lib/ui/untilLoaded";
 import { Link } from "@/i18n/navigation";
@@ -612,6 +613,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   const tooLong = fields.body.length > MAX_ENTRY_CHARS;
   const future = fields.date > today;
   const blank = fields.body.trim() === "";
+  const marked = hasMarks(fields.body);
   const cantSave = blank || tooLong || future || deleting;
   const errorText = tooLong
     ? t("entryTooLong")
@@ -806,9 +808,15 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
         placeholder={t("entryPlaceholder")}
         // Too long: the message is tied to the text (a11y pass).
         aria-invalid={tooLong || undefined}
-        aria-describedby={[tooLong && "entry-error", promptLine && "entry-prompt-text"].filter(Boolean).join(" ") || undefined}
+        aria-describedby={[tooLong && "entry-error", promptLine && "entry-prompt-text", marked && "entry-marks-hint"].filter(Boolean).join(" ") || undefined}
         className="min-h-[50dvh] w-full flex-1 resize-none rounded-3xl border border-border bg-surface p-[24px] text-lg leading-relaxed text-text placeholder:text-muted"
       />
+      {/* This box shows the stars the app keeps bold and italics with: say what they do. */}
+      {marked && (
+        <p id="entry-marks-hint" data-testid="entry-marks" className="text-sm text-muted">
+          {t("entryMarks")}
+        </p>
+      )}
       </>
       )}
 

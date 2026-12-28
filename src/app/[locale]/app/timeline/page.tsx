@@ -29,6 +29,7 @@ import { monthOf } from "@/lib/journal/calendar";
 import { parseView, VIEW_COOKIE } from "@/lib/journal/timelineView";
 import { onThisDayDates, pickOnThisDay, type MomentRow, type OnThisDayKind } from "@/lib/journal/onThisDay";
 import { preview } from "@/lib/journal/entry";
+import { previewOfMarks } from "@/lib/journal/textMarks";
 import { dateLine } from "@/lib/journal/today";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { GetHelpNow } from "@/components/SafetyCard";
@@ -116,7 +117,7 @@ export default async function TimelinePage({ params, searchParams }: PageProps<"
       kind={onThisDay.kind}
       entryId={onThisDay.entry.id}
       dateLabel={dateLine(onThisDay.entry.entry_date, dateLocaleTag)}
-      preview={preview(onThisDay.entry.body)}
+      preview={preview(previewOfMarks(onThisDay.entry.body))}
       mood={onThisDay.mood}
       uid={user.id}
       today={me.today}

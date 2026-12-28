@@ -29,7 +29,7 @@ import { morePatterns, moreWindowStart } from "@/lib/plus/morePatterns";
 import { tagPatterns, tagsByDayFrom, type TagPattern } from "@/lib/plus/tagPatterns";
 import { whatLiftsMe, type Lift } from "@/lib/plus/whatLiftsMe";
 import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
-import { periodLine, readCheckInsSince, readWrittenDays } from "@/lib/plus/insightsData";
+import { periodLine, readCheckInsSince, readTagsBetween, readWrittenDays } from "@/lib/plus/insightsData";
 import { ShareMonth } from "./ShareMonth";
 import { WeeklyReport } from "./WeeklyReport";
 import { INSIGHTS_TAB_RANGE, showedUpShown } from "@/lib/journal/showedUp";
@@ -214,12 +214,9 @@ export default async function InsightsPage({ params, searchParams }: PageProps<"
     // What lifts me (1.3): from the same rows, computed here and now, never stored or logged.
     let lifts: Lift[] | null = null;
     if (pageGate("tags-live") !== "hidden") {
-      const start = moreWindowStart(moreWindow, me.today);
-      let query = supabase.from("check_in_tags").select("local_date, tag, created_at").lte("local_date", me.today);
-      if (start) query = query.gte("local_date", start);
-      const { data: tagRows, error: tagError } = await query;
-      if (!tagError && tagRows) {
-        const byDay = tagsByDayFrom(tagRows as { local_date: string; tag: string; created_at: string | null }[]);
+      const tagRows = await readTagsBetween(supabase, moreWindowStart(moreWindow, me.today), me.today);
+      if (tagRows) {
+        const byDay = tagsByDayFrom(tagRows);
         tagLines = tagPatterns(rows, me.today, moreWindow, byDay, CRISIS_KEYWORDS);
         // With 1.3, not with the Plus stack (lifts-live, UX 14 Nov).
         if (pageGate("lifts-live") !== "hidden") lifts = whatLiftsMe(rows, me.today, moreWindow, byDay, CRISIS_KEYWORDS);

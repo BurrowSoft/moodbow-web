@@ -81,6 +81,15 @@ describe("PrintMonth (1.1 N)", () => {
     expect(screen.getAllByTestId("print-entry").every((p) => p.className.includes("[overflow-wrap:anywhere]"))).toBe(true);
   });
 
+  it("an entry's bold, italics and lists are drawn, never their stars", () => {
+    renderIt([{ date: "2026-10-03", checkIn: null, entries: [{ id: "a", body: "**Shop**\n- *milk*\n12. tea", isMoment: false }] }]);
+    const entry = screen.getByTestId("print-entry");
+    expect(entry.textContent).toBe("Shop\n- milk\n12. tea");
+    expect(entry.querySelector("strong")).toHaveTextContent("Shop");
+    // Each list line in a block of its own, which a page's end may cut (no inline block: it can't be cut).
+    expect([...entry.querySelectorAll("[data-testid=entry-list-line]")].map((l) => l.className)).toEqual(["block", "block"]);
+  });
+
   it("a long day may run over a page break; its date, mood and values stay together, with its text (Web Tester P2)", () => {
     renderIt();
     const day = screen.getByTestId("print-day-2026-10-01");

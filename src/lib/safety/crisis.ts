@@ -3,6 +3,7 @@
 // specs/crisis-keywords-1.0.md). It runs in the browser only: nothing about
 // a match is sent, stored, logged or reported anywhere. A match only opens
 // the safety card.
+import { withoutMarks } from "@/lib/journal/textMarks";
 
 export type CrisisKeywords = {
   version: number;
@@ -69,8 +70,8 @@ function prepare(keywords: CrisisKeywords): Prepared {
 // matches whole words on the text with its marks kept, so a marked phrase
 // never matches its unmarked look-alike; its phrases_unaccented, the
 // unmarked spellings people type, are matched the same way.
-export function flagsCrisis(text: string, keywords: CrisisKeywords | null): boolean {
-  if (!keywords || !text.trim()) return false;
+function matches(text: string, keywords: CrisisKeywords): boolean {
+  if (!text.trim()) return false;
   const words = ` ${normalizeForCrisis(text, true)} `;
   const raw = normalizeForCrisis(text, false);
   const kept = ` ${raw} `;
@@ -81,4 +82,12 @@ export function flagsCrisis(text: string, keywords: CrisisKeywords | null): bool
     list.kept.some((p) => kept.includes(p)) ||
     list.parts.some((p) => raw.includes(p))
   );
+}
+
+// An entry can hold marks for bold and italics, and a mark can stand in the
+// middle of a phrase: the text is read as it is saved, and without its marks.
+export function flagsCrisis(text: string, keywords: CrisisKeywords | null): boolean {
+  if (!keywords) return false;
+  const bare = withoutMarks(text);
+  return matches(text, keywords) || (bare !== text && matches(bare, keywords));
 }
