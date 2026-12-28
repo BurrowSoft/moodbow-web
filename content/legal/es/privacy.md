@@ -1,12 +1,14 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 1fd9dddcce734ab07b735cbe35958fc6a1410dd2ab2f848c9ad934fc805d3213
+  en-sha256: cae06950c88c5f55a3e36c3d5d35df412f1b9df551e3a6db13232d9e9bde60b2
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
 ## Política de privacidad de Moodbow
-Última actualización: 27 de diciembre de 2026
+Última actualización: 29 de diciembre de 2026
+
+**Qué ha cambiado el 29 de diciembre de 2026:** de vez en cuando podemos enviarte por correo novedades de Moodbow, como un saludo de Año Nuevo (§2, §3). Puedes dejar de recibir estos correos en cualquier momento.
 
 {pending:bo_tone_live|app_pet_room|app_bo_pictures|entry_pictures_live|letter_pictures_live|app_my_year}**Qué ha cambiado el 27 de diciembre de 2026:**{pending:bo_tone_live} con Moodbow Plus, tu mascota ahora te habla con el tono que elegiste (§4). Para eso, el tono se envía a Anthropic con tus mensajes.{/pending}{pending:app_pet_room} Ahora puedes conseguir colores y cosas para tus mascotas con patitas (§1). Lo que conseguiste se guarda con tu cuenta. Lo que llevan tus mascotas se queda en tu teléfono.{/pending}{pending:app_bo_pictures} Ahora puedes enviar una foto a tu mascota en el chat (§4). Va a Anthropic solo para esa respuesta, y no la guardamos en nuestros servidores. El teléfono desde el que la enviaste guarda su propia copia hasta que borres la conversación.{/pending}{pending:entry_pictures_live} Ahora puedes añadir fotos a cualquier entrada, no solo a los momentos (§1).{/pending}{pending:letter_pictures_live} Ahora puedes añadir fotos a tus cartas para tu yo del futuro (§1).{/pending}{pending:app_my_year} La app ahora tiene metas del año, como Mi 2027 (§1). Tus metas, los días que marcas y las palabras que añades se guardan con tu cuenta. Ninguna IA lee nada de esto.{/pending}{/pending}
 
@@ -84,6 +86,7 @@ Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos e
 {pending:ai_live}| Reflexiones e informes con IA y Bo | Tu consentimiento explícito y separado para la IA. Puedes retirarlo en cualquier momento en Yo → IA |{/pending}
 | Mantener la seguridad del servicio y solucionar fallos y errores | Nuestro interés legítimo en un servicio seguro y que funcione |
 {pending:comeback_count_live}| Contar, solo en totales, cuántas cuentas nuevas vuelven y cómo se usa Moodbow | Nuestro interés legítimo en mejorar Moodbow |{/pending}
+| Enviarte por correo novedades de Moodbow de vez en cuando, como un saludo de Año Nuevo, hasta que te des de baja | Nuestro interés legítimo en contarte las novedades |
 | Responder a tus correos | Nuestro interés legítimo o nuestro contrato contigo |
 
 ### 3. Quién trata tus datos para nosotros
@@ -92,7 +95,7 @@ Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos e
 | Supabase (en Amazon Web Services) | Base de datos, cuentas, almacenamiento de archivos | Irlanda (UE) |
 | Anthropic | Reflexiones e informes con IA y Bo, solo si la IA está activada | Estados Unidos |
 | Vercel | Alojamiento del sitio web y del diario web{pending:web_analytics}; recuento de vistas de página y toques de botones (sin cookies){/pending} | Estados Unidos y red global de servidores |
-| Resend | Envío de correos de la cuenta (confirmación, restablecimiento de contraseña){pending:app_suggest} y aviso a nuestro equipo de que hay una idea nueva esperando (el correo solo lleva un enlace, nunca tu texto){/pending} | Estados Unidos (empresa); los correos se envían desde Japón |
+| Resend | Envío de correos de la cuenta (confirmación, restablecimiento de contraseña) y, de vez en cuando, de novedades de Moodbow{pending:app_suggest} y aviso a nuestro equipo de que hay una idea nueva esperando (el correo solo lleva un enlace, nunca tu texto){/pending} | Estados Unidos (empresa); los correos se envían desde Japón |
 | Sentry | Informes de errores y fallos, una vez quitados los datos que te identifican | Estados Unidos |
 {pending:plus|app_plus}| Google Play, Apple App Store | Pagos de Moodbow Plus | Global |{/pending}
 {pending:plus|app_plus}| Stripe | Pagos y recibos de Moodbow Plus | Estados Unidos |{/pending}
@@ -145,6 +148,7 @@ Vivas donde vivas, puedes:
 - **eliminarlo:** elimina cualquier elemento, o toda tu cuenta en Yo → Eliminar cuenta{pending:anon_start_live} (sin correo, esto requiere acceso a la app en tu teléfono){/pending};
 {pending:ai_live}- **retirar tu consentimiento para la IA** en cualquier momento en Yo → IA. Esto detiene las nuevas solicitudes a la IA; las reflexiones anteriores permanecen hasta que las elimines;{/pending}
 - **limitar cómo usamos tus datos:** usamos tu diario solo para hacer funcionar el servicio{pending:comeback_count_live} y, solo en totales, para los recuentos del §1{/pending}. Tú eliges qué escribes, y puedes editar o eliminar cualquier parte. Para limitar cualquier otra cosa, escríbenos;
+- **dejar de recibir novedades:** toca «Darse de baja» en cualquiera de esos correos. Seguirás recibiendo correos sobre tu cuenta, por ejemplo para restablecer la contraseña;
 - **oponerte o hacer preguntas:** escribe a support@moodbow.com. Respondemos en un plazo de 10 días.
 
 **Cómo hacer una solicitud:** la mayor parte de esto está en la sección Yo, sin necesidad de pedirlo. Si no, escribe a support@moodbow.com y dinos qué quieres que hagamos. Vitor Carvalho se encarga de las solicitudes. Podemos pedirte que escribas desde el correo de tu cuenta para saber que es tuya. Sin un correo en la cuenta no podemos confirmarlo, así que usa la sección Yo de la app.

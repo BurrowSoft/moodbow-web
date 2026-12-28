@@ -7,7 +7,9 @@
   (src/lib/legalContent.test.ts).
 -->
 ## Moodbow Privacy Policy
-Last updated: 27 December 2026
+Last updated: 29 December 2026
+
+**What changed on 29 December 2026:** we may email you news about Moodbow now and then, such as a New Year greeting (§2, §3). You can stop these emails at any time.
 
 {pending:bo_tone_live|app_pet_room|app_bo_pictures|entry_pictures_live|letter_pictures_live|app_my_year}**What changed on 27 December 2026:**{pending:bo_tone_live} with Moodbow Plus, your pet now talks to you in the tone you chose (§4). For that, the tone goes to Anthropic with your messages.{/pending}{pending:app_pet_room} You can now get colours and things for your pets with paws (§1). What you've got is kept with your account. What your pets have on stays on your phone.{/pending}{pending:app_bo_pictures} You can now send your pet a picture in the chat (§4). It goes to Anthropic for that reply only, and we don't keep it on our servers. The phone you sent it from keeps its own copy until you clear the conversation.{/pending}{pending:entry_pictures_live} You can now add pictures to any entry, not only to moments (§1).{/pending}{pending:letter_pictures_live} You can now add pictures to your letters to future you (§1).{/pending}{pending:app_my_year} The app now has goals for the year, such as My 2027 (§1). Your goals, the days you tick and the words you add are kept with your account. No AI reads them.{/pending}{/pending}
 
@@ -85,6 +87,7 @@ To show helplines near you when we don't know your country, we use the country y
 {pending:ai_live}| AI reflections, reports and Bo | Your separate, explicit AI consent. You can withdraw it at any time in Me → AI |{/pending}
 | Keeping the service secure and fixing crashes and errors | Our legitimate interest in a working, safe service |
 {pending:comeback_count_live}| Counting, only in totals, how many new accounts come back and how Moodbow is used | Our legitimate interest in improving Moodbow |{/pending}
+| Sending you news about Moodbow by email now and then, such as a New Year greeting, until you unsubscribe | Our legitimate interest in telling you what's new |
 | Answering your emails | Our legitimate interest, or our contract with you |
 
 ### 3. Who processes your data for us
@@ -93,7 +96,7 @@ To show helplines near you when we don't know your country, we use the country y
 | Supabase (on Amazon Web Services) | Database, accounts, file storage | Ireland (EU) |
 | Anthropic | AI reflections, reports and Bo, only if AI is on | USA |
 | Vercel | Hosting the website and web journal{pending:web_analytics}; counting page views and button taps (no cookies){/pending} | USA and global edge network |
-| Resend | Sending account emails (confirmation, password reset){pending:app_suggest}, and telling our team a new idea is waiting (the email holds only a link, never your text){/pending} | USA (company); emails are sent from Japan |
+| Resend | Sending account emails (confirmation, password reset) and, now and then, news about Moodbow{pending:app_suggest}, and telling our team a new idea is waiting (the email holds only a link, never your text){/pending} | USA (company); emails are sent from Japan |
 | Sentry | Error and crash reports, with personal details removed | USA |
 {pending:plus|app_plus}| Google Play, Apple App Store | Payments for Moodbow Plus | Global |{/pending}
 {pending:plus|app_plus}| Stripe | Payments and receipts for Moodbow Plus | USA |{/pending}
@@ -146,6 +149,7 @@ Wherever you live, you can:
 - **delete** it: delete any item, or your whole account in Me → Delete account{pending:anon_start_live} (without an email, this needs access to the app on your phone){/pending};
 {pending:ai_live}- **withdraw your AI consent** at any time in Me → AI. This stops new AI requests; past reflections stay until you delete them;{/pending}
 - **limit how we use it:** we use your journal only to run the service{pending:comeback_count_live} and, in totals only, for the counts in §1{/pending}. You choose what you write, and you can edit or delete any of it. To limit anything else, write to us;
+- **stop news emails:** tap Unsubscribe in any of them. You'll still get emails about your account, such as a password reset;
 - **object or ask questions**: email support@moodbow.com. We answer within 10 days.
 
 **How to make a request:** most of this is in Me, with no need to ask. Otherwise, email support@moodbow.com and say what you'd like done. Vitor Carvalho handles requests. We may ask you to write from your account's email so we know it's yours. Without an email on the account we can't confirm that, so use Me in the app.

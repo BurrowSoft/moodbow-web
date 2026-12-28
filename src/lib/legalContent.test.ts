@@ -189,11 +189,11 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
     expect(page.html).not.toContain("<h3>");
   });
 
-  it("tables survive hidden rows: §2 keeps 4 body rows, §3 keeps 5, no literal '|' lines", () => {
+  it("tables survive hidden rows: §2 keeps 5 body rows, §3 keeps 5, no literal '|' lines", () => {
     const tables = page.html.split("<table role=\"table\">").slice(1).map((t) => t.split("</table>")[0]);
     expect(tables).toHaveLength(2);
     const bodyRows = (t: string) => (t.split("<tbody role=\"rowgroup\">")[1] ?? "").match(/<tr role="row">/g)?.length ?? 0;
-    expect(bodyRows(tables[0])).toBe(4);
+    expect(bodyRows(tables[0])).toBe(5);
     expect(bodyRows(tables[1])).toBe(5);
     expect(page.html.split("\n").some((line) => line.startsWith("|") || line.startsWith("<p>|"))).toBe(false);
   });
@@ -219,12 +219,12 @@ describe("renderLegal (the real privacy text, nothing met)", () => {
   // UX: below 30rem (480 px at 100 %) each row stacks, each cell under its column's name ("Column: value").
   it("each body cell carries its column's name, and the parts their table roles", () => {
     const labels = [...page.html.matchAll(/<td role="cell" data-label="([^"]*)">/g)].map((m) => m[1]);
-    expect(labels).toEqual([...Array(4).fill(["Purpose", "Legal basis"]), ...Array(5).fill(["Provider", "What for", "Where"])].flat());
+    expect(labels).toEqual([...Array(5).fill(["Purpose", "Legal basis"]), ...Array(5).fill(["Provider", "What for", "Where"])].flat());
     expect(page.html.match(/<td[\s>]/g)).toHaveLength(labels.length);
     expect(page.html.match(/<th role="columnheader">/g)).toHaveLength(5);
     expect(page.html.match(/<th[\s>]/g)).toHaveLength(5);
-    expect(page.html.match(/<tr role="row">/g)).toHaveLength(11);
-    expect(page.html.match(/<tr[\s>]/g)).toHaveLength(11);
+    expect(page.html.match(/<tr role="row">/g)).toHaveLength(12);
+    expect(page.html.match(/<tr[\s>]/g)).toHaveLength(12);
   });
 
   // UX: layout only, not one word changes. labelledTables adds only role and data-label attributes to what renderLegal had before.
@@ -333,7 +333,8 @@ describe("section ids (anchors such as /privacy#processors)", () => {
 // #378: the What changed block names the day from the notice id, the same day Today's card and
 // /privacy/next give, or no day at all for an undated notice. Never a typed date that could drift.
 describe("the What changed block's date", () => {
-  const source = legalSource("privacy", "en");
+  // The note on news by email has no switch, so it always shows. It has its own test below and is left out here.
+  const source = legalSource("privacy", "en").replace(/^\*\*What changed on 29 December 2026:\*\* we may email you news.*\r?\n\r?\n/m, "");
   // The AI notice (UX, 23 Nov): What changed is the AI one now, and shows with ai-live (Plus's went with it).
   // The release's notes have their own day in the text and their own tests below, so they're left out here.
   const LATER = ["bo_tone_live", "app_pet_room", "app_bo_pictures", "entry_pictures_live", "letter_pictures_live", "app_my_year"];
@@ -626,6 +627,20 @@ describe("the health data policy", () => {
     const day = source.match(/^Last updated: (.+)$/m)?.[1];
     expect(source).toContain("**What changed on 26 December 2026:** this page said that AI features were off.");
     expect(Date.parse(`${day} UTC`)).toBeGreaterThanOrEqual(Date.parse("26 December 2026 UTC"));
+  });
+});
+
+// News by email (UX, 29 Dec): the note, the row in §2, Resend's in §3 and the way out in §6, whatever is switched on.
+describe("news by email", () => {
+  const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("").split("&#39;").join("'");
+  it.each([
+    ["en", ["<strong>What changed on 29 December 2026:</strong> we may email you news about Moodbow", "Sending you news about Moodbow by email now and then", "(confirmation, password reset) and, now and then, news about Moodbow", "<strong>stop news emails:</strong> tap Unsubscribe in any of them."]],
+    ["es", ["<strong>Qué ha cambiado el 29 de diciembre de 2026:</strong> de vez en cuando podemos enviarte por correo novedades de Moodbow", "Enviarte por correo novedades de Moodbow de vez en cuando", "y, de vez en cuando, de novedades de Moodbow", "<strong>dejar de recibir novedades:</strong> toca «Darse de baja»"]],
+  ] as const)("%s: four places, once each, with every switch on and with none", (language, places) => {
+    for (const on of [true, false]) {
+      const page = words(renderLegal(legalSource("privacy", language), () => on, null).html);
+      for (const place of places) expect(page.split(place).length - 1, place).toBe(1);
+    }
   });
 });
 
