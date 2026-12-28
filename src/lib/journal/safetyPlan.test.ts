@@ -56,7 +56,7 @@ const HEADINGS: Record<(typeof LANGUAGES)[number], [string, string, string, stri
   es: ["Mi plan de seguridad", "Señales de alerta", "Personas y lugares que me distraen", "Personas a las que puedo pedir ayuda", "Profesionales y servicios", "Hacer mi entorno más seguro"],
   "pt-br": ["Meu plano de segurança", "Sinais de alerta", "Pessoas e lugares que me distraem", "Pessoas a quem posso pedir ajuda", "Profissionais e serviços", "Deixar meu ambiente mais seguro"],
   de: ["Mein Sicherheitsplan", "Warnzeichen", "Menschen und Orte, die mich ablenken", "Menschen, die ich um Hilfe bitten kann", "Fachleute und Hilfsangebote", "Meine Umgebung sicherer machen"],
-  it: ["Il mio piano di sicurezza", "Segnali di allarme", "Persone e luoghi che mi distraggono", "Persone a cui posso chiedere aiuto", "Professionisti e servizi", "Rendere più sicuro il mio ambiente"],
+  it: ["Il mio piano di sicurezza", "Segnali di allarme", "Persone e luoghi che mi aiutano a distrarmi", "Persone a cui posso chiedere aiuto", "Professionisti e servizi", "Rendere più sicuro il mio ambiente"],
   th: ["แผนความปลอดภัยของฉัน", "สัญญาณเตือน", "ผู้คนและสถานที่ที่ช่วยให้ฉันคิดเรื่องอื่น", "คนที่ฉันขอความช่วยเหลือได้", "ผู้เชี่ยวชาญและบริการ", "ทำให้สิ่งรอบตัวปลอดภัยขึ้น"],
   // vi and id (decision 273): the web's own words, after UX's glossary rulings (7 Dec); the app's V2/V3 matches them.
   vi: ["Kế hoạch an toàn của mình", "Dấu hiệu cảnh báo", "Những người và nơi giúp mình tạm quên đi mọi chuyện", "Những người mình có thể nhờ giúp đỡ", "Chuyên gia và dịch vụ", "Làm cho môi trường xung quanh mình an toàn hơn"],

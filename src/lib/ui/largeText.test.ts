@@ -144,8 +144,9 @@ describe("Help's topics in each language (UX, 20 Nov: \"Basics\" and \"Help\" we
 
 describe("/account-deletion is a help page (UX, 20 Nov)", () => {
   it("each live language shows its own words; it shows the English until it goes live", () => {
-    for (const locale of ["en", "th", "fr", "es", "pt-br", "de", "vi", "id"]) expect(accountDeletionTextLocale(locale)).toBe(locale);
-    expect(accountDeletionTextLocale("it")).toBe("en");
+    for (const locale of ["en", "th", "fr", "es", "pt-br", "de", "it", "vi", "id"]) expect(accountDeletionTextLocale(locale)).toBe(locale);
+    // Every language is live now: one the site doesn't have stands for one that isn't.
+    expect(accountDeletionTextLocale("nl")).toBe("en");
   });
   it("its own words in exactly the offered languages, so a language flip can't miss the list", () => {
     expect([...ACCOUNT_DELETION_LOCALES].sort()).toEqual([...offeredLocales()].sort());

@@ -11,7 +11,7 @@ Moodbow crea i suoni mentre li ascolti, sul telefono o nel browser, quindi non c
 
 {pending:app_sounds}**Nell'app:** continua a suonare a schermo spento o mentre usi un'altra app, con **Pausa** e **Ferma** nella sua notifica. Nella schermata di blocco mostra solo **Suono in riproduzione** (e i minuti che mancano), mai quale suono. Una chiamata o il suono di un'altra app lo mette in pausa; tocca **Riproduci** per riprendere.{/pending}
 
-{pending:sounds_live}**Sul web:** continua a suonare quando cambi scheda, e i controlli multimediali del dispositivo mostrano solo **Suono in riproduzione**. Lasciare la pagina o uscire dall'account lo ferma.{/pending}
+{pending:sounds_live}**Sul web:** continua a suonare quando cambi scheda, e i controlli multimediali del dispositivo mostrano solo **Suono in riproduzione**. Si ferma se lasci la pagina o esci dall'account.{/pending}
 
 Se il tuo telefono o browser non può creare i suoni, Moodbow te lo dice. Moodbow non registra quale suono ascolti né per quanto tempo.{pending:app_two_two} Il suono leggero quando fai il check-in è un'altra cosa: vedi **Suoni e vibrazione**.{/pending}{pending:!app_two_two} **Vuoi parlare con qualcuno?** è anche in questa schermata.{/pending}{pending:app_two_two}{pending:sounds_live} Sul web, **Vuoi parlare con qualcuno?** è anche in questa schermata.{/pending}{/pending}
 

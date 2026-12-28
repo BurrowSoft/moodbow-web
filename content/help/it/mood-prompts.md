@@ -3,9 +3,9 @@ title: Domande che seguono il tuo umore
 summary: Una domanda per scrivere, adatta al tuo check-in.
 topic: Your journal
 ---
-{pending:mood_prompts_live|app_mood_prompts}Quando inizi una nuova pagina, Moodbow può mostrare sopra una domanda delicata, finché è vuota. Se quel giorno hai fatto il check-in, la domanda si adatta al tuo umore:
+{pending:mood_prompts_live|app_mood_prompts}Quando inizi una nuova pagina, Moodbow può mostrarti in alto una piccola domanda, finché la pagina è vuota. Se quel giorno hai fatto il check-in, la domanda si adatta al tuo umore:
 - **Malissimo** o **Male**: una per i giorni difficili;
-- **Così così**: una sul notare le cose;
+- **Così così**: una che invita a osservare le cose;
 - **Bene** o **Benissimo**: una sulla gratitudine.
 
 Se più tardi cambi il check-in di quel giorno, la domanda segue il nuovo umore. Senza check-in, ricevi la solita domanda del giorno.
