@@ -22,7 +22,8 @@ export const FILES = ["ai-plan.json", "appointment.json", "bo.md", "colour-map.j
 // "held". Drop an entry once the app's master carries that file's version.
 // None held since the 7 Dec sync at app master 0b0a4c72: the web renders "My suggestions" (export-text.md, 048), so
 // the text export and its fixtures are the app's again (#456 had held them at 59438be9).
-export const HELD = {};
+// The help word list, version 8, comes ahead of the other files: they stay at the app commit in SOURCE.json.
+export const HELD = { "crisis-keywords.json": "ca63f64de747dc5ffbb1c1d31552bad8659e3491" };
 
 const gh = (path, accept) => execFileSync("gh", ["api", ...(accept ? ["-H", `Accept: ${accept}`] : []), path], { stdio: ["ignore", "pipe", "inherit"] });
 
