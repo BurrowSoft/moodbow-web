@@ -46,7 +46,8 @@ const nextConfig: NextConfig = {
       // indexed, and no referrer at all (its links go only to our home page and Help). After the
       // site-wide entry, so its Referrer-Policy wins. /s has no no-JS form (the strict-origin note
       // above). The API route sets the same on its own answers.
-      ...["/s", "/:locale/s"].map((source) => ({
+      // The two pages an e-mail's own link opens (/gift, /news) the same way.
+      ...["/s", "/:locale/s", "/gift", "/:locale/gift", "/news", "/:locale/news"].map((source) => ({
         source,
         headers: [
           { key: "Cache-Control", value: "no-store" },

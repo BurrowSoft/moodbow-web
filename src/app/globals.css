@@ -435,6 +435,26 @@ input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], 
   .milestone-in { animation: none; }
 }
 
+/* The gift page's box (app/[locale]/gift/GiftBox.tsx). Closed; open, with the lid up and paw prints and stars around
+   it; opening: the lid goes up (300 ms), they come out and spread (600 ms), then Bo comes up beside the box. Every
+   last frame is the open box's own look, so reduced motion simply shows that. Transform and opacity only. */
+.gift-box .gift-lid,
+.gift-box .gift-out {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.gift-box[data-box="closed"] .gift-out,
+.gift-box[data-box="closed"] .gift-bo { visibility: hidden; }
+.gift-box:not([data-box="closed"]) .gift-lid { transform: translate(-5px, -9px) rotate(-14deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .gift-box[data-box="opening"] .gift-lid { animation: gift-lid 300ms ease-out backwards; }
+  .gift-box[data-box="opening"] .gift-out { animation: gift-out 600ms cubic-bezier(0.2, 0.8, 0.3, 1) 300ms backwards; }
+  .gift-box[data-box="opening"] .gift-bo { animation: gift-bo 350ms ease-out 900ms backwards; }
+}
+@keyframes gift-lid { from { transform: none; } }
+@keyframes gift-out { from { transform: translate(var(--from-x), var(--from-y)) scale(0.2); opacity: 0; } }
+@keyframes gift-bo { from { transform: translateY(24px); opacity: 0; } }
+
 /* The Christmas look's snowflakes (components/Christmas.tsx): pale blue on both grounds. One slow drift into
    place, over within 5 s, so it needs no pause button. Transform and opacity only: nothing around them moves. */
 .christmas-snow { color: #a9b4d6; }

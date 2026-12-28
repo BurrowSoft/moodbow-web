@@ -72,6 +72,13 @@ describe("scrubUrl (decision 79, specs/analytics.md: page addresses only, nothin
     }
   });
 
+  it("never the two pages an e-mail's own link opens", () => {
+    for (const p of ["/gift", "/de/gift", "/GIFT", "/pt-br/gift", "/news", "/vi/news", "/gift#abc"]) {
+      expect(isCountedPage(new URL(`${W}${p}`).pathname), p).toBe(false);
+      expect(scrubUrl(`${W}${p}`), p).toBeNull();
+    }
+  });
+
   it("ordinary pages stay as they are; garbage is dropped", () => {
     expect(scrubUrl(`${W}/privacy`)).toBe(`${W}/privacy`);
     expect(scrubUrl(`${W}/app/me`)).toBe(`${W}/app/me`);

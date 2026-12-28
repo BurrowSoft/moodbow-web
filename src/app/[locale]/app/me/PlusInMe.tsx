@@ -14,13 +14,11 @@ import { PLUS_CARD_OFFER_SMALL, PLUS_CARD_OFFER_TAG_TEXT, PLUS_CARD_PRICE, PLUS_
 // Moodbow Plus in Me (decision 246, mockups 1 and 5), below Get help now
 // (help is always first). One of:
 // - free: the banner; its close hides it for the rest of that day only;
-// - the free week running: "Plus trial · {n} days left", 7 segments (the only
-//   place the counter shows; no reminder, no first-charge date);
 // - a pending cancel (042's cancel_at, UX 20 Nov, so a cancel in the portal visibly worked): "Plus trial · ends
-//   {date} · won't renew" in place of the counter, or "Plus · ends {date} · won't renew" for paid Plus;
+//   {date} · won't renew", or "Plus · ends {date} · won't renew" for paid Plus;
 // - a failed renewal: the state line and Update card, only while it fails ("to keep Plus" inside the 7-day grace,
 //   "to get Plus back" after it).
-// Paid Plus that renews shows nothing here.
+// Plus that goes on, paid or in its free week, shows nothing here.
 
 // The won't-renew date: day and month in the person's own format and time zone (the server and the browser format it
 // the same way), with the year when it isn't this one; UTC for a zone this runtime doesn't know. month: the long name,
@@ -129,8 +127,9 @@ export function PlusInMe({
 
   if (view.kind === "plus" && !view.paymentFailed) {
     const ends = view.endsAt ? endsOn(view.endsAt, dateLocaleTag, timeZone) : null;
+    // No counter while the free week runs (UX, 28 Dec): Me shows Plus only once it won't renew.
+    if (!ends) return null;
     if (view.daysLeft === null) {
-      if (!ends) return null;
       // Paid Plus that won't renew: when it ends, so the cancel visibly worked.
       return (
         <section aria-label={t("label")} data-testid="me-plus-ends" className="flex items-center gap-2 rounded-2xl bg-pill p-[16px]">
@@ -141,32 +140,13 @@ export function PlusInMe({
         </section>
       );
     }
-    const day = 7 - view.daysLeft + 1;
+    // A trial that won't turn into a paid year: when it ends.
     return (
-      <section aria-labelledby="me-plus-trial" data-testid="me-plus-trial" className="space-y-3 rounded-2xl bg-pill p-[16px]">
-        <div className="flex flex-wrap items-center gap-2">
-          <Arcs />
-          {ends ? (
-            // A trial that won't turn into a paid year: when it ends, in place of the counter.
-            <h2 id="me-plus-trial" data-testid="me-plus-trial-ends" className="min-w-0 flex-1 font-medium">
-              <DateInLine text={t("trialEndsWontRenew", { date: DATE_TOKEN })} date={ends} />
-            </h2>
-          ) : (
-            <>
-              <h2 id="me-plus-trial" className="flex-1 font-medium">
-                {t("trialTitle")}
-              </h2>
-              <span data-testid="me-plus-days-left" className="font-medium text-accent">
-                {t("trialLeft", { n: view.daysLeft })}
-              </span>
-            </>
-          )}
-        </div>
-        <div role="img" aria-label={t("trialDay", { day })} className="grid grid-cols-7 gap-1">
-          {Array.from({ length: 7 }, (_, i) => (
-            <div key={i} className={`h-1.5 rounded-full ${i < day ? "bg-accent" : "bg-border"}`} />
-          ))}
-        </div>
+      <section aria-labelledby="me-plus-trial" data-testid="me-plus-trial" className="flex flex-wrap items-center gap-2 rounded-2xl bg-pill p-[16px]">
+        <Arcs />
+        <h2 id="me-plus-trial" data-testid="me-plus-trial-ends" className="min-w-0 flex-1 font-medium">
+          <DateInLine text={t("trialEndsWontRenew", { date: DATE_TOKEN })} date={ends} />
+        </h2>
       </section>
     );
   }

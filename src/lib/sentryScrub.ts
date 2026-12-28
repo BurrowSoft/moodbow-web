@@ -93,6 +93,11 @@ export function scrubEvent<T extends object>(input: T): T {
       delete frame.pre_context;
       delete frame.post_context;
       delete frame.vars;
+      // A script written into the page itself has the page's full address as its file.
+      for (const key of ["filename", "abs_path"]) {
+        const file = frame[key];
+        if (typeof file === "string") frame[key] = file.replace(/[?#][\s\S]*$/, "");
+      }
     }
   }
   if (event.transaction) event.transaction = scrubUrl(event.transaction) ?? REDACTED;

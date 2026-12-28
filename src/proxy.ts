@@ -5,6 +5,7 @@ import { conditionMet } from "./lib/conditions";
 import { buildCsp, newNonce, NONCE_HEADER } from "./lib/csp";
 import { canonicalEmailConfirmedSearch } from "./lib/authLink";
 import { helpArticlePublished } from "./lib/helpGates";
+import { mailPagePath } from "./lib/mailLinks";
 import { addressLocale, PAGE_LOCALE_HEADER, PAGE_PATH_HEADER } from "./lib/pageLocale";
 import { isHiddenPage, pagePath } from "./lib/sitemapPages";
 import { AUTH_OUTAGE_HEADER } from "./lib/supabase/deadline";
@@ -24,7 +25,8 @@ const intl = createMiddleware(routing);
 // NEXT_LOCALE to the page's language, so the confirm's unprefixed next page stays in it too. A prefixed link
 // (/fr/auth/confirm) was never affected: the prefix comes first.
 const intlByLink = createMiddleware({ ...routing, localeDetection: false });
-const LINK_LANGUAGE_PATHS = new Set(["/auth/confirm"]);
+// The same for the two pages a news e-mail's buttons open: the e-mail's language is the page's.
+const LINK_LANGUAGE_PATHS = new Set(["/auth/confirm", "/gift", "/news"]);
 const localeMiddleware = (req: NextRequest) => (LINK_LANGUAGE_PATHS.has(req.nextUrl.pathname) ? intlByLink : intl);
 
 // A page's server actions go out one at a time, so one that waits while they leave is sent from the page they went to (an
@@ -91,6 +93,14 @@ export default async function proxy(req: NextRequest) {
       url.pathname = served ? `/${route}${appLink[2]}` : appLink[2];
       return withCsp(NextResponse.redirect(url, 307));
     }
+  }
+  // A news e-mail's two pages, in a language that isn't served or by the app's "pt" (lib/mailLinks.ts). The browser
+  // keeps what's after the "#" on the way.
+  const mailPage = mailPagePath(req.nextUrl.pathname, routing.locales);
+  if (mailPage) {
+    const url = req.nextUrl.clone();
+    url.pathname = mailPage;
+    return withCsp(NextResponse.redirect(url, 307));
   }
   // A Help article's address is lowercase (content/help slugs): /help/Tags, /es/HELP/Tags/ go to
   // /help/tags and /es/help/tags/ with a 308, keeping the language prefix and the query (UX, 15 Nov).

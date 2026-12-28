@@ -1010,9 +1010,6 @@
     "pricesUnavailable": "Harga tidak dapat dimuat saat ini. Coba lagi nanti.",
     "managePlay": "Kelola di Google Play",
     "manageApple": "Kelola di App Store",
-    "trialTitle": "Uji coba Plus",
-    "trialLeft": "{n, plural, one {# hari tersisa} other {# hari tersisa}}",
-    "trialDay": "Hari {day} dari 7",
     "pastDue": "Pembayaran terakhirmu tidak berhasil. Perbarui kartumu agar tetap memiliki Plus.",
     "trialEndsWontRenew": "Uji coba Plus · berakhir {date} · tidak diperpanjang",
     "endsWontRenew": "Plus · berakhir {date} · tidak diperpanjang",
@@ -1214,5 +1211,23 @@
     "lockPaused": "Suara dijeda",
     "intro": "Dibuat langsung di browsermu, jadi tidak ada yang perlu diunduh. Gunakan volume perangkatmu.",
     "unavailable": "Suara yang menenangkan tidak tersedia di browser ini."
+  },
+  "gift": {
+    "mailGift": "Hadiah untukmu",
+    "pgText": "7 tapak, untuk peliharaan baru atau barang yang bisa dipakai peliharaanmu.",
+    "pgBtn": "Ambil 7 tapakku",
+    "pgDone": "7 tapak sudah ada di Moodbow-mu.",
+    "pgNext": "Dapatkan versi terbaru di Google Play, lalu buka aplikasinya.",
+    "pgPlay": "Buka Google Play",
+    "h1": "Selamat Tahun Baru!",
+    "pgNew": "Ada hadiah Tahun Baru di versi terbaru Moodbow.",
+    "pgCome": "Yuk, lihat apa yang baru di aplikasinya.",
+    "pgOver": "Hadiah ini sudah berakhir.",
+    "pgError": "Tidak berhasil. Coba lagi, ya."
+  },
+  "newsOff": {
+    "f2": "Berhenti berlangganan",
+    "f4": "Kamu tetap akan menerima email tentang akunmu, misalnya untuk mengatur ulang kata sandi.",
+    "unDone": "Selesai. Kamu tidak akan menerima kabar terbaru lewat email lagi."
   }
 }
