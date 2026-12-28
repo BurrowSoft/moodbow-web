@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PARTS, wordListParts } from "../../../scripts/word-list-parts.mjs";
 import { routing } from "@/i18n/routing";
@@ -127,12 +127,30 @@ describe("the list's two files", () => {
     expect(ALL_KEYWORDS?.typos?.word).toBe(4);
   });
 
-  it("the whole list is only for the server: no \"use client\" file imports it", () => {
-    const files = readdirSync(join(process.cwd(), "src"), { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f));
-    const inBrowser = files.filter((f) => readFileSync(join(process.cwd(), "src", f), "utf8").startsWith('"use client"'));
-    expect(inBrowser.length).toBeGreaterThan(50);
-    for (const f of inBrowser) {
-      expect(/allKeywords"|contracts\/crisis-keywords\.json"/.test(readFileSync(join(process.cwd(), "src", f), "utf8")), f).toBe(false);
+  it("the whole list is only for the server: no \"use client\" file reaches it, through other files either", () => {
+    const src = join(process.cwd(), "src");
+    const files = readdirSync(src, { recursive: true, encoding: "utf8" })
+      .filter((f) => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f))
+      .map((f) => join(src, f));
+    const code = new Map(files.map((f) => [f, readFileSync(f, "utf8")]));
+    const find = (from: string, name: string) => {
+      if (!/^(@\/|\.)/.test(name)) return null;
+      const path = name.startsWith("@/") ? join(src, name.slice(2)) : join(dirname(from), name);
+      return path.endsWith(".json") ? path : ([".ts", ".tsx", join("/", "index.ts"), join("/", "index.tsx")].map((end) => path + end).find((p) => code.has(p)) ?? null);
+    };
+    // What a file really loads: not what it takes only the types of.
+    const loads = (f: string) =>
+      [...code.get(f)!.matchAll(/^(?:import|export)\s+(?!type\s)([^;"]*?)\s*(?:from\s+)?"([^"]+)"|\bimport\("([^"]+)"\)/gm)]
+        .filter(([, names]) => !/^\{(\s*type\s[^,}]+,?)+\s*\}$/.test(names ?? ""))
+        .flatMap(([, , name, lazy]) => find(f, name ?? lazy) ?? []);
+    // How each file got to the browser. A "use server" file stays on the server, whoever imports it.
+    const way = new Map(files.filter((f) => code.get(f)!.startsWith('"use client"')).map((f) => [f, relative(src, f)]));
+    expect(way.size).toBeGreaterThan(50);
+    for (const [f, path] of way) {
+      if (!code.has(f) || code.get(f)!.startsWith('"use server"')) continue;
+      for (const next of loads(f)) if (!way.has(next)) way.set(next, `${path} > ${relative(src, next)}`);
     }
+    expect(way.has(join(src, "lib", "safety", "exactList.json"))).toBe(true);
+    expect([...way].filter(([f]) => /allKeywords\.ts$|crisis-keywords\.json$/.test(f)).map(([, path]) => path)).toEqual([]);
   });
 });
