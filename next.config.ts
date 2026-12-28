@@ -5,6 +5,9 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  // `next dev` only: opened as http://127.0.0.1:3100, it would refuse its own development socket, and no page would
+  // start. A built site doesn't read this.
+  allowedDevOrigins: ["127.0.0.1"],
   // The legal and Help pages read content/** with fs at build time; keep the
   // files in the server bundle too in case a page renders on demand.
   outputFileTracingIncludes: {
