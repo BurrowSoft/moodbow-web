@@ -34,6 +34,31 @@ export function normalizeForCrisis(text: string, stripMarks: boolean): string {
   return s.replace(SEPARATORS, " ").trim();
 }
 
+// The list's phrases, cleaned once for each list and kept: cleaning thousands
+// of them again at every check would make each check slow.
+type Prepared = { stems: string[]; words: string[]; kept: string[]; parts: string[] };
+const prepared = new WeakMap<CrisisKeywords, Prepared>();
+
+function prepare(keywords: CrisisKeywords): Prepared {
+  const found = prepared.get(keywords);
+  if (found) return found;
+  const all: Prepared = { stems: [], words: [], kept: [], parts: [] };
+  const add = (to: string[], phrases: string[], stripMarks: boolean, whole: boolean) => {
+    for (const phrase of phrases) {
+      const p = normalizeForCrisis(phrase, stripMarks);
+      if (p) to.push(whole ? ` ${p} ` : p);
+    }
+  };
+  for (const list of Object.values(keywords.languages)) {
+    add(all.stems, list.stems ?? [], true, false);
+    if (list.match === "substring") add(all.parts, list.phrases, false, false);
+    else if (list.diacritics === "keep") add(all.kept, [...list.phrases, ...(list.phrases_unaccented ?? [])], false, true);
+    else add(all.words, list.phrases, true, true);
+  }
+  prepared.set(keywords, all);
+  return all;
+}
+
 // Rules 3–5: every list, whatever the UI language; whole words for "word"
 // lists (diacritics stripped), substrings for "substring" lists (Thai,
 // marks kept). Rule 7 (contract v2): a list's stems match anywhere in the
@@ -49,27 +74,11 @@ export function flagsCrisis(text: string, keywords: CrisisKeywords | null): bool
   const words = ` ${normalizeForCrisis(text, true)} `;
   const raw = normalizeForCrisis(text, false);
   const kept = ` ${raw} `;
-  for (const list of Object.values(keywords.languages)) {
-    for (const stem of list.stems ?? []) {
-      const p = normalizeForCrisis(stem, true);
-      if (p && words.includes(p)) return true;
-    }
-    if (list.match === "word" && list.diacritics === "keep") {
-      for (const phrase of [...list.phrases, ...(list.phrases_unaccented ?? [])]) {
-        const p = normalizeForCrisis(phrase, false);
-        if (p && kept.includes(` ${p} `)) return true;
-      }
-      continue;
-    }
-    for (const phrase of list.phrases) {
-      if (list.match === "substring") {
-        const p = normalizeForCrisis(phrase, false);
-        if (p && raw.includes(p)) return true;
-      } else {
-        const p = normalizeForCrisis(phrase, true);
-        if (p && words.includes(` ${p} `)) return true;
-      }
-    }
-  }
-  return false;
+  const list = prepare(keywords);
+  return (
+    list.stems.some((p) => words.includes(p)) ||
+    list.words.some((p) => words.includes(p)) ||
+    list.kept.some((p) => kept.includes(p)) ||
+    list.parts.some((p) => raw.includes(p))
+  );
 }
