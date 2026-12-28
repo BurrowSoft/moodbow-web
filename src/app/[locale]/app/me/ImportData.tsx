@@ -11,7 +11,7 @@ import { importEntryId } from "@/lib/import/uuidv5";
 import { IMPORT_BATCH_WAIT_MS, withTimeout } from "@/lib/ui/withTimeout";
 import { flagsCrisis } from "@/lib/safety/crisis";
 import { helpCardShown, keepHelpCard } from "@/lib/safety/helpCardShown";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { useWordCheck } from "@/lib/safety/useWordCheck";
 import { existingNoteCounts, importCheckIns, importEntries } from "./importActions";
 import { useUntilLoaded } from "@/lib/ui/untilLoaded";
 import { countTap } from "@/lib/analyticsEvents";
@@ -71,6 +71,7 @@ export function ImportData({ uid, today, dateLocaleTag, country, tags = false }:
   // The crisis line of an import that ended while they were on another page.
   const [late, setLate] = useState(false);
   useEffect(() => onImportHelp(uid, () => setLate(true)), [uid]);
+  const { check } = useWordCheck();
   const mounted = useRef(true);
   useEffect(() => {
     mounted.current = true;
@@ -173,7 +174,10 @@ export function ImportData({ uid, today, dateLocaleTag, country, tags = false }:
     const summary = (): Summary => ({
       days: writtenDates.size,
       skippedDays: [...items].filter(([d, n]) => tried.get(d) === n && !writtenDates.has(d)).length,
-      crisis: [...writtenBodies, ...unanswered].some((b) => flagsCrisis(b, CRISIS_KEYWORDS)),
+      crisis: check(
+        (keywords) => [...writtenBodies, ...unanswered].some((b) => flagsCrisis(b, keywords)),
+        () => setPhase((now) => (now.kind === "done" || now.kind === "failed" ? { ...now, crisis: true } : now)),
+      ),
       keptExisting: [...keptDates].some((d) => writtenDates.has(d)),
     });
     const ended = (): Summary => {

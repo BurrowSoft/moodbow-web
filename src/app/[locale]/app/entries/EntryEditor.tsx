@@ -22,7 +22,7 @@ import { useUntilLoaded } from "@/lib/ui/untilLoaded";
 import { Link } from "@/i18n/navigation";
 import { onSignOut } from "@/lib/signOutSignal";
 import { SAVE_WAIT_MS, TimedOut, withTimeout } from "@/lib/ui/withTimeout";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { useWordCheck } from "@/lib/safety/useWordCheck";
 import { PRIMARY_SAVE } from "@/lib/ui/journalLayout";
 import { getEntry, saveEntry, type EntryState } from "./actions";
 import { isRedirect, useDeleteEntry } from "./useDeleteEntry";
@@ -223,6 +223,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   // back in it. The check runs here only; nothing about it is sent or kept
   // (decision 125).
   const [safety, setSafety] = useState<"closed" | "open">("closed");
+  const { check } = useWordCheck();
   const dirty = !same(fields, saved);
   // Whether there's anything to keep in this browser (see draft above): an
   // emptied box, new or an edit, has nothing, so its draft goes at once, leaving
@@ -288,6 +289,14 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
     leaveGo.current = null;
     setDialog((d) => (d === "leave" ? null : d));
   }, []);
+  // A card that comes later, by itself (useWordCheck): the leave and delete questions make way, two dialogs would lock
+  // each other. Not over a card that's open already, and not while the page goes: it would vanish as they read.
+  const lateCard = useCallback(() => {
+    if (helpCardShown() || finished.current) return;
+    dropLeaveQuestion();
+    setDialog((d) => (d === "delete" ? null : d));
+    setSafety("open");
+  }, [dropLeaveQuestion]);
 
   // A restored "new" draft may already be saved (the answer to its save was
   // lost) and even edited since. Ask the server before treating it as new,
@@ -308,7 +317,8 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
           setFields({ body: "", date: startDate ?? today, isMoment: false });
           dropLeaveQuestion();
           // The answer to that save never came: they may have left before reading its card.
-          if (flagsCrisis(result.entry.body, CRISIS_KEYWORDS)) setSafety("open");
+          const { body } = result.entry;
+          if (check((keywords) => flagsCrisis(body, keywords), lateCard)) setSafety("open");
         } else {
           setDialog({ conflict: result.entry });
         }
@@ -320,7 +330,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
     return () => {
       cancelled = true;
     };
-  }, [restore, initial, draft, draftKey, newId, today, startDate, dropLeaveQuestion]);
+  }, [restore, initial, draft, draftKey, newId, today, startDate, dropLeaveQuestion, check, lateCard]);
 
   // Autosave the draft a moment after each change; an editor put back to
   // the saved version has nothing to keep. Not before the draft was read
@@ -471,7 +481,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   // request (send, below; UX, 25 Dec; letters and the check-in do the same): the answer can take
   // 30 s, and whoever left meanwhile never saw it. Once for each press, offline too (its numbers
   // and words are bundled). The answer never opens it; it only keeps a flagged save on the entry.
-  const flagged = (form: FormData) => flagsCrisis(String(form.get("body") ?? ""), CRISIS_KEYWORDS);
+  const flagged = (form: FormData) => check((keywords) => flagsCrisis(String(form.get("body") ?? ""), keywords), lateCard);
 
   // A save that lands after the wait (Web Tester, #190 R6): its error would
   // say it failed, so it goes, and this is the version edits start from. The
@@ -939,7 +949,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
               setSaved(fromEntry(conflict));
               setFields(fromEntry(conflict));
               // The text given up here was written all the same (the app, #171).
-              if (flagsCrisis(fields.body, CRISIS_KEYWORDS)) setSafety("open");
+              if (check((keywords) => flagsCrisis(fields.body, keywords), lateCard)) setSafety("open");
             }}
           >
             {t("entryConflictUseOther")}
@@ -975,7 +985,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
               // The text given up here was written all the same (the app, #171):
               // the card first, and closing it leaves. The text goes now, so
               // the autosave can't put the draft back behind the card.
-              if (flagsCrisis(fields.body, CRISIS_KEYWORDS)) {
+              if (check((keywords) => flagsCrisis(fields.body, keywords))) {
                 leaveAfterCard.current = true;
                 setFields(saved);
                 setSafety("open");

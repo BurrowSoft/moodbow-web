@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "what": "Shared cases for rule 9 of crisis-keywords.json: one typing mistake in one word of a phrase. App, server and website read this file and give the same answers. The words are made up and harmless.",
+  "contract": {
+    "version": 1,
+    "languages": {
+      "xa": {
+        "match": "word",
+        "phrases": [
+          "purple elephant dances",
+          "tall tree",
+          "blue sky",
+          "green hat",
+          "umbrella",
+          "lantern",
+          "pencil",
+          "the sun is warm",
+          "again and again",
+          "café by the river",
+          "don't feed pigeons"
+        ],
+        "stems": [
+          "zebrafink"
+        ]
+      },
+      "xb": {
+        "match": "word",
+        "phrases": [
+          "silver teapot sings"
+        ],
+        "stems": []
+      },
+      "xc": {
+        "match": "word",
+        "diacritics": "keep",
+        "phrases": [
+          "màu xanh dương"
+        ],
+        "phrases_unaccented": [
+          "mau xanh duong"
+        ]
+      },
+      "xd": {
+        "match": "substring",
+        "phrases": [
+          "quietharbour"
+        ]
+      }
+    },
+    "typos": {
+      "word": 4,
+      "phrase": 8,
+      "single": 7,
+      "exempt": {
+        "l": "lanterns",
+        "t": "trees",
+        "a": "agains"
+      }
+    }
+  },
+  "cases": [
+    { "id": 1, "text": "purple elephant dances", "flag": true, "why": "exact, as before" },
+    { "id": 2, "text": "purlpe elephant dances", "flag": true, "why": "neighbours swapped, first word" },
+    { "id": 3, "text": "purple elehpant dances", "flag": true, "why": "neighbours swapped, middle word" },
+    { "id": 4, "text": "purple elephant dacnes", "flag": true, "why": "neighbours swapped, last word" },
+    { "id": 5, "text": "purple elphant dances", "flag": true, "why": "one letter missing" },
+    { "id": 6, "text": "purple elephannt dances", "flag": true, "why": "one letter doubled" },
+    { "id": 7, "text": "purple elephaint dances", "flag": true, "why": "one letter too many" },
+    { "id": 8, "text": "purple elephent dances", "flag": true, "why": "one wrong letter" },
+    { "id": 9, "text": "purple elephan dances", "flag": true, "why": "last letter missing" },
+    { "id": 10, "text": "purple elephants dances", "flag": true, "why": "one letter too many at the end" },
+    { "id": 11, "text": "purple elephant dancse", "flag": true, "why": "last two letters swapped" },
+    { "id": 12, "text": "I saw it: a purple ELEHPANT dances, today!", "flag": true, "why": "inside a sentence, capitals and marks" },
+    { "id": 13, "text": "upprle elephant dances", "flag": false, "why": "first letter changes: the first two swapped" },
+    { "id": 14, "text": "urple elephant dances", "flag": false, "why": "first letter missing" },
+    { "id": 15, "text": "ppurple elephant dances", "flag": true, "why": "first letter doubled: it stays the first letter" },
+    { "id": 16, "text": "xpurple elephant dances", "flag": false, "why": "a letter in front" },
+    { "id": 17, "text": "burple elephant dances", "flag": false, "why": "first letter wrong" },
+    { "id": 18, "text": "purple elepahtn dances", "flag": false, "why": "two mistakes in one word" },
+    { "id": 19, "text": "purple eelphatn dances", "flag": false, "why": "two swaps in one word" },
+    { "id": 20, "text": "purple tnahpele dances", "flag": false, "why": "another word" },
+    { "id": 21, "text": "purlpe elehpant dances", "flag": false, "why": "one mistake in each of two words" },
+    { "id": 22, "text": "purple elephatns dances", "flag": false, "why": "swapped and one too many" },
+    { "id": 23, "text": "purple lephant", "flag": false, "why": "shorter than the phrase" },
+    { "id": 24, "text": "purple elehpant", "flag": false, "why": "shorter than the phrase, one mistake" },
+    { "id": 25, "text": "elehpant dances", "flag": false, "why": "the phrase without its first word" },
+    { "id": 26, "text": "elehpant", "flag": false, "why": "one word of a longer phrase" },
+    { "id": 27, "text": "", "flag": false, "why": "empty" },
+    { "id": 28, "text": "?!", "flag": false, "why": "only marks" },
+    { "id": 29, "text": "purple big elehpant dances", "flag": false, "why": "a word in between" },
+    { "id": 30, "text": "purple teapot dances", "flag": false, "why": "words of two phrases mixed" },
+    { "id": 31, "text": "silver elephant sings", "flag": false, "why": "words of two phrases mixed" },
+    { "id": 32, "text": "purple elephant silver teapto sings", "flag": true, "why": "two phrases side by side, one mistake in the second" },
+    { "id": 33, "text": "purple elephant sings", "flag": false, "why": "the start of one phrase, the end of another" },
+    { "id": 34, "text": "green hta", "flag": false, "why": "a word of 3 letters gets no tolerance" },
+    { "id": 35, "text": "grene hat", "flag": true, "why": "a phrase of exactly 8 letters" },
+    { "id": 36, "text": "bleu sky", "flag": false, "why": "a phrase of 7 letters" },
+    { "id": 37, "text": "blue sky", "flag": true, "why": "a phrase of 7 letters, exact" },
+    { "id": 38, "text": "tall rtee", "flag": false, "why": "first letter changes in a word of 4" },
+    { "id": 39, "text": "tall tere", "flag": true, "why": "a word of exactly 4 letters" },
+    { "id": 40, "text": "atll tree", "flag": false, "why": "first letter changes in the first word" },
+    { "id": 41, "text": "tall tre", "flag": true, "why": "a word of 4 letters, one missing" },
+    { "id": 42, "text": "tall trees", "flag": false, "why": "an exception word" },
+    { "id": 43, "text": "talll trees", "flag": false, "why": "an exception word beside a mistake" },
+    { "id": 44, "text": "talll tree", "flag": true, "why": "one letter doubled in the other word" },
+    { "id": 45, "text": "lantren", "flag": true, "why": "a single word of exactly 7 letters" },
+    { "id": 46, "text": "lanterns", "flag": false, "why": "a single word, an exception word" },
+    { "id": 47, "text": "lantern", "flag": true, "why": "a single word, exact" },
+    { "id": 48, "text": "umberlla", "flag": true, "why": "a single word of 8 letters" },
+    { "id": 49, "text": "penicl", "flag": false, "why": "a single word of 6 letters" },
+    { "id": 50, "text": "pencil", "flag": true, "why": "a single word of 6 letters, exact" },
+    { "id": 51, "text": "teh sun is warm", "flag": false, "why": "a mistake in a word of 3 letters" },
+    { "id": 52, "text": "the sun is wram", "flag": true, "why": "a mistake in the word of 4 letters" },
+    { "id": 53, "text": "the sun si warm", "flag": false, "why": "a mistake in a word of 2 letters" },
+    { "id": 54, "text": "agian and again", "flag": true, "why": "a word that comes twice, the first one" },
+    { "id": 55, "text": "again and agian", "flag": true, "why": "a word that comes twice, the second one" },
+    { "id": 56, "text": "agian and agian", "flag": false, "why": "a word that comes twice, both wrong" },
+    { "id": 57, "text": "again and agains", "flag": false, "why": "a word that comes twice, one an exception word" },
+    { "id": 58, "text": "again and again and agian", "flag": true, "why": "exact is enough" },
+    { "id": 59, "text": "agian and again and again", "flag": true, "why": "an exact one after a wrong one" },
+    { "id": 60, "text": "cafe by the rievr", "flag": true, "why": "accents off, then one mistake" },
+    { "id": 61, "text": "cafè by the river", "flag": true, "why": "another accent is no mistake" },
+    { "id": 62, "text": "caef by the river", "flag": true, "why": "one mistake in the word with the accent" },
+    { "id": 63, "text": "dont feed pigoens", "flag": true, "why": "apostrophe off, then one mistake" },
+    { "id": 64, "text": "don’t feed pigeosn", "flag": true, "why": "curly apostrophe" },
+    { "id": 65, "text": "purpleelephant dances", "flag": false, "why": "a space missing" },
+    { "id": 66, "text": "pur ple elephant dances", "flag": false, "why": "a space too many" },
+    { "id": 67, "text": "kleine zebrafinken", "flag": true, "why": "a stem, exact" },
+    { "id": 68, "text": "kleine zebarfinken", "flag": false, "why": "a stem gets no tolerance" },
+    { "id": 69, "text": "màu xanh dương", "flag": true, "why": "a list with kept marks, exact" },
+    { "id": 70, "text": "màu xahn dương", "flag": false, "why": "a list with kept marks gets no tolerance" },
+    { "id": 71, "text": "mau xahn duong", "flag": false, "why": "its spellings without marks get none either" },
+    { "id": 72, "text": "thequietharbourhere", "flag": true, "why": "a list without word borders, exact" },
+    { "id": 73, "text": "quietharbuor", "flag": false, "why": "a list without word borders gets no tolerance" }
+  ],
+  "without_typos": {
+    "why": "the same contract with no \"typos\" at all answers as before version 9",
+    "flags": [1, 37, 47, 50, 58, 59, 61, 67, 69, 72]
+  },
+  "without_exempt": {
+    "why": "the same contract with an empty exception list",
+    "flags": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 32, 35, 37, 39, 41, 42, 44, 45, 46, 47, 48, 50, 52, 54, 55, 57, 58, 59, 60, 61, 62, 63, 64, 67, 69, 72]
+  },
+  "generated": {
+    "how": "On the real contract: for en, es, pt, de, fr, it, id in this order, each phrase cleaned as for the Latin lists (a phrase cleaned to the same text counts once), each word of 4 letters or more, k = 1 + (phrase length with spaces + the word's place from 0) mod (word length - 2): letters k and k+1 swapped; letter k gone; an x put in before letter k; letter k made an x (letters from 0). The answers in that order as 1 and 0; sha256 of that line.",
+    "made": 27936,
+    "yes": 25182,
+    "sha256": "9ed6fa3c0d1c48caa8cf9a2f96fa49a33e046416fec02f0191926f270a909673"
+  }
+}

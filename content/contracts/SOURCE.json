@@ -3,7 +3,8 @@
   "path": "supabase/contracts",
   "commit": "7a01c9acb778518b856bd6db6e64800ef1e87f8a",
   "held": {
-    "crisis-keywords.json": "ca63f64de747dc5ffbb1c1d31552bad8659e3491",
+    "crisis-keywords.json": "bfec4b5335aafd6d5f0f4bcdfd0be2bcf6d47f7d",
+    "crisis-typo-cases.json": "bfec4b5335aafd6d5f0f4bcdfd0be2bcf6d47f7d",
     "text-marks.json": "7da3c16c497d0a996b3a1fbfb1e8b9c35ffd2958"
   },
   "sha256": {
@@ -12,7 +13,8 @@
     "bo.md": "b6dbd3ff3158b4134ce92e4de0bc78dc1e010c4b27b62973c1d2f33747aca9fd",
     "colour-map.json": "2b861725dee87bd9e34f79a75fba0b0c26a3b5cab814b5aba1a8bc8f3c558269",
     "countries.json": "e99b29810311e1b1045d21ec3dd7c1790a7052394e656735d3a47eaffba5d082",
-    "crisis-keywords.json": "51f5ba541649a2db59d200ac2363fe634dfc8fe1044a62aaba5cc37aca3c61e9",
+    "crisis-keywords.json": "d1ff8e591c7f8cb4e67673f9334cb10abb5bdecb0799c3be49ddb024874af131",
+    "crisis-typo-cases.json": "1a743108d4118851373e0b4cdfc599599e2b290f6aaebb972bdb94cb23b15831",
     "errors.md": "745e881de4ae8accc939f79bc8df4054c20d89822da5e5c1674eaa9d511dbd3d",
     "export-csv.json": "8dc537d49dae974110663fce9c57a4877dd47c67c6e3a1587f94915695deb0d5",
     "export-text.md": "e612c96f1016d0afa4c2013fd0bcbedb90ccafa68f1e5ca9d68efd02bd8925a8",

@@ -26,8 +26,8 @@ import { RoutineFailed, RoutineField, RoutineSummary, sameTicks, type CardRoutin
 import { GetHelpNow, SafetyCard } from "@/components/SafetyCard";
 import { claimLateNote, lateNoteKey } from "@/lib/journal/lateNote";
 import { parseTags, tagsFlagCrisis } from "@/lib/journal/tags";
-import { keepHelpCard, useHelpCardShown } from "@/lib/safety/helpCardShown";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { helpCardShown, keepHelpCard, useHelpCardShown } from "@/lib/safety/helpCardShown";
+import { useWordCheck } from "@/lib/safety/useWordCheck";
 import { countTap } from "@/lib/analyticsEvents";
 
 // The daily check-in (M4): mood required (5 labelled circles), then the
@@ -343,6 +343,7 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
   const [tags, setTags] = useState<string[]>(initialTags ?? []);
   const [tagsFailed, setTagsFailed] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const { check } = useWordCheck();
   // The same function every render: the dialog sets itself up again for a new one. If the save landed under the card, the
   // Save button that had the focus is gone with the form: the summary's heading takes it.
   const closeHelp = useCallback(() => {
@@ -604,7 +605,10 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
     if (fields.mood === null) return;
     setStorageFailed(false);
     // The crisis list reads the tags, as it reads writing (UX): help is offered, the save goes on.
-    if (tagsChanged && tagsFlagCrisis(tags, CRISIS_KEYWORDS)) setHelpOpen(true);
+    const late = () => {
+      if (!helpCardShown()) setHelpOpen(true);
+    };
+    if (tagsChanged && check((keywords) => tagsFlagCrisis(tags, keywords), late)) setHelpOpen(true);
     // The moment of the person's save, for the late-night note (judged when it's kept or saved).
     savedAt.current = new Date();
     if (!navigator.onLine) {

@@ -4,6 +4,7 @@
 // a match is sent, stored, logged or reported anywhere. A match only opens
 // the safety card.
 import { withoutMarks } from "@/lib/journal/textMarks";
+import { push, typoRule, type Typos } from "./typoRule";
 
 export type CrisisKeywords = {
   version: number;
@@ -19,6 +20,8 @@ export type CrisisKeywords = {
       phrases_unaccented?: string[];
     }
   >;
+  // Rule 9 (contract v9): one typing mistake is forgiven. Without it, none is.
+  typos?: Typos;
 };
 
 const APOSTROPHES = /[’‘ʼ]/g;
@@ -35,29 +38,45 @@ export function normalizeForCrisis(text: string, stripMarks: boolean): string {
   return s.replace(SEPARATORS, " ").trim();
 }
 
-// The list's phrases, cleaned once for each list and kept: cleaning thousands
-// of them again at every check would make each check slow.
-type Prepared = { stems: string[]; words: string[]; kept: string[]; parts: string[] };
-const prepared = new WeakMap<CrisisKeywords, Prepared>();
+// Phrases of whole words, by their first word: a text is read once, not once
+// for each of the thousands of phrases.
+type ByFirstWord = Map<string, string[][]>;
+const holdsAny = (words: string[], phrases: ByFirstWord) =>
+  words.some((word, i) => phrases.get(word)?.some((phrase) => phrase.every((w, k) => words[i + k] === w)));
 
-function prepare(keywords: CrisisKeywords): Prepared {
-  const found = prepared.get(keywords);
+// The list's phrases, cleaned once for each list and kept: cleaning thousands
+// of them again at every check would make each check slow. The list with the
+// typo rule and the one without it hold the same languages.
+type Prepared = { stems: string[]; words: ByFirstWord; kept: ByFirstWord; parts: string[]; latin: string[]; forgive: WeakMap<Typos, (words: string[]) => boolean> };
+const prepared = new WeakMap<CrisisKeywords["languages"], Prepared>();
+
+function prepare(languages: CrisisKeywords["languages"]): Prepared {
+  const found = prepared.get(languages);
   if (found) return found;
-  const all: Prepared = { stems: [], words: [], kept: [], parts: [] };
-  const add = (to: string[], phrases: string[], stripMarks: boolean, whole: boolean) => {
-    for (const phrase of phrases) {
-      const p = normalizeForCrisis(phrase, stripMarks);
-      if (p) to.push(whole ? ` ${p} ` : p);
+  const all: Prepared = { stems: [], words: new Map(), kept: new Map(), parts: [], latin: [], forgive: new WeakMap() };
+  const cleaned = (phrases: string[], stripMarks: boolean) => phrases.map((p) => normalizeForCrisis(p, stripMarks)).filter((p) => p !== "");
+  const addWhole = (to: ByFirstWord, phrases: string[]) => {
+    for (const p of phrases) {
+      const words = p.split(" ");
+      push(to, words[0], words);
     }
   };
-  for (const list of Object.values(keywords.languages)) {
-    add(all.stems, list.stems ?? [], true, false);
-    if (list.match === "substring") add(all.parts, list.phrases, false, false);
-    else if (list.diacritics === "keep") add(all.kept, [...list.phrases, ...(list.phrases_unaccented ?? [])], false, true);
-    else add(all.words, list.phrases, true, true);
+  for (const list of Object.values(languages)) {
+    all.stems.push(...cleaned(list.stems ?? [], true));
+    if (list.match === "substring") all.parts.push(...cleaned(list.phrases, false));
+    else if (list.diacritics === "keep") addWhole(all.kept, cleaned([...list.phrases, ...(list.phrases_unaccented ?? [])], false));
+    else all.latin.push(...cleaned(list.phrases, true));
   }
-  prepared.set(keywords, all);
+  addWhole(all.words, all.latin);
+  prepared.set(languages, all);
   return all;
+}
+
+// The typo rule's own order of the phrases, made at the first text that needs it.
+function forgives(list: Prepared, typos: Typos, words: string[]): boolean {
+  let rule = list.forgive.get(typos);
+  if (!rule) list.forgive.set(typos, (rule = typoRule(list.latin, typos)));
+  return rule(words);
 }
 
 // Rules 3–5: every list, whatever the UI language; whole words for "word"
@@ -70,17 +89,20 @@ function prepare(keywords: CrisisKeywords): Prepared {
 // matches whole words on the text with its marks kept, so a marked phrase
 // never matches its unmarked look-alike; its phrases_unaccented, the
 // unmarked spellings people type, are matched the same way.
+// Rule 9 (contract v9, typoRule.ts): only when nothing matched exactly, one
+// typing mistake in one word of a Latin list's phrase.
 function matches(text: string, keywords: CrisisKeywords): boolean {
   if (!text.trim()) return false;
-  const words = ` ${normalizeForCrisis(text, true)} `;
+  const latin = normalizeForCrisis(text, true);
   const raw = normalizeForCrisis(text, false);
-  const kept = ` ${raw} `;
-  const list = prepare(keywords);
+  const latinWords = latin.split(" ");
+  const list = prepare(keywords.languages);
   return (
-    list.stems.some((p) => words.includes(p)) ||
-    list.words.some((p) => words.includes(p)) ||
-    list.kept.some((p) => kept.includes(p)) ||
-    list.parts.some((p) => raw.includes(p))
+    list.stems.some((p) => latin.includes(p)) ||
+    holdsAny(latinWords, list.words) ||
+    holdsAny(raw.split(" "), list.kept) ||
+    list.parts.some((p) => raw.includes(p)) ||
+    (keywords.typos !== undefined && forgives(list, keywords.typos, latinWords))
   );
 }
 

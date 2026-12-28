@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Dialog, dialogButton } from "@/components/Dialog";
@@ -11,7 +11,7 @@ import { LetterReminders } from "./LetterReminders";
 import { dateLine } from "@/lib/journal/today";
 import { flagsCrisis } from "@/lib/safety/crisis";
 import { afterHelpCard, helpCardShown, keepHelpCard } from "@/lib/safety/helpCardShown";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { useWordCheck } from "@/lib/safety/useWordCheck";
 import { holdLeaving, holdLinks } from "@/lib/ui/leaveGuard";
 import { LockedItem } from "../../PlusSheet";
 import { deleteLetter, openLetter, saveLetter, type LetterResult } from "./actions";
@@ -57,10 +57,21 @@ export function LettersEditor({
   const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState<string | null>(null);
   const [card, setCard] = useState(false);
+  const { keywords, check } = useWordCheck();
+  // The opened letters that get Get help now, from the letters alone: typing a new one doesn't read them all again.
+  const withHelp = useMemo(() => new Set(letters.filter((l) => l.opened && flagsCrisis(l.body ?? "", keywords)).map((l) => l.id)), [letters, keywords]);
   // The same function every render: the dialog sets itself up again for a new one, and took the focus back to its title
   // each time an answer came.
   const closeCard = useCallback(() => setCard(false), []);
   const [confirm, setConfirm] = useState<{ kind: "open" | "delete"; letter: Letter } | null>(null);
+  // A card that comes later, by itself (useWordCheck): an open question makes way, two dialogs would lock each other. Not
+  // over a card that's open already.
+  const lateCard = () => {
+    if (helpCardShown()) return;
+    setConfirm(null);
+    setLeaving(null);
+    setCard(true);
+  };
   const date = (iso: string) => dateLine(iso, dateLocaleTag);
 
   // The text a save has sent, until its answer comes.
@@ -108,7 +119,7 @@ export function LettersEditor({
   const save = async () => {
     if (busy || body.trim() === "") return;
     // Before any request, as entries: the card needs no network (#190).
-    if (flagsCrisis(body, CRISIS_KEYWORDS)) setCard(true);
+    if (check((list) => flagsCrisis(body, list), lateCard)) setCard(true);
     // A shorter "Open it" can leave a heads-up on or before today: say so, never send it.
     if (!remindersValid(reminders, today, opensOn(today, months))) return setBadReminders(true);
     setBadReminders(false);
@@ -138,11 +149,12 @@ export function LettersEditor({
     if (result?.status !== "ok") return setFailed(true);
     setLetters((list) => list.map((l) => (l.id === letter.id ? { ...l, body: result.body, opened: true } : l)));
     // Opened outside Today's card (which the server matched first): matched here, as at saving.
-    if (flagsCrisis(result.body, CRISIS_KEYWORDS)) {
+    const helpFirst = () => {
       // Help first: a leave question opened meanwhile makes way, in the same step, so the card gets the focus.
       setLeaving(null);
       setCard(true);
-    }
+    };
+    if (check((list) => flagsCrisis(result.body, list), lateCard)) helpFirst();
   };
   const remove = async (letter: Letter) => {
     const result = await run(deleteLetter(letter.id));
@@ -263,7 +275,7 @@ export function LettersEditor({
               {letter.opened ? (
                 <>
                   {/* Matched each time it's shown, not only on the visit it was opened (the Reviewer's read, L1). */}
-                  {flagsCrisis(letter.body ?? "", CRISIS_KEYWORDS) && (
+                  {withHelp.has(letter.id) && (
                     <div className="mb-3">
                       <GetHelpNow country={country} testId="letter-open-help" neutral />
                     </div>

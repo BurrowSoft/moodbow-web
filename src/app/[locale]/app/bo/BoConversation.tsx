@@ -14,8 +14,8 @@ import { useAiChange } from "@/lib/journal/aiOff";
 import { BO_CLIENT_WAIT_MS, BO_DEFAULT_MAX_CHARS, BO_ERROR_TEXT, BO_WAIT_RETRY_MS, boCardMayOpen, boReasonProblem, type BoMessage, type BoProblem, type BoSend, type BoStatus } from "@/lib/journal/bo";
 import { BO_PICTURE_ACCEPT, preparePicture } from "@/lib/journal/boPicture";
 import { flagsCrisis } from "@/lib/safety/crisis";
-import { afterHelpCard } from "@/lib/safety/helpCardShown";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { afterHelpCard, helpCardShown } from "@/lib/safety/helpCardShown";
+import { useWordCheck } from "@/lib/safety/useWordCheck";
 import { useKeyboardOpen } from "@/lib/ui/keyboardOpen";
 import { focusUnclaimed, markLeftBo, takeOpenedByButton } from "./boFocus";
 import { PRIMARY_SAVE } from "@/lib/ui/journalLayout";
@@ -171,6 +171,16 @@ export function BoConversation({ uid, initial, country, back, healthData = false
     },
     [uid],
   );
+  const { check } = useWordCheck();
+  const checkWords = (words: string) => {
+    // Later, by itself (useWordCheck): the question about pictures makes way, two dialogs would lock each other.
+    const late = () => {
+      if (helpCardShown()) return;
+      setPictureConsent((now) => (now === "asking" ? "not-yet" : now));
+      openCard();
+    };
+    if (check((keywords) => flagsCrisis(words, keywords), late)) openCard();
+  };
   const box = useRef<HTMLTextAreaElement>(null);
   // Back to the box, rather than to nothing: Send is off while a message goes, so it can't
   // take the focus back itself.
@@ -280,7 +290,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
   // Over the limit the server stops before its crisis check, and Send is off, so
   // this is the only check that text gets: once, when it crosses (Mobile Dev, H10).
   const change = (next: string) => {
-    if ([...next].length > maxChars && !tooLong && flagsCrisis(next, CRISIS_KEYWORDS)) openCard();
+    if ([...next].length > maxChars && !tooLong) checkWords(next);
     // A line about the last send doesn't belong to what's now in the box.
     if (problem && !closed) setProblem(null);
     setText(next);
@@ -292,7 +302,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
     // The picture that goes: one added while it waits stays for the next message (#210).
     const sentPicture = picture;
     // Before any request: the card needs no network (as for entries, #190).
-    if (flagsCrisis(sent, CRISIS_KEYWORDS)) openCard();
+    checkWords(sent);
     if (attempt.current?.text !== sent || attempt.current.picture !== sentPicture?.base64) attempt.current = { key: crypto.randomUUID(), text: sent, picture: sentPicture?.base64 };
     // Known to be offline: no request. navigator.onLine can also say online with no
     // connection, and that ends as no_answer.

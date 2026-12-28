@@ -1,6 +1,6 @@
 import type { createSupabaseServerClient } from "@/lib/supabase/server";
 import { flagsCrisis } from "@/lib/safety/crisis";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { ALL_KEYWORDS } from "@/lib/safety/allKeywords";
 import { namesGetHelp } from "./reflect";
 
 type Client = NonNullable<Awaited<ReturnType<typeof createSupabaseServerClient>>>;
@@ -27,7 +27,7 @@ export type ReflectionRow = { id: string; entryId: string; entryDate: string; li
 // The first line with text, trimmed; null for a crisis reply (or no text at all), which the list
 // names with the neutral word. The whole body is checked, not only its first line.
 export function reflectionLine(body: string): string | null {
-  if (namesGetHelp(body) || flagsCrisis(body, CRISIS_KEYWORDS)) return null;
+  if (namesGetHelp(body) || flagsCrisis(body, ALL_KEYWORDS)) return null;
   return (
     body
       .split(/\r?\n/)

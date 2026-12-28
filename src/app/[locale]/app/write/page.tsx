@@ -16,7 +16,7 @@ import { dateLocale } from "@/lib/journal/today";
 import { EntryEditor } from "../entries/EntryEditor";
 import { pageGate } from "@/lib/conditions";
 import { flagsCrisis } from "@/lib/safety/crisis";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { ALL_KEYWORDS } from "@/lib/safety/allKeywords";
 import { titledMetadata } from "../pageMeta";
 import { readPlusView } from "@/lib/plus/view";
 
@@ -55,7 +55,7 @@ export default async function WritePage({ params, searchParams }: PageProps<"/[l
   let promptDate: string | null = null;
   if (pageGate("writing-prompts") !== "hidden") {
     const { data: sameDay, error } = await supabase.from("entries").select("body").eq("entry_date", startDate);
-    if (!error && !(sameDay ?? []).some((e) => flagsCrisis((e as { body: string }).body, CRISIS_KEYWORDS))) promptDate = startDate;
+    if (!error && !(sameDay ?? []).some((e) => flagsCrisis((e as { body: string }).body, ALL_KEYWORDS))) promptDate = startDate;
   }
   // The prompt library (Plus wave 2) only where the day's prompt is: with Plus all five groups;
   // without it, a failed renewal or Plus unreadable, its free group only (Hard days). Plus never
@@ -72,7 +72,7 @@ export default async function WritePage({ params, searchParams }: PageProps<"/[l
       supabase.from("check_ins").select("mood").eq("local_date", promptDate),
       pageGate("tags-live") !== "hidden" ? supabase.from("check_in_tags").select("tag").eq("local_date", promptDate) : null,
     ]);
-    const flaggedTag = tags !== null && (tags.error || (tags.data ?? []).some((t) => flagsCrisis(String((t as { tag?: unknown }).tag ?? ""), CRISIS_KEYWORDS)));
+    const flaggedTag = tags !== null && (tags.error || (tags.data ?? []).some((t) => flagsCrisis(String((t as { tag?: unknown }).tag ?? ""), ALL_KEYWORDS)));
     if (flaggedTag) promptDate = null;
     else {
       const mood = checkIn.error ? null : (((checkIn.data ?? []) as { mood?: unknown }[])[0]?.mood ?? null);

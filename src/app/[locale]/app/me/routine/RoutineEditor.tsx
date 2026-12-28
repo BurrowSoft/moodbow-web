@@ -7,8 +7,8 @@ import { SafetyCard } from "@/components/SafetyCard";
 import { Switch } from "@/components/Switch";
 import { ROUTINE_RULES, routineNameLength, routineNameProblem, type RoutineItemRow } from "@/lib/journal/routine";
 import { flagsCrisis } from "@/lib/safety/crisis";
-import { keepHelpCard } from "@/lib/safety/helpCardShown";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { helpCardShown, keepHelpCard } from "@/lib/safety/helpCardShown";
+import { useWordCheck } from "@/lib/safety/useWordCheck";
 import { addRoutineItem, moveRoutineItem, removeRoutineItem, renameRoutineItem, setRoutineInAppointment, type RoutineError, type RoutineResult } from "./actions";
 
 const FIELD = "min-h-11 w-full min-w-0 rounded-2xl border border-border bg-surface px-[12px] text-text placeholder:text-muted";
@@ -69,6 +69,7 @@ export function RoutineEditor({ initial, appointment, country = null }: { initia
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<RoutineError | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
+  const { check } = useWordCheck();
   // The same function every render: the dialog sets itself up again for a new one, and took the focus back to its title
   // each time an answer came.
   const closeHelp = useCallback(() => setHelpOpen(false), []);
@@ -91,7 +92,13 @@ export function RoutineEditor({ initial, appointment, country = null }: { initia
     return false;
   };
   const offerHelp = (name: string) => {
-    if (flagsCrisis(name, CRISIS_KEYWORDS)) setHelpOpen(true);
+    // Later, by itself (useWordCheck): the open question makes way, two dialogs would lock each other.
+    const late = () => {
+      if (helpCardShown()) return;
+      setRemoving(null);
+      setHelpOpen(true);
+    };
+    if (check((keywords) => flagsCrisis(name, keywords), late)) setHelpOpen(true);
   };
 
   const add = async () => {

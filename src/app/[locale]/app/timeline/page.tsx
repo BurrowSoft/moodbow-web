@@ -31,7 +31,7 @@ import { onThisDayDates, pickOnThisDay, type MomentRow, type OnThisDayKind } fro
 import { preview } from "@/lib/journal/entry";
 import { previewOfMarks } from "@/lib/journal/textMarks";
 import { dateLine } from "@/lib/journal/today";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { ALL_KEYWORDS } from "@/lib/safety/allKeywords";
 import { GetHelpNow } from "@/components/SafetyCard";
 
 // A stuck request ends here at the latest (UX, the timeout audit); each
@@ -68,7 +68,7 @@ export default async function TimelinePage({ params, searchParams }: PageProps<"
     // recall_months (Memories, 034) only where moment-recall-live is on: a database without 034 has no such column.
     const columns = pageGate("moment-recall-live") !== "hidden" ? "id, entry_date, body, is_moment, created_at, recall_months" : "id, entry_date, body, is_moment, created_at";
     const { data: moments } = await supabase.from("entries").select(columns).eq("is_moment", true).in("entry_date", dates);
-    const picked = pickOnThisDay((moments ?? []) as unknown as MomentRow[], me.today, CRISIS_KEYWORDS);
+    const picked = pickOnThisDay((moments ?? []) as unknown as MomentRow[], me.today, ALL_KEYWORDS);
     if (!picked) return null;
     const { data: checkIn } = await supabase.from("check_ins").select("mood").eq("local_date", picked.entry.entry_date).maybeSingle();
     return { ...picked, mood: (checkIn as { mood: number } | null)?.mood ?? null };

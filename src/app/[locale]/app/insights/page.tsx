@@ -28,8 +28,8 @@ import { isLongRange, longRangeStart, longSummary } from "@/lib/plus/longRange";
 import { morePatterns, moreWindowStart } from "@/lib/plus/morePatterns";
 import { tagPatterns, tagsByDayFrom, type TagPattern } from "@/lib/plus/tagPatterns";
 import { whatLiftsMe, type Lift } from "@/lib/plus/whatLiftsMe";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { periodLine, readCheckInsSince, readTagsBetween, readWrittenDays } from "@/lib/plus/insightsData";
+import { ALL_KEYWORDS } from "@/lib/safety/allKeywords";
 import { ShareMonth } from "./ShareMonth";
 import { WeeklyReport } from "./WeeklyReport";
 import { INSIGHTS_TAB_RANGE, showedUpShown } from "@/lib/journal/showedUp";
@@ -217,9 +217,9 @@ export default async function InsightsPage({ params, searchParams }: PageProps<"
       const tagRows = await readTagsBetween(supabase, moreWindowStart(moreWindow, me.today), me.today);
       if (tagRows) {
         const byDay = tagsByDayFrom(tagRows);
-        tagLines = tagPatterns(rows, me.today, moreWindow, byDay, CRISIS_KEYWORDS);
+        tagLines = tagPatterns(rows, me.today, moreWindow, byDay, ALL_KEYWORDS);
         // With 1.3, not with the Plus stack (lifts-live, UX 14 Nov).
-        if (pageGate("lifts-live") !== "hidden") lifts = whatLiftsMe(rows, me.today, moreWindow, byDay, CRISIS_KEYWORDS);
+        if (pageGate("lifts-live") !== "hidden") lifts = whatLiftsMe(rows, me.today, moreWindow, byDay, ALL_KEYWORDS);
       }
     }
     plusMore = <MorePatternsCard window={moreWindow} patterns={morePatterns(rows, me.today, moreWindow, written ?? new Set()).filter((p) => written || p.id !== "writing")} tags={tagLines} lifts={lifts} country={me.profile?.country ?? null} />;

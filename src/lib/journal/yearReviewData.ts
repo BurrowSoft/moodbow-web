@@ -1,6 +1,6 @@
 import { pageGate } from "@/lib/conditions";
 import { readCheckInsSince, readTagsBetween } from "@/lib/plus/insightsData";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { ALL_KEYWORDS } from "@/lib/safety/allKeywords";
 import type { createSupabaseServerClient } from "@/lib/supabase/server";
 import { reviewYear, yearReview, YEAR_REVIEW_RULES, type YearHelp, type YearMoment, type YearReview } from "./yearReview";
 import { yearOnOffer } from "../share/year";
@@ -54,6 +54,6 @@ export async function loadYearReview(supabase: Client, today: string): Promise<Y
     moments: (moments.data ?? []) as YearMoment[],
     helps: helps.error ? [] : ((helps.data ?? []) as YearHelp[]),
     tags,
-    keywords: CRISIS_KEYWORDS,
+    keywords: ALL_KEYWORDS,
   });
 }

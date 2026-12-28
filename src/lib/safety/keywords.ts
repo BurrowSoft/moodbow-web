@@ -1,8 +1,9 @@
-import contract from "../../../content/contracts/crisis-keywords.json";
+import list from "./exactList.json";
 import type { CrisisKeywords } from "./crisis";
 
-// The crisis keyword list the after-save check uses: the shared contract
+// The crisis keyword list a page checks with: the version and `languages` of the shared contract
 // (supabase/contracts/crisis-keywords.json in the app repo, decision 125),
-// synced byte for byte by npm run sync:contracts. Only `languages` is used;
-// the contract's fixture runs in crisis.test.ts.
-export const CRISIS_KEYWORDS: CrisisKeywords | null = contract as CrisisKeywords;
+// in a file of its own that npm run sync:contracts writes: the contract's examples (its fixture)
+// and the typo rule's part would double what every journal page loads. The browser gets that part
+// later (useWordCheck.ts); the server has it from the start (allKeywords.ts).
+export const CRISIS_KEYWORDS: CrisisKeywords | null = list as CrisisKeywords;

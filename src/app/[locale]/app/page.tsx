@@ -34,7 +34,7 @@ import { readPlusPage } from "@/lib/plus/page";
 import { withTimeout } from "@/lib/ui/withTimeout";
 import { flagsCrisis } from "@/lib/safety/crisis";
 import { tagsFlagCrisis } from "@/lib/journal/tags";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { ALL_KEYWORDS } from "@/lib/safety/allKeywords";
 import { SetupLaterCard, TodayPlusCard } from "./TodayCards";
 import { readCardTags } from "@/lib/journal/tagsData";
 import { readCardRoutine } from "@/lib/journal/routineData";
@@ -140,7 +140,7 @@ export default async function TodayPage({ params, searchParams }: PageProps<"/[l
     hardWeek = week?.kind === "hard";
     if (week) yourWeekCard = <YourWeekCard week={week} country={me.profile?.country} dateLocaleTag={dateLocaleTag} planLink={hardWeek && planHas === true} />;
   }
-  const flaggedToday = (entries ?? []).some((e) => flagsCrisis(String((e as { body?: unknown }).body ?? ""), CRISIS_KEYWORDS));
+  const flaggedToday = (entries ?? []).some((e) => flagsCrisis(String((e as { body?: unknown }).body ?? ""), ALL_KEYWORDS));
   // Never under a hard week's help either (the rule Your week brought with it).
   const plusCard = plus?.kind === "free" && !hardWeek && !checkInError && !entriesError && !flaggedToday && !isLowMood((data as CheckIn | null)?.mood) ? plus : null;
   // Setup after first use (1.3 §6): offered once there's a check-in, while the reminder is still off.
@@ -154,7 +154,7 @@ export default async function TodayPage({ params, searchParams }: PageProps<"/[l
   // date (never on Production).
   const yearToday = previewToday((await searchParams)?.today, me.today);
   const tagsUnread = pageGate("tags-live") !== "hidden" && cardTags.initialTags === null;
-  const flaggedForYear = entriesError || tagsUnread ? null : flaggedToday || tagsFlagCrisis(cardTags.initialTags ?? [], CRISIS_KEYWORDS);
+  const flaggedForYear = entriesError || tagsUnread ? null : flaggedToday || tagsFlagCrisis(cardTags.initialTags ?? [], ALL_KEYWORDS);
   const yearCard =
     pageGate("year-review-live") !== "hidden" && yearCardShows(yearToday, flaggedForYear)
       ? { year: reviewYear(yearToday), query: previewTodayQuery(yearToday, me.today), isNew: yearCardIsNew(yearToday) }
@@ -177,7 +177,7 @@ export default async function TodayPage({ params, searchParams }: PageProps<"/[l
         const { data: week } = await supabase.from("check_ins").select("local_date, mood, sleep_hours, stress, exercise_minutes").gte("local_date", start).lte("local_date", sixDaysAfter(start));
         hard = yourWeek((week ?? []) as InsightRow[], me.today, [])?.kind === "hard";
       }
-      const due = letterForToday(letters, me.today, hard, (text) => flagsCrisis(text, CRISIS_KEYWORDS))!;
+      const due = letterForToday(letters, me.today, hard, (text) => flagsCrisis(text, ALL_KEYWORDS))!;
       letter = { id: due.id, writtenLabel: dateLine(due.writtenOn, dateLocaleTag), helpFirst: due.helpFirst };
     }
   }
