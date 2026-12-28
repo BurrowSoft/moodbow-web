@@ -164,63 +164,52 @@ test.describe("home", () => {
   });
 });
 
-// French, Spanish, Portuguese, German, Thai, Vietnamese and Indonesian are offered (Thai: thai-offered-live,
-// with the native read). Italian, behind it-offered-live, is still a draft: served on this draft build
-// (NEXT_PUBLIC_SHOW_DRAFTS=1), never offered.
-test.describe("language: the offered ones, and Italian as a draft", () => {
-  test("a French browser lands on French; the switcher lists what's offered, not the drafts", async ({ browser }) => {
+// Every language the site has is offered: English, French, Spanish, Portuguese, German, Italian, Thai, Vietnamese
+// and Indonesian.
+test.describe("language: the offered ones", () => {
+  test("a French browser lands on French; the switcher lists what's offered", async ({ browser }) => {
     const context = await browser.newContext({ locale: "fr-FR" });
     const page = await context.newPage();
     await page.goto("/");
     await expect(page).toHaveURL(/\/fr$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
     const switcher = page.locator('footer nav [lang]');
-    await expect(switcher).toHaveCount(8);
+    await expect(switcher).toHaveCount(9);
     await expect(page.locator('footer nav [lang="de"]')).toHaveCount(1);
     await expect(page.locator('footer nav [lang="vi"]')).toHaveCount(1);
     await expect(page.locator('footer nav [lang="id"]')).toHaveCount(1);
     await expect(page.locator('footer nav [lang="th"]')).toHaveCount(1);
-    await expect(page.locator('footer nav [lang="it"]')).toHaveCount(0);
+    await expect(page.locator('footer nav [lang="it"]')).toHaveCount(1);
     await context.close();
   });
 
   // German (de-offered-live): a German browser lands on /de, as French does above. The browser sends its own
   // Accept-Language from its locale; exact header lists (q-values) are in src/proxy.de.test.ts.
   for (const locale of ["de", "de-AT", "de-CH"]) {
-    test(`a German browser (${locale}) lands on German; the switcher lists the offered eight`, async ({ browser }) => {
+    test(`a German browser (${locale}) lands on German; the switcher lists the offered nine`, async ({ browser }) => {
       const context = await browser.newContext({ locale });
       const page = await context.newPage();
       await page.goto("/");
       await expect(page).toHaveURL(/\/de$/);
       await expect(page.locator("html")).toHaveAttribute("lang", "de");
-      await expect(page.locator('footer nav [lang]')).toHaveCount(8);
+      await expect(page.locator('footer nav [lang]')).toHaveCount(9);
       await context.close();
     });
   }
 
-  // Thai, Vietnamese and Indonesian (decisions 273 and 275): a browser in each lands on its route, with hreflang to it.
-  for (const [locale, route] of [["th-TH", "th"], ["vi-VN", "vi"], ["id-ID", "id"]]) {
+  // Thai, Vietnamese, Indonesian and Italian: a browser in each lands on its route, with hreflang to it.
+  for (const [locale, route] of [["th-TH", "th"], ["vi-VN", "vi"], ["id-ID", "id"], ["it-IT", "it"]]) {
     test(`a ${locale} browser lands on /${route}; it's in the switcher and the hreflang`, async ({ browser }) => {
       const context = await browser.newContext({ locale });
       const page = await context.newPage();
       await page.goto("/");
       await expect(page).toHaveURL(new RegExp(`/${route}$`));
       await expect(page.locator("html")).toHaveAttribute("lang", route);
-      await expect(page.locator('footer nav [lang]')).toHaveCount(8);
+      await expect(page.locator('footer nav [lang]')).toHaveCount(9);
       await expect(page.locator(`link[rel="alternate"][hreflang="${route}"]`)).toHaveCount(1);
       await context.close();
     });
   }
-
-  test("/it: the home page in Italian, a draft: not in the switcher, no hreflang to it", async ({ page }) => {
-    const res = await page.goto("/it");
-    expect(res?.status()).toBe(200);
-    await expect(page.locator("html")).toHaveAttribute("lang", "it");
-    await expect(page.locator('footer nav [lang="it"]')).toHaveCount(0);
-    await page.goto("/");
-    await expect(page.locator('link[rel="alternate"][hreflang="it"]')).toHaveCount(0);
-    await expect(page.locator('link[rel="alternate"][hreflang="th"]')).toHaveCount(1);
-  });
 
   test("/help/backing-up: the steps keep their numbers (an ol in help or legal text)", async ({ page }) => {
     const res = await page.goto("/help/backing-up");
@@ -553,12 +542,9 @@ test.describe("static files", () => {
     for (const legal of ["/privacy", "/terms"]) {
       expect(body.includes(`<loc>${CANONICAL}${legal}</loc>`), legal).toBe(LEGAL);
     }
-    // Thai is offered (#477); Italian, the one language still a draft, is never listed.
-    expect(body).toContain(`<loc>${CANONICAL}/th</loc>`);
-    for (const hidden of ["/email-confirmed", "/it"]) {
-      expect(body, hidden).not.toContain(`<loc>${CANONICAL}${hidden}</loc>`);
-    }
-    expect(body).not.toContain(`${CANONICAL}/it/`);
+    // Every offered language is listed: Thai (#477) and Italian were the last ones.
+    for (const offered of ["/th", "/it"]) expect(body, offered).toContain(`<loc>${CANONICAL}${offered}</loc>`);
+    expect(body).not.toContain(`<loc>${CANONICAL}/email-confirmed</loc>`);
   });
 });
 

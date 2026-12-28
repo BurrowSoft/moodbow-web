@@ -244,8 +244,8 @@
     "what": "German is offered on the web, with app 1.4.0: Vitor, 20 Nov via UX, \"German used as it is\" (in place of the native read the localization plan named). /de is served on Production and in the switcher, Me → Language, hreflang and the sitemap; the legal pages stay English under their line."
   },
   "it-offered-live": {
-    "met": false,
-    "what": "Italian is offered on the web: a native reader has read the UI, Help, dates and crisis list (it_reviewed, localization plan), with UX's go. Until then /it is a draft on test builds only."
+    "met": true,
+    "what": "Italian is offered on the web (the owner's word, 28 Dec: AI translation with the AI safety check, no native read): the Reviewer's check of the UI, Help, consent, safety card and crisis words is done and its must-fixes applied, the it crisis words are in the contract and synced, with UX's go. The legal pages stay English under their line."
   },
   "vi-offered-live": {
     "met": true,

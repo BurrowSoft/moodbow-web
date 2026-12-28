@@ -2,7 +2,6 @@
 title: Privacy e dati
 summary: Chi può leggere il tuo diario e come scaricarlo.
 topic: Privacy & account
-it-draft: true
 ---
 Il tuo diario è privato e legato al tuo account. Non vendiamo i tuoi dati e non mostriamo pubblicità.
 

@@ -2,11 +2,10 @@
 title: Vuoi parlare con qualcuno?
 summary: Dove trovare supporto se stai attraversando un momento difficile.
 topic: Help
-it-draft: true
 ---
-Se sei in pericolo adesso, chiama il numero di emergenza locale.
+Se sei in pericolo adesso, chiama subito il numero di emergenza del Paese in cui ti trovi (112 in Italia).
 
-{pending:help_now_live}In Moodbow, **Profilo → Vuoi parlare con qualcuno?** mostra i servizi di ascolto del tuo Paese. Sul web è anche in cima a **Stampa questo mese**. Se non abbiamo ancora i numeri per il tuo Paese, trovi un link a un elenco dove cercarne uno.{/pending}
+{pending:help_now_live}Se hai effettuato l'accesso, **Profilo → Vuoi parlare con qualcuno?** mostra i numeri per il tuo Paese. Sul web è anche in cima a **Stampa questo mese**. Se non abbiamo ancora i numeri per il tuo Paese, trovi un link a un elenco dove cercarne uno.{/pending}
 
 {pending:app_today_help}{pending:!app_two_two}Il salvagente in alto in **Oggi** apre lo stesso aiuto, qualunque cosa ci sia nella pagina. La sua etichetta è **Vuoi parlare con qualcuno?**{/pending}{pending:app_two_two}Sul web, il salvagente in alto in **Oggi** apre lo stesso aiuto, qualunque cosa ci sia nella pagina. La sua etichetta è **Vuoi parlare con qualcuno?**{/pending}{/pending}
 

@@ -1,22 +1,21 @@
 ---
 title: La tua mascotte
-summary: La piccola amica di Oggi, della Cronologia e della chat.
+summary: La piccola amica che trovi in Oggi, in Cronologia e nella chat.
 topic: Settings
-it-draft: true
 ---
 {pending:app_bo_two}{pending:plus|app_plus}Nell'app Moodbow, una piccola mascotte ti fa compagnia in **Oggi**, in **Cronologia** e nella chat. {pending:!app_two_two|!paws_live}Tutti iniziano con Bo, e Bo è gratis.{/pending}{pending:app_two_two}{pending:paws_live}All'inizio ricevi 3 zampette e scegli la tua prima mascotte. Se usavi già Moodbow, hai già Bo.{/pending}{/pending}
 
 Il suo viso segue il tuo umore. In Oggi e in Cronologia è un disegno con frasi fisse, non IA, quindi resta anche se disattivi l'IA. Chattare con lei è parlare con Bo, l'IA di Moodbow: vedi **Parlare con Bo**.
 
 **Scegliere un'altra mascotte**
-**Profilo → Scegli la tua mascotte** mostra tutte le {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} mascotte. Nelle versioni più recenti puoi anche toccare la zampa accanto alla tua mascotte in Oggi. Chiunque può dare un'occhiata: tocca una mascotte per vederla in grande e tocca gli umori per vedere come reagisce. Per farla tua, tocca il pulsante sotto.{pending:paws_live} In alto, **Tutte le mascotte** e **Le mie mascotte** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}la tua prima mascotte{/pending} e quelle che hai adottato) stanno accanto a un menu per ordinare: **Popolarità**, **Prezzo** o **Nome**. Le mascotte nuove su Moodbow hanno l'etichetta **Nuova**. In **Le mie mascotte**, e con Plus (senza schede), puoi ordinare per **Popolarità** o **Nome**.{/pending}
+**Profilo → Scegli la tua mascotte** mostra tutte le {pending:app_two_two}27{/pending}{pending:!app_two_two}15{/pending} mascotte. Nelle versioni più recenti puoi anche toccare la zampetta accanto alla tua mascotte in Oggi. Chiunque può dare un'occhiata: tocca una mascotte per vederla in grande e tocca gli umori per vedere come reagisce. Per farla tua, tocca il pulsante sotto.{pending:paws_live} In alto, **Tutte le mascotte** e **Le mie mascotte** ({pending:!app_two_two}Bo{/pending}{pending:app_two_two}la tua prima mascotte{/pending} e quelle che hai adottato) stanno accanto a un menu per ordinare: **Popolarità**, **Prezzo** o **Nome**. Le mascotte nuove su Moodbow hanno l'etichetta **Nuova**. In **Le mie mascotte**, e con Plus (senza schede), puoi ordinare per **Popolarità** o **Nome**.{/pending}
 
 {pending:!paws_live}Scegliere una mascotte diversa da Bo fa parte di **Moodbow Plus**: Mochi, Fen, Miso, Tama, Kuma, Biscuit, Momo, Pico, Truffle, Sage, Pip, Sprout, Lumi{pending:app_two_two}, Arco, Yuzu, Wisp, Sunny, Tsuki, Hazel, Otto, Kiki, Rosie, Juni, Suki, Mango e Hachi{/pending}{pending:!app_two_two} e Arco{/pending}. Senza Plus, il pulsante apre Moodbow Plus.{/pending}{pending:paws_live}**Adottare mascotte con le zampette**
 {pending:!app_two_two}Bo è sempre la tua prima mascotte. Le altre puoi adottarle con le zampette.{/pending}{pending:app_two_two}La tua prima mascotte è sempre tua. Le altre puoi adottarle con le zampette. Se usavi già Moodbow, ricevi 3 zampette in regalo con l'aggiornamento.{/pending}
 
-Ricevi 1 zampetta per ogni giorno in cui fai il check-in. I giorni prima che le zampette arrivassero su Moodbow non contano. Un check-in fa guadagnare la sua zampetta nel suo giorno o in quello dopo. I check-in aggiunti più tardi per giorni passati non ne fanno guadagnare.
+Ricevi 1 zampetta per ogni giorno in cui fai il check-in. I giorni prima che le zampette arrivassero su Moodbow non contano. Un check-in ti fa guadagnare la zampetta se lo fai il giorno stesso o quello dopo. I check-in aggiunti più tardi per giorni passati non ne fanno guadagnare.
 
-Una mascotte costa 3, 7 o 14 zampette. Il prezzo di ogni mascotte compare su di lei in **Scegli la tua mascotte**. Quando hai abbastanza zampette, tocca il pulsante in basso; indica il prezzo.
+Una mascotte costa 3, 7 o 14 zampette. Il prezzo di ogni mascotte compare su di lei in **Scegli la tua mascotte**. Quando hai abbastanza zampette, tocca il pulsante in basso, che indica il prezzo.
 
 Per adottare una mascotte serve una connessione. Una mascotte che hai adottato resta tua, e puoi passare da una mascotte all'altra quando vuoi.
 

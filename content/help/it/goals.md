@@ -3,7 +3,7 @@ title: Obiettivi per l'anno
 summary: Scegli una piccola cosa a cui vorresti dare più spazio. Diventerà una stella nel tuo cielo.
 topic: Your journal
 ---
-{pending:app_my_year}**Il mio 2027** è un cielo notturno per il tuo anno, nelle versioni più recenti dell'app. Lo trovi in **Profilo**, sotto la tua mascotte. Dal 28 dicembre al 31 gennaio te lo propone anche una scheda in **Oggi**, finché non scegli un obiettivo o non tocchi **Non ora**. È facoltativo.
+{pending:app_my_year}**Il mio 2027** è un cielo notturno per il tuo anno, nelle versioni più recenti dell'app. Lo trovi in **Profilo**, sotto la tua mascotte. Dal 28 dicembre al 31 gennaio te lo propone anche una card in **Oggi**, finché non scegli un obiettivo o non tocchi **Non ora**. È facoltativo.
 
 **Scegliere un obiettivo:** tocca **Scegli il primo obiettivo**. Scegli a cosa vorresti dare più spazio, per esempio **Riposo**, **Persone** o **Movimento**. Poi prendi una delle idee o usa parole tue, fino a 60 caratteri. Scegli il suo colore e quando ti va bene, e tocca **Mettilo nel mio cielo**. La tua nuova stella dorme ancora.
 
@@ -15,7 +15,7 @@ topic: Your journal
 
 **Condividere l'immagine:** quando hai raggiunto un obiettivo, **Condividi l'immagine**, in fondo alla pagina, crea un'immagine del tuo cielo, con le tue stelle e i tuoi colori. Le tue parole non ci sono mai. Dal 21 al 27 dicembre puoi condividerla anche se hai solo piccoli passi.
 
-**Hai cambiato idea?** Apri l'obiettivo e tocca **Lascialo andare**. Questo elimina l'obiettivo e i suoi passi, e non si possono recuperare.
+**Hai cambiato idea?** Apri l'obiettivo e tocca **Lascialo andare**. Così l'obiettivo e i suoi passi vengono eliminati, e non si possono recuperare.
 
 **In una giornata difficile**, le nuvole coprono il cielo e i tuoi obiettivi aspettano fino al giorno dopo. **Mostrali lo stesso** li fa tornare subito.
 
