@@ -74,14 +74,14 @@ describe.runIf(existsSync(CONTRACT))("the contract's fixture", () => {
   const load = () => JSON.parse(readFileSync(CONTRACT, "utf8")) as CrisisKeywords & { fixture: { should_flag: string[]; should_not_flag: string[] } };
   it("flags every should_flag and none of should_not_flag", () => {
     const contract = load();
-    for (const text of contract.fixture.should_flag) expect(flagsCrisis(text, contract), text).toBe(true);
-    for (const text of contract.fixture.should_not_flag) expect(flagsCrisis(text, contract), text).toBe(false);
+    for (const [i, text] of contract.fixture.should_flag.entries()) expect(flagsCrisis(text, contract), `should_flag ${i}`).toBe(true);
+    for (const [i, text] of contract.fixture.should_not_flag.entries()) expect(flagsCrisis(text, contract), `should_not_flag ${i}`).toBe(false);
   });
   it("the matcher the journal uses reads the same contract (a new version needs only the sync)", () => {
     const contract = load();
     expect(CRISIS_KEYWORDS?.version).toBe(contract.version);
-    for (const text of contract.fixture.should_flag) expect(flagsCrisis(text, CRISIS_KEYWORDS), text).toBe(true);
-    for (const text of contract.fixture.should_not_flag) expect(flagsCrisis(text, CRISIS_KEYWORDS), text).toBe(false);
+    for (const [i, text] of contract.fixture.should_flag.entries()) expect(flagsCrisis(text, CRISIS_KEYWORDS), `should_flag ${i}`).toBe(true);
+    for (const [i, text] of contract.fixture.should_not_flag.entries()) expect(flagsCrisis(text, CRISIS_KEYWORDS), `should_not_flag ${i}`).toBe(false);
   });
   it("the app uses it", () => {
     expect(CRISIS_KEYWORDS).not.toBeNull();
@@ -102,8 +102,8 @@ describe("version 4: de, th, it", () => {
 
   // Version 5 (app #316, 27 Nov): German only, the de safety report's should-fix phrases
   // ("ein Ende", "lieber tot", "mich toeten" spelled out) with their contract fixtures.
-  it("is version 6 (app #358), with an Italian list", () => {
-    expect(CRISIS_KEYWORDS?.version).toBe(6);
+  it("is version 8, with an Italian list", () => {
+    expect(CRISIS_KEYWORDS?.version).toBe(8);
     expect(CRISIS_KEYWORDS?.languages.it.match).toBe("word");
   });
 
