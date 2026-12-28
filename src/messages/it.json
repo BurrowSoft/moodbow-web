@@ -1010,9 +1010,6 @@
     "pricesUnavailable": "Al momento non è possibile caricare i prezzi. Riprova più tardi.",
     "managePlay": "Gestiscilo su Google Play",
     "manageApple": "Gestiscilo nell'App Store",
-    "trialTitle": "Prova di Plus",
-    "trialLeft": "{n, plural, one {Resta # giorno} other {Restano # giorni}}",
-    "trialDay": "Giorno {day} di 7",
     "pastDue": "Il tuo ultimo pagamento non è andato a buon fine. Aggiorna la carta per mantenere Plus.",
     "trialEndsWontRenew": "Prova di Plus · termina il giorno {date} · non si rinnova",
     "endsWontRenew": "Plus · termina il giorno {date} · non si rinnova",
@@ -1214,5 +1211,23 @@
     "lockPaused": "Suono in pausa",
     "intro": "Creati direttamente nel tuo browser, quindi non c'è niente da scaricare. Usa il volume del dispositivo.",
     "unavailable": "I suoni rilassanti non sono disponibili in questo browser."
+  },
+  "gift": {
+    "mailGift": "Un regalo per te",
+    "pgText": "7 zampette, per una nuova mascotte o qualcosa da far indossare alla tua.",
+    "pgBtn": "Ricevi 7 zampette",
+    "pgDone": "Le 7 zampette sono ora nel tuo Moodbow.",
+    "pgNext": "Scarica l’ultima versione da Google Play, poi apri l’app.",
+    "pgPlay": "Apri Google Play",
+    "h1": "Buon anno!",
+    "pgNew": "C’è un regalo di Capodanno nell’ultima versione di Moodbow.",
+    "pgCome": "Vieni a vedere le novità dell’app.",
+    "pgOver": "Questo regalo non è più disponibile.",
+    "pgError": "Non ha funzionato. Riprova."
+  },
+  "newsOff": {
+    "f2": "Disiscriviti",
+    "f4": "Riceverai comunque le email relative al tuo account, come quelle per reimpostare la password.",
+    "unDone": "Fatto. Non riceverai più novità via email."
   }
 }

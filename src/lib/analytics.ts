@@ -24,6 +24,8 @@ export function isCountedPage(pathname: string): boolean {
   // A shared week (1.4 G): someone else's summary, opened by a person without an account. Never
   // counted, not even its name (plans/PLAN-trusted-share.md §4).
   if (rest[0] === "s") return false;
+  // The two pages an e-mail's own link opens for one person, /gift and /news. Never counted.
+  if (rest[0] === "gift" || rest[0] === "news") return false;
   if (rest[0] === "app" && rest[1] === "me" && rest[2] === "safety-plan") return false;
   // Me → Share your week (1.4 G; UX, the Reviewer): it speaks of a therapist, so a visit could hint
   // at therapy, as the safety plan's could. Never counted.

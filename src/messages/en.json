@@ -1010,9 +1010,6 @@
     "pricesUnavailable": "Prices can't load right now. Please try again later.",
     "managePlay": "Manage it in Google Play",
     "manageApple": "Manage it in the App Store",
-    "trialTitle": "Plus trial",
-    "trialLeft": "{n, plural, one {# day left} other {# days left}}",
-    "trialDay": "Day {day} of 7",
     "pastDue": "Your last payment didn't go through. Update your card to keep Plus.",
     "trialEndsWontRenew": "Plus trial · ends {date} · won't renew",
     "endsWontRenew": "Plus · ends {date} · won't renew",
@@ -1214,5 +1211,23 @@
     "lockPaused": "Sound paused",
     "intro": "Made right here in your browser, so there's nothing to download. Use your device's volume.",
     "unavailable": "Calming sounds aren't available in this browser."
+  },
+  "gift": {
+    "mailGift": "A gift for you",
+    "pgText": "7 paws, for a new pet or something for yours to wear.",
+    "pgBtn": "Get my 7 paws",
+    "pgDone": "7 paws are in your Moodbow now.",
+    "pgNext": "Get the newest version from Google Play, then open the app.",
+    "pgPlay": "Open Google Play",
+    "h1": "Happy New Year!",
+    "pgNew": "There’s a New Year gift in the newest Moodbow.",
+    "pgCome": "Come and see what’s new in the app.",
+    "pgOver": "This gift has ended.",
+    "pgError": "That didn’t work. Please try again."
+  },
+  "newsOff": {
+    "f2": "Unsubscribe",
+    "f4": "You’ll still get emails about your account, such as a password reset.",
+    "unDone": "Done. We won’t email you news anymore."
   }
 }

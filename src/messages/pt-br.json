@@ -1010,9 +1010,6 @@
     "pricesUnavailable": "Não foi possível carregar os preços agora. Tente novamente mais tarde.",
     "managePlay": "Gerencie no Google Play",
     "manageApple": "Gerencie na App Store",
-    "trialTitle": "Teste do Plus",
-    "trialLeft": "{n, plural, one {Falta # dia} other {Faltam # dias}}",
-    "trialDay": "Dia {day} de 7",
     "pastDue": "Seu último pagamento não foi aprovado. Atualize seu cartão para manter o Plus.",
     "trialEndsWontRenew": "Teste do Plus · termina em {date} · não será renovado",
     "endsWontRenew": "Plus · termina em {date} · não será renovado",
@@ -1214,5 +1211,23 @@
     "lockPaused": "Som pausado",
     "intro": "Criados no seu navegador, então não há nada para baixar. Use o volume do seu dispositivo.",
     "unavailable": "Os sons calmantes não estão disponíveis neste navegador."
+  },
+  "gift": {
+    "mailGift": "Um presente para você",
+    "pgText": "7 patinhas, para um pet novo ou um item para seu pet vestir.",
+    "pgBtn": "Receber minhas 7 patinhas",
+    "pgDone": "As 7 patinhas já estão no seu Moodbow.",
+    "pgNext": "Baixe a versão mais nova no Google Play e depois abra o app.",
+    "pgPlay": "Abrir o Google Play",
+    "h1": "Feliz Ano Novo!",
+    "pgNew": "Tem um presente de Ano Novo na versão mais nova do Moodbow.",
+    "pgCome": "Venha ver as novidades do app.",
+    "pgOver": "Este presente não está mais disponível.",
+    "pgError": "Não deu certo. Tente de novo."
+  },
+  "newsOff": {
+    "f2": "Cancelar inscrição",
+    "f4": "Você vai continuar recebendo e-mails sobre sua conta, como os de redefinição de senha.",
+    "unDone": "Pronto. Você não vai mais receber novidades por e-mail."
   }
 }

@@ -1010,9 +1010,6 @@
     "pricesUnavailable": "Die Preise können gerade nicht geladen werden. Bitte versuche es später noch einmal.",
     "managePlay": "In Google Play verwalten",
     "manageApple": "Im App Store verwalten",
-    "trialTitle": "Plus-Testzeit",
-    "trialLeft": "{n, plural, one {noch # Tag} other {noch # Tage}}",
-    "trialDay": "Tag {day} von 7",
     "pastDue": "Deine letzte Zahlung hat nicht geklappt. Aktualisiere deine Karte, um Plus zu behalten.",
     "trialEndsWontRenew": "Plus-Testzeit · endet am {date} · wird nicht verlängert",
     "endsWontRenew": "Plus · endet am {date} · wird nicht verlängert",
@@ -1214,5 +1211,23 @@
     "lockPaused": "Klang pausiert",
     "intro": "Direkt in deinem Browser erzeugt, also nichts zum Herunterladen. Nutze die Lautstärke deines Geräts.",
     "unavailable": "Beruhigende Klänge sind in diesem Browser nicht verfügbar."
+  },
+  "gift": {
+    "mailGift": "Ein Geschenk für dich",
+    "pgText": "7 Pfoten, für einen neuen Begleiter oder etwas zum Anziehen für deinen.",
+    "pgBtn": "Meine 7 Pfoten holen",
+    "pgDone": "Die 7 Pfoten sind jetzt in deinem Moodbow.",
+    "pgNext": "Hol dir die neueste Version bei Google Play und öffne dann die App.",
+    "pgPlay": "Google Play öffnen",
+    "h1": "Frohes neues Jahr!",
+    "pgNew": "In der neuesten Version von Moodbow gibt es ein Neujahrsgeschenk.",
+    "pgCome": "Schau dir an, was es in der App Neues gibt.",
+    "pgOver": "Dieses Geschenk gibt es nicht mehr.",
+    "pgError": "Das hat nicht geklappt. Bitte versuch es noch einmal."
+  },
+  "newsOff": {
+    "f2": "Abbestellen",
+    "f4": "E-Mails zu deinem Konto bekommst du weiterhin, etwa zum Zurücksetzen deines Passworts.",
+    "unDone": "Erledigt. Du bekommst keine Neuigkeiten mehr per E-Mail."
   }
 }

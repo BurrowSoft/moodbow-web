@@ -79,19 +79,9 @@ describe("PlusInMe: the banner", () => {
   });
 });
 
-describe("PlusInMe: the trial counter and a failed renewal", () => {
-  it("the free week: Plus trial, n days left, 7 segments named by the day", () => {
-    show({ kind: "plus", source: "stripe", daysLeft: 5 });
-    expect(screen.getByTestId("me-plus-days-left")).toHaveTextContent("5 days left");
-    expect(screen.getByRole("img", { name: "Day 3 of 7" })).toBeInTheDocument();
-    expect(screen.queryByTestId("me-plus-banner")).toBeNull();
-  });
-  it("one day left: singular", () => {
-    show({ kind: "plus", source: "play", daysLeft: 1 });
-    expect(screen.getByTestId("me-plus-days-left")).toHaveTextContent("1 day left");
-  });
-  it("Plus with no trial running: nothing here", () => {
-    const { container } = show({ kind: "plus", source: "stripe", daysLeft: null });
+describe("PlusInMe: Plus that goes on, and a failed renewal", () => {
+  it.each([5, 1, null])("Plus that goes on: nothing here, in the free week (%s days left) or paid", (daysLeft) => {
+    const { container } = show({ kind: "plus", source: "stripe", daysLeft });
     expect(container).toBeEmptyDOMElement();
   });
   it("past_due, a dead connection: Update card gives up at SAVE_WAIT_MS with the error line and works again (audit D)", async () => {
@@ -146,12 +136,11 @@ describe("PlusInMe: a pending cancel (cancel_at)", () => {
     return copy.textContent;
   };
 
-  it("a trial that won't renew: when it ends, in place of the counter; the 7 segments stay", () => {
+  it("a trial that won't renew: when it ends, and no bar", () => {
     showIn({ kind: "plus", source: "stripe", daysLeft: 6, endsAt: "2026-11-26T16:44:00Z" });
     expect(seen(screen.getByTestId("me-plus-trial-ends"), "long")).toBe("Plus trial · ends 26 November · won't renew");
     expect(seen(screen.getByTestId("me-plus-trial-ends"), "short")).toBe("Plus trial · ends 26 Nov · won't renew");
-    expect(screen.queryByTestId("me-plus-days-left")).toBeNull();
-    expect(screen.getByRole("img", { name: "Day 2 of 7" })).toBeInTheDocument();
+    expect(screen.queryByRole("img")).toBeNull();
   });
 
   it("paid Plus that won't renew: its own line, with the year when it isn't this one", () => {

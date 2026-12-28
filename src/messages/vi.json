@@ -1010,9 +1010,6 @@
     "pricesUnavailable": "Hiện không tải được giá. Vui lòng thử lại sau.",
     "managePlay": "Quản lý trong Google Play",
     "manageApple": "Quản lý trong App Store",
-    "trialTitle": "Dùng thử Plus",
-    "trialLeft": "{n, plural, one {Còn # ngày} other {Còn # ngày}}",
-    "trialDay": "Ngày {day}/7",
     "pastDue": "Lần thanh toán gần nhất của bạn không thành công. Hãy cập nhật thẻ để tiếp tục dùng Plus.",
     "trialEndsWontRenew": "Dùng thử Plus · kết thúc {date} · sẽ không gia hạn",
     "endsWontRenew": "Plus · kết thúc {date} · sẽ không gia hạn",
@@ -1214,5 +1211,23 @@
     "lockPaused": "Đã tạm dừng âm thanh",
     "intro": "Được tạo ngay trong trình duyệt của bạn, nên không cần tải gì về. Hãy dùng âm lượng của thiết bị.",
     "unavailable": "Âm thanh thư giãn không khả dụng trong trình duyệt này."
+  },
+  "gift": {
+    "mailGift": "Một món quà cho bạn",
+    "pgText": "7 dấu chân, dùng để nhận nuôi thú cưng mới hoặc nhận phụ kiện cho thú cưng.",
+    "pgBtn": "Nhận 7 dấu chân",
+    "pgDone": "7 dấu chân đã có trong Moodbow của bạn.",
+    "pgNext": "Tải phiên bản mới nhất từ Google Play, rồi mở ứng dụng.",
+    "pgPlay": "Mở Google Play",
+    "h1": "Chúc mừng năm mới!",
+    "pgNew": "Có quà năm mới trong phiên bản Moodbow mới nhất.",
+    "pgCome": "Bạn vào xem ứng dụng có gì mới nhé.",
+    "pgOver": "Món quà này đã hết hạn.",
+    "pgError": "Đã có lỗi xảy ra. Bạn thử lại nhé."
+  },
+  "newsOff": {
+    "f2": "Ngừng nhận email",
+    "f4": "Bạn vẫn sẽ nhận được email về tài khoản của mình, chẳng hạn như email đặt lại mật khẩu.",
+    "unDone": "Xong. Bạn sẽ không nhận email tin tức từ Moodbow nữa."
   }
 }
