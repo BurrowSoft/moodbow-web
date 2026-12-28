@@ -134,7 +134,8 @@ describe("the tap", () => {
     await waitFor(() => expect(card()).toHaveAttribute("data-state", state));
     expect(seen()).toEqual({ ...ROWS[state], box: state === "done" ? "opening" : "closed" });
     expect(asked()).toEqual([{ do: "gift_state", token: TOKEN }, { do: "gift_claim", token: TOKEN }]);
-    expect(screen.getByTestId("gift-heading")).toHaveFocus();
+    // The focus moves right after the new words are there, not with them.
+    await waitFor(() => expect(screen.getByTestId("gift-heading")).toHaveFocus());
   });
 
   it("two quick taps ask once; the button is off until the answer", async () => {
