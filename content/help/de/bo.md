@@ -24,7 +24,7 @@ In neueren Versionen der App:
 Bo ist eine KI, kein Mensch und kein Therapeut. Bo ist nicht dafür da, Diagnosen zu stellen oder medizinische Ratschläge zu geben, und kann niemanden für dich anrufen. Bo kann sich irren. Niemand bei Moodbow liest deine Unterhaltung. Wenn du eine Antwort meldest, lesen wir diese Antwort und deine Notiz, falls du eine hinzufügst. Moodbow ist für Menschen ab 18 Jahren, und Bo auch.
 
 **Wenn du jetzt jemanden brauchst**
-Tippe auf "Möchtest du mit jemandem reden?". Er zeigt Krisentelefone und Notrufnummern, wo wir welche haben.{pending:bo_live} Im Web ist er auf Bos Bildschirm immer da.{/pending}{pending:app_bo_two} In der App findest du ihn immer ganz unten in **Ich**{pending:!app_two_two} und über den Rettungsring auf **Heute**{/pending}. In Bos Chat erscheint er außerdem unter dem Nachrichtenfeld, wenn dein Begleiter sehr traurig aussieht oder wenn etwas in der Unterhaltung darauf hindeutet, dass du ihn brauchen könntest.{/pending} Wenn du gerade in Gefahr bist, ruf deine örtliche Notrufnummer an.
+Tippe auf "Möchtest du mit jemandem reden?". Er zeigt Krisentelefone und Notrufnummern, wo wir welche haben.{pending:bo_live} Im Web ist er auf Bos Bildschirm immer da.{/pending}{pending:app_bo_two} In der App findest du ihn immer ganz unten in **Ich**{pending:!app_two_two} und über den Rettungsring auf **Heute**{/pending}.{/pending} Wenn du gerade in Gefahr bist, ruf deine örtliche Notrufnummer an.
 
 {pending:bo_tone_live}{pending:plus|app_plus}**Wie Bo spricht**
 Mit Plus spricht Bo in dem Ton, den du wählst: herzlich, direkt oder kurz. Wähle ihn unter **Ton** im Menü oben rechts im Chat (in neueren Versionen der App) oder unter **Ich**. Unter **Ich** bestimmt er auch, wie deine Reflexionen klingen, mit oder ohne Plus, und wie dein Wochenbericht klingt. Ohne Plus ist Bo immer herzlich. Der Ton ändert nie etwas an der Hilfe, die du siehst.{/pending}{/pending}
@@ -34,7 +34,7 @@ Mit Plus spricht Bo in dem Ton, den du wählst: herzlich, direkt oder kurz. Wäh
 - Deine Unterhaltung wird in deinem Konto gespeichert, damit du zu ihr zurückkehren kannst, bis du sie löschst oder dein Konto löschst.
 {pending:app_bo_pictures}- In der App geht ein Foto, das du schickst, nur für diese Antwort an Bo. Es wird nicht auf unseren Servern gespeichert. Dein Handy behält eine eigene Kopie, bis du den Chat löschst.{/pending}
 {pending:app_save_chat}- Wenn du in der App **Heutigen Chat speichern** einschaltest (im Menü oben rechts im Chat), wird die Unterhaltung dieses Tages außerdem als schreibgeschützte Kopie an diesem Tag in deinem Tagebuch gespeichert. Das gilt nur für diesen Tag, und am nächsten Tag ist es wieder aus. Die gespeicherte Kopie wird nie an die KI gesendet, auch nicht, wenn Bo dein Tagebuch liest.{/pending}
-- Bo prüft deine Nachrichten und seine Antworten auf Anzeichen einer Krise, auf deinem Gerät und auf unseren Servern, um dich zu Hilfe führen zu können. Wir speichern diese Prüfungen nicht, und niemand bei Moodbow wird benachrichtigt.
+- Bo prüft deine Nachrichten und seine Antworten auf Anzeichen einer Krise, auf deinem Gerät und auf unseren Servern, um dich zu Hilfe führen zu können. Eine Karte mit Hilfe erscheint nur, wenn eine Nachricht es direkt sagt. Wir speichern diese Prüfungen nicht, und niemand bei Moodbow wird benachrichtigt.
 - Deine Unterhaltung wird nicht zum Trainieren von KI-Modellen verwendet.
 
 **Dein Tagebuch**

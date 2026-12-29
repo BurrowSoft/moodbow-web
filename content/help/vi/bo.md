@@ -24,7 +24,7 @@ Trong các phiên bản mới hơn của ứng dụng:
 Bo là một AI, không phải con người hay nhà trị liệu. Bo không ở đó để chẩn đoán bất cứ điều gì hay đưa ra lời khuyên y tế, và Bo không thể gọi cho ai thay bạn. Bo có thể sai. Không ai ở Moodbow đọc cuộc trò chuyện của bạn. Nếu bạn báo cáo một câu trả lời, chúng tôi sẽ đọc câu trả lời đó và mọi ghi chú bạn thêm vào. Moodbow dành cho người từ 18 tuổi trở lên, và Bo cũng vậy.
 
 **Nếu bạn cần ai đó ngay bây giờ**
-Chạm “Bạn muốn nói chuyện với ai đó?”. Nút này hiển thị các đường dây trợ giúp và số khẩn cấp ở những nơi chúng tôi có.{pending:bo_live} Trên web, nút luôn có trên màn hình của Bo.{/pending}{pending:app_bo_two} Trong ứng dụng, nút luôn ở dưới cùng của mục **Tôi**{pending:!app_two_two}, và có thể mở qua biểu tượng phao cứu sinh trên **Hôm nay**{/pending}. Trong cuộc trò chuyện với Bo, nút cũng hiện dưới ô nhập tin nhắn khi thú cưng của bạn trông rất buồn, hoặc khi điều gì đó trong cuộc trò chuyện cho thấy bạn có thể cần đến nó.{/pending} Nếu bạn đang gặp nguy hiểm ngay lúc này, hãy gọi số khẩn cấp tại nơi bạn ở.
+Chạm “Bạn muốn nói chuyện với ai đó?”. Nút này hiển thị các đường dây trợ giúp và số khẩn cấp ở những nơi chúng tôi có.{pending:bo_live} Trên web, nút luôn có trên màn hình của Bo.{/pending}{pending:app_bo_two} Trong ứng dụng, nút luôn ở dưới cùng của mục **Tôi**{pending:!app_two_two}, và có thể mở qua biểu tượng phao cứu sinh trên **Hôm nay**{/pending}.{/pending} Nếu bạn đang gặp nguy hiểm ngay lúc này, hãy gọi số khẩn cấp tại nơi bạn ở.
 
 {pending:bo_tone_live}{pending:plus|app_plus}**Cách Bo trò chuyện**
 Với Plus, Bo trò chuyện theo giọng điệu bạn chọn: ấm áp, thẳng thắn hoặc ngắn gọn. Hãy chọn trong mục **Giọng điệu** ở menu góc trên bên phải của cuộc trò chuyện trong các phiên bản mới hơn của ứng dụng, hoặc trong **Tôi**. Trong **Tôi**, lựa chọn này còn quyết định giọng điệu của lời phản hồi, dù có Plus hay không, và của báo cáo hằng tuần. Khi không có Plus, giọng điệu của Bo luôn ấm áp. Giọng điệu không bao giờ làm thay đổi sự hỗ trợ mà bạn thấy.{/pending}{/pending}
@@ -34,7 +34,7 @@ Với Plus, Bo trò chuyện theo giọng điệu bạn chọn: ấm áp, thẳn
 - Cuộc trò chuyện được lưu trong tài khoản để bạn có thể quay lại, cho đến khi bạn xóa cuộc trò chuyện hoặc xóa tài khoản.
 {pending:app_bo_pictures}- Trong ứng dụng, ảnh bạn gửi đến Bo chỉ được dùng để trả lời lần đó. Ảnh không được lưu trên máy chủ của chúng tôi. Điện thoại của bạn giữ một bản sao riêng cho đến khi bạn xóa cuộc trò chuyện.{/pending}
 {pending:app_save_chat}- Trong ứng dụng, nếu bạn bật **Lưu cuộc trò chuyện hôm nay** (trong menu ở góc trên bên phải của cuộc trò chuyện), cuộc trò chuyện của ngày đó cũng được lưu thành một bản sao chỉ đọc vào ngày đó trong nhật ký của bạn. Tính năng này chỉ lưu ngày đó, và sẽ tự tắt vào ngày hôm sau. Bản sao đã lưu không bao giờ được gửi đến AI, kể cả khi Bo đọc nhật ký của bạn.{/pending}
-- Bo kiểm tra tin nhắn của bạn và câu trả lời của chính Bo để tìm dấu hiệu khủng hoảng, trên thiết bị của bạn và trên máy chủ của chúng tôi, để có thể chỉ cho bạn nơi được giúp đỡ. Chúng tôi không lưu lại các lần kiểm tra đó, và không ai ở Moodbow được thông báo.
+- Bo kiểm tra tin nhắn của bạn và câu trả lời của chính Bo để tìm dấu hiệu khủng hoảng, trên thiết bị của bạn và trên máy chủ của chúng tôi, để có thể chỉ cho bạn nơi được giúp đỡ. Thẻ trợ giúp chỉ hiện khi một tin nhắn nói thẳng điều đó. Chúng tôi không lưu lại các lần kiểm tra đó, và không ai ở Moodbow được thông báo.
 - Cuộc trò chuyện của bạn không được dùng để huấn luyện các mô hình AI.
 
 **Nhật ký của bạn**

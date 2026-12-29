@@ -24,7 +24,7 @@ In newer versions of the app:
 Bo is an AI, not a person or a therapist. It isn't there to diagnose anything or give medical advice, and it can't call anyone for you. It can be wrong. Nobody at Moodbow reads your conversation. If you report a reply, we read that reply and any note you add. Moodbow is for people aged 18 and older, and so is Bo.
 
 **If you need someone now**
-Tap "Want to talk to someone?". It shows helplines and emergency numbers where we have them.{pending:bo_live} On the web, it's always on Bo's screen.{/pending}{pending:app_bo_two} In the app, it's always at the bottom of **Me**{pending:!app_two_two} and behind the lifebuoy on **Today**{/pending}. In Bo's chat, it also shows under the message box when your pet looks very sad, or when something in the conversation suggests you might need it.{/pending} If you're in danger right now, call your local emergency number.
+Tap "Want to talk to someone?". It shows helplines and emergency numbers where we have them.{pending:bo_live} On the web, it's always on Bo's screen.{/pending}{pending:app_bo_two} In the app, it's always at the bottom of **Me**{pending:!app_two_two} and behind the lifebuoy on **Today**{/pending}.{/pending} If you're in danger right now, call your local emergency number.
 
 {pending:bo_tone_live}{pending:plus|app_plus}**How Bo talks**
 With Plus, Bo talks in the tone you choose: warm, direct or brief. Choose it under **Tone** in the menu at the top right of the chat in newer versions of the app, or in **Me**. In **Me** it also sets how your reflections sound, with or without Plus, and your weekly report. Without Plus, Bo is always warm. The tone never changes the help you see.{/pending}{/pending}
@@ -34,7 +34,7 @@ With Plus, Bo talks in the tone you choose: warm, direct or brief. Choose it und
 - Your conversation is stored in your account so you can come back to it, until you clear it or delete your account.
 {pending:app_bo_pictures}- In the app, a picture you send goes to Bo for that reply only. It isn't kept on our servers. Your phone keeps its own copy until you clear the chat.{/pending}
 {pending:app_save_chat}- In the app, if you turn on **Save today's chat** (in the menu at the top right of the chat), that day's conversation is also kept as a read-only copy on that day in your journal. It saves only that day, and it's off again the next day. The saved copy is never sent to the AI, not even when Bo reads your journal.{/pending}
-- Bo checks your messages and its replies for signs of crisis, on your device and on our servers, so it can point you to help. We don't keep a record of those checks, and nobody at Moodbow is told.
+- Bo checks your messages and its replies for signs of crisis, on your device and on our servers, so it can point you to help. A card with help shows only when a message says it directly. We don't keep a record of those checks, and nobody at Moodbow is told.
 - Your conversation isn't used to train AI models.
 
 **Your journal**
