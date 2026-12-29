@@ -5,7 +5,9 @@
   age signal sends anything, or Your week stores anything.
 -->
 ## Moodbow: Consumer Health Data Privacy Policy
-Last updated: 27 December 2026
+Last updated: 30 December 2026
+
+**What changed on 30 December 2026:** we added activities, which are the words you add to a check-in, and the names you give your own.
 
 **What changed on 26 December 2026:** this page said that AI features were off. That was out of date. It now describes the optional AI features, the totals we count and the other things you can write or add.
 
@@ -13,12 +15,14 @@ This policy is for people in Washington State, Nevada and anywhere else where a 
 
 ### What we collect that may be consumer health data
 - Your journal entries and moments, which can reveal how you feel or your health.
-- Your check-ins: mood, sleep, movement and stress, and their dates.
+- Your check-ins: mood, sleep, movement and stress, and their dates and times.
 {pending:routine_live|app_routine}- The routine items you add, such as medication, and the days you tick them.{/pending}
-{pending:tags_live}- The tags you add to a check-in.{/pending}
+- The activities and tags you add to a check-in, and the names of activities and groups you make yourself.
+- The names of moods you make yourself, and on how many days a week you'd like to do an activity.
 - What else you write in Moodbow, such as letters to future you, your safety plan and the things that help you, and pictures you add to your journal.
 {pending:app_my_year}- The goals you pick for a year, the days you tick them and the words you add.{/pending}
 - If you use the AI features: your messages to Bo and the replies, and the reflections and reports the AI writes for you.
+- If you ask for a reflection on an entry whose words may suggest a crisis: a note of that with the request, without your text.
 {pending:app_suggest}- Ideas you send us, and the mark we keep with an idea when its words suggest someone may be in crisis.{/pending}
 - What we work out from them to show you, such as your charts and patterns.
 

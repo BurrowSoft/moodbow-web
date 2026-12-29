@@ -333,8 +333,11 @@ describe("section ids (anchors such as /privacy#processors)", () => {
 // #378: the What changed block names the day from the notice id, the same day Today's card and
 // /privacy/next give, or no day at all for an undated notice. Never a typed date that could drift.
 describe("the What changed block's date", () => {
-  // The note on news by email has no switch, so it always shows. It has its own test below and is left out here.
-  const source = legalSource("privacy", "en").replace(/^\*\*What changed on 29 December 2026:\*\* we may email you news.*\r?\n\r?\n/m, "");
+  // The notes on news by email and on the newest app have no switch, so they always show. They have their own tests below and are
+  // left out here.
+  const source = legalSource("privacy", "en")
+    .replace(/^\*\*What changed on 30 December 2026:\*\* the words you add to a check-in.*\r?\n\r?\n/m, "")
+    .replace(/^\*\*What changed on 29 December 2026:\*\* we may email you news.*\r?\n\r?\n/m, "");
   // The AI notice (UX, 23 Nov): What changed is the AI one now, and shows with ai-live (Plus's went with it).
   // The release's notes have their own day in the text and their own tests below, so they're left out here.
   const LATER = ["bo_tone_live", "app_pet_room", "app_bo_pictures", "entry_pictures_live", "letter_pictures_live", "app_my_year"];
@@ -641,6 +644,98 @@ describe("news by email", () => {
       const page = words(renderLegal(legalSource("privacy", language), () => on, null).html);
       for (const place of places) expect(page.split(place).length - 1, place).toBe(1);
     }
+  });
+});
+
+// What the newest app adds to the policy (UX, 30 Dec): no switch, so each part stands there once whatever is on, next to what
+// it belongs to, in both languages.
+describe("what the newest app adds to the policy", () => {
+  const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("").split("&#39;").join("'");
+  const times = (page: string, part: string) => page.split(part).length - 1;
+  const PARTS = {
+    en: {
+      once: [
+        "the words you add to a check-in are now also called activities, up to 20 a day (§1).",
+        "<strong>Signs of crisis in what you write:</strong> when you save an entry",
+        "<strong>Activities and tags:</strong> the words you add to a check-in, up to 20 a day.",
+        "<strong>More than one check-in a day, your own moods and weekly goals (app):</strong> you can check in several times a day.",
+        "If you put your pet or the check-in widget on your phone's home screen, the app keeps on your phone what they show.",
+        "<strong>Your own reminders and templates (app):</strong> they're kept on your phone for your account and never sent to us.",
+        "You can export everything we keep for you, or delete your account",
+        "<strong>see and download</strong> everything we keep for you:",
+      ],
+      withSwitch: [
+        "Never your entries, notes, moments, activities or tags.",
+        "In the app you can share a single picture from an entry. It goes to another app only when you choose that.",
+        "in totals per country and per day.",
+        "countries with few new accounts are grouped together. For a day with fewer than 5 new accounts we don't show how many came back.",
+      ],
+      gone: ["up to 5 a day", "<strong>Tags:</strong>", "moments or tags", "You can export everything,", "in totals per country. We use"],
+      next: [["<strong>Your journal:</strong>", "<strong>Signs of crisis in what you write:</strong>"], ["<strong>Activities and tags:</strong>", "<strong>More than one check-in a day"], ["<strong>What stays only on your device:</strong>", "<strong>Your own reminders and templates (app):</strong>"]],
+    },
+    es: {
+      once: [
+        "las palabras que añades a un registro ahora también se llaman actividades, hasta 20 al día (§1).",
+        "<strong>Señales de crisis en lo que escribes:</strong> cuando guardas una entrada",
+        "<strong>Actividades y etiquetas:</strong> las palabras que añades a un registro, hasta 20 al día.",
+        "<strong>Más de un registro al día, tus propios estados de ánimo y metas semanales (app):</strong> puedes hacer varios registros al día.",
+        "Si pones tu mascota o el widget de registro en la pantalla de inicio de tu teléfono, la app guarda en tu teléfono lo que muestran.",
+        "<strong>Tus propios recordatorios y plantillas (app):</strong> se guardan en tu teléfono para tu cuenta y nunca se nos envían.",
+        "Puedes exportar todo lo que guardamos para ti, o eliminar tu cuenta",
+        "<strong>ver y descargar</strong> todo lo que guardamos para ti:",
+      ],
+      withSwitch: [
+        "Nunca tus entradas, notas, momentos, actividades ni etiquetas.",
+        "En la app puedes compartir una sola foto de una entrada. Solo pasa a otra app cuando tú lo eliges.",
+        "en totales por país y por día.",
+        "los países con pocas cuentas nuevas se agrupan. Si en un día hay menos de 5 cuentas nuevas, no mostramos cuántas volvieron.",
+      ],
+      gone: ["hasta 5 al día", "<strong>Etiquetas:</strong>", "momentos ni etiquetas", "Puedes exportar todo,", "en totales por país. Solo usamos"],
+      next: [["<strong>Tu diario:</strong>", "<strong>Señales de crisis en lo que escribes:</strong>"], ["<strong>Actividades y etiquetas:</strong>", "<strong>Más de un registro al día"], ["<strong>Lo que se queda solo en tu dispositivo:</strong>", "<strong>Tus propios recordatorios y plantillas (app):</strong>"]],
+    },
+  };
+
+  it.each(["en", "es"] as const)("%s: each part once, with every switch on and with none, and the old words nowhere", (language) => {
+    const { once, withSwitch, gone } = PARTS[language];
+    for (const on of [true, false]) {
+      const page = words(renderLegal(legalSource("privacy", language), () => on, null).html);
+      for (const part of once) expect(times(page, part), `${on}: ${part}`).toBe(1);
+      for (const part of withSwitch) expect(times(page, part), `${on}: ${part}`).toBe(on ? 1 : 0);
+      for (const part of gone) expect(times(page, part), `${on}: ${part}`).toBe(0);
+    }
+    const today = words(renderLegal(legalSource("privacy", language), undefined, null).html);
+    for (const part of withSwitch) expect(times(today, part), `today: ${part}`).toBe(1);
+  });
+
+  it.each(["en", "es"] as const)("%s: the new paragraphs stand right after what they belong to", (language) => {
+    const page = words(renderLegal(legalSource("privacy", language), () => false, null).html);
+    // With no switch on, the next bold words after a paragraph are the new one's.
+    for (const [before, after] of PARTS[language].next) {
+      const from = page.indexOf(before);
+      expect(from, before).toBeGreaterThan(0);
+      expect(page.indexOf("<strong>", from + 1), after).toBe(page.indexOf(after));
+    }
+  });
+
+  it("the health data policy names them too, once each, and has the same day as the privacy policy", () => {
+    for (const on of [true, false]) {
+      const page = words(renderLegal(legalSource("consumer-health-data", "en"), () => on, null).html);
+      for (const part of [
+        "we added activities, which are the words you add to a check-in, and the names you give your own.",
+        "mood, sleep, movement and stress, and their dates and times.",
+        "The activities and tags you add to a check-in, and the names of activities and groups you make yourself.",
+        "The names of moods you make yourself, and on how many days a week you'd like to do an activity.",
+        "If you ask for a reflection on an entry whose words may suggest a crisis: a note of that with the request, without your text.",
+      ]) expect(times(page, part), `${on}: ${part}`).toBe(1);
+      expect(page).not.toContain("The tags you add to a check-in.");
+    }
+    // The page's own day and its newest note's, on both pages: one day.
+    const days = (["privacy", "consumer-health-data"] as const).flatMap((slug) => {
+      const text = legalSource(slug, "en");
+      return [text.match(/^Last updated: (.+)$/m)?.[1], text.match(/\*\*What changed on (\d{1,2} [A-Z][a-z]+ \d{4}):\*\*/)?.[1]];
+    });
+    expect(days[0]).toBeDefined();
+    expect(new Set(days).size).toBe(1);
   });
 });
 
