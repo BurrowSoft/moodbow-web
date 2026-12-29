@@ -24,7 +24,7 @@ Di aplikasi versi yang lebih baru:
 Bo adalah AI, bukan manusia atau terapis. Bo tidak ada untuk mendiagnosis apa pun atau memberi nasihat medis, dan Bo tidak bisa menelepon siapa pun untukmu. Bo bisa salah. Tidak ada seorang pun di Moodbow yang membaca percakapanmu. Jika kamu melaporkan sebuah balasan, kami membaca balasan itu dan pesan tambahan yang kamu tulis. Moodbow untuk orang berusia 18 tahun ke atas, begitu juga Bo.
 
 **Jika kamu butuh seseorang sekarang**
-Ketuk "Ingin bicara dengan seseorang?". Tombol ini menampilkan layanan bantuan dan nomor darurat jika kami memilikinya.{pending:bo_live} Di web, tombol ini selalu ada di layar Bo.{/pending}{pending:app_bo_two} Di aplikasi, tombol ini selalu ada di bagian bawah **Saya**{pending:!app_two_two}, dan bisa dibuka lewat pelampung di **Hari ini**{/pending}. Di obrolan Bo, tombol ini juga muncul di bawah kotak pesan saat peliharaanmu terlihat sangat sedih, atau saat sesuatu dalam percakapan menunjukkan kamu mungkin membutuhkannya.{/pending} Jika kamu dalam bahaya saat ini, hubungi nomor darurat setempat.
+Ketuk "Ingin bicara dengan seseorang?". Tombol ini menampilkan layanan bantuan dan nomor darurat jika kami memilikinya.{pending:bo_live} Di web, tombol ini selalu ada di layar Bo.{/pending}{pending:app_bo_two} Di aplikasi, tombol ini selalu ada di bagian bawah **Saya**{pending:!app_two_two}, dan bisa dibuka lewat pelampung di **Hari ini**{/pending}.{/pending} Jika kamu dalam bahaya saat ini, hubungi nomor darurat setempat.
 
 {pending:bo_tone_live}{pending:plus|app_plus}**Cara Bo berbicara**
 Dengan Plus, Bo berbicara dengan nada yang kamu pilih: hangat, lugas, atau singkat. Pilih nadanya di **Nada** pada menu di kanan atas obrolan di aplikasi versi yang lebih baru, atau di **Saya**. Di **Saya**, nada juga menentukan gaya bahasa refleksimu, dengan atau tanpa Plus, dan laporan mingguanmu. Tanpa Plus, nada Bo selalu hangat. Nada tidak pernah mengubah bantuan yang kamu lihat.{/pending}{/pending}
@@ -34,7 +34,7 @@ Dengan Plus, Bo berbicara dengan nada yang kamu pilih: hangat, lugas, atau singk
 - Percakapanmu disimpan di akunmu agar kamu bisa kembali ke sana, sampai kamu membersihkannya atau menghapus akunmu.
 {pending:app_bo_pictures}- Di aplikasi, gambar yang kamu kirim ke Bo hanya dipakai untuk balasan itu. Gambar tidak disimpan di server kami. Ponselmu menyimpan salinannya sendiri sampai kamu menghapus obrolan.{/pending}
 {pending:app_save_chat}- Di aplikasi, jika kamu menyalakan **Simpan obrolan hari ini** (di menu kanan atas obrolan), percakapan hari itu juga disimpan sebagai salinan hanya-baca pada hari itu di jurnalmu. Ini hanya menyimpan hari itu, dan besoknya mati lagi. Salinan yang disimpan tidak pernah dikirim ke AI, bahkan saat Bo membaca jurnalmu.{/pending}
-- Bo memeriksa pesanmu dan balasannya untuk mencari tanda-tanda krisis, di perangkatmu dan di server kami, agar Bo bisa mengarahkanmu ke bantuan. Kami tidak menyimpan riwayat pemeriksaan itu, dan tidak ada seorang pun di Moodbow yang diberi tahu.
+- Bo memeriksa pesanmu dan balasannya untuk mencari tanda-tanda krisis, di perangkatmu dan di server kami, agar Bo bisa mengarahkanmu ke bantuan. Kartu bantuan hanya muncul jika sebuah pesan mengatakannya secara langsung. Kami tidak menyimpan riwayat pemeriksaan itu, dan tidak ada seorang pun di Moodbow yang diberi tahu.
 - Percakapanmu tidak dipakai untuk melatih model AI.
 
 **Jurnalmu**

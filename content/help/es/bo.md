@@ -24,7 +24,7 @@ En las versiones más recientes de la app:
 Bo es una IA, no una persona ni un terapeuta. No está para diagnosticar ni para dar consejos médicos, y no puede llamar a nadie por ti. Puede equivocarse. Nadie en Moodbow lee tu conversación. Si reportas una respuesta, leemos esa respuesta y la nota que añadas. Moodbow es para personas de 18 años o más, y Bo también.
 
 **Si necesitas a alguien ahora**
-Toca «¿Quieres hablar con alguien?». Muestra líneas de ayuda y números de emergencia donde los tenemos.{pending:bo_live} En la web, siempre está en la pantalla de Bo.{/pending}{pending:app_bo_two} En la app, siempre está abajo del todo en **Yo**{pending:!app_two_two} y a través del salvavidas de **Hoy**{/pending}. En el chat de Bo, también aparece debajo del cuadro de mensaje cuando tu mascota se ve muy triste, o cuando algo en la conversación sugiere que podrías necesitarlo.{/pending} Si estás en peligro ahora mismo, llama a tu número local de emergencias.
+Toca «¿Quieres hablar con alguien?». Muestra líneas de ayuda y números de emergencia donde los tenemos.{pending:bo_live} En la web, siempre está en la pantalla de Bo.{/pending}{pending:app_bo_two} En la app, siempre está abajo del todo en **Yo**{pending:!app_two_two} y a través del salvavidas de **Hoy**{/pending}.{/pending} Si estás en peligro ahora mismo, llama a tu número local de emergencias.
 
 {pending:bo_tone_live}{pending:plus|app_plus}**Cómo habla Bo**
 Con Plus, Bo habla con el tono que elijas: cálido, directo o breve. Elígelo en **Tono**, en el menú de arriba a la derecha del chat en las versiones más recientes de la app, o en **Yo**. En **Yo**, el tono también define cómo suenan tus reflexiones, con o sin Plus, y tu informe semanal. Sin Plus, Bo siempre habla con un tono cálido. El tono nunca cambia la ayuda que ves.{/pending}{/pending}
@@ -34,7 +34,7 @@ Con Plus, Bo habla con el tono que elijas: cálido, directo o breve. Elígelo en
 - Tu conversación se guarda en tu cuenta para que puedas volver a ella, hasta que la borres o elimines tu cuenta.
 {pending:app_bo_pictures}- En la app, una foto que envías va a Bo solo para esa respuesta. No se guarda en nuestros servidores. Tu teléfono guarda su propia copia hasta que borres el chat.{/pending}
 {pending:app_save_chat}- En la app, si activas **Guardar el chat de hoy** (en el menú de arriba a la derecha del chat), la conversación de ese día también se guarda como una copia de solo lectura en ese día de tu diario. Solo guarda ese día, y al día siguiente vuelve a estar desactivado. La copia guardada nunca se envía a la IA, ni siquiera cuando Bo lee tu diario.{/pending}
-- Bo revisa tus mensajes y sus respuestas en busca de señales de crisis, en tu dispositivo y en nuestros servidores, para poder orientarte hacia ayuda. No guardamos registro de esas revisiones, y nadie en Moodbow recibe aviso.
+- Bo revisa tus mensajes y sus respuestas en busca de señales de crisis, en tu dispositivo y en nuestros servidores, para poder orientarte hacia ayuda. Una tarjeta con ayuda aparece solo cuando un mensaje lo dice directamente. No guardamos registro de esas revisiones, y nadie en Moodbow recibe aviso.
 - Tu conversación no se usa para entrenar modelos de IA.
 
 **Tu diario**
