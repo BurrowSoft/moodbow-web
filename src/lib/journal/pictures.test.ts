@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fitWithin, hasMetadata as hasExif, isJpeg, PICTURES, readEntryPictures, stripMetadata } from "./pictures";
+import { fitWithin, hasMetadata as hasExif, isJpeg, PICTURES, readEntriesWithPictures, readEntryPictures, readEntryThumbs, stripMetadata } from "./pictures";
 import { encodeForUpload } from "./pictureEncode";
 
 const text = (s: string) => [...s].map((c) => c.charCodeAt(0));
@@ -96,7 +96,41 @@ describe("the byte checks the upload route relies on", () => {
   });
 });
 
-describe("encodeForUpload: only pixels survive (no EXIF, no GPS), at 2048 and 400 px", () => {
+describe("encodeForUpload: only pixels survive (no EXIF, no GPS), at 1600 and 400 px", () => {
+  // A photo whose JPEG has as many bytes as [weight] says at each quality; the qualities asked for.
+  const weighing = async (weight: (q: number, side: number) => number) => {
+    vi.stubGlobal("createImageBitmap", vi.fn(async () => ({ width: 4000, height: 3000, close: vi.fn() })));
+    const asked: [number, number][] = [];
+    const create = document.createElement.bind(document);
+    const spy = vi.spyOn(document, "createElement").mockImplementation((tag: string) => {
+      const canvas = create(tag) as HTMLCanvasElement;
+      if (tag !== "canvas") return canvas;
+      Object.assign(canvas, {
+        getContext: () => ({ drawImage: () => undefined }),
+        toBlob: (done: (b: Blob) => void, type: string, q: number) => {
+          asked.push([canvas.width, q]);
+          done(new Blob([new Uint8Array(weight(q, canvas.width))], { type }));
+        },
+      });
+      return canvas;
+    });
+    const out = await encodeForUpload(new Blob([withExif], { type: "image/jpeg" }));
+    spy.mockRestore();
+    return { out, asked };
+  };
+  const KB = 1024;
+
+  it("aims at 500 KB: the first quality that gets there, and no lower one", async () => {
+    const { out, asked } = await weighing((q, side) => (side === 400 ? 20 * KB : q > 0.65 ? 700 * KB : 480 * KB));
+    expect(asked).toEqual([[1600, 0.8], [1600, 0.7], [1600, 0.6], [400, 0.8]]);
+    expect(out!.full.size).toBe(480 * KB);
+  });
+  it("one that stays heavier (leaves, sand): goes at the lowest quality, not refused; over the bucket's limit, refused", async () => {
+    const heavy = await weighing((q, side) => (side === 400 ? 20 * KB : q === 0.5 ? 900 * KB : 1500 * KB));
+    expect(heavy.out!.full.size).toBe(900 * KB);
+    const huge = await weighing((_q, side) => (side === 400 ? 20 * KB : PICTURES.fileMax));
+    expect(huge.out).toBeNull();
+  });
   it("both files are the canvas's new JPEGs, never the file's bytes; sizes fit", async () => {
     const file = new Blob([withExif], { type: "image/jpeg" });
     const bitmap = { width: 4000, height: 3000, close: vi.fn() };
@@ -115,9 +149,9 @@ describe("encodeForUpload: only pixels survive (no EXIF, no GPS), at 2048 and 40
     const out = await encodeForUpload(file);
     spy.mockRestore();
     expect(out).not.toBeNull();
-    expect(sizes).toEqual([[2048, 1536], [400, 300]]);
-    expect(out!.width).toBe(2048);
-    expect(out!.height).toBe(1536);
+    expect(sizes).toEqual([[1600, 1200], [400, 300]]);
+    expect(out!.width).toBe(1600);
+    expect(out!.height).toBe(1200);
     for (const b of [out!.full, out!.thumb]) {
       expect(b).not.toBe(file);
       expect(b.type).toBe("image/jpeg");
@@ -132,20 +166,25 @@ describe("encodeForUpload: only pixels survive (no EXIF, no GPS), at 2048 and 40
   });
 });
 
-describe("readEntryPictures: own rows (RLS), signed URLs of 5 minutes", () => {
-  const rows = [
-    { id: "p1", entry_id: "e1", path: "u/e1/p1.jpg", thumb_path: "u/e1/p1_t.jpg", width: 2048, height: 1536, created_at: "2026-11-14T09:00:00Z" },
-    { id: "p2", entry_id: "e1", path: "u/e1/p2.jpg", thumb_path: "u/e1/p2_t.jpg", width: 1152, height: 2048, created_at: "2026-11-14T09:01:00Z" },
-  ];
-  const client = (opts: { readError?: boolean; signError?: boolean } = {}) => {
+describe("an entry's pictures: own rows (RLS), signed URLs of 5 minutes", () => {
+  const row = (n: number, entry = "e1") => ({ id: `p${n}`, entry_id: entry, path: `u/${entry}/p${n}.jpg`, thumb_path: `u/${entry}/p${n}_t.jpg`, width: 2048, height: 1536, created_at: `2026-11-14T09:0${n % 10}:00Z` });
+  // Answers as the server does: 1,000 rows at the most, whatever is asked for.
+  const client = (opts: { readError?: boolean; signError?: boolean; rows?: ReturnType<typeof row>[] } = {}) => {
+    const rows = opts.rows ?? [row(1), row(2)];
+    const orders: string[] = [];
+    const reads: [number, number][] = [];
     const sign = vi.fn(async (paths: string[], _seconds: number) =>
       opts.signError ? { data: null, error: { message: "x" } } : { data: paths.map((p) => ({ path: p, signedUrl: `https://signed.example/${p}` })), error: null },
     );
+    const query = {
+      order: (column: string) => (orders.push(column), query),
+      range: async (from: number, to: number) => (reads.push([from, to]), opts.readError ? { data: null, error: { message: "x" } } : { data: rows.slice(from, Math.min(to + 1, from + 1000)), error: null }),
+    };
     const c = {
-      from: () => ({ select: () => ({ in: () => ({ order: async () => (opts.readError ? { data: null, error: { message: "x" } } : { data: rows, error: null }) }) }) }),
+      from: () => ({ select: () => ({ in: () => query }) }),
       storage: { from: (bucket: string) => (expect(bucket).toBe(PICTURES.bucket), { createSignedUrls: sign }) },
     };
-    return { c: c as never, sign };
+    return { c: c as never, sign, orders, reads };
   };
   it("each entry's pictures in order, full and thumbnail signed for 300 s", async () => {
     const { c, sign } = client();
@@ -156,13 +195,35 @@ describe("readEntryPictures: own rows (RLS), signed URLs of 5 minutes", () => {
     ]);
     expect(sign.mock.calls[0][1]).toBe(300);
   });
-  it("thumbnails only (the Timeline): only the thumbnails are signed", async () => {
-    const { c, sign } = client();
-    await readEntryPictures(c, ["e1"], { full: false });
-    expect(sign.mock.calls[0][0]).toEqual(["u/e1/p1_t.jpg", "u/e1/p2_t.jpg"]);
+  it("the Timeline's: the first four thumbnails and how many there are; nothing else is signed", async () => {
+    const { c, sign } = client({ rows: [...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => row(n)), row(1, "e2")] });
+    const thumbs = await readEntryThumbs(c, ["e1", "e2", "e3"]);
+    const own = ["u/e1/p1_t.jpg", "u/e1/p2_t.jpg", "u/e1/p3_t.jpg", "u/e1/p4_t.jpg"];
+    expect(sign.mock.calls).toEqual([[[...own, "u/e2/p1_t.jpg"], 300]]);
+    expect(Object.fromEntries(thumbs!)).toEqual({
+      e1: { thumbs: own.map((p) => `https://signed.example/${p}`), count: 9 },
+      e2: { thumbs: ["https://signed.example/u/e2/p1_t.jpg"], count: 1 },
+    });
+  });
+  it("beyond 1,000 rows: page after page, in an order without ties, none missing", async () => {
+    const { c, orders, reads } = client({ rows: [...Array.from({ length: 1000 }, (_, i) => row(i)), row(1000, "e2")] });
+    expect((await readEntryThumbs(c, ["e1", "e2"]))!.get("e2")!.count).toBe(1);
+    expect(reads).toEqual([[0, 999], [1000, 1999]]);
+    expect(orders.slice(0, 2)).toEqual(["created_at", "id"]);
+    expect([...(await readEntriesWithPictures(c, ["e1", "e2"]))!]).toEqual(["e1", "e2"]);
+  });
+  it("no entries: no read at all", async () => {
+    const { c, reads } = client();
+    expect((await readEntryPictures(c, []))!.size).toBe(0);
+    expect((await readEntryThumbs(c, []))!.size).toBe(0);
+    expect((await readEntriesWithPictures(c, []))!.size).toBe(0);
+    expect(reads).toEqual([]);
   });
   it("a read or signing that fails: null (the entry without pictures, never a guess)", async () => {
-    expect(await readEntryPictures(client({ readError: true }).c, ["e1"])).toBeNull();
-    expect(await readEntryPictures(client({ signError: true }).c, ["e1"])).toBeNull();
+    for (const read of [readEntryPictures, readEntryThumbs]) {
+      expect(await read(client({ readError: true }).c, ["e1"])).toBeNull();
+      expect(await read(client({ signError: true }).c, ["e1"])).toBeNull();
+    }
+    expect(await readEntriesWithPictures(client({ readError: true }).c, ["e1"])).toBeNull();
   });
 });

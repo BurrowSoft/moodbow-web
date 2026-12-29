@@ -150,17 +150,19 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
   };
   const unstarDeleting = async () => {
     setDeletingPictures(true);
-    let left = pictures;
-    for (const p of pictures) {
+    // The ones on the page when "Delete them" was tapped; one that comes in after that stays.
+    const asked = pictures;
+    const gone = new Set<string>();
+    for (const p of asked) {
       // The session ended: the page goes to sign-in, and an open help card goes on there (the star and Delete, below, too).
       const result = await deletePicture(p.id).catch(keepHelpCard);
-      if (result?.status === "ok") left = left.filter((x) => x.id !== p.id);
+      if (result?.status === "ok") gone.add(p.id);
     }
-    setPictures(left);
+    setPictures((now) => now.filter((p) => !gone.has(p.id)));
     setDeletingPictures(false);
     setAskPictures(false);
-    // Every picture gone: unstarred. One that wouldn't go: still a moment, and it says so.
-    if (left.length === 0) await saveMoment();
+    // All of them gone: unstarred. One that wouldn't go: still a moment, and it says so.
+    if (gone.size === asked.length) await saveMoment();
     else setMomentFailed(true);
   };
   const saveMoment = async () => {
@@ -355,6 +357,7 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
           pictures={pictures}
           onChange={setPictures}
           add={!entry.is_moment || picturesIn.plus === null ? "none" : picturesIn.plus ? "open" : "locked"}
+          counted={picturesIn.plus === true}
         />
       )}
       {/* Board 20: "Bring this back in" as a card under the entry's text (and its photos, when

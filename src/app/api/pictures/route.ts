@@ -5,7 +5,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 // Adding a picture to a moment (035), as the signed-in person (their session, RLS and the storage
 // policies decide; no service role here): reserve (consent, Plus with no lapse grace, their own
-// moment, 3 per entry, the month's allowance), upload the two files the browser re-encoded,
+// moment, 9 per entry, the month's allowance), upload the two files the browser re-encoded,
 // confirm (the real sizes count). A plain request rather than a server action: the files are up
 // to 3 MB and a server action's body is capped far lower. Same-origin only.
 //
@@ -37,7 +37,7 @@ async function jpegOk(file: FormDataEntryValue | null): Promise<Blob | null> {
 }
 const side = (v: FormDataEntryValue | null) => {
   const n = Number(v);
-  return Number.isInteger(n) && n >= 1 && n <= PICTURES.fullSide ? n : null;
+  return Number.isInteger(n) && n >= 1 && n <= PICTURES.sideMax ? n : null;
 };
 
 export async function POST(req: Request): Promise<Response> {

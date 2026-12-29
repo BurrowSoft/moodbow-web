@@ -405,6 +405,21 @@ describe("TimelineList: the pictures strip", () => {
     // The photos are content (the Reviewer): each named "Picture n of total".
     expect(imgs.map((i) => i.getAttribute("alt"))).toEqual(["Picture 1 of 2", "Picture 2 of 2"]);
     expect(screen.getAllByTestId("timeline-pictures")).toHaveLength(1);
+    expect(screen.queryByTestId("timeline-pictures-more")).toBeNull();
+  });
+
+  it("more than fit in the row: the number of the others over the last one, and the group says how many there are", () => {
+    const thumbs = ["a", "b", "c", "d"].map((n) => `https://signed.example/${n}_t.jpg`);
+    renderList({ initial: [{ ...days[0], entries: [{ ...ENTRY, thumbs, pictures: 9 }] }] });
+    const strip = screen.getByTestId("timeline-pictures");
+    expect(strip).toHaveAccessibleName("9 pictures");
+    const imgs = within(strip).getAllByTestId("timeline-picture");
+    expect(imgs.map((i) => i.getAttribute("alt"))).toEqual(["Picture 1 of 9", "Picture 2 of 9", "Picture 3 of 9", "Picture 4 of 9"]);
+    const more = screen.getByTestId("timeline-pictures-more");
+    expect(more).toHaveTextContent("+5");
+    expect(more.parentElement).toContainElement(imgs[3]);
+    // The group has said it.
+    expect(more).toHaveAttribute("aria-hidden", "true");
   });
 });
 

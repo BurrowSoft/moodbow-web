@@ -33,6 +33,7 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 const { EntryScreen } = await import("./EntryScreen");
+const { encodeForUpload } = await import("@/lib/journal/pictureEncode");
 
 const ENTRY: Entry = { id: "33333333-3333-4333-8333-333333333333", entry_date: "2026-10-01", body: "Calm day.\nA walk.", is_moment: false, updated_at: "2026-10-01T20:00:00Z" };
 const CHECK_IN: CheckIn = { local_date: "2026-10-01", mood: 4, sleep_hours: 7.5, sleep_quality: null, exercise_minutes: 30, stress: 2, updated_at: "2026-10-01T08:00:00Z" };
@@ -370,6 +371,8 @@ describe("EntryScreen: unstarring a moment with pictures", () => {
   it("the pictures show under the text; the ★ asks keep or delete before anything is saved", () => {
     show();
     expect(screen.getByTestId("entry-pictures")).toBeInTheDocument();
+    // Plus: how many of the nine, on this entry too once its star is gone.
+    expect(screen.getByTestId("entry-pictures-count")).toHaveTextContent(m.picturesOf.replace("{n}", "1"));
     fireEvent.click(screen.getByTestId("entry-moment-toggle"));
     expect(screen.getByTestId("entry-moment-pictures")).toHaveTextContent(m.momentPicturesTitle);
     expect(saveEntry).not.toHaveBeenCalled();
@@ -384,6 +387,7 @@ describe("EntryScreen: unstarring a moment with pictures", () => {
     expect(deletePicture).not.toHaveBeenCalled();
     expect(screen.getByTestId("entry-picture")).toBeInTheDocument();
     expect(screen.queryByTestId("entry-picture-add")).toBeNull();
+    expect(screen.getByTestId("entry-pictures-count")).toBeInTheDocument();
   });
 
   it("Delete them: each picture goes, then it's unstarred", async () => {
@@ -394,6 +398,33 @@ describe("EntryScreen: unstarring a moment with pictures", () => {
     expect(deletePicture).toHaveBeenCalledWith("p1");
     expect(sent().is_moment).toBe("false");
     expect(screen.queryByTestId("entry-picture")).toBeNull();
+  });
+
+  it("Delete them while another picture goes up: the new one stays on the page, whenever it comes", async () => {
+    saveEntry.mockResolvedValue({ status: "saved", entry: { ...MOMENT, is_moment: false, updated_at: "2026-10-01T21:00:00Z" } });
+    vi.mocked(encodeForUpload).mockResolvedValueOnce({ full: new Blob(["f"]), thumb: new Blob(["t"]), width: 1600, height: 1200 });
+    let uploaded!: () => void;
+    const upload = vi.fn(() => new Promise((done) => (uploaded = () => done({ json: async () => ({ status: "ok", picture: { ...PIC, id: "p2", thumb: "https://signed.example/p2_t.jpg" } }) }))));
+    vi.stubGlobal("fetch", upload);
+    let deleted!: () => void;
+    deletePicture.mockImplementationOnce(() => new Promise((done) => (deleted = () => done({ status: "ok" }))));
+    try {
+      show();
+      await act(async () => fireEvent.change(screen.getByTestId("entry-picture-input"), { target: { files: [new File(["x"], "a.jpg", { type: "image/jpeg" })] } }));
+      await waitFor(() => expect(upload).toHaveBeenCalledTimes(1));
+      fireEvent.click(screen.getByTestId("entry-moment-toggle"));
+      await act(async () => fireEvent.click(screen.getByTestId("unstar-delete-pictures")));
+      expect(deletePicture).toHaveBeenCalledTimes(1);
+      await act(async () => uploaded());
+      await waitFor(() => expect(screen.getAllByTestId("entry-picture")).toHaveLength(2));
+      await act(async () => deleted());
+      await waitFor(() => expect(screen.getAllByTestId("entry-picture")).toHaveLength(1));
+      expect(deletePicture).toHaveBeenCalledTimes(1);
+      expect(screen.getByTestId("entry-picture").querySelector("img")).toHaveAttribute("src", "https://signed.example/p2_t.jpg");
+      expect(sent().is_moment).toBe("false");
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("Delete them, and the session has ended, under an open help card: the card goes on at sign-in (UX, 25 Dec)", async () => {

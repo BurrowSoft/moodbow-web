@@ -199,17 +199,7 @@ export function TimelineList({ initial, initialDone, momentsOnly, dateLocaleTag,
                             {entry.is_moment && <MomentStar label={te("momentBadge")} />}
                             <span className="line-clamp-2 whitespace-pre-line">{entry.preview}</span>
                           </Link>
-                          {/* The pictures (035; board 15): 64 px thumbnails under the text, indented like
-                              it, a group named by their count. In px, and wrapping: at 300 % text rem
-                              sizes made them 192 px each and the page scrolled sideways (UX, #322). */}
-                          {entry.thumbs && entry.thumbs.length > 0 && (
-                            <div role="group" aria-label={t("timelinePictures", { count: entry.thumbs.length })} data-testid="timeline-pictures" className={`mt-[6px] flex min-w-0 flex-wrap gap-[6px] ${entry.is_moment ? "ps-[24px]" : ""}`}>
-                              {entry.thumbs.map((src, i) => (
-                                // eslint-disable-next-line @next/next/no-img-element -- a short-lived signed URL: never through the image optimizer
-                                <img key={i} src={src} alt={te("pictureOpen", { n: i + 1, total: entry.thumbs!.length })} data-testid="timeline-picture" className="h-[64px] w-[64px] shrink-0 rounded-xl object-cover" />
-                              ))}
-                            </div>
-                          )}
+                          {entry.thumbs && entry.thumbs.length > 0 && <EntryThumbs thumbs={entry.thumbs} count={entry.pictures ?? entry.thumbs.length} indented={entry.is_moment} />}
                         </li>
                       ))}
                     </ul>
@@ -247,6 +237,30 @@ export function TimelineList({ initial, initialDone, momentsOnly, dateLocaleTag,
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+// An entry's pictures (035; board 15): one row of thumbnails under its text, a group named by their
+// count, and over the last one the number of those that aren't shown. In px, so that large text
+// doesn't push the page sideways (UX, #322): 64 px each, less where four of them don't fit.
+function EntryThumbs({ thumbs, count, indented }: { thumbs: string[]; count: number; indented: boolean }) {
+  const t = useTranslations("timeline");
+  const te = useTranslations("entry");
+  const others = count > thumbs.length ? `+${count - thumbs.length}` : null;
+  return (
+    <div role="group" aria-label={t("timelinePictures", { count })} data-testid="timeline-pictures" className={`mt-[6px] grid max-w-[274px] grid-cols-4 gap-[6px] ${indented ? "ms-[24px]" : ""}`}>
+      {thumbs.map((src, i) => (
+        <span key={i} className="relative block aspect-square overflow-hidden rounded-xl">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a short-lived signed URL: never through the image optimizer */}
+          <img src={src} alt={te("pictureOpen", { n: i + 1, total: count })} data-testid="timeline-picture" className="h-full w-full object-cover" />
+          {others && i === thumbs.length - 1 && (
+            <span aria-hidden="true" data-testid="timeline-pictures-more" className="absolute inset-0 flex items-center justify-center bg-black/60 text-[16px] font-semibold text-white">
+              {others}
+            </span>
+          )}
+        </span>
+      ))}
     </div>
   );
 }

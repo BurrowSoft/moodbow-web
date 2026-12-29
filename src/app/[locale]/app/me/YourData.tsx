@@ -10,7 +10,7 @@ import { renderExportCsv } from "@/lib/exportCsv";
 import { csvFileName, deleteWordTyped, exportFileName, journalFileName } from "@/lib/journal/account";
 import { wipeLocalData } from "@/lib/localData";
 import { EXPORT_WAIT_MS, withTimeout } from "@/lib/ui/withTimeout";
-import { deleteMyAccount, exportMyData, exportPictureUrls, type DeleteAccountState } from "./actions";
+import { deleteMyAccount, exportMyData, exportPictureUrls, type DeleteAccountState, type ExportPicturesResult } from "./actions";
 import { removePicture } from "@/lib/me/picture";
 import { countTap } from "@/lib/analyticsEvents";
 
@@ -19,25 +19,32 @@ const LINK_LABELS = { txt: "exportReadable", json: "exportData", csv: "exportCsv
 
 // Pictures (035): the data file with the pictures themselves, zipped in the browser (stored, not
 // compressed: JPEGs don't shrink). pictures/<entry_id>/<picture_id>.jpg beside the JSON.
+// Written file by file, so the pictures are never all in memory (src/lib/storedZip.ts).
 export const PICTURE_FETCH_MS = 30_000;
 async function zipWithPictures(json: string, jsonName: string): Promise<Blob | null> {
-  const listed = await exportPictureUrls().catch(() => null);
-  if (!listed || listed.status !== "ok") return null;
-  if (listed.pictures.length === 0) return null;
-  const { zipSync, strToU8 } = await import("fflate");
-  const files: Record<string, [Uint8Array, { level: 0 }]> = { [jsonName]: [strToU8(json), { level: 0 }] };
-  for (const p of listed.pictures) {
-    // Each picture gets PICTURE_FETCH_MS (audit batch D, MAJOR): a stalled or dropped one ends as
-    // "pictures missing" with the other files ready, never a hung or failed export.
-    try {
-      const res = await fetch(p.url, { signal: AbortSignal.timeout(PICTURE_FETCH_MS) });
-      if (!res.ok) return null;
-      files[`pictures/${p.entry_id}/${p.id}.jpg`] = [new Uint8Array(await res.arrayBuffer()), { level: 0 }];
-    } catch {
-      return null;
-    }
+  const { StoredZip } = await import("@/lib/storedZip");
+  const zip = new StoredZip();
+  let count = 0;
+  let after: string | null = null;
+  // Each picture gets PICTURE_FETCH_MS (audit batch D, MAJOR): a stalled or dropped one ends as
+  // "pictures missing" with the other files ready, never a hung or failed export.
+  try {
+    zip.add(jsonName, json);
+    do {
+      const listed: ExportPicturesResult = await withTimeout(exportPictureUrls(after), EXPORT_WAIT_MS);
+      if (listed.status !== "ok") return null;
+      for (const p of listed.pictures) {
+        const res = await fetch(p.url, { signal: AbortSignal.timeout(PICTURE_FETCH_MS) });
+        if (!res.ok) return null;
+        zip.add(`pictures/${p.entry_id}/${p.id}.jpg`, new Uint8Array(await res.arrayBuffer()));
+        count++;
+      }
+      after = listed.next;
+    } while (after !== null);
+  } catch {
+    return null;
   }
-  return new Blob([zipSync(files)], { type: "application/zip" });
+  return count === 0 ? null : zip.blob();
 }
 const zipFileName = (date: string) => `moodbow-export-${date}.zip`;
 const hasPictures = (doc: unknown) =>

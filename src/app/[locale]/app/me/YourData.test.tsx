@@ -93,7 +93,7 @@ describe("YourData: export", () => {
   it("pictures (035): a zip with the data file and pictures/<entry>/<picture>.jpg, fetched through fresh signed URLs", async () => {
     const doc = { format: "moodbow-export", format_version: 1, exported_at: "2026-10-02T09:30:00Z", account: { email: "a@b.co" }, check_ins: [], entries: [{ id: "e2", entry_date: "2026-10-02", body: "A walk.", is_moment: true, created_at: "2026-10-02T02:00:00+00:00", updated_at: "2026-10-02T02:00:00+00:00", pictures: [{ id: "p1", created_at: "2026-10-02T02:05:00+00:00", width: 2048, height: 1536 }] }] };
     exportMyData.mockResolvedValue({ status: "ok", json: JSON.stringify(doc), date: "2026-10-02" });
-    exportPictureUrls.mockResolvedValue({ status: "ok", pictures: [{ entry_id: "e2", id: "p1", url: "https://signed.example/p1" }] });
+    exportPictureUrls.mockResolvedValue({ status: "ok", pictures: [{ entry_id: "e2", id: "p1", url: "https://signed.example/p1" }], next: null });
     const fetchMock = vi.fn(async () => ({ ok: true, arrayBuffer: async () => new Uint8Array([0xff, 0xd8, 0xff, 0xd9]).buffer }));
     vi.stubGlobal("fetch", fetchMock);
     const blobs: Blob[] = [];
@@ -113,10 +113,59 @@ describe("YourData: export", () => {
     vi.unstubAllGlobals();
   });
 
+  it("many pictures: a batch's links are asked for only when the batch before is in the file, and every picture is whole in the zip", async () => {
+    const doc = { format: "moodbow-export", format_version: 1, exported_at: "2026-10-02T09:30:00Z", account: { email: "a@b.co" }, check_ins: [], entries: [{ id: "e2", entry_date: "2026-10-02", body: "A walk.", is_moment: true, created_at: "2026-10-02T02:00:00+00:00", updated_at: "2026-10-02T02:00:00+00:00", pictures: [{ id: "p1", created_at: "2026-10-02T02:05:00+00:00", width: 1600, height: 1200 }] }] };
+    exportMyData.mockResolvedValue({ status: "ok", json: JSON.stringify(doc), date: "2026-10-02" });
+    const order: string[] = [];
+    const picture = (id: string) => ({ entry_id: "e2", id, url: `https://signed.example/${id}` });
+    exportPictureUrls.mockImplementation(async (after: string | null) => {
+      order.push(`batch after ${after}`);
+      return after === null ? { status: "ok", pictures: [picture("p1"), picture("p2")], next: "p2" } : { status: "ok", pictures: [picture("p3")], next: null };
+    });
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      const n = Number(url.at(-1));
+      order.push(`p${n}`);
+      return { ok: true, arrayBuffer: async () => new Uint8Array(1000 * n).fill(n).buffer };
+    }));
+    const blobs: Blob[] = [];
+    (URL.createObjectURL as unknown as ReturnType<typeof vi.fn>).mockImplementation((b: Blob) => (blobs.push(b), `blob:${blobs.length}`));
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <YourData credits={0} uid={UID} pictures />
+      </NextIntlClientProvider>,
+    );
+    fireEvent.click(screen.getByTestId("me-export"));
+    await waitFor(() => expect(screen.getByTestId("me-export-zip")).toBeInTheDocument());
+    expect(order).toEqual(["batch after null", "p1", "p2", "batch after p2", "p3"]);
+    const { strFromU8, unzipSync } = await import("fflate");
+    const files = unzipSync(new Uint8Array(await blobs.at(-1)!.arrayBuffer()));
+    expect(Object.keys(files)).toEqual(["moodbow-export-2026-10-02.json", "pictures/e2/p1.jpg", "pictures/e2/p2.jpg", "pictures/e2/p3.jpg"]);
+    expect(strFromU8(files["moodbow-export-2026-10-02.json"])).toBe(JSON.stringify(doc));
+    for (const n of [1, 2, 3]) expect(files[`pictures/e2/p${n}.jpg`]).toEqual(new Uint8Array(1000 * n).fill(n));
+    vi.unstubAllGlobals();
+  });
+
+  it("a later batch that can't be read: no zip with some pictures missing, and it says so", async () => {
+    const doc = { format: "moodbow-export", format_version: 1, exported_at: "2026-10-02T09:30:00Z", account: { email: "a@b.co" }, check_ins: [], entries: [{ id: "e2", entry_date: "2026-10-02", body: "A walk.", is_moment: true, created_at: "2026-10-02T02:00:00+00:00", updated_at: "2026-10-02T02:00:00+00:00", pictures: [{ id: "p1", created_at: "2026-10-02T02:05:00+00:00", width: 1600, height: 1200 }] }] };
+    exportMyData.mockResolvedValue({ status: "ok", json: JSON.stringify(doc), date: "2026-10-02" });
+    exportPictureUrls.mockImplementation(async (after: string | null) => (after === null ? { status: "ok", pictures: [{ entry_id: "e2", id: "p1", url: "https://signed.example/p1" }], next: "p1" } : { status: "error" }));
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, arrayBuffer: async () => new Uint8Array([1]).buffer })));
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <YourData credits={0} uid={UID} pictures />
+      </NextIntlClientProvider>,
+    );
+    fireEvent.click(screen.getByTestId("me-export"));
+    await waitFor(() => expect(screen.getByTestId("me-export-zip-failed")).toHaveTextContent(m.exportZipFailed));
+    expect(screen.queryByTestId("me-export-zip")).toBeNull();
+    expect(screen.getByTestId("me-export-json")).toBeInTheDocument();
+    vi.unstubAllGlobals();
+  });
+
   it("a picture that stalls (audit D, MAJOR): each gets PICTURE_FETCH_MS; past it, the export stands without the zip and says so", async () => {
     const doc = { format: "moodbow-export", format_version: 1, exported_at: "2026-10-02T09:30:00Z", account: { email: "a@b.co" }, check_ins: [], entries: [{ id: "e2", entry_date: "2026-10-02", body: "A walk.", is_moment: true, created_at: "2026-10-02T02:00:00+00:00", updated_at: "2026-10-02T02:00:00+00:00", pictures: [{ id: "p1", created_at: "2026-10-02T02:05:00+00:00", width: 2048, height: 1536 }] }] };
     exportMyData.mockResolvedValue({ status: "ok", json: JSON.stringify(doc), date: "2026-10-02" });
-    exportPictureUrls.mockResolvedValue({ status: "ok", pictures: [{ entry_id: "e2", id: "p1", url: "https://signed.example/p1" }] });
+    exportPictureUrls.mockResolvedValue({ status: "ok", pictures: [{ entry_id: "e2", id: "p1", url: "https://signed.example/p1" }], next: null });
     const timeout = vi.spyOn(AbortSignal, "timeout");
     // What a timed-out fetch does: rejects with a TimeoutError.
     vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new DOMException("The operation timed out.", "TimeoutError"))));

@@ -48,32 +48,36 @@ export async function exportMyData(): Promise<ExportResult> {
 }
 
 export type ExportPicture = { entry_id: string; id: string; url: string };
-export type ExportPicturesResult = { status: "ok"; pictures: ExportPicture[] } | { status: "error" };
+// next: what to ask for the pictures after these with; null: these were the last ones.
+export type ExportPicturesResult = { status: "ok"; pictures: ExportPicture[]; next: string | null } | { status: "error" };
+const PICTURE_ID = /^[0-9a-f-]{36}$/i;
 
 // Export my data, the pictures (035): every confirmed picture of the person's (RLS), each with a
 // fresh signed URL of 5 minutes for the browser to fetch and zip. Never a path in the zip's names
 // (pictures/<entry_id>/<picture_id>.jpg) and never stored anywhere on the way.
+// PICTURES.exportBatch at a time, so that no link ends before its turn comes, however many there are.
+// By id, each batch after the last one's: a picture added or removed meanwhile moves no other.
 // Whatever pictures-live says (the Reviewer, #322): a switch turned off must never leave someone's
 // own photos out of their export. Called only when the export's JSON lists pictures.
-export async function exportPictureUrls(): Promise<ExportPicturesResult> {
+export async function exportPictureUrls(after: string | null): Promise<ExportPicturesResult> {
+  if (after !== null && (typeof after !== "string" || !PICTURE_ID.test(after))) return { status: "error" };
   const supabase = await createSupabaseServerClient();
   if (!supabase) return { status: "error" };
-  const { data, error } = await supabase.from("entry_pictures").select("id, entry_id, path").order("created_at");
+  const all = supabase.from("entry_pictures").select("id, entry_id, path");
+  const { data, error } = await (after === null ? all : all.gt("id", after)).order("id").limit(PICTURES.exportBatch);
   if (error || !Array.isArray(data)) return { status: "error" };
   const rows = data as { id: string; entry_id: string; path: string }[];
-  const out: ExportPicture[] = [];
-  for (let i = 0; i < rows.length; i += 100) {
-    const batch = rows.slice(i, i + 100);
-    const signed = await supabase.storage.from(PICTURES.bucket).createSignedUrls(batch.map((r) => r.path), PICTURES.signedSeconds);
-    if (signed.error || !signed.data) return { status: "error" };
-    const url = new Map(signed.data.filter((s) => s.path && s.signedUrl).map((s) => [s.path as string, s.signedUrl]));
-    for (const r of batch) {
-      const u = url.get(r.path);
-      if (!u) return { status: "error" };
-      out.push({ entry_id: r.entry_id, id: r.id, url: u });
-    }
+  if (rows.length === 0) return { status: "ok", pictures: [], next: null };
+  const signed = await supabase.storage.from(PICTURES.bucket).createSignedUrls(rows.map((r) => r.path), PICTURES.signedSeconds);
+  if (signed.error || !signed.data) return { status: "error" };
+  const url = new Map(signed.data.filter((s) => s.path && s.signedUrl).map((s) => [s.path as string, s.signedUrl]));
+  const pictures: ExportPicture[] = [];
+  for (const r of rows) {
+    const u = url.get(r.path);
+    if (!u) return { status: "error" };
+    pictures.push({ entry_id: r.entry_id, id: r.id, url: u });
   }
-  return { status: "ok", pictures: out };
+  return { status: "ok", pictures, next: rows.length < PICTURES.exportBatch ? null : rows[rows.length - 1].id };
 }
 
 export type DeleteAccountState = { status: "idle" } | { status: "error"; error: "confirm" | "generic" | "plus_cancelled" };

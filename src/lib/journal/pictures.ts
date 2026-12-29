@@ -1,20 +1,29 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 // Pictures for moments (035; spec "Pictures for moments" and "Pictures 035: build rulings"):
-// up to 3 on an entry, added only while it's a moment and only with Plus; viewing, export and
+// up to 9 on an entry, added only while it's a moment and only with Plus; viewing, export and
 // deleting always work. Files live in the private entry-pictures bucket; the browser only ever gets
 // signed URLs of at most 5 minutes, made on the server per view, rendered with a plain <img>
 // (never next/image's optimizer, which would cache the photos on Vercel).
 
 export const PICTURES = {
-  perEntry: 3,
-  fullSide: 2048,
+  perEntry: 9,
+  // What this browser makes of a picture. Bigger ones (up to 2,048 px) come from a page that was open
+  // before, and stay as they are where they're stored.
+  fullSide: 1600,
+  sideMax: 2048,
   thumbSide: 400,
-  quality: 0.85,
+  // The first quality that brings the full picture under fullAim; the last one whatever it weighs.
+  qualities: [0.8, 0.7, 0.6, 0.5],
+  fullAim: 500 * 1024,
   // The bucket's limit is 3 MB a file; the encoder aims under it, and the two files together stay
   // under the platform's request limit.
   fileMax: 3 * 1024 * 1024,
   signedSeconds: 300,
+  // The Timeline's row under an entry, and how many the export asks for at a time: few enough to be
+  // fetched before their links end.
+  inTimeline: 4,
+  exportBatch: 25,
   bucket: "entry-pictures",
 } as const;
 
@@ -22,29 +31,69 @@ export type EntryPicture = { id: string; width: number; height: number; created_
 
 type Row = { id: string; entry_id: string; path: string; thumb_path: string; width: number; height: number; created_at: string };
 
+// The server gives at most 1,000 rows to one read: one page after the other, in an order without ties.
+const PAGE = 1000;
+async function readRows<T>(supabase: SupabaseClient, columns: string, entryIds: string[]): Promise<T[] | null> {
+  const rows: T[] = [];
+  for (let at = 0; ; at += PAGE) {
+    const { data, error } = await supabase.from("entry_pictures").select(columns).in("entry_id", entryIds).order("created_at").order("id").range(at, at + PAGE - 1);
+    if (error || !Array.isArray(data)) return null;
+    rows.push(...(data as unknown as T[]));
+    if (data.length < PAGE) return rows;
+  }
+}
+
+async function sign(supabase: SupabaseClient, paths: string[]): Promise<Map<string, string> | null> {
+  const signed = await supabase.storage.from(PICTURES.bucket).createSignedUrls(paths, PICTURES.signedSeconds);
+  if (signed.error || !signed.data) return null;
+  return new Map(signed.data.filter((s) => s.path && s.signedUrl).map((s) => [s.path as string, s.signedUrl as string]));
+}
+
 // The pictures of these entries (the person's own, confirmed: RLS), each with short-lived signed
 // URLs for the full picture and its thumbnail. null when they can't be read: the caller shows the
 // entry without them, never someone else's and never a guess.
-export async function readEntryPictures(supabase: SupabaseClient, entryIds: string[], want: { full: boolean } = { full: true }): Promise<Map<string, EntryPicture[]> | null> {
+export async function readEntryPictures(supabase: SupabaseClient, entryIds: string[]): Promise<Map<string, EntryPicture[]> | null> {
   const out = new Map<string, EntryPicture[]>();
   if (entryIds.length === 0) return out;
-  const { data, error } = await supabase.from("entry_pictures").select("id, entry_id, path, thumb_path, width, height, created_at").in("entry_id", entryIds).order("created_at");
-  if (error || !Array.isArray(data)) return null;
-  const rows = data as Row[];
-  if (rows.length === 0) return out;
-  const paths = rows.flatMap((r) => (want.full ? [r.path, r.thumb_path] : [r.thumb_path]));
-  const signed = await supabase.storage.from(PICTURES.bucket).createSignedUrls(paths, PICTURES.signedSeconds);
-  if (signed.error || !signed.data) return null;
-  const url = new Map(signed.data.filter((s) => s.path && s.signedUrl).map((s) => [s.path as string, s.signedUrl as string]));
+  const rows = await readRows<Row>(supabase, "id, entry_id, path, thumb_path, width, height, created_at", entryIds);
+  if (!rows || rows.length === 0) return rows && out;
+  const url = await sign(supabase, rows.flatMap((r) => [r.path, r.thumb_path]));
+  if (!url) return null;
   for (const r of rows) {
     const thumb = url.get(r.thumb_path);
-    const full = want.full ? url.get(r.path) : thumb;
+    const full = url.get(r.path);
     if (!thumb || !full) continue;
     const list = out.get(r.entry_id) ?? [];
     list.push({ id: r.id, width: r.width, height: r.height, created_at: r.created_at, full, thumb });
     out.set(r.entry_id, list);
   }
   return out;
+}
+
+// For the Timeline: how many pictures each of these entries has, and the thumbnails of the first
+// ones. Only those are signed. null as above.
+export type EntryThumbs = { thumbs: string[]; count: number };
+export async function readEntryThumbs(supabase: SupabaseClient, entryIds: string[]): Promise<Map<string, EntryThumbs> | null> {
+  const out = new Map<string, EntryThumbs>();
+  if (entryIds.length === 0) return out;
+  const rows = await readRows<{ entry_id: string; thumb_path: string }>(supabase, "entry_id, thumb_path", entryIds);
+  if (!rows || rows.length === 0) return rows && out;
+  const paths = new Map<string, string[]>();
+  for (const r of rows) paths.set(r.entry_id, [...(paths.get(r.entry_id) ?? []), r.thumb_path]);
+  const url = await sign(supabase, [...paths.values()].flatMap((p) => p.slice(0, PICTURES.inTimeline)));
+  if (!url) return null;
+  for (const [id, all] of paths) {
+    const thumbs = all.slice(0, PICTURES.inTimeline).flatMap((p) => url.get(p) ?? []);
+    if (thumbs.length > 0) out.set(id, { thumbs, count: all.length });
+  }
+  return out;
+}
+
+// For the calendar: which of these entries have any. null as above.
+export async function readEntriesWithPictures(supabase: SupabaseClient, entryIds: string[]): Promise<Set<string> | null> {
+  if (entryIds.length === 0) return new Set();
+  const rows = await readRows<{ entry_id: string }>(supabase, "entry_id", entryIds);
+  return rows && new Set(rows.map((r) => r.entry_id));
 }
 
 // A JPEG carrying any metadata segment before its image data: APP1-APP15 (EXIF and XMP in APP1,
