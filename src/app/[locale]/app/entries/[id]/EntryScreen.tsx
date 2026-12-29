@@ -15,7 +15,7 @@ import type { Entry } from "@/lib/journal/entry";
 import type { Origin } from "@/lib/journal/origin";
 import type { PlanState } from "@/lib/journal/aiPlan";
 import type { Reflection } from "@/lib/journal/reflect";
-import { placeInSaved } from "@/lib/journal/textMarks";
+import { oneLineEnd, placeInSaved } from "@/lib/journal/textMarks";
 import { dateLine } from "@/lib/journal/today";
 import { checkInChips } from "../../checkInChips";
 import { saveEntry } from "../actions";
@@ -198,8 +198,8 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
   const { remove, failed: deleteFailed } = useDeleteEntry();
   const closeDelete = useCallback(() => setConfirmDelete(false), []);
 
-  // Whatever its line ends were saved as, each is one letter here, as in the editor's box: a click counts them.
-  const body = entry.body.replace(/\r\n?/g, "\n");
+  // As in the editor's box: a click counts the letters.
+  const body = oneLineEnd(entry.body);
   const openAt = (e: React.MouseEvent<HTMLDivElement>) => {
     // The click ended a text selection: copying, not editing.
     const selection = window.getSelection();

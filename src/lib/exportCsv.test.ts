@@ -90,6 +90,12 @@ describe("renderExportCsv (1.1 P): the round trip through our own import", () =>
     expectRoundTrip(fixture as unknown as ExportDoc);
   });
 
+  it("bold, italics and lists keep their marks, so they come back as they were", () => {
+    const source = doc([], [entry("2026-10-03", "**Shop**\n- *milk*\n1. tea")]);
+    expect(renderExportCsv(source, t)).toContain("**Shop**\n- *milk*\n1. tea");
+    expectRoundTrip(source);
+  });
+
   it("an entry on a day without a check-in: blank check-in cells, and no check-in on re-import", () => {
     const plan = expectRoundTrip(doc([], [entry("2026-10-03", "Just words.")]));
     expect(plan.days).toEqual([]);

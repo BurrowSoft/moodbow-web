@@ -93,6 +93,10 @@ function readLine(line: string): MarkedLine {
   return { kind: opening === "- " ? "bullet" : "number", opening, pieces: readWords(line.slice(opening.length)) };
 }
 
+// Whatever its line ends were saved as, each is one letter: every line is found, and a place in the
+// text is the same place in the editor's box.
+export const oneLineEnd = (saved: string): string => saved.replace(/\r\n?/g, "\n");
+
 export const readMarks = (saved: string): MarkedLine[] => saved.split("\n").map(readLine);
 
 export const wordsOf = (line: MarkedLine): string => line.pieces.map((p) => p.text).join("");

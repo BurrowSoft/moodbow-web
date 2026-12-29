@@ -5,6 +5,7 @@
 // export_fixture.txt exactly.
 
 import { localDay } from "./journal/account";
+import { withoutMarks } from "./journal/textMarks";
 
 // A translator for the user's language: t("namespace.key", { … }).
 export type Translate = (key: string, values?: Record<string, string>) => string;
@@ -114,7 +115,8 @@ export function renderExportText(doc: ExportDoc, t: Translate): string {
 
   const entries = doc.entries ?? [];
   if (entries.length > 0) {
-    const items = entries.map((e) => `${e.entry_date}${e.is_moment ? ` · ★ ${t("entry.momentBadge")}` : ""}\n${cleanBody(e.body)}`);
+    // To read, so without the stars of bold and italic words; the JSON and the spreadsheet keep them.
+    const items = entries.map((e) => `${e.entry_date}${e.is_moment ? ` · ★ ${t("entry.momentBadge")}` : ""}\n${withoutMarks(cleanBody(e.body))}`);
     blocks.push(`${t("export.exportEntries")}\n${items.join("\n\n")}`);
   }
 

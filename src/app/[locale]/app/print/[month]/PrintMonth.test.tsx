@@ -90,6 +90,12 @@ describe("PrintMonth (1.1 N)", () => {
     expect([...entry.querySelectorAll("[data-testid=entry-list-line]")].map((l) => l.className)).toEqual(["block", "block"]);
   });
 
+  it("a list is one on paper too, whatever its line ends were saved as", () => {
+    renderIt([{ date: "2026-10-03", checkIn: null, entries: [{ id: "a", body: "Shop\r- milk", isMoment: false }] }]);
+    expect(screen.getByTestId("entry-list-line")).toHaveTextContent("- milk");
+    expect(screen.getByTestId("print-entry").textContent).toBe("Shop\n- milk");
+  });
+
   it("a long day may run over a page break; its date, mood and values stay together, with its text (Web Tester P2)", () => {
     renderIt();
     const day = screen.getByTestId("print-day-2026-10-01");

@@ -77,6 +77,14 @@ describe("readable export: the 1.2 sections and Plus", () => {
   const base = () => ({ format: "moodbow-export", format_version: 1, exported_at: "2026-11-12T10:00:00Z", account: { email: "a@example.com" } });
   const render = (extra: Record<string, unknown>) => renderExportText({ ...base(), ...extra } as never, t);
 
+  it("entries: bold and italic words without their stars, and every line is there: lists, other stars, a heading with nothing under it", () => {
+    const body = "**What went well?**\n\n**What was hard?**\r\n- the *long* rain\n1. 2*3*4\n\n";
+    const entries = [{ id: "e1", entry_date: "2026-11-11", body, is_moment: false }];
+    expect(render({ entries })).toContain("Entries\n2026-11-11\nWhat went well?\n\nWhat was hard?\n- the long rain\n1. 2*3*4\n");
+    // A letter has no bold words: its stars are what was typed.
+    expect(render({ letters: [{ body: "**Dear** me", written_on: "2026-10-03", opens_on: "2026-11-03", opened_at: "2026-11-03T08:00:00Z" }] })).toContain("\n**Dear** me");
+  });
+
   it("things that help: one line each, a line break shown as a space", () => {
     expect(render({ things_that_help: [{ text: "Walk\nslowly" }, { text: "Tea\r\nnow" }] })).toContain("Things that help me\n- Walk slowly\n- Tea now");
   });

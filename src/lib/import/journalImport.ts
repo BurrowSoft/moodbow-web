@@ -21,7 +21,7 @@ export type DateFormat = "iso" | DateOrder | "ambiguous";
 // A day's check-in. The other values come only from a generic file that
 // has those columns (our own CSV export, 1.1 P); absent means none.
 // tags (options.tags, tags-live): our export's tags column, or Daylio's activities;
-// the day's rows together, the first 5 different ones.
+// the day's rows together, the first 20 different ones.
 export type ImportDay = { date: string; mood: Mood; sleep_hours?: number; sleep_quality?: SleepQuality; exercise_minutes?: number; stress?: number; tags?: string[] };
 // isMoment: our export's moment column. dup: the n-th copy of the same text
 // on the same day and time (n ≥ 1), so each copy keeps its own id.

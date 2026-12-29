@@ -42,6 +42,13 @@ describe("EntryText", () => {
     expect(shown(text).textContent).toBe(withoutMarks(text));
   });
 
+  it("finds its lines whatever their ends were saved as", () => {
+    const p = shown("Shop\r- *milk*\r\n- bread\r\nbye");
+    expect([...p.querySelectorAll("[data-testid=entry-list-line]")].map((l) => l.textContent)).toEqual(["- milk\n", "- bread\n"]);
+    expect(p.textContent).toBe("Shop\n- milk\n- bread\nbye");
+    expect(shown("one\rtwo").textContent).toBe("one\ntwo");
+  });
+
   // Text in an entry is only ever text.
   it("never makes an element out of what somebody typed", () => {
     const p = shown("**<b>x</b>** <img src=x>\n- <script>1</script>");

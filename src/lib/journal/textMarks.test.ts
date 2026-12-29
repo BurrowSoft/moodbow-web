@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { blocksOf, hasMarks, MARK_LETTERS, placeInSaved, previewOfMarks, readMarks, withoutMarks, wordsOf } from "./textMarks";
+import { blocksOf, hasMarks, MARK_LETTERS, oneLineEnd, placeInSaved, previewOfMarks, readMarks, withoutMarks, wordsOf } from "./textMarks";
 
 type Piece = { t: string; b?: boolean; i?: boolean };
 type Case = { name: string; raw: string; plain: string; lines: { kind: string; number?: string; pieces: Piece[] }[]; preview240: string };
@@ -61,6 +61,10 @@ describe("what an entry shows", () => {
 
   it("has nothing to draw in a text without marks or lists", () => {
     expect(blocksOf("Just words.\n\n2 * 3 * 4, - and 1. in the middle\n-no list\n- ")).toBeNull();
+  });
+
+  it("counts every kind of line end as one letter", () => {
+    expect(oneLineEnd("a\r\nb\rc\nd\r\r\ne")).toBe("a\nb\nc\nd\n\ne");
   });
 
   it("puts a click beside a mark inside the word it looks at", () => {

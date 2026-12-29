@@ -1,4 +1,4 @@
-import { blocksOf, type MarkedPiece } from "@/lib/journal/textMarks";
+import { blocksOf, oneLineEnd, type MarkedPiece } from "@/lib/journal/textMarks";
 
 const words = (pieces: MarkedPiece[]) =>
   pieces.map(({ text, bold, italic }, i) => {
@@ -22,7 +22,8 @@ const inset = (opening: string) => (opening === "- " ? "1.1em" : `calc(${opening
 // their marks. For an element that keeps line breaks (whitespace-pre-wrap or -line). A list line goes on
 // under its first word, and may run over a page's end on paper. All the text in here together is the
 // text without marks: EntryScreen counts on that. Spans, so it can stand in a <p>.
-export function EntryText({ text }: { text: string }) {
+export function EntryText({ text: saved }: { text: string }) {
+  const text = oneLineEnd(saved);
   const blocks = blocksOf(text);
   if (!blocks) return text;
   return blocks.map(({ opening, pieces }, i) =>
