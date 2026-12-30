@@ -10,10 +10,14 @@ import { helpCardOpened, takeHelpCardMark } from "@/lib/safety/helpCardShown";
 const importCheckIns = vi.fn();
 const importEntries = vi.fn();
 const existingNoteCounts = vi.fn();
+const importDayChecks = vi.fn();
+const severalCheckIns = vi.fn();
 vi.mock("./importActions", () => ({
   importCheckIns: (...a: unknown[]) => importCheckIns(...a),
   importEntries: (...a: unknown[]) => importEntries(...a),
   existingNoteCounts: (...a: unknown[]) => existingNoteCounts(...a),
+  importDayChecks: (...a: unknown[]) => importDayChecks(...a),
+  severalCheckIns: (...a: unknown[]) => severalCheckIns(...a),
 }));
 // The note key as plain "date|text" here (jsdom has no WebCrypto digest;
 // the real hashing is tested in noteDedupe.test, in Node).
@@ -39,7 +43,6 @@ vi.mock("@/lib/import/noteDedupe", async () => {
 });
 let idCount = 0;
 vi.mock("@/lib/import/uuidv5", () => ({ importEntryId: async () => `0b5f2c1e-7d3a-5e8b-9c41-2a6f8e1d3b${String(++idCount).padStart(2, "0")}` }));
-vi.mock("@/components/SafetyCard", () => ({ GetHelpNow: ({ testId }: { testId: string }) => <button type="button" data-testid={testId} /> }));
 // The batch wait, shortened (60 s in the app; withTimeout.test pins it).
 vi.mock("@/lib/ui/withTimeout", async (orig) => ({ ...(await orig<typeof import("@/lib/ui/withTimeout")>()), IMPORT_BATCH_WAIT_MS: 300 }));
 const { ImportData } = await import("./ImportData");
@@ -64,13 +67,16 @@ beforeEach(() => {
   importCheckIns.mockReset().mockImplementation(async (days: { date: string }[]) => ({ status: "ok", written: days.map((d) => d.date), skipped: 0 }));
   importEntries.mockReset().mockImplementation(async (entries: { id: string }[]) => ({ status: "ok", written: entries.map((e) => e.id), skipped: 0 }));
   existingNoteCounts.mockReset().mockResolvedValue({ status: "ok", counts: [] });
+  importDayChecks.mockReset().mockImplementation(async (days: { date: string }[]) => ({ status: "ok", written: days.map((d) => d.date), kept: [], tooMany: 0 }));
+  // One check-in a day, as before; the days with several have their own part below.
+  severalCheckIns.mockReset().mockResolvedValue(false);
 });
 afterEach(cleanup);
 
-describe("ImportData: the help line, wherever they are when the import ends (UX, 25 Dec)", () => {
+describe("ImportData: help cards (the page behaves the same whatever the notes say)", () => {
   const phrase = CRISIS_KEYWORDS?.languages.en.phrases[0] as string;
   // Starts an import of one note and gives back how its batch is answered: ok, with the note written.
-  const start = async (note = phrase) => {
+  const start = async (note: string) => {
     let answer!: (r: object) => void;
     importEntries.mockImplementationOnce(() => new Promise((resolve) => (answer = resolve)));
     renderIt();
@@ -80,63 +86,22 @@ describe("ImportData: the help line, wherever they are when the import ends (UX,
     const written = (importEntries.mock.calls[0][0] as { id: string }[]).map((e) => e.id);
     return () => act(async () => answer({ status: "ok", written, skipped: 0 }));
   };
-  const line = () => screen.queryByTestId("import-crisis");
 
-  it("they left Me: the quiet line waits for them there, once, and nothing is stored", async () => {
+  it("a note with a listed phrase ends as any other: the same page, and nothing kept in the browser", async () => {
     window.localStorage.clear();
     window.sessionStorage.clear();
-    const end = await start();
-    cleanup();
-    await end();
-    renderIt();
-    expect(line()).toHaveTextContent(m.importCrisisLine);
-    expect(screen.getByTestId("import-get-help")).toBeInTheDocument();
+    const pages: string[] = [];
+    for (const note of ["A walk", phrase]) {
+      importEntries.mockClear();
+      const end = await start(note);
+      await end();
+      expect(screen.getByTestId("import-done")).toBeInTheDocument();
+      pages.push(screen.getByTestId("import").textContent ?? "");
+      expect(screen.getByTestId("import").querySelectorAll("button")).toHaveLength(0);
+      cleanup();
+    }
+    expect(pages[0] === pages[1]).toBe(true);
     expect(window.localStorage.length + window.sessionStorage.length).toBe(0);
-    cleanup();
-    renderIt();
-    expect(line()).toBeNull();
-  });
-
-  it("back in Me before it ends: the line comes when it does; choosing another file clears it", async () => {
-    const end = await start();
-    cleanup();
-    renderIt();
-    expect(line()).toBeNull();
-    await end();
-    expect(line()).toHaveTextContent(m.importCrisisLine);
-    await choose("date,mood\n2026-10-02,4\n");
-    expect(line()).toBeNull();
-  });
-
-  it("someone else opens Me next: not theirs, and gone", async () => {
-    const end = await start();
-    cleanup();
-    await end();
-    renderIt("u2");
-    expect(line()).toBeNull();
-    cleanup();
-    renderIt();
-    expect(line()).toBeNull();
-  });
-
-  it("an ordinary note: no line waits", async () => {
-    const end = await start("A walk");
-    cleanup();
-    await end();
-    renderIt();
-    expect(line()).toBeNull();
-  });
-
-  it.each([
-    ["refused", async () => ({ status: "error" })],
-    ["never answered", () => new Promise(() => {})],
-  ])("the notes' batch %s: they may be there all the same, so the line shows", async (_, batch) => {
-    importEntries.mockImplementationOnce(batch);
-    renderIt();
-    await choose(`date,mood,note\n2026-10-01,,"${phrase}"\n`);
-    fireEvent.click(screen.getByTestId("import-confirm"));
-    expect(await screen.findByTestId("import-failed", {}, { timeout: 2000 })).toBeInTheDocument();
-    expect(line()).toHaveTextContent(m.importCrisisLine);
   });
 
   it("with a help card open the browser doesn't ask about leaving, so a tap on a number calls; closed, it asks again", async () => {
@@ -269,15 +234,6 @@ describe("ImportData", () => {
     await choose("2026-10-01,3\n2026-10-02,4\n");
     expect(screen.getByTestId("import-error")).toBeInTheDocument();
     expect(importCheckIns).not.toHaveBeenCalled();
-  });
-
-  it("a crisis phrase in an imported note: one quiet line at the end with Get help, no card per note", async () => {
-    renderIt();
-    await choose("date,mood,note\n2026-10-01,2,Some days I want to die.\n2026-10-02,3,A walk\n");
-    fireEvent.click(screen.getByTestId("import-confirm"));
-    await settle();
-    expect(screen.getByTestId("import-crisis")).toHaveTextContent(m.importCrisisLine);
-    expect(screen.getAllByTestId("import-get-help")).toHaveLength(1);
   });
 
   it("Cancel at the preview writes nothing and the picker can be used again", async () => {
@@ -447,29 +403,6 @@ describe("ImportData", () => {
     expect(screen.getByTestId("import-error")).toBeInTheDocument();
   });
 
-  it("stopped part-way: the crisis line still shows if a note that was written matched (reviewer #92 B5)", async () => {
-    importEntries.mockImplementationOnce(async (entries: { id: string }[]) => ({ status: "ok", written: entries.map((e) => e.id), skipped: 0 }));
-    const notes = Array.from({ length: 101 }, (_, i) => `2026-${String(1 + Math.floor(i / 28)).padStart(2, "0")}-${String(1 + (i % 28)).padStart(2, "0")},3,${i === 0 ? "Some days I want to die." : "A walk"}`);
-    importEntries.mockResolvedValueOnce({ status: "error" });
-    renderIt();
-    await choose(["date,mood,note", ...notes].join("\n"));
-    fireEvent.click(screen.getByTestId("import-confirm"));
-    await settle();
-    expect(screen.getByTestId("import-failed")).toBeInTheDocument();
-    expect(screen.getByTestId("import-crisis")).toHaveTextContent(m.importCrisisLine);
-  });
-
-  it("only notes already there are skipped: the crisis line counts only what was written", async () => {
-    importEntries.mockResolvedValueOnce({ status: "ok", written: [], skipped: 1 });
-    importCheckIns.mockResolvedValueOnce({ status: "ok", written: [], skipped: 1 });
-    renderIt();
-    await choose("date,mood,note\n2026-10-01,2,Some days I want to die.\n");
-    fireEvent.click(screen.getByTestId("import-confirm"));
-    await settle();
-    expect(screen.queryByTestId("import-crisis")).toBeNull();
-    expect(screen.getByTestId("import-nothing-new")).toHaveTextContent(m.importNothingNew);
-  });
-
   it("after a part-way stop, days not reached yet aren't called already in Moodbow (reviewer #92)", async () => {
     importCheckIns.mockResolvedValueOnce({ status: "ok", written: [], skipped: 1 });
     importEntries.mockResolvedValueOnce({ status: "error" });
@@ -488,5 +421,78 @@ describe("ImportData", () => {
     await settle();
     expect(importCheckIns).not.toHaveBeenCalled();
     expect(screen.getByTestId("import-done")).toHaveTextContent("Done. 2 days are in your Timeline.");
+  });
+});
+
+describe("ImportData: a day can have several check-ins", () => {
+  type Sent = { date: string; sleep_hours?: number; checks: { time: string | null; mood: number }[] };
+  const sent = () => importDayChecks.mock.calls.map((c) => c[0] as Sent[]);
+  const OURS = "date,mood,sleep_hours,tags,note,check_ins\n";
+  const go = async (text: string) => {
+    renderIt();
+    await choose(text);
+    fireEvent.click(screen.getByTestId("import-confirm"));
+    await settle();
+  };
+
+  it("on: each day goes with all its check-ins and its own values, never the old way; asked once", async () => {
+    severalCheckIns.mockResolvedValue(true);
+    await go(`${OURS}2026-10-01,3,7,,A walk,08:10 2 | 13:05 3 | 21:40 5\n2026-10-02,4,,,,\n`);
+    expect(severalCheckIns).toHaveBeenCalledTimes(1);
+    expect(importCheckIns).not.toHaveBeenCalled();
+    expect(sent()).toHaveLength(1);
+    expect(sent()[0].map((d) => [d.date, d.sleep_hours, d.checks.map((c) => `${c.time ?? "-"} ${c.mood}`)])).toEqual([
+      ["2026-10-01", 7, ["08:10 2", "13:05 3", "21:40 5"]],
+      ["2026-10-02", undefined, ["- 4"]],
+    ]);
+    expect(screen.getByTestId("import-done")).toHaveTextContent("2");
+    expect(screen.queryByTestId("import-too-many")).toBeNull();
+  });
+
+  it("off: one check-in a day, the day's own mood, and the column is left alone", async () => {
+    await go(`${OURS}2026-10-01,3,7,,,08:10 2 | 13:05 3 | 21:40 5\n`);
+    expect(importDayChecks).not.toHaveBeenCalled();
+    expect(importCheckIns).toHaveBeenCalledWith([{ date: "2026-10-01", mood: 3, sleep_hours: 7 }]);
+  });
+
+  it("no answer to the question: the import stops, and no day is saved as one", async () => {
+    severalCheckIns.mockImplementation(() => new Promise(() => {}));
+    renderIt();
+    await choose(`${OURS}2026-10-01,3,,,,08:10 2 | 13:05 3\n`);
+    fireEvent.click(screen.getByTestId("import-confirm"));
+    expect(await screen.findByTestId("import-failed", {}, { timeout: 2000 })).toBeInTheDocument();
+    expect(importCheckIns).not.toHaveBeenCalled();
+  });
+
+  it("at most 100 check-ins a call, a day never split", async () => {
+    severalCheckIns.mockResolvedValue(true);
+    const cell = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, "0")}:30 3`).join(" | ");
+    await go(OURS + Array.from({ length: 9 }, (_, i) => `2026-10-0${i + 1},3,,,,${cell}`).join("\n") + "\n");
+    expect(sent().map((days) => days.map((d) => d.checks.length))).toEqual([[24, 24, 24, 24], [24, 24, 24, 24], [24]]);
+  });
+
+  it("no room on a day: how many, once, over all calls; and not 'nothing new' beside it", async () => {
+    severalCheckIns.mockResolvedValue(true);
+    importDayChecks.mockResolvedValueOnce({ status: "ok", written: [], kept: [], tooMany: 3 });
+    await go(`${OURS}2026-10-01,3,,,,08:10 2 | 13:05 3 | 21:40 5\n`);
+    expect(screen.getByTestId("import-too-many")).toHaveTextContent("3 check-ins weren't taken over: a day can hold 24.");
+    expect(screen.queryByTestId("import-nothing-new")).toBeNull();
+  });
+
+  it("a day that stayed as it was, with a note of it written: the line says why", async () => {
+    severalCheckIns.mockResolvedValue(true);
+    importDayChecks.mockResolvedValueOnce({ status: "ok", written: [], kept: ["2026-10-01"], tooMany: 0 });
+    await go(`${OURS}2026-10-01,3,,,A walk,\n`);
+    expect(screen.getByTestId("import-kept-existing")).toHaveTextContent(m.importKeptExisting);
+  });
+
+  it("a call that fails: stopped, and the days before it are counted", async () => {
+    severalCheckIns.mockResolvedValue(true);
+    importDayChecks.mockResolvedValueOnce({ status: "ok", written: ["2026-10-01"], kept: [], tooMany: 0 }).mockResolvedValueOnce({ status: "error" });
+    const cell = Array.from({ length: 60 }, () => "- 3").join(" | ");
+    await go(`${OURS}2026-10-01,3,,,,${cell}\n2026-10-02,3,,,,${cell}\n`);
+    expect(screen.getByTestId("import-failed")).toHaveTextContent(m.importStopped);
+    expect(screen.queryByTestId("import-done")).toBeNull();
+    expect(importDayChecks).toHaveBeenCalledTimes(2);
   });
 });

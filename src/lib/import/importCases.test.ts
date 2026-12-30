@@ -15,7 +15,8 @@ import { IMPORT_NAMESPACE, importEntryId } from "./uuidv5";
 // web's import as a shared contract, so the app's port is checked against it
 // byte for byte. The web generates it; the app keeps its copy in
 // supabase/contracts (content/contracts holds only what's synced from the
-// app, decision 99, as with export-csv.json). Each case's result is exactly what planImport returns,
+// app, decision 99, as with export-csv.json). Each case's result is what planImport returns (the plan;
+// a day's single check-ins have their own cases, dayChecks.test.ts),
 // and ids are importEntryId for each planned entry, in order. This test
 // fails when the file and the code disagree; regenerate with
 //   WRITE_IMPORT_CASES=1 npx vitest run src/lib/import/importCases.test.ts
@@ -126,7 +127,7 @@ async function run(c: Case): Promise<Outcome> {
   const result = planImport(text, TODAY, c.options ?? {});
   if (result.status !== "ok") return { result };
   const ids = await Promise.all(result.plan.entries.map((e) => importEntryId(USER, e)));
-  if (!("generate" in c)) return { result, ids };
+  if (!("generate" in c)) return { result: { status: "ok", plan: result.plan } as ImportResult, ids };
   // Generated cases: the counts and ends, not thousands of rows.
   const { plan } = result;
   return {

@@ -25,3 +25,8 @@ export async function uuidv5(name: string, namespace: string = IMPORT_NAMESPACE)
 // its own id; the first keeps the name it always had.
 export const importEntryId = (uid: string, entry: { date: string; time: string | null; body: string; dup?: number }) =>
   uuidv5(`${uid}|${entry.date}|${entry.time ?? ""}|${entry.body}${entry.dup ? `|#${entry.dup}` : ""}`);
+
+// An imported check-in's id, where a day can have several: the person, the day, the time and the mood, as in the app, so
+// the same file twice, here or there, adds nothing.
+export const importCheckId = (uid: string, check: { date: string; time: string | null; mood: number; dup?: number }) =>
+  uuidv5(`${uid}|check-in|${check.date}|${check.time ?? ""}|${check.mood}${check.dup ? `|#${check.dup}` : ""}`);

@@ -15,6 +15,7 @@ import { BOM, CSV_COLUMNS, csvCell, renderExportCsv } from "./exportCsv";
 import type { ExportDoc, Translate } from "./exportText";
 import { parseCsv } from "./import/csv";
 import { planImport } from "./import/journalImport";
+import { checkCells } from "./journal/dayChecks";
 
 // A translator over a messages file ("today.mood4").
 const translator =
@@ -198,6 +199,23 @@ describe("renderExportCsv: a day's check-ins", () => {
   it("without the server's word for them the file is as it was", () => {
     const before = { ...csvContract.checkCases[0].input, day_check_ins: undefined };
     expect(renderExportCsv(before as unknown as ExportDoc, t).split("\r\n")[0].endsWith(",note")).toBe(true);
+  });
+
+  it("read back, every check-in is there, and written again the cells are the same", () => {
+    for (const c of csvContract.checkCases) {
+      const back = planImport(c.csv, TODAY, { tags: true });
+      if (!c.input.check_ins) continue;
+      if (back.status !== "ok") throw new Error(c.name);
+      // The import takes a tag of a check-in only when the day's own tags column has it (one case leaves that empty).
+      const cells = parseCsv(c.csv)!
+        .slice(1)
+        .filter((r) => r.at(-1))
+        .map((r) => r.at(-1)!.replace(/^'/, ""))
+        .map((x) => (parseCsv(c.csv)!.slice(1).some((r) => r[8] !== "") ? x : x.replace(/((?:-|\d\d:\d\d) \d) [^|]+?(?= \||$)/g, "$1")));
+      const byDay = new Map<string, typeof back.checks>();
+      for (const k of back.checks) byDay.set(k.date, [...(byDay.get(k.date) ?? []), k]);
+      expect([...byDay.values()].filter((d) => d.length > 1).map((d) => checkCells(d)), c.name).toEqual(cells);
+    }
   });
 });
 

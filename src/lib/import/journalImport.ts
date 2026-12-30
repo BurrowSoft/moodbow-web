@@ -2,7 +2,9 @@ import { restoreCell } from "@/lib/csvSafety";
 import { EXERCISE_MINUTES, SLEEP_HOURS, SLEEP_QUALITIES, type SleepQuality } from "@/lib/journal/checkIn";
 import { MAX_ENTRY_CHARS } from "@/lib/journal/entry";
 import { parseCsv } from "./csv";
+import { readCheckCells, tagsOfCell, type DayCheckCell } from "@/lib/journal/dayChecks";
 import { activitiesToTags } from "@/lib/journal/tags";
+import type { ImportCheck } from "./dayChecks";
 
 // Import from another journal (1.1 K, decision 189; specs/1.1-features.md §K
 // and both "Settled" blocks): a CSV read in the browser only, turned into a
@@ -42,7 +44,9 @@ export type ImportPlan = {
   range: { first: string; last: string } | null;
 };
 export type ImportError = "empty" | "format" | "dates" | "size" | "encoding";
-export type ImportResult = { status: "ok"; plan: ImportPlan } | { status: "error"; reason: ImportError; row?: number };
+// checks: every check-in of the plan's days, in each day's order, for a server where a day can have several; the day's sleep,
+// movement and stress go with its first. Beside the plan, which is the contract both clients share (import-cases.json).
+export type ImportResult = { status: "ok"; plan: ImportPlan; checks: ImportCheck[] } | { status: "error"; reason: ImportError; row?: number };
 // tags: where tags are on, Daylio's activities and our export's tags column become the days' tags
 // (UX, 11 Nov); off, activities are listed as not imported, as before.
 export type ImportOptions = { dateOrder?: DateOrder; customMoods?: Record<string, Mood>; tags?: boolean };
@@ -130,7 +134,27 @@ export function htmlToText(html: string): string {
 }
 
 type Extras = Omit<ImportDay, "date" | "mood">;
-type Row = { date: string; time: string | null; mood: Mood | null; extras: Extras; body: string; isMoment: boolean; order: number; tags: string[] };
+type Row = { date: string; time: string | null; mood: Mood | null; extras: Extras; body: string; isMoment: boolean; order: number; tags: string[]; checks: DayCheckCell[] };
+
+// Every check-in of the file. Our export's check_ins cell says them all; any other day has one, its latest row with a mood.
+function checksOf(kept: readonly Row[], generic: boolean): ImportCheck[] {
+  const byDay = new Map<string, Row[]>();
+  for (const r of kept) if (r.mood !== null) byDay.set(r.date, [...(byDay.get(r.date) ?? []), r]);
+  const copies = new Map<string, number>();
+  const out: ImportCheck[] = [];
+  const add = (c: Omit<ImportCheck, "dup">) => {
+    const key = `${c.date}|${c.time ?? ""}|${c.mood}`;
+    const dup = copies.get(key) ?? 0;
+    copies.set(key, dup + 1);
+    out.push({ ...c, dup });
+  };
+  for (const [date, rows] of byDay) {
+    const ours = rows.find((r) => r.checks.length > 0);
+    if (ours) ours.checks.forEach((c, order) => add({ date, time: c.time, mood: c.mood, tags: tagsOfCell(ours.tags, c), order, dayMood: ours.mood! }));
+    else for (const r of rows.slice(-1)) add({ date, time: r.time, mood: r.mood!, tags: r.tags, order: r.order, ...(generic ? { wholeDay: true as const } : {}) });
+  }
+  return out;
+}
 
 // A generic file's other check-in values (our CSV export's columns), each
 // only when it's one the check-in allows (the same rules as the form and
@@ -221,6 +245,7 @@ export function planImport(text: string, today: string, options: ImportOptions =
       isMoment: generic && get("moment").toLowerCase() === "yes",
       order: i,
       tags: options.tags ? activitiesToTags(get(format === "daylio" ? "activities" : "tags")) : [],
+      checks: generic ? readCheckCells(get("check_ins")) : [],
     });
   });
 
@@ -273,5 +298,6 @@ export function planImport(text: string, today: string, options: ImportOptions =
       skipped,
       range: all.length ? { first: all[0], last: all[all.length - 1] } : null,
     },
+    checks: checksOf(kept, format === "generic"),
   };
 }
