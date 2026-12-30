@@ -86,7 +86,7 @@ export const insightsTab = (selected: boolean) =>
 export const BO_HEADING = `min-w-0 flex-1 font-medium leading-[1.33] text-text outline-none [font-size:min(1.5rem,max(10vw,24px,1rem))] [overflow-wrap:anywhere] max-[13em]:basis-full ${NAMES_FIT}`;
 // Me → Plus's comparison (PlusScreen.tsx). Free and Plus are as wide as what's in them, the names get the rest and give
 // up room first. So words in a tick column never break "anywhere": that says "one letter is wide enough", and the column
-// shrank to its heading ("Adopta / r con / patitas"). With the page's own break-word it's as wide as its longest word.
+// shrank to its heading ("Adopta / r con / patas"). With the page's own break-word it's as wide as its longest word.
 // Stacked (22em or narrower, globals.css) the words go under "Free" where they don't fit beside it at large text, and
 // break only where a word alone is wider than the row.
 export const PLUS_TABLE = "w-full border-collapse overflow-hidden rounded-2xl bg-surface text-sm";

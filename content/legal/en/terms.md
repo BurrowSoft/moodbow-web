@@ -64,6 +64,23 @@ The journal (writing, check-ins, the timeline, help and export) is free. We may 
 **If we stop offering Plus,** you keep it until the end of the period you've paid for.
 {/pending}
 
+{pending:paw_shop_live}
+### Paws
+Paws are for getting pets and extras in the app. You get 1 paw for each day you check in, and in the Moodbow app from Google Play you can also buy them. You never need to buy paws to use the journal.
+
+**Buying paws.** You buy a pack once; it isn't a subscription. You see the price in your currency before you pay. It includes VAT, GST or sales tax where the law requires it. Google Play takes the payment, and the paws are added to your account once the payment is confirmed.
+
+**Using paws.** The app shows how many paws something costs before you get it. What you got stays yours for as long as you have your account. If we change what something costs, that doesn't affect what you already have. What you only had through Moodbow Plus locks again when Plus ends; what you got with paws stays. Paws don't expire. They have no cash value and can't be sold or moved to another account.
+
+**Refunds.** Within 14 days of buying a pack, you can ask for its full price back if you haven't used its paws: email support@moodbow.com. The paws you got for free are used first, so a pack counts as unused while you still have at least as many bought paws as it gave you. If you live in the EU or the UK, this also covers your legal right to withdraw from the contract within 14 days. After that, or once you've used the paws, packs aren't refunded, except where the law or Google Play's own refund rules say otherwise. When a pack is refunded, the paws from it that you haven't used are taken back; what you already got stays yours. After a second refund of paws that were already used, we may stop selling packs to that account.
+
+**Without an email.** If you use Moodbow without an email, your paws and what you got with them are only on this phone. Add an email to keep them.
+
+**Deleting your account.** Your paws and everything you got with them are deleted with your account, and we can't bring them back. If you want a refund, ask for it before you delete your account.
+
+**If we stop offering paws,** we'll tell you at least 30 days before, so you can use the ones you have. What you got with them stays yours.
+{/pending}
+
 ### Ending
 You can delete your account in Me → Delete account. We may end the service or close accounts with reasonable notice, except in cases of serious misuse. If we ever shut Moodbow down, we'll give you time to export your data first.
 

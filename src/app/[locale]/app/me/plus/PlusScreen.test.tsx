@@ -19,10 +19,10 @@ vi.mock("@/i18n/navigation", () => ({
 const { PlusScreen } = await import("./PlusScreen");
 const m = messages.plus;
 
-const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans, pets, morePets, petRoom, paws, price = "US$59.99" }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean; morePets?: boolean; petRoom?: boolean; paws?: boolean; price?: string | null } = {}) =>
+const show = (view: PlusView, { started = false, safetyPlan, yourWeek, aiPlans, pets, morePets, petRoom, paws, pawExtras, price = "US$59.99" }: { started?: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean; morePets?: boolean; petRoom?: boolean; paws?: boolean; pawExtras?: boolean; price?: string | null } = {}) =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <PlusScreen view={view} price={price} started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} pets={pets} morePets={morePets} petRoom={petRoom} paws={paws} />
+      <PlusScreen view={view} price={price} started={started} safetyPlan={safetyPlan} yourWeek={yourWeek} aiPlans={aiPlans} pets={pets} morePets={morePets} petRoom={petRoom} paws={paws} pawExtras={pawExtras} />
     </NextIntlClientProvider>,
   );
 const fetchMock = vi.fn();
@@ -502,5 +502,28 @@ describe("the 2.0 pet rows", () => {
     expect(m.rowPetsFreePaws).toBe("Get with paws");
     // Only the pets row changes: Bo's row and the Plus-only rows keep their cells.
     expect(within(within(screen.getByTestId("plus-row-rowThemes")).getAllByRole("cell")[0]).getByRole("img", { name: m.plusOnly })).toBeInTheDocument();
+  });
+
+  it("with themes for paws out (pawExtras, app-paw-extras): themes and app icons get a row each; only themes' Free cell names paws", () => {
+    show({ kind: "free", trial: true }, { pets: true, paws: true, pawExtras: true });
+    const order = screen.getAllByTestId(/^plus-row-/).map((r) => r.getAttribute("data-testid"));
+    expect(order.slice(-4)).toEqual(["rowPdf", "rowThemesOnly", "rowIcons", "rowPets"].map((k) => `plus-row-${k}`));
+    const themes = screen.getByTestId("plus-row-rowThemesOnly");
+    expect(within(themes).getByRole("rowheader")).toHaveTextContent(m.rowThemesOnly);
+    const [free, plus] = within(themes).getAllByRole("cell");
+    expect(within(free).getByTestId("plus-themes-free-paws")).toHaveTextContent(m.rowThemesFreePaws);
+    expect(within(free).queryByRole("img")).toBeNull();
+    expect(within(plus).getByRole("img", { name: m.included })).toBeInTheDocument();
+    const icons = screen.getByTestId("plus-row-rowIcons");
+    expect(within(icons).getByRole("rowheader")).toHaveTextContent(m.rowIcons);
+    expect(within(within(icons).getAllByRole("cell")[0]).getByRole("img", { name: m.plusOnly })).toBeInTheDocument();
+    // The web's own themes stay with Plus, so the words name the app.
+    expect(m.rowThemesFreePaws).toMatch(/in the app$/);
+  });
+
+  it("without it: one row for both, and neither of the two", () => {
+    show({ kind: "free", trial: true }, { pets: true, paws: true });
+    expect(screen.getByTestId("plus-row-rowThemes")).toBeInTheDocument();
+    for (const k of ["rowThemesOnly", "rowIcons"]) expect(screen.queryByTestId(`plus-row-${k}`)).toBeNull();
   });
 });
