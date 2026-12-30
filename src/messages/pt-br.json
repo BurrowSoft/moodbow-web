@@ -603,6 +603,7 @@
     "yourWeekLookMoreGood": "Sua semana teve mais dias bons do que dias mais para baixo.",
     "yourWeekLookSteady": "Sua semana foi bem estável.",
     "yourWeekLookMixed": "Sua semana teve dias bons e dias mais para baixo.",
+    "yourWeekLookMoreLow": "Sua semana teve mais dias para baixo do que dias bons.",
     "yourWeekMoment": "Um momento daquela semana: {date}",
     "yourWeekCaption": "Isso pode mostrar o que costuma andar junto, não o que causa o quê.",
     "pairTag": "\"{tag}\"",

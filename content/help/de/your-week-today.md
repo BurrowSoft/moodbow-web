@@ -8,7 +8,7 @@ de-draft: true
 
 Sie sagt ein oder zwei kurze Dinge:
 - **Ein Muster,** wenn eins auffällt: „An Tagen mit mehr Schlaf war deine Stimmung besser.“, „An aktiveren Tagen war deine Stimmung besser.“ oder „An stressärmeren Tagen war deine Stimmung besser.“ Darunter: „Das zeigt vielleicht, was oft zusammen auftritt, aber nicht, was was auslöst.“
-- **Wie die Woche aussah:** „Deine Woche war meist ausgeglichen.“, „Deine Woche hatte mehr gute als schlechte Tage.“ oder „Deine Woche hatte gute und schlechte Tage.“
+- **Wie die Woche aussah:** „Deine Woche war meist ausgeglichen.“, „Deine Woche hatte mehr gute als schlechte Tage.“, „Deine Woche hatte gute und schlechte Tage.“ oder „Deine Woche hatte mehr schlechte als gute Tage.“
 - **Ein Moment aus dieser Woche,** wenn du einen markiert hast, mit seinem Datum. Tippe darauf, um den Eintrag zu öffnen.
 
 Deine Woche ist für alle da{pending:plus|app_plus}, mit oder ohne Plus{/pending}. Sie ist kein Rat und keine Diagnose.{/pending}

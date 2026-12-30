@@ -12,8 +12,7 @@ import { YOUR_WEEK_RULES, yourWeek, type YourWeekMoment } from "./yourWeek";
 // content/contracts/your-week.json: the app runs these same cases when its side is built,
 // and takes the file over then (see its "about").
 type Case = { name: string; today?: string; rows: InsightRow[]; moments: YourWeekMoment[]; expect: unknown };
-// The contract keeps the line of a hard week for what an older app has stored; the website has none.
-const copy = Object.entries(contract.copy).filter(([key]) => key !== "hard");
+const copy = Object.entries(contract.copy);
 
 describe("Your week: the contract", () => {
   it("the rules are the contract's", () => {
@@ -30,6 +29,8 @@ describe("Your week: the contract", () => {
     const name = (key: string) => `yourWeek${key[0].toUpperCase()}${key.slice(1)}`;
     const messages = en.insights as Record<string, string>;
     for (const [key, line] of copy) expect(messages[name(key)], key).toBe(line);
+    // No week is a hard one: neither side has a line for it.
+    expect(contract.copy).not.toHaveProperty("hard");
     expect(messages).not.toHaveProperty(name("hard"));
   });
 
@@ -91,13 +92,13 @@ describe("Your week: Patterns' sides", () => {
 });
 
 // Every week of 4 to 7 check-ins, as a multiset of moods (no pattern, no moment): exactly one "how it
-// looked" line, or no card. No week is a hard one: low days change nothing.
+// looked" line in each. No week is a hard one: low days change nothing.
 describe("Your week: every week of 4-7 check-ins", () => {
   const multisets = (n: number, from = 1): number[][] => (n === 0 ? [[]] : [1, 2, 3, 4, 5].filter((m) => m >= from).flatMap((m) => multisets(n - 1, m).map((rest) => [m, ...rest])));
   const days = ["2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31", "2026-11-01"];
   const weeks = [4, 5, 6, 7].flatMap((n) => multisets(n));
 
-  it("all 736 of them: no card exactly when there's no good day and it isn't mostly steady; otherwise one look line", () => {
+  it("all 736 of them have a card with one look line; more low days than good ones exactly when there's no good day and it isn't mostly steady", () => {
     expect(weeks).toHaveLength(70 + 126 + 210 + 330);
     for (const moods of weeks) {
       const rows = moods.map((mood, i) => ({ local_date: days[i], mood, sleep_hours: null, stress: null, exercise_minutes: null })) as unknown as InsightRow[];
@@ -105,13 +106,10 @@ describe("Your week: every week of 4-7 check-ins", () => {
       const good = moods.filter((m) => m >= 4).length;
       const steady = moods.filter((m) => m === 3).length * 2 > n;
       const week = yourWeek(rows, "2026-11-04", []);
-      if (good === 0 && !steady) {
-        expect(week, moods.join(",")).toBeNull();
-        continue;
-      }
       expect(week?.kind, moods.join(",")).toBe("lines");
       expect(week!.lines.map((l) => l.template), moods.join(",")).toHaveLength(1);
-      expect(week!.lines[0].template, moods.join(",")).toMatch(/^look(Steady|MoreGood|Mixed)$/);
+      if (good === 0 && !steady) expect(week!.lines[0].template, moods.join(",")).toBe("lookMoreLow");
+      else expect(week!.lines[0].template, moods.join(",")).toMatch(/^look(Steady|MoreGood|Mixed)$/);
     }
   });
 

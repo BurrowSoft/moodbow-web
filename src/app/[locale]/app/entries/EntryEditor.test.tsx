@@ -33,6 +33,12 @@ vi.mock("@/lib/safety/keywords", () => ({
     return keywords;
   },
 }));
+// My safety plan in the help card: offered only where a test says so.
+let planOffered = false;
+vi.mock("@/lib/conditions", async (orig) => {
+  const real = await orig<typeof import("@/lib/conditions")>();
+  return { ...real, pageGate: (id: Parameters<typeof real.pageGate>[0]) => (id === "safety-plan-live" && planOffered ? "live" : real.pageGate(id)) };
+});
 // The save's wait, shortened (30 s in the app; withTimeout.test pins it).
 // held: the action's own wait never settles either, as when Next holds the
 // action's result behind its open router transition (Web Tester, #122 T2b).
@@ -1017,6 +1023,47 @@ describe("EntryEditor: the safety card as Save is pressed, before the answer (UX
     expect(screen.queryByTestId("safety-card")).toBeNull();
     expect(push.mock.calls).toEqual([["/app"]]);
     expect(window.localStorage.getItem(EDIT_KEY)).toBeNull();
+  });
+
+  it.each(["a new entry, opened from the Timeline", "an entry changed on its own page"])("the card's safety plan link once the save has landed: the page's own way on goes first, the link last (%s)", async (which) => {
+    planOffered = true;
+    vi.stubGlobal("fetch", async () => ({ json: async () => ({ has: true }) }));
+    const onLeave = vi.fn();
+    // What the browser does with the link comes after every handler: nothing has stopped it, and what went before it.
+    const atLink: { stopped: boolean; ways: number }[] = [];
+    const ways = () => push.mock.calls.length + onLeave.mock.calls.length;
+    const last = (e: MouseEvent) => {
+      atLink.push({ stopped: e.defaultPrevented, ways: ways() });
+      e.preventDefault();
+    };
+    try {
+      const isNew = which.startsWith("a new");
+      render(
+        <NextIntlClientProvider locale="en" messages={messages}>
+          <EntryEditor initial={isNew ? null : ENTRY} newId={isNew ? NEW_ID : ENTRY.id} uid="u1" today="2026-10-02" {...(isNew ? { backTo: "/app/timeline" } : { onLeave })} />
+        </NextIntlClientProvider>,
+      );
+      type(FLAGGED);
+      fireEvent.click(screen.getByTestId("entry-save"));
+      const link = await screen.findByTestId("safety-plan-button");
+      await act(async () => answer(landed()));
+      await answered();
+      expect(ways()).toBe(0);
+      // Only now: before this it would hold Save's own click.
+      window.addEventListener("click", last);
+      fireEvent.click(link);
+      expect(atLink).toEqual([{ stopped: false, ways: 1 }]);
+      expect(link).toHaveAttribute("href", "/app/me/safety-plan");
+      expect(push.mock.calls).toEqual(isNew ? [["/app/timeline"]] : []);
+      // Nothing goes anywhere after the link.
+      await act(async () => new Promise((done) => setTimeout(done, 20)));
+      expect(ways()).toBe(1);
+      expect(screen.queryByTestId("safety-card")).toBeNull();
+    } finally {
+      planOffered = false;
+      window.removeEventListener("click", last);
+      vi.unstubAllGlobals();
+    }
   });
 
   it("closed, and typed on before the answer: no second card, and the newer text is a draft on the saved version", async () => {

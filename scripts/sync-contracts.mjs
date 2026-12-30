@@ -24,6 +24,11 @@ export const FILES = ["ai-plan.json", "appointment.json", "bo.md", "colour-map.j
 // None held since the 30 Dec sync at app master 1c11d039.
 export const HELD = {};
 
+// Files the website changed first, on purpose; the app takes over the same bytes (decision 99 as ever after that).
+// A sync leaves them as they are here and pins that. Drop an entry once the app's master has the same file: the sync says when.
+// your-week.json: version 3, a line for every week (30 Dec 2026).
+export const AHEAD = ["your-week.json"];
+
 const gh = (path, accept) => execFileSync("gh", ["api", ...(accept ? ["-H", `Accept: ${accept}`] : []), path], { stdio: ["ignore", "pipe", "inherit"] });
 
 const ref = process.argv[2] ?? "master";
@@ -31,12 +36,14 @@ const commit = gh(`repos/${REPO}/commits/${ref}`).toString().match(/"sha":\s*"([
 const out = join(import.meta.dirname, "..", "content", "contracts");
 const pins = {};
 for (const name of FILES) {
-  const bytes = gh(`repos/${REPO}/contents/${DIR}/${name}?ref=${HELD[name] ?? commit}`, "application/vnd.github.raw");
+  const theirs = gh(`repos/${REPO}/contents/${DIR}/${name}?ref=${HELD[name] ?? commit}`, "application/vnd.github.raw");
+  const bytes = AHEAD.includes(name) ? readFileSync(join(out, name)) : theirs;
+  if (AHEAD.includes(name)) console.log(bytes.equals(theirs) ? `${name}: the app has the same file now, drop it from AHEAD` : `${name}: left as it is here (AHEAD)`);
   writeFileSync(join(out, name), bytes);
   pins[name] = createHash("sha256").update(bytes).digest("hex");
   console.log(`${name}  ${bytes.length} bytes  ${pins[name].slice(0, 12)}${HELD[name] ? `  (held at ${HELD[name].slice(0, 7)})` : ""}`);
 }
-writeFileSync(join(out, "SOURCE.json"), `${JSON.stringify({ repo: REPO, path: DIR, commit, held: HELD, sha256: pins }, null, 2)}\n`);
+writeFileSync(join(out, "SOURCE.json"), `${JSON.stringify({ repo: REPO, path: DIR, commit, held: HELD, ahead: AHEAD, sha256: pins }, null, 2)}\n`);
 const list = readFileSync(join(out, "crisis-keywords.json"));
 const marks = JSON.parse(readFileSync(join(out, "crisis-direct.json"), "utf8"));
 if (notDirectRows(list, marks) !== marks.not_direct) console.log("crisis-direct.json is for another word list: every row counts as direct");

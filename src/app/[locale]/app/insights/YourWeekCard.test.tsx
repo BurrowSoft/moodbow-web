@@ -57,6 +57,13 @@ describe("the first of a month in French and Brazilian Portuguese", () => {
 });
 
 describe("YourWeekCard: a week of low days", () => {
+  it("without one good day: a card all the same, with its line", async () => {
+    const low = [1, 1, 1, 2].map((mood, i) => ({ local_date: `2026-10-${26 + i}`, mood, sleep_hours: null, stress: null, exercise_minutes: null }));
+    render(await YourWeekCard({ week: yourWeek(low, "2026-11-04", [])!, dateLocaleTag: "en-NZ" }));
+    expect(screen.getByTestId("your-week-lookMoreLow")).toHaveTextContent("yourWeekLookMoreLow");
+    expect(screen.getByTestId("your-week").querySelectorAll("a, button")).toHaveLength(0);
+  });
+
   it("shows its usual lines, with no help button and no link to the safety plan", async () => {
     const low = [1, 1, 2, 2, 4].map((mood, i) => ({ local_date: `2026-10-${26 + i}`, mood, sleep_hours: null, stress: null, exercise_minutes: null }));
     const week = yourWeek(low, "2026-11-04", [{ id: "a", entry_date: "2026-10-28" }]);

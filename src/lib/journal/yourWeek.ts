@@ -9,10 +9,10 @@ import { lastWeekStart } from "./report";
 // - the last complete Monday to Sunday; a check-in counts if it has a mood;
 // - under 4 check-ins: no card;
 // - no week is a hard one: low days change nothing here, as in the app;
-// - how the week looked: mostly steady, else more good, else mixed (v2);
+// - how the week looked: mostly steady, else more good, else mixed (v2), else more low (v3): every
+//   week with enough check-ins has its card, whatever its days were like;
 // - otherwise at most 2 lines. First a pattern, else how the week looked. Then
 //   the moment, else how the week looked if the first line was a pattern;
-// - no lines, no card;
 // - a pattern's sides are Patterns': 2 days each at least, the gap from the
 //   rounded averages at least 1.0, in the expected direction only (the other way
 //   would read as advice); the largest gap wins, ties in Patterns' order.
@@ -28,7 +28,7 @@ export const YOUR_WEEK_RULES = {
 
 export type YourWeekMoment = { id: string; entry_date: string };
 export type YourWeekLine =
-  | { template: "patternSleep" | "patternMovement" | "patternStress" | "lookMoreGood" | "lookSteady" | "lookMixed" }
+  | { template: "patternSleep" | "patternMovement" | "patternStress" | "lookMoreGood" | "lookSteady" | "lookMixed" | "lookMoreLow" }
   | { template: "moment"; id: string; date: string };
 // caption: Patterns' "go together, not cause" line, with a pattern only. Not one of the lines.
 export type YourWeek = { start: string; end: string; kind: "lines"; lines: YourWeekLine[]; caption: boolean };
@@ -60,16 +60,15 @@ function bestPattern(rows: InsightRow[]): PatternId | null {
 
 const countMoods = (rows: InsightRow[], moods: readonly number[]) => rows.filter((r) => moods.includes(r.mood)).length;
 
-// How the week looked (contract v2, UX's 9 Nov ruling, applied 14 Nov): steady first, then more
-// good, then mixed, the catch-all for at least one good and one low day. A week with no good day
-// that isn't mostly steady (2,2,3,3) fits none of the three.
-function howItLooked(rows: InsightRow[]): YourWeekLine | null {
+// How the week looked (contract v3): steady first, then more good, then mixed, the catch-all for at
+// least one good and one low day. What's left has no good day and isn't mostly steady (2,2,3,3): more low.
+function howItLooked(rows: InsightRow[]): YourWeekLine {
   const good = countMoods(rows, YOUR_WEEK_RULES.goodMoods);
   const low = countMoods(rows, YOUR_WEEK_RULES.lowMoods);
   if (countMoods(rows, [YOUR_WEEK_RULES.steadyMood]) * 2 > rows.length) return { template: "lookSteady" };
   if (good > low && good >= YOUR_WEEK_RULES.minGoodDays) return { template: "lookMoreGood" };
   if (good >= 1 && low >= 1) return { template: "lookMixed" };
-  return null;
+  return { template: "lookMoreLow" };
 }
 
 export function yourWeek(allRows: InsightRow[], today: string, moments: YourWeekMoment[]): YourWeek | null {
@@ -86,9 +85,8 @@ export function yourWeek(allRows: InsightRow[], today: string, moments: YourWeek
 
   const lines: YourWeekLine[] = [];
   if (pattern) lines.push({ template: PATTERN_TEMPLATE[pattern] });
-  else if (look) lines.push(look);
+  else lines.push(look);
   if (moment) lines.push({ template: "moment", id: moment.id, date: moment.entry_date });
-  else if (pattern && look) lines.push(look);
-  if (lines.length === 0) return null;
+  else if (pattern) lines.push(look);
   return { start, end, kind: "lines", lines, caption: pattern !== null };
 }

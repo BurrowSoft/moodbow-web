@@ -71,6 +71,7 @@ describe("Me: a slow Plus read never holds the help row, export and delete (audi
       expect(screen.getByTestId("me-get-help")).toBeInTheDocument();
       expect(screen.getByTestId("your-data")).toBeInTheDocument();
       expect(screen.getByTestId("sign-out")).toBeInTheDocument();
+      expect(screen.getByTestId("me-sections").lastElementChild).toBe(screen.getByTestId("me-get-help"));
       expect(screen.queryByTestId("plus-in-me")).toBeNull();
       expect(screen.queryByTestId("me-past-reports")).toBeNull();
     } finally {

@@ -121,15 +121,11 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
     // word that can't fit, so normal sizes are unchanged. Those titles now carry soft hyphens (id.json,
     // largeText.test), so they break at "Percakapan-" / "keselama-" first; this stays for any other long word.
     <section data-testid="me-sections" className="space-y-8 [overflow-wrap:anywhere]">
-      {/* No visible title (Vitor, 14 Nov): help comes first; screen readers still hear "Me". */}
+      {/* No visible title: screen readers still hear "Me". */}
       <h1 className="sr-only">{t("tabMe")}</h1>
-      {/* Get help now (M8): at the top, on its own, AI or not; not repeated
-          under Help (decision 128). */}
-      <GetHelpNow country={me.profile?.country} testId="me-get-help" counted neutral />
-      {/* The big card (board 6b): their own picture, this browser only. After help, which stays
-          first on the web until Me follows board 1 (UX, F5). No App icon row on the web. */}
+      {/* The big card (board 6b): their own picture, this browser only. No App icon row on the web. */}
       {pageGate("me-picture-live") !== "hidden" && <MePicture uid={user.id} />}
-      {/* Moodbow Plus (decision 246): always after help, never in front of it. */}
+      {/* Moodbow Plus (decision 246): after their picture. */}
       {plusPage && <PlusInMe view={plusPage.view} price={plusPage.price} offer={plusPage.offer} dateLocaleTag={plusDateTag} timeZone={plusTimeZone} />}
 
       {aiShown(me) && (
@@ -275,6 +271,8 @@ export default async function MePage({ params }: PageProps<"/[locale]/app/me">) 
       </section>
 
       <SignOutButton uid={user.id} />
+      {/* The last row of Me, as in the app: the same for everyone, always there, AI or not. */}
+      <GetHelpNow country={me.profile?.country} testId="me-get-help" counted neutral />
     </section>
   );
 }

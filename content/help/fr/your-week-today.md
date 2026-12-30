@@ -8,7 +8,7 @@ fr-draft: true
 
 Elle dit une ou deux choses courtes :
 - **Une tendance,** quand l'une ressort : « Les jours où vous avez dormi davantage, votre humeur était meilleure. », « Les jours plus actifs, votre humeur était meilleure. » ou « Les jours moins stressants, votre humeur était meilleure. » En dessous : « Cela peut montrer ce qui va souvent ensemble, pas ce qui cause quoi. »
-- **L'allure de la semaine :** « Votre semaine a été plutôt stable. », « Votre semaine a compté plus de bons jours que de jours moins bons. » ou « Votre semaine a eu de bons jours et des jours moins bons. »
+- **L'allure de la semaine :** « Votre semaine a été plutôt stable. », « Votre semaine a compté plus de bons jours que de jours moins bons. », « Votre semaine a eu de bons jours et des jours moins bons. » ou « Votre semaine a compté plus de jours moins bons que de bons jours. »
 - **Un moment fort de cette semaine,** si vous en avez marqué un, avec sa date. Touchez-le pour ouvrir la note.
 
 Votre semaine est pour tout le monde{pending:plus|app_plus}, avec ou sans Plus{/pending}. Ce n'est ni un conseil ni un diagnostic.{/pending}

@@ -7,7 +7,7 @@ topic: Your journal
 
 Thẻ nói một hoặc hai điều ngắn:
 - **Một xu hướng,** khi có xu hướng nổi bật: “Vào những ngày bạn ngủ nhiều hơn, tâm trạng của bạn tốt hơn.”, “Vào những ngày vận động nhiều hơn, tâm trạng của bạn tốt hơn.” hoặc “Vào những ngày ít căng thẳng hơn, tâm trạng của bạn tốt hơn.” Bên dưới là: “Điều này có thể cho thấy những điều thường đi cùng nhau, chứ không phải điều gì gây ra điều gì.”
-- **Tuần của bạn trông thế nào:** “Tuần của bạn khá ổn định.”, “Tuần của bạn có nhiều ngày vui hơn ngày buồn.” hoặc “Tuần của bạn có cả ngày vui lẫn ngày buồn.”
+- **Tuần của bạn trông thế nào:** “Tuần của bạn khá ổn định.”, “Tuần của bạn có nhiều ngày vui hơn ngày buồn.”, “Tuần của bạn có cả ngày vui lẫn ngày buồn.” hoặc “Tuần của bạn có nhiều ngày buồn hơn ngày vui.”
 - **Một khoảnh khắc trong tuần đó,** nếu bạn đã gắn sao, kèm ngày. Chạm vào để mở bài viết.
 
 Tuần của bạn dành cho mọi người{pending:plus|app_plus}, dù có Plus hay không{/pending}. Đây không phải lời khuyên hay chẩn đoán.{/pending}

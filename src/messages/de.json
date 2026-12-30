@@ -603,6 +603,7 @@
     "yourWeekLookMoreGood": "Deine Woche hatte mehr gute als schlechte Tage.",
     "yourWeekLookSteady": "Deine Woche war meist ausgeglichen.",
     "yourWeekLookMixed": "Deine Woche hatte gute und schlechte Tage.",
+    "yourWeekLookMoreLow": "Deine Woche hatte mehr schlechte als gute Tage.",
     "yourWeekMoment": "Ein Moment aus dieser Woche: {date}",
     "yourWeekCaption": "Das zeigt vielleicht, was oft zusammen auftritt, aber nicht, was was auslöst.",
     "pairTag": "„{tag}“",

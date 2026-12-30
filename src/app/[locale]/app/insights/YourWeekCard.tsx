@@ -11,6 +11,7 @@ const TEXT = {
   lookMoreGood: "yourWeekLookMoreGood",
   lookSteady: "yourWeekLookSteady",
   lookMixed: "yourWeekLookMixed",
+  lookMoreLow: "yourWeekLookMoreLow",
 } as const;
 
 // Your week (specs/your-week.md): the rules are lib/journal/yourWeek. Server-rendered

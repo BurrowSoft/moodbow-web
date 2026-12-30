@@ -603,6 +603,7 @@
     "yourWeekLookMoreGood": "Your week had more good days than low ones.",
     "yourWeekLookSteady": "Your week was mostly steady.",
     "yourWeekLookMixed": "Your week had good days and low ones.",
+    "yourWeekLookMoreLow": "Your week had more low days than good ones.",
     "yourWeekMoment": "A moment from that week: {date}",
     "yourWeekCaption": "This may show what tends to go together, not what causes what.",
     "pairTag": "“{tag}”",

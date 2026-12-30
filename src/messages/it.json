@@ -603,6 +603,7 @@
     "yourWeekLookMoreGood": "La tua settimana ha avuto più giorni buoni che difficili.",
     "yourWeekLookSteady": "La tua settimana è stata per lo più stabile.",
     "yourWeekLookMixed": "La tua settimana ha avuto giorni buoni e giorni difficili.",
+    "yourWeekLookMoreLow": "La tua settimana ha avuto più giorni difficili che buoni.",
     "yourWeekMoment": "Un momento di quella settimana: {date}",
     "yourWeekCaption": "Può mostrare cosa tende a capitare insieme, non quale sia la causa.",
     "pairTag": "«{tag}»",

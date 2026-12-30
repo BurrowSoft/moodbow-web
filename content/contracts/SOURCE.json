@@ -3,6 +3,9 @@
   "path": "supabase/contracts",
   "commit": "1c11d03994a2a802ddb231d7a7c70b15bcd41324",
   "held": {},
+  "ahead": [
+    "your-week.json"
+  ],
   "sha256": {
     "ai-plan.json": "960667ccb339bd8c258b077cd62a509222a4fd5ce95cfa35b100a3d9f6412ea2",
     "appointment.json": "6a6f28ce4cda2f2e6c493567a15669b7b73490a01626e2f74be7f4e20ebf464d",
@@ -39,6 +42,6 @@
     "what-lifts-me.json": "292e98a39567b1cd196ab0187b0630a0d0bff332e4f4c7f24c2efeff52f2b9c9",
     "year-card.json": "afb30fa31ad96fba5c35958cdc97cd2130441c07d29b8d6e0cc12866bac4c031",
     "year-review.json": "78e540756c14f6132dbcef7f70fbf6c87db5856d0fca879040514c04c2a1c33b",
-    "your-week.json": "9d24a03219a4ecc04d929f98ec6182524d120a5114e520d93e16073620453908"
+    "your-week.json": "92ef2f534eaa231717d623d04c71d35e59e35cb476cc398a538247f18b5d6538"
   }
 }
