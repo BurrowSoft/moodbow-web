@@ -435,7 +435,8 @@ describe("the What changed block's date", () => {
       expect(at(true).split(withTone), `${rest}`).toHaveLength(2);
       expect(at(true), `${rest}`).not.toContain(today);
     }
-    expect(words(renderLegal(text, undefined, null).html)).toContain(conditionMet("bo-tone-live") ? withTone : today);
+    // As it is today, but for app_paw_extras: with it the sentence is another one (its own test is below).
+    expect(words(renderLegal(text, (id) => id !== "app_paw_extras" && isPendingMet(id), null).html)).toContain(conditionMet("bo-tone-live") ? withTone : today);
   });
 
   it("writes the day as the legal text writes dates, in the text's own language", () => {
@@ -541,7 +542,8 @@ describe("the privacy lines that wait for their feature", () => {
         expect(at(false).split(off), `${id}, the rest ${rest}: ${off}`).toHaveLength(2);
         expect(at(true), `${id}, the rest ${rest}: ${off}`).not.toContain(off);
       }
-      expect(words(renderLegal(text, undefined, null).html).includes(on), `today: ${on}`).toBe(isPendingMet(id));
+      // As it is today, but for app_paw_extras, which words the paws line anew.
+      expect(words(renderLegal(text, (one) => one !== "app_paw_extras" && isPendingMet(one), null).html).includes(on), `today: ${on}`).toBe(isPendingMet(id));
     }
   });
 
