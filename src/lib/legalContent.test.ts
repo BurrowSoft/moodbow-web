@@ -340,7 +340,7 @@ describe("the What changed block's date", () => {
     .replace(/^\*\*What changed on 29 December 2026:\*\* we may email you news.*\r?\n\r?\n/m, "");
   // The AI notice (UX, 23 Nov): What changed is the AI one now, and shows with ai-live (Plus's went with it).
   // The release's notes have their own day in the text and their own tests below, so they're left out here.
-  const LATER = ["bo_tone_live", "app_pet_room", "app_bo_pictures", "entry_pictures_live", "letter_pictures_live", "app_my_year"];
+  const LATER = ["bo_tone_live", "app_pet_room", "app_bo_pictures", "entry_pictures_live", "letter_pictures_live", "app_my_year", "app_paw_extras", "paw_shop_live"];
   const earlier = (id: string) => !LATER.includes(id) && isPendingMet(id);
   const aiMet = (id: string) => id === "ai_live" || earlier(id);
   const aiUnmet = (id: string) => id !== "ai_live" && earlier(id);
@@ -429,7 +429,7 @@ describe("the What changed block's date", () => {
     const [today, withTone] = TO_BO[language];
     // Whatever else is live: nothing, or everything.
     for (const rest of [false, true]) {
-      const at = (tone: boolean) => words(renderLegal(text, (id) => (id === "bo_tone_live" ? tone : rest), null).html);
+      const at = (tone: boolean) => words(renderLegal(text, (id) => (id === "bo_tone_live" ? tone : id === "app_paw_extras" ? false : rest), null).html);
       expect(at(false).split(today), `${rest}`).toHaveLength(2);
       expect(at(false), `${rest}`).not.toContain(withTone);
       expect(at(true).split(withTone), `${rest}`).toHaveLength(2);
@@ -516,7 +516,7 @@ describe("the privacy lines that wait for their feature", () => {
       { id: "app_my_year", on: "If you let a goal go, it's deleted together with its days. Everything is deleted when you delete your account." },
     ],
     es: [
-      { id: "app_pet_room", on: "las mascotas que conseguiste con patitas, los colores y las cosas que conseguiste para ellas, y tus patitas:", off: "las mascotas que conseguiste con patitas, y tus patitas:" },
+      { id: "app_pet_room", on: "las mascotas que conseguiste con patas, los colores y las cosas que conseguiste para ellas, y tus patas:", off: "las mascotas que conseguiste con patas, y tus patas:" },
       { id: "app_pet_room", on: "los corazones que pones en los mensajes, la respuesta de tu tienda de apps sobre si tienes 18 años o más, si la da, qué colores y cosas llevan tus mascotas" },
       { id: "app_bo_pictures", on: ", las copias que tu teléfono guarda de las fotos que enviaste a Bo (§4)" },
       {
@@ -534,7 +534,7 @@ describe("the privacy lines that wait for their feature", () => {
     for (const { id, on, off } of PIECES[language]) {
       // Whatever else is live: nothing, or everything.
       for (const rest of [false, true]) {
-        const at = (met: boolean) => words(renderLegal(text, (one) => (one === id ? met : rest), null).html);
+        const at = (met: boolean) => words(renderLegal(text, (one) => (one === id ? met : one === "app_paw_extras" ? false : rest), null).html);
         expect(at(true).split(on), `${id}, the rest ${rest}: ${on}`).toHaveLength(2);
         expect(at(false), `${id}, the rest ${rest}: ${on}`).not.toContain(on);
         if (!off) continue;
@@ -609,7 +609,7 @@ describe("the health data policy", () => {
     const today = "with parts of your conversation, your pet's name and your language. If you also turn on";
     const withTone = "with parts of your conversation, your pet's name, your language and, with Moodbow Plus, the tone you chose. If you also turn on";
     for (const rest of [false, true]) {
-      const tone = (met: boolean) => at((id) => (id === "bo_tone_live" ? met : rest));
+      const tone = (met: boolean) => at((id) => (id === "bo_tone_live" ? met : id === "app_paw_extras" ? false : rest));
       expect(tone(false).split(today)).toHaveLength(2);
       expect(tone(false)).not.toContain("the tone you chose");
       expect(tone(true).split(withTone)).toHaveLength(2);
@@ -717,7 +717,7 @@ describe("what the newest app adds to the policy", () => {
     }
   });
 
-  it("the health data policy names them too, once each, and has the same day as the privacy policy", () => {
+  it("the health data policy names them too, once each; each page's own day is its newest note's", () => {
     for (const on of [true, false]) {
       const page = words(renderLegal(legalSource("consumer-health-data", "en"), () => on, null).html);
       for (const part of [
@@ -729,13 +729,13 @@ describe("what the newest app adds to the policy", () => {
       ]) expect(times(page, part), `${on}: ${part}`).toBe(1);
       expect(page).not.toContain("The tags you add to a check-in.");
     }
-    // The page's own day and its newest note's, on both pages: one day.
-    const days = (["privacy", "consumer-health-data"] as const).flatMap((slug) => {
+    // A switch may change only one of the two pages, so each has its own day.
+    for (const slug of ["privacy", "consumer-health-data"] as const) {
       const text = legalSource(slug, "en");
-      return [text.match(/^Last updated: (.+)$/m)?.[1], text.match(/\*\*What changed on (\d{1,2} [A-Z][a-z]+ \d{4}):\*\*/)?.[1]];
-    });
-    expect(days[0]).toBeDefined();
-    expect(new Set(days).size).toBe(1);
+      const updated = text.match(/^Last updated: (.+)$/m)?.[1];
+      expect(updated, slug).toBeDefined();
+      expect(text.match(/\*\*What changed on (\d{1,2} [A-Z][a-z]+ \d{4}):\*\*/)?.[1], slug).toBe(updated);
+    }
   });
 });
 
@@ -743,13 +743,16 @@ describe("what the newest app adds to the policy", () => {
 // newest note as the policy's own. A switch turned on without its note is red here.
 describe("the release's switches and their dated notes", () => {
   const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("").split("&#39;").join("'");
-  const NOTES: { id: string; en: string; es: string }[] = [
+  const NOTES: { id: string; en: string; es: string; joined?: { en: string; es: string } }[] = [
     { id: "bo_tone_live", en: "with Moodbow Plus, your pet now talks to you", es: "con Moodbow Plus, tu mascota ahora te habla" },
     { id: "app_pet_room", en: "you can now get colours and things", es: "ahora puedes conseguir colores y cosas" },
     { id: "app_bo_pictures", en: "you can now send your pet a picture", es: "ahora puedes enviar una foto a tu mascota" },
     { id: "entry_pictures_live", en: "you can now add pictures to any entry", es: "ahora puedes añadir fotos a cualquier entrada" },
     { id: "letter_pictures_live", en: "you can now add pictures to your letters", es: "ahora puedes añadir fotos a tus cartas" },
     { id: "app_my_year", en: "the app now has goals for the year", es: "la app ahora tiene metas del año" },
+    { id: "app_paw_extras", en: "you can also use paws for scenarios", es: "también puedes usar patas para escenarios" },
+    // Joined: how it starts when it shares its day, and so its paragraph, with the note above.
+    { id: "paw_shop_live", en: "you can now buy paws in the app", es: "ahora puedes comprar patas en la app", joined: { en: "you can now also buy paws in the app", es: "ahora también puedes comprar patas en la app" } },
   ];
   const DATED = { en: /<strong>What changed on (\d{1,2} [A-Z][a-z]+ \d{4}):<\/strong>/, es: /<strong>Qué ha cambiado el (\d{1,2} de [a-z]+ de \d{4}):<\/strong>/ };
   const UPDATED = { en: "Last updated: ", es: "Última actualización: " };
@@ -758,7 +761,8 @@ describe("the release's switches and their dated notes", () => {
     const today = words(renderLegal(text, undefined, null).html);
     for (const note of NOTES) {
       // The first sentence of a day starts small after the colon, the next ones with a capital.
-      const said = (html: string) => html.toLowerCase().split(note[language].toLowerCase()).length - 1;
+      const starts = [note[language], ...(note.joined ? [note.joined[language]] : [])];
+      const said = (html: string) => starts.reduce((n, start) => n + html.toLowerCase().split(start.toLowerCase()).length - 1, 0);
       expect(said(text), `${note.id} in the file`).toBe(isPendingMet(note.id) ? 1 : 0);
       expect(said(today), `${note.id} on the page`).toBe(isPendingMet(note.id) ? 1 : 0);
       if (!isPendingMet(note.id)) continue;
@@ -772,5 +776,59 @@ describe("the release's switches and their dated notes", () => {
     const newest = today.match(DATED[language])?.[1];
     expect(newest).toBeDefined();
     expect(today).toContain(`${UPDATED[language]}${newest}`);
+  });
+});
+
+// Paws: what they get in the app (app_paw_extras) and buying them (paw_shop_live), each only with its own switch.
+describe("paws in the terms and the policy", () => {
+  const words = (html: string) => html.split('<span class="whole-name">').join("").split("</span>").join("").split("&#39;").join("'");
+  const page = (slug: "privacy" | "terms" | "consumer-health-data", language: string, extras: boolean, shop: boolean, rest: boolean) =>
+    words(renderLegal(legalSource(slug, language), (id) => (id === "app_paw_extras" ? extras : id === "paw_shop_live" ? shop : rest || id === "bo_tone_live" || id === "comeback_count_live" || id === "plus"), null).html);
+  const times = (html: string, part: string) => html.split(part).length - 1;
+  const EXTRAS = {
+    en: ["what you've got with paws, such as pets, colours, things, scenarios, themes, feelings and tones, and your paws:", "your language and the tone you chose, if you have tones, goes to Anthropic so Bo can reply"],
+    es: ["lo que conseguiste con patas, como mascotas, colores, cosas, escenarios, temas, emociones y tonos, y tus patas:", "tu idioma y el tono que elegiste, si tienes los tonos, va a Anthropic para que Bo pueda responder"],
+  };
+  const SHOP = {
+    en: ["<strong>Paw purchases:</strong> if you buy paws, Google Play handles the payment", "used and kept, bought and refunded, for how much", "Payments for Moodbow Plus and paws", "Payment records kept by Stripe, Google Play or the App Store, and Google Play's records of the paws you bought, follow their own rules", "The totals of each day, such as how many packs were sold, stay"],
+    es: ["<strong>Compras de patas:</strong> si compras patas, Google Play se encarga del pago", "se usan y se guardan, cuántas se compran y se reembolsan, por cuánto dinero", "Pagos de Moodbow Plus y de patas", "Los registros de pago que guardan Stripe, Google Play o el App Store, y los que guarda Google Play de las patas que compraste, siguen sus propias reglas", "Los totales de cada día, como cuántos paquetes se vendieron, se conservan"],
+  };
+  const TERMS = { en: ["Paws</h2>", "<strong>Buying paws.</strong>", "<strong>Refunds.</strong> Within 14 days of buying a pack"], es: ["Patas</h2>", "<strong>Comprar patas.</strong>", "<strong>Reembolsos.</strong> En los 14 días siguientes a la compra de un paquete"] };
+
+  for (const language of ["en", "es"] as const) {
+    it.each([false, true])(`${language}: each line once with its switch, and not before (the rest %s)`, (rest) => {
+      for (const [extras, shop] of [[false, false], [true, false], [true, true]]) {
+        const privacy = page("privacy", language, extras, shop, rest);
+        for (const part of EXTRAS[language]) expect(times(privacy, part), `${extras}: ${part}`).toBe(extras ? 1 : 0);
+        for (const part of SHOP[language]) expect(times(privacy, part), `${shop}: ${part}`).toBe(shop ? 1 : 0);
+        const terms = page("terms", language, extras, shop, rest);
+        for (const part of TERMS[language]) expect(times(terms, part), `${shop}: ${part}`).toBe(shop ? 1 : 0);
+      }
+    });
+
+    it(`${language}: the paws line names bought ones only with the shop`, () => {
+      const bought = language === "en" ? "one for each day you check in, the ones you bought, and the ones you've used." : "una por cada día en que haces un registro, las que compraste y las que usaste.";
+      const free = language === "en" ? "one for each day you check in, and the ones you've used." : "una por cada día en que haces un registro, y las que usaste.";
+      const now = language === "en" ? free : "una por cada día en que haces un registro y las que usaste.";
+      expect(times(page("privacy", language, true, true, true), bought)).toBe(1);
+      expect(times(page("privacy", language, true, false, true), now)).toBe(1);
+      expect(times(page("privacy", language, false, false, true), free)).toBe(1);
+    });
+  }
+
+  it.each(["en", "es"] as const)("%s: what paws are used for is in the counts with either switch, said once", (language) => {
+    const [alone, withShop, none] = language === "en"
+      ? ["used and kept, and what they're used for; and how many accounts", "for how much, what they're used for and where in the app the shop is opened; and how many accounts", "used and kept; and how many accounts"]
+      : ["se usan y se guardan, y en qué se usan; y cuántas cuentas", "por cuánto dinero, en qué se usan y desde qué parte de la app se abre la tienda; y cuántas cuentas", "se usan y se guardan; y cuántas cuentas"];
+    for (const [extras, shop, now] of [[false, false, none], [true, false, alone], [true, true, withShop]] as const) {
+      const privacy = page("privacy", language, extras, shop, true);
+      for (const part of [none, alone, withShop]) expect(times(privacy, part), `${extras} ${shop}: ${part}`).toBe(part === now ? 1 : 0);
+    }
+  });
+
+  it("the health data policy says the tone goes too, for whoever has the tones", () => {
+    const line = "your pet's name, your language and the tone you chose, if you have tones. If you also turn on";
+    expect(times(page("consumer-health-data", "en", true, false, true), line)).toBe(1);
+    expect(times(page("consumer-health-data", "en", false, false, true), line)).toBe(0);
   });
 });

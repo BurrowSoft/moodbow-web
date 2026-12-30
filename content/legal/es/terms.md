@@ -1,7 +1,7 @@
 <!--
   Spanish of content/legal/en/terms.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 71cafe66f4e89c55cf9998246d69dda04709aa082d518aa5dce5b223837155a2
+  en-sha256: 63dd91e4c3906d708ec72e98ff2a52f9c0a81c39aa3bf8016a1dae08bf5aebc7
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
@@ -61,6 +61,23 @@ El diario (escribir, registros, la cronología, la ayuda y la exportación) es g
 **Compras en las tiendas.** Si te suscribes en Google Play o el App Store, esa tienda también gestiona el cobro, la renovación y la cancelación según sus propias condiciones.
 
 **Si dejamos de ofrecer Plus,** la conservas hasta el final del periodo que has pagado.
+{/pending}
+
+{pending:paw_shop_live}
+### Patas
+Las patas sirven para conseguir mascotas y extras en la app. Ganas 1 pata por cada día en que haces un registro, y en la app de Moodbow descargada de Google Play también puedes comprarlas. Nunca necesitas comprar patas para usar el diario.
+
+**Comprar patas.** Un paquete se paga una sola vez; no es una suscripción. Ves el precio en tu moneda antes de pagar. Incluye el IVA u otros impuestos sobre las ventas cuando la ley lo exige. Google Play cobra el pago, y las patas se añaden a tu cuenta cuando el pago se confirma.
+
+**Usar patas.** La app muestra cuántas patas cuesta algo antes de que lo consigas. Lo que conseguiste sigue siendo tuyo mientras tengas tu cuenta. Si cambiamos lo que cuesta algo, no afecta a lo que ya tienes. Lo que solo tenías con Moodbow Plus se vuelve a bloquear cuando Plus termina; lo que conseguiste con patas se queda. Las patas no caducan. No tienen valor en dinero y no se pueden vender ni pasar a otra cuenta.
+
+**Reembolsos.** En los 14 días siguientes a la compra de un paquete, puedes pedir que te devolvamos su precio completo si no has usado sus patas: escribe a support@moodbow.com. Primero se usan las patas que conseguiste gratis, así que un paquete cuenta como no usado mientras te queden al menos tantas patas compradas como las que te dio. Si vives en la UE o en el Reino Unido, esto también cubre tu derecho legal a desistir del contrato en 14 días. Pasado ese plazo, o si ya usaste las patas, los paquetes no se reembolsan, salvo que la ley o las normas de reembolso de Google Play digan otra cosa. Cuando se reembolsa un paquete, se retiran las patas de ese paquete que no usaste; lo que ya conseguiste sigue siendo tuyo. Tras un segundo reembolso de patas ya usadas, podemos dejar de vender paquetes a esa cuenta.
+
+**Sin correo.** Si usas Moodbow sin correo, tus patas y lo que conseguiste con ellas están solo en este teléfono. Añade un correo para conservarlas.
+
+**Eliminar tu cuenta.** Tus patas y todo lo que conseguiste con ellas se eliminan con tu cuenta, y no podemos recuperarlas. Si quieres un reembolso, pídelo antes de eliminar tu cuenta.
+
+**Si dejamos de ofrecer patas,** te avisaremos al menos 30 días antes, para que puedas usar las que tienes. Lo que conseguiste con ellas sigue siendo tuyo.
 {/pending}
 
 ### Finalización
