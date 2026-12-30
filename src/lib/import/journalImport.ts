@@ -136,7 +136,8 @@ export function htmlToText(html: string): string {
 type Extras = Omit<ImportDay, "date" | "mood">;
 type Row = { date: string; time: string | null; mood: Mood | null; extras: Extras; body: string; isMoment: boolean; order: number; tags: string[]; checks: DayCheckCell[] };
 
-// Every check-in of the file. Our export's check_ins cell says them all; any other day has one, its latest row with a mood.
+// Every check-in of the file. Our export's check_ins cell says them all; a Daylio day has every row with a mood,
+// any other day one, its latest.
 function checksOf(kept: readonly Row[], generic: boolean): ImportCheck[] {
   const byDay = new Map<string, Row[]>();
   for (const r of kept) if (r.mood !== null) byDay.set(r.date, [...(byDay.get(r.date) ?? []), r]);
@@ -151,7 +152,7 @@ function checksOf(kept: readonly Row[], generic: boolean): ImportCheck[] {
   for (const [date, rows] of byDay) {
     const ours = rows.find((r) => r.checks.length > 0);
     if (ours) ours.checks.forEach((c, order) => add({ date, time: c.time, mood: c.mood, tags: tagsOfCell(ours.tags, c), order, dayMood: ours.mood! }));
-    else for (const r of rows.slice(-1)) add({ date, time: r.time, mood: r.mood!, tags: r.tags, order: r.order, ...(generic ? { wholeDay: true as const } : {}) });
+    else for (const r of generic ? rows.slice(-1) : rows) add({ date, time: r.time, mood: r.mood!, tags: r.tags, order: r.order, ...(generic ? { wholeDay: true as const } : {}) });
   }
   return out;
 }

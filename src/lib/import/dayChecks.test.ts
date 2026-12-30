@@ -39,6 +39,13 @@ describe("the check-ins of a file", () => {
     expect(await importCheckId(UID, { date: DATE, time: null, mood: 2, dup: 1 })).toBe("67056cbb-b44a-5d16-9630-eae40db2403b");
   });
 
+  it("Daylio: every row with a mood, in the day's order, with its own activities", async () => {
+    const rows = ["21:40,good,Walk,,", "08:10,bad,Work | Family,,slept badly", "13:05,meh,,,", "15:00,,Read,,only a note"];
+    const checks = await read(["full_date,date,weekday,time,mood,activities,note_title,note", ...rows.map((r) => `${DATE},Oct 1,Thursday,${r}`)].join("\n"));
+    expect(checks.map(short)).toEqual(["08:10 2 Work+Family", "13:05 3", "21:40 4 Walk"]);
+    expect(checks.some((c) => c.wholeDay)).toBe(false);
+  });
+
   it("any other file: the day's last row with a mood, for the whole day", async () => {
     const checks = await read(`date,mood,note\n${DATE},2,a\n${DATE},4,b\n${DATE},,c`);
     expect(checks.map(short)).toEqual(["- 4"]);
