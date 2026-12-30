@@ -143,7 +143,9 @@ export function ImportData({ uid, today, dateLocaleTag, tags = false }: { uid: s
       const counts = await answerTo(existingNoteCounts([...new Set(plan.entries.map((e) => e.date))]));
       if (counts.status !== "ok") throw new Error("counts");
       ({ keep: kept, dropped } = await dropExistingNotes(plan.entries, new Map(counts.counts)));
-      several = plan.days.length > 0 && (await answerTo(severalCheckIns()));
+      const answer = plan.days.length > 0 && (await answerTo(severalCheckIns()));
+      if (answer === "error") throw new Error("several");
+      several = answer;
     } catch (e) {
       if (typeof (e as { digest?: unknown })?.digest === "string") throw e; // a redirect (signed out)
       text.current = null;

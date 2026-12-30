@@ -89,12 +89,14 @@ export async function importCheckIns(days: ImportCheckIn[]): Promise<ImportBatch
 }
 
 // Whether a day can have several check-ins: the server's word, the same one the app reads (get_app_config, many_checkins).
-// Only a true is on. Asked once per import; no answer, or an older server, is off: then a day has one, as before.
-export async function severalCheckIns(): Promise<boolean> {
+// Only a true is on; an answer without it (an older server) is off: then a day has one, as before. Asked once per import.
+// "error": no answer. Never taken for off: a day saved as one check-in keeps it, and the file again doesn't mend that.
+export async function severalCheckIns(): Promise<boolean | "error"> {
   const ctx = await signedIn();
-  if (!ctx) return false;
+  if (!ctx) return "error";
   const { data, error } = await ctx.supabase.rpc("get_app_config", { p_platform: "android" });
-  return !error && (data as { many_checkins?: unknown } | null)?.many_checkins === true;
+  if (error) return "error";
+  return (data as { many_checkins?: unknown } | null)?.many_checkins === true;
 }
 
 // Days with their check-ins, one by one as the person would add them (check_in_add); what a day has stays as it is.

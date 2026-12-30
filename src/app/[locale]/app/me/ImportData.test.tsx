@@ -464,6 +464,15 @@ describe("ImportData: a day can have several check-ins", () => {
     expect(importCheckIns).not.toHaveBeenCalled();
   });
 
+  it("the question fails: the import stops before anything is written, and can be started again", async () => {
+    severalCheckIns.mockResolvedValue("error");
+    await go(`${OURS}2026-10-01,3,,,A walk,08:10 2 | 13:05 3 | 21:40 5\n`);
+    expect(screen.getByTestId("import-failed")).toBeInTheDocument();
+    expect(importCheckIns).not.toHaveBeenCalled();
+    expect(importDayChecks).not.toHaveBeenCalled();
+    expect(importEntries).not.toHaveBeenCalled();
+  });
+
   it("at most 100 check-ins a call, a day never split", async () => {
     severalCheckIns.mockResolvedValue(true);
     const cell = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, "0")}:30 3`).join(" | ");

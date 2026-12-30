@@ -274,18 +274,21 @@ describe("importDayChecks: a day's check-ins, one by one", () => {
     expect(rpc).not.toHaveBeenCalled();
   });
 
-  it("severalCheckIns: only the server's true is on", async () => {
+  it("severalCheckIns: only the server's true is on; a failed question is never 'off'", async () => {
     for (const [answer, on] of [
       [{ data: { many_checkins: true }, error: null }, true],
       [{ data: { many_checkins: "true" }, error: null }, false],
       [{ data: { many_checkins: false }, error: null }, false],
       [{ data: { min_version: "3.0.0" }, error: null }, false],
       [{ data: null, error: null }, false],
-      [{ data: { many_checkins: true }, error: { message: "x" } }, false],
+      [{ data: { many_checkins: true }, error: { message: "x" } }, "error"],
+      [{ data: null, error: { message: "x" } }, "error"],
     ] as const) {
       rpc.mockResolvedValueOnce(answer);
       expect(await severalCheckIns()).toBe(on);
     }
     expect(rpc).toHaveBeenCalledWith("get_app_config", { p_platform: "android" });
+    noClient = true;
+    expect(await severalCheckIns()).toBe("error");
   });
 });
