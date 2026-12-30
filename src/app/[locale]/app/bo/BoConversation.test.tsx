@@ -2,10 +2,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
-import { boCardMayOpen, type BoMessage } from "@/lib/journal/bo";
+import type { BoMessage } from "@/lib/journal/bo";
 import { BoConversation } from "./BoConversation";
-import { BoLateCard } from "./BoLateCard";
 
 const prepare = vi.fn(async (_file: File): Promise<unknown> => ({ ok: true, blob: new Blob(["jpeg"]), base64: "QUJD", width: 10, height: 10 }));
 vi.mock("@/lib/journal/boPicture", () => ({ BO_PICTURE_ACCEPT: "image/jpeg", preparePicture: (file: File) => prepare(file) }));
@@ -28,8 +26,12 @@ vi.mock("@/i18n/navigation", () => ({
 // yet (#182), so these prove the screen's side of supabase/contracts/bo.md only.
 const b = messages.bo;
 const ok = { status: "ok", available: true, pictures: false, maxChars: 2000 };
-const reply = (over: object = {}) => ({ status: "ok", reply: "A reply", showHelp: false, openCard: false, showNotice: false, conversationFull: false, ...over });
-const flagged = CRISIS_KEYWORDS?.languages.en.phrases[0] as string;
+const reply = (over: object = {}) => ({ status: "ok", reply: "A reply", openCard: false, showNotice: false, conversationFull: false, ...over });
+// The word check stands in here: what's tested is what the chat does with its answer, and which text it gives it.
+const flagged = "Tall trees by the lake";
+const flagsCrisis = vi.fn((text: string, _keywords: unknown) => text.includes("Tall trees"));
+vi.mock("@/lib/safety/crisis", () => ({ flagsCrisis: (text: string, keywords: unknown) => flagsCrisis(text, keywords) }));
+const card = () => screen.queryByTestId("safety-card");
 
 let answers: unknown[];
 let statusAnswer: unknown;
@@ -62,7 +64,7 @@ afterEach(() => {
 async function open(initial: BoMessage[] = [], consented = true, picturesAllowed = false) {
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <BoConversation uid="u1" initial={initial} country="NZ" healthData consented={consented} picturesAllowed={picturesAllowed} />
+      <BoConversation initial={initial} country="NZ" healthData consented={consented} picturesAllowed={picturesAllowed} />
     </NextIntlClientProvider>,
   );
   await waitFor(() => expect(calls.some((c) => c.action === "status")).toBe(true));
@@ -77,55 +79,47 @@ const send = async () => {
 const sends = () => calls.filter((c) => c.action === "send");
 
 describe("BoConversation", () => {
-  it("empty: the first line, the small line and the help button; a kept conversation instead of the first line", async () => {
+  it("empty: the first line and the small line; a kept conversation instead of the first line", async () => {
     await open();
     expect(screen.getByText(b.firstLine)).toBeInTheDocument();
     expect(screen.getByTestId("bo-help")).toHaveAttribute("href", "/help/bo");
-    expect(screen.getByTestId("bo-get-help")).toHaveTextContent(messages.me.meGetHelpNow);
     cleanup();
     await open([{ id: "1", author: "person", body: "Hello" }]);
     expect(screen.queryByText(b.firstLine)).toBeNull();
     expect(screen.getByText("Hello")).toBeInTheDocument();
   });
 
-  it("the line and help stay in the header; the page marks itself and carries the health data link, as the footer goes", async () => {
+  it("the line stays in the header; the page marks itself and carries the health data link, as the footer goes", async () => {
     await open();
     const header = screen.getByTestId("bo-header");
     expect(header).toHaveTextContent(b.screenLine);
-    expect(header).toContainElement(screen.getByTestId("bo-get-help"));
     expect(document.documentElement.dataset.boScreen).toBe("");
     expect(screen.getByTestId("bo-health-data")).toHaveTextContent(messages.common.consumerHealthData);
     cleanup();
     expect(document.documentElement.dataset.boScreen).toBeUndefined();
   });
 
-  it("a header past a quarter of the window stops being pinned, and a row holds the line and help", async () => {
+  it("a header past a quarter of the window stops being pinned, and a row holds the line", async () => {
     const height = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(500);
     await open();
     expect(screen.getByTestId("bo-header")).not.toHaveClass("sticky");
-    expect(screen.getByTestId("bo-get-help")).toBeInTheDocument();
-    expect(screen.getByTestId("bo-get-help-end")).toBeInTheDocument();
     expect(screen.getByTestId("bo-end-row")).toHaveClass("sticky");
     expect(screen.getByTestId("bo-end-line")).toHaveTextContent(b.screenLine);
     cleanup();
     height.mockReturnValue(60);
     await open();
     expect(screen.getByTestId("bo-header")).toHaveClass("sticky");
-    expect(screen.queryByTestId("bo-get-help-end")).toBeNull();
     height.mockRestore();
   });
 
-  it("with the phone's keyboard up: the line and help sit just above the box, and nothing's pinned", async () => {
+  it("with the phone's keyboard up: the line sits just above the box, and nothing's pinned", async () => {
     keyboard = true;
     await open();
     const row = screen.getByTestId("bo-typing-row");
     expect(row).toHaveTextContent(b.screenLine);
-    expect(row).toContainElement(screen.getByTestId("bo-get-help-typing"));
     expect(row.compareDocumentPosition(screen.getByTestId("bo-text")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByTestId("bo-header")).not.toHaveClass("sticky");
     expect(screen.queryByTestId("bo-end-row")).toBeNull();
-    fireEvent.click(screen.getByTestId("bo-get-help-typing"));
-    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
   });
 
   it("with the keyboard up: two rows, a shorter box, and Send beside it", async () => {
@@ -168,7 +162,6 @@ describe("BoConversation", () => {
     await send();
     expect(screen.getByTestId("bo-problem")).toHaveTextContent(b.failed);
     expect(screen.getByTestId("bo-text")).toHaveValue("Hello");
-    expect(screen.getByTestId("bo-get-help")).toBeInTheDocument();
     fireEvent.click(screen.getByTestId("bo-retry"));
     await act(async () => {});
     expect(sends()[1].client_key).toBe(sends()[0].client_key);
@@ -181,7 +174,7 @@ describe("BoConversation", () => {
     expect(sends()[3].client_key).not.toBe(sends()[2].client_key);
   });
 
-  it("no answer: the client's own text, with Try again and help", async () => {
+  it("no answer: the client's own text, with Try again", async () => {
     await open();
     answers.push("throw");
     type("Hello");
@@ -198,7 +191,7 @@ describe("BoConversation", () => {
     ["bo_off", b.boOff],
     ["bo_unavailable", b.notAvailableNow],
     ["needs_email", b.notAvailableNow],
-  ])("%s closes the box and keeps help", async (code, line) => {
+  ])("%s closes the box", async (code, line) => {
     await open();
     answers.push({ status: "error", code });
     type("Hello");
@@ -206,36 +199,33 @@ describe("BoConversation", () => {
     expect(screen.getByTestId("bo-problem")).toHaveTextContent(line);
     expect(screen.queryByTestId("bo-text")).toBeNull();
     expect(screen.queryByTestId("bo-retry")).toBeNull();
-    expect(screen.getByTestId("bo-get-help")).toBeInTheDocument();
   });
 
-  it("region_unknown: the line and help, and Try again looks again, with the text still there", async () => {
+  it("region_unknown: the line, and Try again looks again, with the text still there", async () => {
     await open();
     answers.push({ status: "error", code: "region_unknown" });
     type("Hello");
     await send();
     expect(screen.getByTestId("bo-problem")).toHaveTextContent(b.regionUnknown);
     expect(screen.queryByTestId("bo-text")).toBeNull();
-    expect(screen.getByTestId("bo-get-help")).toBeInTheDocument();
     fireEvent.click(screen.getByTestId("bo-retry"));
     await act(async () => {});
     expect(screen.queryByTestId("bo-problem")).toBeNull();
     expect(screen.getByTestId("bo-text")).toHaveValue("Hello");
   });
 
-  it("the status call finds Bo off or unanswered, on opening: its line and help, no box", async () => {
+  it("the status call finds Bo off or unanswered, on opening: its line, no box", async () => {
     statusAnswer = { status: "error", code: "region_off" };
     await open();
     expect(screen.getByTestId("bo-problem")).toHaveTextContent(b.regionOff);
     expect(screen.queryByTestId("bo-text")).toBeNull();
-    expect(screen.getByTestId("bo-get-help")).toBeInTheDocument();
     cleanup();
     statusAnswer = { status: "no_answer" };
     await open();
     expect(screen.getByTestId("bo-problem")).toHaveTextContent(b.regionUnknown);
   });
 
-  it("known offline: no request, its line, help, and crisis words still open the card; Try again sends once back", async () => {
+  it("known offline: no request, its line, and a match still has its card; Try again sends once back", async () => {
     await open();
     const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
     type(flagged);
@@ -243,7 +233,6 @@ describe("BoConversation", () => {
     expect(sends()).toHaveLength(0);
     expect(screen.getByTestId("bo-problem")).toHaveTextContent(b.offline);
     expect(screen.getByTestId("safety-card")).toBeInTheDocument();
-    expect(screen.getByTestId("bo-get-help")).toBeInTheDocument();
     expect(screen.getByTestId("bo-text")).toHaveValue(flagged);
     online.mockReturnValue(true);
     answers.push(reply());
@@ -276,13 +265,12 @@ describe("BoConversation", () => {
     expect(screen.queryByTestId("bo-problem")).toBeNull();
   });
 
-  it("the day's limit: the kind line, with help", async () => {
+  it("the day's limit: the kind line", async () => {
     await open();
     answers.push({ status: "error", code: "daily_limit" });
     type("Hello");
     await send();
     expect(screen.getByTestId("bo-problem")).toHaveTextContent(b.dailyLimit);
-    expect(screen.getByTestId("bo-get-help")).toBeInTheDocument();
   });
 
   it("too long: says so and Send is off, with nothing sent", async () => {
@@ -293,50 +281,20 @@ describe("BoConversation", () => {
     expect(sends()).toHaveLength(0);
   });
 
-  it("crossing the limit with crisis words: the card opens, the text stays, nothing is sent", async () => {
-    await open();
-    const long = `${flagged} ${"x".repeat(2001)}`;
-    type(long);
-    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
-    expect(screen.getByTestId("bo-problem")).toHaveTextContent(b.tooLong);
-    expect(screen.getByTestId("bo-text")).toHaveValue(long);
-    expect(sends()).toHaveLength(0);
-  });
-
-  it("open_card opens the card; the message still sent", async () => {
-    await open();
-    answers.push(reply({ openCard: true }));
-    type("Hello");
-    await send();
-    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
-    expect(sends()).toHaveLength(1);
-  });
-
-  it("a flagged message opens the card and still sends", async () => {
-    await open();
-    answers.push(reply());
-    type(flagged);
-    await send();
-    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
-    expect(sends()).toHaveLength(1);
-  });
-
-  it("a full conversation says so, with help, and crisis words still open the card", async () => {
+  it("a full conversation says so, and a match still has its card", async () => {
     await open();
     answers.push(reply({ conversationFull: true }));
     type(flagged);
     await send();
     expect(screen.getByTestId("bo-full")).toHaveTextContent(b.conversationFull);
     expect(screen.getByTestId("safety-card")).toBeInTheDocument();
-    expect(screen.getByTestId("bo-get-help")).toBeInTheDocument();
   });
 
-  it("no consent yet: the consent instead of the box, with the line and help, and Not now goes back", async () => {
+  it("no consent yet: the consent instead of the box, with the line, and Not now goes back", async () => {
     await open([], false);
     expect(screen.getByTestId("bo-consent")).toBeInTheDocument();
     expect(screen.queryByTestId("bo-text")).toBeNull();
     expect(screen.getByTestId("bo-header")).toHaveTextContent(b.screenLine);
-    expect(screen.getByTestId("bo-get-help")).toBeInTheDocument();
     expect(screen.getByTestId("bo-consent-decline")).toHaveAttribute("href", "/app");
   });
 
@@ -365,33 +323,6 @@ describe("BoConversation", () => {
     await waitFor(() => expect(statuses()).toBe(2));
   });
 
-  it("help_country: status's verified country first on the card, Me's below; a reply's, none included, wins (app #228)", async () => {
-    statusAnswer = { ...ok, helpCountry: "TH" };
-    await open();
-    fireEvent.click(screen.getByTestId("bo-get-help"));
-    expect(screen.getByTestId("safety-country")).toHaveTextContent("Thailand");
-    expect(screen.getByTestId("safety-call-helpline")).toHaveAttribute("href", "tel:1323");
-    expect(screen.getByTestId("safety-also-country")).toHaveTextContent("New Zealand");
-    fireEvent.click(screen.getByTestId("safety-close"));
-    // This message was checked with no verified country: the server's line used Me's, so the card does.
-    answers.push(reply());
-    type("Hello");
-    await send();
-    fireEvent.click(screen.getByTestId("bo-get-help"));
-    expect(screen.queryByTestId("safety-also")).toBeNull();
-    expect(screen.getByTestId("safety-call-helpline")).toHaveAttribute("href", "tel:1737");
-  });
-
-  it("a card opened by a reply names the reply's country first", async () => {
-    await open();
-    answers.push(reply({ openCard: true, helpCountry: "TH" }));
-    type("Hello");
-    await send();
-    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
-    expect(screen.getByTestId("safety-country")).toHaveTextContent("Thailand");
-    expect(screen.getByTestId("safety-also-country")).toHaveTextContent("New Zealand");
-  });
-
   it("ai_consent_required on a send: the consent, and after a yes the text is still there", async () => {
     await open();
     answers.push({ status: "error", code: "ai_consent_required" });
@@ -409,7 +340,6 @@ describe("BoConversation", () => {
     await act(async () => {});
     expect(report).toHaveBeenLastCalledWith({ id: "11111111-1111-4111-8111-111111111111" });
     expect(screen.getByTestId("bo-report-done")).toHaveTextContent(b.reportScreen);
-    expect(screen.getByTestId("bo-get-help")).toBeInTheDocument();
     answers.push(reply());
     type("Hello");
     await send();
@@ -523,7 +453,7 @@ describe("BoConversation", () => {
       expect(sends()[1]).toHaveProperty("picture");
     });
 
-    it("the day's pictures used on a send: the line where attach was, said once, nothing to tap; help, and the text can still go", async () => {
+    it("the day's pictures used on a send: the line where attach was, said once, nothing to tap; the text can still go", async () => {
       await open([], true, true);
       await choose();
       answers.push({ status: "error", code: "picture_limit" });
@@ -536,7 +466,6 @@ describe("BoConversation", () => {
       expect(screen.queryByTestId("bo-picture-preview")).toBeNull();
       expect(screen.getByTestId("bo-text")).toHaveValue("Hello");
       expect(screen.getByTestId("bo-send")).toBeEnabled();
-      expect(screen.getByTestId("bo-get-help")).toBeInTheDocument();
     });
 
     it("status says the day's pictures are used (024): the line instead of attach; any other no stays silent", async () => {
@@ -574,7 +503,7 @@ describe("BoConversation", () => {
       expect(sends()[0]).not.toHaveProperty("picture");
     });
 
-    it("crisis words with a picture still open the card", async () => {
+    it("a match with a picture still has its card", async () => {
       await open([], true, true);
       await choose();
       answers.push(reply());
@@ -596,23 +525,6 @@ describe("BoConversation", () => {
       cleanup();
       expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:made-here");
     });
-  });
-
-  it("closing the card puts focus back in the box", async () => {
-    await open();
-    answers.push(reply({ openCard: true }));
-    type("Hello");
-    await send();
-    fireEvent.click(screen.getByTestId("safety-close"));
-    await new Promise((done) => requestAnimationFrame(done));
-    await act(async () => {});
-    expect(screen.getByTestId("bo-text")).toHaveFocus();
-  });
-
-  it("the card doesn't reopen within ten minutes, and does after", () => {
-    expect(boCardMayOpen(null, 1000)).toBe(true);
-    expect(boCardMayOpen(0, 10 * 60_000 - 1)).toBe(false);
-    expect(boCardMayOpen(0, 10 * 60_000)).toBe(true);
   });
 
   it("show_notice shows the notice, then says it was shown", async () => {
@@ -654,7 +566,7 @@ describe("BoConversation", () => {
 
   it("nothing about the text or a flag reaches browser storage", async () => {
     await open();
-    answers.push(reply({ openCard: true, showHelp: true }));
+    answers.push(reply({ openCard: true }));
     type("A marker in the box");
     expect(localStorage.length + sessionStorage.length).toBe(0);
     await send();
@@ -662,61 +574,201 @@ describe("BoConversation", () => {
   });
 });
 
-describe("BoConversation: the answer comes after they've left the chat (UX, 25 Dec; as the app)", () => {
-  const elsewhere = (uid = "u1") =>
-    render(
-      <NextIntlClientProvider locale="en" messages={messages}>
-        <BoLateCard uid={uid} country="NZ" />
-      </NextIntlClientProvider>,
-    );
-  // Sends, leaves for another page, and gives back how its answer comes.
-  const leave = async (text = "Hello") => {
+describe("BoConversation: the help card beside the message it's about (UX, 29 Dec)", () => {
+  // The way to help in any state of the chat: none but the card itself.
+  const buttons = () => document.querySelectorAll('[data-help-entry], a[href*="/help/get-help-now"]');
+
+  it("a match: the card is a part of the conversation at once, before the answer, not a dialog, with nothing to close", async () => {
+    await open();
+    let answer!: (r: object) => void;
+    answers.push(new Promise((resolve) => (answer = resolve)));
+    type(flagged);
+    expect(card()).toBeNull();
+    await send();
+    expect(card()).toBeInTheDocument();
+    expect(screen.getByRole("log")).toContainElement(card());
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByTestId("safety-close")).toBeNull();
+    expect(document.querySelector("[inert]")).toBeNull();
+    await act(async () => answer(reply()));
+    expect(card()).toBeInTheDocument();
+    expect(sends()).toHaveLength(1);
+  });
+
+  it("the check gets exactly the text that's sent", async () => {
+    await open();
+    answers.push(reply());
+    const text = "  Rain, then sun.\nA walk.  ";
+    type(text);
+    flagsCrisis.mockClear();
+    await send();
+    expect(sends()[0].text).toBe(text);
+    expect(flagsCrisis.mock.calls.map((c) => c[0])).toContain(text);
+    expect(card()).toBeNull();
+  });
+
+  it("gone with the next message, as that one is sent; what's typed meanwhile changes nothing", async () => {
+    await open();
+    answers.push(reply());
+    type(flagged);
+    await send();
+    type("A walk");
+    expect(card()).toBeInTheDocument();
+    let answer!: (r: object) => void;
+    answers.push(new Promise((resolve) => (answer = resolve)));
+    await send();
+    expect(card()).toBeNull();
+    await act(async () => answer(reply()));
+    expect(card()).toBeNull();
+  });
+
+  it("two in a row that match: a card beside each as it's the last, one at a time, with no wait between them", async () => {
+    await open();
+    for (const text of [flagged, `${flagged} again`]) {
+      answers.push(reply());
+      type(text);
+      await send();
+      expect(screen.getAllByTestId("safety-card")).toHaveLength(1);
+    }
+  });
+
+  it("the page says no and the server yes: the card is there, and gone with the next message", async () => {
+    await open();
+    answers.push(reply({ openCard: true }), reply());
+    type("Hello");
+    await send();
+    expect(card()).toBeInTheDocument();
+    type("Hello again");
+    await send();
+    expect(card()).toBeNull();
+  });
+
+  it("the page says yes and the send fails: the card is there, also after the text is changed", async () => {
+    await open();
+    answers.push("throw");
+    type(flagged);
+    await send();
+    expect(screen.getByTestId("bo-problem")).toHaveTextContent(b.failed);
+    expect(card()).toBeInTheDocument();
+    type("Something else");
+    expect(card()).toBeInTheDocument();
+  });
+
+  it("too long to send: the card as long as that text is in the box; nothing is sent", async () => {
+    await open();
+    const long = `${flagged} ${"x".repeat(2001)}`;
+    type(long);
+    expect(card()).toBeInTheDocument();
+    expect(screen.getByTestId("bo-problem")).toHaveTextContent(b.tooLong);
+    expect(screen.getByTestId("bo-text")).toHaveValue(long);
+    type("x".repeat(2001));
+    expect(card()).toBeNull();
+    type(long);
+    expect(card()).toBeInTheDocument();
+    type("");
+    expect(card()).toBeNull();
+    expect(sends()).toHaveLength(0);
+  });
+
+  it("back in the chat: the last thing they wrote is looked at again, not the ones before it", async () => {
+    await open([{ id: "1", author: "person", body: flagged }, { id: "2", author: "ai", body: "A reply" }]);
+    expect(card()).toBeInTheDocument();
+    cleanup();
+    await open([{ id: "1", author: "person", body: flagged }, { id: "2", author: "ai", body: "A reply" }, { id: "3", author: "person", body: "A walk" }, { id: "4", author: "ai", body: flagged }]);
+    expect(card()).toBeNull();
+  });
+
+  it("the answer comes after they've left the chat: no card on the page they're on", async () => {
     let answer!: (r: object) => void;
     answers.push(new Promise((resolve) => (answer = resolve)));
     await open();
-    type(text);
+    type("Hello");
     await send();
     cleanup();
-    return (r: object) => act(async () => answer(r));
-  };
+    render(<p />);
+    await act(async () => answer(reply({ openCard: true })));
+    expect(card()).toBeNull();
+  });
 
-  it("only the server flagged it: the card opens over the page they're on, that answer's country first; closed, it's gone", async () => {
-    const answer = await leave();
-    elsewhere();
-    expect(screen.queryByTestId("safety-card")).toBeNull();
-    await answer(reply({ openCard: true, helpCountry: "TH" }));
-    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
+  it("the conversation cleared: the card goes with it", async () => {
+    await open();
+    answers.push(reply({ conversationFull: true, openCard: true }));
+    type(flagged);
+    await send();
+    expect(card()).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("bo-full-clear"));
+    fireEvent.click(screen.getByTestId("bo-clear-confirm"));
+    await act(async () => {});
+    expect(card()).toBeNull();
+  });
+
+  it("the session ends as it's sent: the card isn't taken away by a reload; without one the page goes to sign-in", async () => {
+    const reload = vi.fn();
+    vi.stubGlobal("location", { ...window.location, reload });
+    await open();
+    answers.push({ status: "error", code: "not_authenticated" }, { status: "error", code: "not_authenticated" });
+    type(flagged);
+    await send();
+    expect(card()).toBeInTheDocument();
+    expect(screen.getByTestId("bo-problem")).toHaveTextContent(b.failed);
+    expect(reload).not.toHaveBeenCalled();
+    type("A walk");
+    await send();
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it("help_country: status's verified country first on the card, Me's below; a reply's, none included, wins (app #228)", async () => {
+    statusAnswer = { ...ok, helpCountry: "TH" };
+    await open([{ id: "1", author: "person", body: flagged }]);
     expect(screen.getByTestId("safety-country")).toHaveTextContent("Thailand");
+    expect(screen.getByTestId("safety-call-helpline")).toHaveAttribute("href", "tel:1323");
     expect(screen.getByTestId("safety-also-country")).toHaveTextContent("New Zealand");
-    fireEvent.click(screen.getByTestId("safety-close"));
-    expect(screen.queryByTestId("safety-card")).toBeNull();
+    // This message was checked with no verified country: the server's line used Me's, so the card does.
+    answers.push(reply());
+    type(flagged);
+    await send();
+    expect(screen.queryByTestId("safety-also")).toBeNull();
+    expect(screen.getByTestId("safety-call-helpline")).toHaveAttribute("href", "tel:1737");
+    answers.push(reply({ openCard: true, helpCountry: "TH" }));
+    type("Hello");
+    await send();
+    expect(screen.getByTestId("safety-country")).toHaveTextContent("Thailand");
+  });
+
+  it("no help button in the chat in any state", async () => {
+    const none = () => expect(buttons()).toHaveLength(0);
+    await open([], false);
+    none();
     cleanup();
-    elsewhere();
-    expect(screen.queryByTestId("safety-card")).toBeNull();
-  });
-
-  it("not flagged: nothing opens", async () => {
-    const answer = await leave();
-    elsewhere();
-    await answer(reply());
-    expect(screen.queryByTestId("safety-card")).toBeNull();
-  });
-
-  it("flagged at Send, so its card has been there: the answer doesn't bring it again", async () => {
-    const answer = await leave(flagged);
-    elsewhere();
-    await answer(reply({ openCard: true }));
-    expect(screen.queryByTestId("safety-card")).toBeNull();
-  });
-
-  it("someone else has signed in since: not theirs, and gone", async () => {
-    const answer = await leave();
-    await answer(reply({ openCard: true }));
-    elsewhere("u2");
-    expect(screen.queryByTestId("safety-card")).toBeNull();
+    const height = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(500);
+    await open([{ id: "1", author: "ai", body: "Kept" }]);
+    expect(screen.getByTestId("bo-end-row")).toBeInTheDocument();
+    none();
+    height.mockRestore();
     cleanup();
-    elsewhere();
-    expect(screen.queryByTestId("safety-card")).toBeNull();
+    keyboard = true;
+    await open();
+    expect(screen.getByTestId("bo-typing-row")).toBeInTheDocument();
+    none();
+    keyboard = false;
+    cleanup();
+    for (const answer of [{ status: "error", code: "daily_limit" }, { status: "error", code: "region_off" }, "throw", reply({ openCard: true }), reply({ conversationFull: true })]) {
+      await open();
+      answers.push(answer);
+      type("Hello");
+      await send();
+      none();
+      cleanup();
+    }
+  });
+
+  it("nothing of it is kept in the browser", async () => {
+    await open();
+    answers.push(reply({ openCard: true }));
+    type(flagged);
+    await send();
+    expect(card()).toBeInTheDocument();
+    expect(localStorage.length + sessionStorage.length).toBe(0);
   });
 });
 

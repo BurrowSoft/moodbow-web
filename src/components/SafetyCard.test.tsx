@@ -10,6 +10,7 @@ import { helpLineSize, helplinesFor, isIos, telHref } from "@/lib/safety/helplin
 import { GetHelpNow, SafetyCard } from "./SafetyCard";
 import { helpCardMessages } from "@/i18n/clientMessages";
 import { Dialog } from "@/components/Dialog";
+import { helpCardShown } from "@/lib/safety/helpCardShown";
 // My safety plan (1.2): offered here, unless a test says it isn't.
 let planGate: "live" | "hidden" = "live";
 vi.mock("@/lib/conditions", async (orig) => {
@@ -598,6 +599,24 @@ describe("SafetyCard: where the person is, then Me's (Bo's help_country)", () =>
 
 // Public pages send the button and its card only helpCardMessages (safety, common and the one
 // `me` string; the Reviewer's LOW): every string they show must be in it, in every language.
+describe("SafetyCard inline: a part of Bo's conversation (UX, 29 Dec)", () => {
+  it("the same words and numbers as the dialog, in the page: no dialog, no Close, the rest of the page as it was", () => {
+    wrap(<SafetyCard country="NZ" where="TH" onClose={() => {}} />);
+    const said = (t: HTMLElement) => t.textContent!.replace(messages.safety.safetyClose, "");
+    const dialog = said(screen.getByTestId("safety-card"));
+    cleanup();
+    wrap(<SafetyCard inline country="NZ" where="TH" />);
+    const card = screen.getByRole("region", { name: messages.safety.safetyTitle });
+    expect(card).toHaveAttribute("data-testid", "safety-card");
+    expect(said(card)).toBe(dialog);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByTestId("safety-close")).toBeNull();
+    expect(document.querySelector("[inert]")).toBeNull();
+    // It isn't "a card that's open": questions of the page don't wait for it.
+    expect(helpCardShown()).toBe(false);
+  });
+});
+
 describe("GetHelpNow with only helpCardMessages (public pages)", () => {
   it.each([
     ["en", messages],
