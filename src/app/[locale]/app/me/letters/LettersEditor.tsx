@@ -9,7 +9,7 @@ import { LETTER_RULES, type Letter, type LetterMonths } from "@/lib/journal/lett
 import { DEFAULT_REMINDERS, opensOn, remindersValid, type LetterReminder } from "@/lib/journal/letterReminders";
 import { LetterReminders } from "./LetterReminders";
 import { dateLine } from "@/lib/journal/today";
-import { flagsCrisis } from "@/lib/safety/crisis";
+import { flagsDirect } from "@/lib/safety/crisis";
 import { afterHelpCard, helpCardShown, keepHelpCard } from "@/lib/safety/helpCardShown";
 import { useWordCheck } from "@/lib/safety/useWordCheck";
 import { holdLeaving, holdLinks } from "@/lib/ui/leaveGuard";
@@ -23,7 +23,7 @@ const SECTION = "rounded-3xl border border-border bg-surface p-[24px] max-sm:px-
 // a locked one shows only its dates (its text isn't even here until it's opened); open early
 // with a confirm (only before opens_on; on or after its day, Open just opens); delete with a
 // confirm; no edit. The matcher runs on the text at saving and opens the help card on a
-// match, as entries do. Nothing about that is stored.
+// direct match, as entries do. Nothing about that is stored.
 // Moodbow Plus (1.3 §3): write "plus" shows the editor; "locked" shows a locked row whose tap
 // opens the Plus sheet; "none" (the Plus row couldn't be read) shows neither. The list, Open,
 // Not now and Delete never depend on it. If Plus lapses while a letter is being written, the
@@ -117,7 +117,7 @@ export function LettersEditor({
   const save = async () => {
     if (busy || body.trim() === "") return;
     // Before any request, as entries: the card needs no network (#190).
-    if (check((list) => flagsCrisis(body, list), lateCard)) setCard(true);
+    if (check((list) => flagsDirect(body, list), lateCard)) setCard(true);
     // A shorter "Open it" can leave a heads-up on or before today: say so, never send it.
     if (!remindersValid(reminders, today, opensOn(today, months))) return setBadReminders(true);
     setBadReminders(false);
@@ -152,7 +152,7 @@ export function LettersEditor({
       setLeaving(null);
       setCard(true);
     };
-    if (check((list) => flagsCrisis(result.body, list), lateCard)) helpFirst();
+    if (check((list) => flagsDirect(result.body, list), lateCard)) helpFirst();
   };
   const remove = async (letter: Letter) => {
     const result = await run(deleteLetter(letter.id));

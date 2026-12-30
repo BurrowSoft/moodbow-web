@@ -12,7 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { useAiChange } from "@/lib/journal/aiOff";
 import { BO_CLIENT_WAIT_MS, BO_DEFAULT_MAX_CHARS, BO_ERROR_TEXT, BO_WAIT_RETRY_MS, boReasonProblem, type BoMessage, type BoProblem, type BoSend, type BoStatus } from "@/lib/journal/bo";
 import { BO_PICTURE_ACCEPT, preparePicture } from "@/lib/journal/boPicture";
-import { flagsCrisis } from "@/lib/safety/crisis";
+import { flagsDirect, trustsServer } from "@/lib/safety/crisis";
 import { useWordCheck } from "@/lib/safety/useWordCheck";
 import { useKeyboardOpen } from "@/lib/ui/keyboardOpen";
 import { focusUnclaimed, markLeftBo, takeOpenedByButton } from "./boFocus";
@@ -154,15 +154,15 @@ export function BoConversation({ initial, country, back, healthData = false, con
   // Over the limit the server stops before its crisis check, and Send is off, so the text in the box is checked here.
   const tooLong = [...text].length > maxChars;
   const longText = useDeferredValue(tooLong ? text : "");
-  // The help card, worked out from what's on the screen and never remembered: the last message matches, or the server's
-  // answer to it says so (either is enough: this page's list can be older than the server's, and offline there's no
-  // server), or the text in the box is too long to send and matches. The page alone needs no network. Back in the chat,
-  // the last kept message is looked at again.
-  const { keywords } = useWordCheck();
+  // The help card, worked out from what's on the screen and never remembered: the last message has a direct phrase, or
+  // the server's answer to it says so (either is enough: this page's list can be older than the server's, and offline
+  // there's no server), or the text in the box is too long to send and has one. The page alone needs no network. Back in
+  // the chat, the last kept message is looked at again.
+  const { keywords, check } = useWordCheck();
   const last = pending ?? messages.findLast((m) => m.author === "person")?.body ?? "";
-  const lastMatches = useMemo(() => flagsCrisis(last, keywords), [last, keywords]);
-  const longMatches = useMemo(() => longText !== "" && flagsCrisis(longText, keywords), [longText, keywords]);
-  const card = lastMatches || serverCard || (tooLong && longMatches);
+  const lastDirect = useMemo(() => flagsDirect(last, keywords), [last, keywords]);
+  const longDirect = useMemo(() => longText !== "" && flagsDirect(longText, keywords), [longText, keywords]);
+  const card = lastDirect || serverCard || (tooLong && longDirect);
   // The session went: the page loads again, and the layout sends them to sign in. Not while the card is there: the load
   // would take it away. The page then says it with a line, and any other page of the journal goes on to sign-in.
   const cardNow = useRef(false);
@@ -308,7 +308,8 @@ export function BoConversation({ initial, country, back, healthData = false, con
       // The country this message was checked with beats the last status's, none included: the
       // server's line then used Me's, and so does the card (Reviewer, 2026-11-09).
       setHelpCountry(answer.helpCountry ?? null);
-      setServerCard(answer.openCard);
+      // Not for words this page knows as not direct: a server not yet on the marks says yes to those too.
+      setServerCard(answer.openCard && check((list) => trustsServer(sent, list)));
       setPending(null);
       if (answer.showNotice) {
         setNoticeShows((n) => n + 1);

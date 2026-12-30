@@ -12,7 +12,7 @@ import { withQuestion } from "@/lib/journal/answer";
 import { readServerBox, withTyped } from "@/lib/journal/typedBeforeLoad";
 import { MAX_ENTRY_CHARS, sameEntry, type Entry } from "@/lib/journal/entry";
 import { localKey } from "@/lib/localData";
-import { flagsCrisis } from "@/lib/safety/crisis";
+import { flagsDirect } from "@/lib/safety/crisis";
 import { helpCardShown, keepHelpCard, useHelpCardShown } from "@/lib/safety/helpCardShown";
 import { holdLeaving } from "@/lib/ui/leaveGuard";
 import { goodThingsBody, goodThingsLines, NO_GOOD_THINGS, type GoodThingsLines } from "@/lib/journal/goodThings";
@@ -316,7 +316,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
           dropLeaveQuestion();
           // The answer to that save never came: they may have left before reading its card.
           const { body } = result.entry;
-          if (check((keywords) => flagsCrisis(body, keywords), lateCard)) setSafety("open");
+          if (check((keywords) => flagsDirect(body, keywords), lateCard)) setSafety("open");
         } else {
           setDialog({ conflict: result.entry });
         }
@@ -477,7 +477,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   // request (send, below; UX, 25 Dec; letters and the check-in do the same): the answer can take
   // 30 s, and whoever left meanwhile never saw it. Once for each press, offline too (its numbers
   // and words are bundled). The answer never opens it, and never takes it away.
-  const flagged = (form: FormData) => check((keywords) => flagsCrisis(String(form.get("body") ?? ""), keywords), lateCard);
+  const flagged = (form: FormData) => check((keywords) => flagsDirect(String(form.get("body") ?? ""), keywords), lateCard);
 
   // A save that lands after the wait (Web Tester, #190 R6): its error would
   // say it failed, so it goes, and this is the version edits start from. The
@@ -931,7 +931,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
               setSaved(fromEntry(conflict));
               setFields(fromEntry(conflict));
               // The text given up here was written all the same (the app, #171).
-              if (check((keywords) => flagsCrisis(fields.body, keywords), lateCard)) setSafety("open");
+              if (check((keywords) => flagsDirect(fields.body, keywords), lateCard)) setSafety("open");
             }}
           >
             {t("entryConflictUseOther")}
@@ -967,7 +967,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
               // The text given up here was written all the same (the app, #171):
               // the card first, and closing it leaves. The text goes now, so
               // the autosave can't put the draft back behind the card.
-              if (check((keywords) => flagsCrisis(fields.body, keywords))) {
+              if (check((keywords) => flagsDirect(fields.body, keywords))) {
                 afterCard.current = () => router.push(backTo);
                 setFields(saved);
                 setSafety("open");

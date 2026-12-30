@@ -1,4 +1,4 @@
-import { flagsCrisis, type CrisisKeywords } from "@/lib/safety/crisis";
+import { flagsDirect, type CrisisKeywords } from "@/lib/safety/crisis";
 
 // Tags on a check-in (UX, 11 Nov; free journal data): the person's own
 // words, up to 20 a day, each up to 32 characters. The database keeps the same
@@ -61,7 +61,7 @@ export function activitiesToTags(cell: string): string[] {
 }
 
 // The crisis list reads tags too (UX, 11 Nov), on save, as it reads writing:
-// a match offers help and never blocks; nothing about it is stored. Each tag
+// a direct match offers help and never blocks; nothing about it is stored. Each tag
 // alone and all of them together, so a phrase split across tags still counts.
 export const tagsFlagCrisis = (tags: readonly string[], keywords: CrisisKeywords | null): boolean =>
-  tags.length > 0 && (tags.some((t) => flagsCrisis(t, keywords)) || flagsCrisis(tags.join(" "), keywords));
+  tags.length > 0 && (tags.some((t) => flagsDirect(t, keywords)) || flagsDirect(tags.join(" "), keywords));

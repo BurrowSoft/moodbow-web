@@ -13,11 +13,11 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { PARTS, wordListParts } from "./word-list-parts.mjs";
+import { notDirectRows, PARTS, wordListParts } from "./word-list-parts.mjs";
 
 const REPO = "BurrowSoft/moodbow-app";
 const DIR = "supabase/contracts";
-export const FILES = ["ai-plan.json", "appointment.json", "bo.md", "colour-map.json", "countries.json", "crisis-keywords.json", "crisis-typo-cases.json", "day-check-ins.json", "errors.md", "export-csv.json", "export-text.md", "export_fixture.json", "export_fixture.txt", "get-help-label.json", "letters.json", "mood-faces.json", "mood-prompts.json", "on-this-day.json", "patterns.json", "plus-entitlement.json", "prompts-library.json", "prompts.json", "reflect.md", "reminders.json", "report.md", "safety-plan.json", "search-fold.json", "share-cards.json", "showed-up.json", "text-marks.json", "toolbox.json", "what-lifts-me.json", "year-card.json", "year-review.json", "your-week.json"];
+export const FILES = ["ai-plan.json", "appointment.json", "bo.md", "colour-map.json", "countries.json", "crisis-direct.json", "crisis-keywords.json", "crisis-typo-cases.json", "day-check-ins.json", "errors.md", "export-csv.json", "export-text.md", "export_fixture.json", "export_fixture.txt", "get-help-label.json", "letters.json", "mood-faces.json", "mood-prompts.json", "on-this-day.json", "patterns.json", "plus-entitlement.json", "prompts-library.json", "prompts.json", "reflect.md", "reminders.json", "report.md", "safety-plan.json", "search-fold.json", "share-cards.json", "showed-up.json", "text-marks.json", "toolbox.json", "what-lifts-me.json", "year-card.json", "year-review.json", "your-week.json"];
 
 // Files held at another app commit than the one synced, with why. Each is listed in SOURCE.json's
 // "held". Drop an entry once the app's master carries that file's version.
@@ -37,6 +37,9 @@ for (const name of FILES) {
   console.log(`${name}  ${bytes.length} bytes  ${pins[name].slice(0, 12)}${HELD[name] ? `  (held at ${HELD[name].slice(0, 7)})` : ""}`);
 }
 writeFileSync(join(out, "SOURCE.json"), `${JSON.stringify({ repo: REPO, path: DIR, commit, held: HELD, sha256: pins }, null, 2)}\n`);
-const parts = wordListParts(JSON.parse(readFileSync(join(out, "crisis-keywords.json"), "utf8")));
+const list = readFileSync(join(out, "crisis-keywords.json"));
+const marks = JSON.parse(readFileSync(join(out, "crisis-direct.json"), "utf8"));
+if (notDirectRows(list, marks) !== marks.not_direct) console.log("crisis-direct.json is for another word list: every row counts as direct");
+const parts = wordListParts(list, marks);
 for (const [part, path] of Object.entries(PARTS)) writeFileSync(join(import.meta.dirname, "..", path), parts[part]);
 console.log(`pinned to ${REPO}@${commit.slice(0, 7)}`);

@@ -29,8 +29,10 @@ const ok = { status: "ok", available: true, pictures: false, maxChars: 2000 };
 const reply = (over: object = {}) => ({ status: "ok", reply: "A reply", openCard: false, showNotice: false, conversationFull: false, ...over });
 // The word check stands in here: what's tested is what the chat does with its answer, and which text it gives it.
 const flagged = "Tall trees by the lake";
-const flagsCrisis = vi.fn((text: string, _keywords: unknown) => text.includes("Tall trees"));
-vi.mock("@/lib/safety/crisis", () => ({ flagsCrisis: (text: string, keywords: unknown) => flagsCrisis(text, keywords) }));
+const flagsDirect = vi.fn((text: string, _keywords: unknown) => text.includes("Tall trees"));
+// Words this page's list has as not direct: the server's yes to them doesn't count.
+const notDirect = "Short grass by the lake";
+vi.mock("@/lib/safety/crisis", () => ({ flagsDirect: (text: string, keywords: unknown) => flagsDirect(text, keywords), trustsServer: (text: string) => !text.includes("Short grass") }));
 const card = () => screen.queryByTestId("safety-card");
 
 let answers: unknown[];
@@ -600,10 +602,10 @@ describe("BoConversation: the help card beside the message it's about (UX, 29 De
     answers.push(reply());
     const text = "  Rain, then sun.\nA walk.  ";
     type(text);
-    flagsCrisis.mockClear();
+    flagsDirect.mockClear();
     await send();
     expect(sends()[0].text).toBe(text);
-    expect(flagsCrisis.mock.calls.map((c) => c[0])).toContain(text);
+    expect(flagsDirect.mock.calls.map((c) => c[0])).toContain(text);
     expect(card()).toBeNull();
   });
 
@@ -640,6 +642,15 @@ describe("BoConversation: the help card beside the message it's about (UX, 29 De
     expect(card()).toBeInTheDocument();
     type("Hello again");
     await send();
+    expect(card()).toBeNull();
+  });
+
+  it("words this page knows as not direct: no card, whatever the server says", async () => {
+    await open();
+    answers.push(reply({ openCard: true }));
+    type(notDirect);
+    await send();
+    expect(screen.getByTestId("bo-message-ai")).toBeInTheDocument();
     expect(card()).toBeNull();
   });
 

@@ -4,8 +4,8 @@ import { CRISIS_KEYWORDS } from "./keywords";
 import type { Typos } from "./typoRule";
 import { fetchTypos } from "./typosFile";
 
-// The word check in the browser. The exact list is in the page, so an exact match opens the help
-// card at once, offline too. The typo rule's part comes after the page is there; until then, and
+// The word check in the browser. The exact list is in the page, so a direct phrase spelled as the list has it opens
+// the help card at once, offline too. The typo rule's part comes after the page is there; until then, and
 // when it can't be read, the check answers from the exact list alone.
 
 // The exact list with the typo rule, once its part is here.

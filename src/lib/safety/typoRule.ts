@@ -27,7 +27,8 @@ export function push<K, V>(to: Map<K, V[]>, key: K, value: V) {
 
 // `phrases` are the Latin lists' phrases, cleaned already. They're sorted by
 // word once, here; the answer then reads a text once, not once for each phrase.
-export function typoRule(phrases: Iterable<string>, typos: Typos): (latinWords: string[]) => boolean {
+// The words at the places `rightlySpelled` gives are no mistakes either.
+export function typoRule(phrases: Iterable<string>, typos: Typos): (latinWords: string[], rightlySpelled?: () => Set<number>) => boolean {
   const exempt = new Set(Object.values(typos.exempt).flatMap((line) => line.split(" ")));
   const byFirst = new Map<string, string[][]>();
   const byLast = new Map<string, string[][]>();
@@ -43,22 +44,26 @@ export function typoRule(phrases: Iterable<string>, typos: Typos): (latinWords: 
     }
   }
   const mistake = (wanted: string, typed: string) => wanted.length >= typos.word && oneMistakeApart(wanted, typed) && !exempt.has(typed);
-  const at = (words: string[], start: number, phrase: string[]) => {
-    if (start < 0 || start + phrase.length > words.length) return false;
-    let mistakes = 0;
+  // The place of the one mistake when the phrase starts there; null when it isn't there, has two, or none.
+  const at = (words: string[], start: number, phrase: string[]): number | null => {
+    if (start < 0 || start + phrase.length > words.length) return null;
+    let wrong: number | null = null;
     for (let i = 0; i < phrase.length; i++) {
       if (words[start + i] === phrase[i]) continue;
-      if (mistakes > 0 || !mistake(phrase[i], words[start + i])) return false;
-      mistakes++;
+      if (wrong !== null || !mistake(phrase[i], words[start + i])) return null;
+      wrong = start + i;
     }
-    return mistakes === 1;
+    return wrong;
   };
   // One word is wrong at most, so a phrase's first or last word is right.
-  return (words) =>
-    words.some(
+  return (words, rightlySpelled) => {
+    let right: Set<number> | undefined;
+    const counts = (place: number | null) => place !== null && !(right ??= rightlySpelled?.() ?? new Set()).has(place);
+    return words.some(
       (word, i) =>
-        byFirst.get(word)?.some((phrase) => at(words, i, phrase)) ||
-        byLast.get(word)?.some((phrase) => at(words, i - phrase.length + 1, phrase)) ||
-        single.get(word[0])?.some((phrase) => mistake(phrase, word)),
+        byFirst.get(word)?.some((phrase) => counts(at(words, i, phrase))) ||
+        byLast.get(word)?.some((phrase) => counts(at(words, i - phrase.length + 1, phrase))) ||
+        single.get(word[0])?.some((phrase) => mistake(phrase, word) && counts(i)),
     );
+  };
 }

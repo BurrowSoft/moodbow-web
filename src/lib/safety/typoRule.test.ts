@@ -117,7 +117,8 @@ describe("the exact answers", () => {
 
 describe("the list's two files", () => {
   it("are what the contract makes, of one version", () => {
-    const made = wordListParts(real);
+    const contracts = join(process.cwd(), "content", "contracts");
+    const made = wordListParts(readFileSync(join(contracts, "crisis-keywords.json")), read("crisis-direct.json"));
     for (const part of ["exact", "typos"] as const) {
       // Not compared as texts: a failure would print the list.
       expect(readFileSync(join(process.cwd(), PARTS[part]), "utf8") === made[part], PARTS[part]).toBe(true);
@@ -151,6 +152,6 @@ describe("the list's two files", () => {
       for (const next of loads(f)) if (!way.has(next)) way.set(next, `${path} > ${relative(src, next)}`);
     }
     expect(way.has(join(src, "lib", "safety", "exactList.json"))).toBe(true);
-    expect([...way].filter(([f]) => /allKeywords\.ts$|crisis-keywords\.json$/.test(f)).map(([, path]) => path)).toEqual([]);
+    expect([...way].filter(([f]) => /allKeywords\.ts$|crisis-(keywords|direct)\.json$/.test(f)).map(([, path]) => path)).toEqual([]);
   });
 });
