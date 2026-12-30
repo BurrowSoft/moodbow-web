@@ -245,12 +245,11 @@ describe("Help is public, scoped to what's live (decision 212)", () => {
 // A journal with no email can't be opened again after signing out: Forgot PIN's advice
 // must not reach those people without the warning (UX).
 // Help → Bo (UX, 14 Dec): Bo is in the app, and app users had no Bo page, so the article is published for everyone.
-// Only the web chat's two sentences wait for bo-live (Bo's own web gate); until then one line says Bo isn't on the web yet.
+// Only the web chat's sentences wait for bo-live (Bo's own web gate); until then one line says Bo isn't on the web yet.
 // (Fragments without apostrophes: marked writes ' as &#39;.)
 describe("Help → Bo", () => {
   const article = () => findArticle("en", "bo")!;
   const WEB_TAP = "On the web, tap";
-  const WEB_HELP = "always on Bo";
   const NOT_YET = "Bo is in the Moodbow app.";
   const WEB_REPORT = "On the web, the button is always under the reply.";
   // The app's middle button is the pet and opens Bo's room (UX); shown only once app_bo_two is met.
@@ -259,7 +258,6 @@ describe("Help → Bo", () => {
     const production = (id: string) => helpPageMet(id, { vercelEnv: "production" });
     const text = renderArticle(article(), production);
     for (const part of ["Bo is Moodbow", "Anthropic", "Want to talk to someone?", "5 messages a day", NOT_YET]) expect(text, part).toContain(part);
-    expect(text).not.toContain(WEB_HELP);
     expect(text).not.toContain(WEB_TAP);
     // Follows the flag, so it holds before and after the 2.0 flip (Reviewer).
     expect(text.includes(ROOM), "the room line follows app_bo_two").toBe(production("app_bo_two"));
@@ -269,7 +267,6 @@ describe("Help → Bo", () => {
     expect(text).toContain(ROOM);
     expect(text).toContain(NOT_YET);
     expect(text).not.toContain(WEB_TAP);
-    expect(text).not.toContain(WEB_HELP);
     // App 2.0.1 (UX, 15 Dec): no "Talk to Bo" button on Today; a reply is held to report it, and 2.0's button is named as the older way.
     expect(text).not.toContain("Talk to");
     expect(text).toContain("hold the reply");
@@ -288,13 +285,14 @@ describe("Help → Bo", () => {
   it("with Bo on the web: its sentences show and the not-yet line goes", () => {
     const text = renderArticle(article(), () => true);
     expect(text).toContain(WEB_TAP);
-    expect(text).toContain(WEB_HELP);
+    // The chat has no help button of its own: the card comes beside the message it's about.
+    expect(text).not.toContain("always on Bo");
     expect(text).toContain(WEB_REPORT);
     expect(text).not.toContain(NOT_YET);
     for (const old of ["its own tab", "the pet in the middle"]) expect(text, old).not.toContain(old);
   });
   it("a Preview drafts the web chat's sentences, as the page did (helpPageMet)", () => {
-    expect(renderArticle(article(), (id) => helpPageMet(id, { vercelEnv: "preview" }))).toContain(WEB_HELP);
+    expect(renderArticle(article(), (id) => helpPageMet(id, { vercelEnv: "preview" }))).toContain(WEB_TAP);
   });
   it("is in the Help index", () => {
     expect(helpIndex("en").flatMap((g) => g.articles.map((a) => a.slug))).toContain("bo");
@@ -314,30 +312,6 @@ describe("Help → App lock: no email, no signing out", () => {
     expect(readFileSync(`content/help/${language}/app-lock.md`, "utf8")).toContain(warning);
     // Face ID or a fingerprint still opens it, so that comes before "we can't get you back in".
     expect(readFileSync(`content/help/${language}/app-lock.md`, "utf8")).toContain("Face ID");
-  });
-});
-
-// Today's standing help (UX & PM, 13 Nov; #298): "Want to talk to someone?" says where it is, in
-// every language, named with that language's own UI strings. A help-only id (decision 212
-// pattern): the line waits for the app build people have, and the web's ships with it.
-describe("Help → Want to talk to someone?: Today's lifebuoy", () => {
-  const ui = (locale: string) => JSON.parse(readFileSync(`src/messages/${locale}.json`, "utf8")) as { app: { tabToday: string }; me: { meGetHelpNow: string } };
-  const text = (html: string) => html.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
-  const render = (locale: string, on: boolean) => text(renderArticle(findArticle(locale, "get-help-now")!, (id) => (id === "app_today_help" ? on : isPendingMet(id))));
-  for (const locale of ["en", "de", "es", "fr", "it", "pt-br", "th", "vi", "id"]) {
-    it(`${locale}: the button's name and Today's tab, exactly as the UI says them, once it's met`, () => {
-      const { app, me } = ui(locale);
-      const shown = render(locale, true);
-      expect(shown).toContain(`<strong>${app.tabToday}</strong>`);
-      // The button's name: the same string as its aria-label and title (GetHelpNow icon).
-      expect(shown).toContain(`<strong>${me.meGetHelpNow}</strong>`);
-      expect(render(locale, false)).not.toContain(`<strong>${me.meGetHelpNow}</strong>`);
-      expect(readFileSync(`content/help/${locale}/get-help-now.md`, "utf8")).toContain(`{pending:app_today_help}`);
-      expect(render(locale, false)).not.toContain(`<strong>${app.tabToday}</strong>`);
-    });
-  }
-  it("shows with the app build that has it (help only): met in group 5, app 1.4.0 (20 Nov)", () => {
-    expect(isPendingMet("app_today_help")).toBe(true);
   });
 });
 

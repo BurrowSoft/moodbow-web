@@ -24,7 +24,7 @@ Nas versões mais recentes do app:
 O Bo é uma IA, não uma pessoa nem um terapeuta. Ele não está aqui para fazer diagnósticos nem dar conselhos médicos, e não pode ligar para ninguém por você. Ele pode errar. Ninguém no Moodbow lê a sua conversa. Se você reportar uma resposta, lemos essa resposta e qualquer nota que você adicionar. O Moodbow é para pessoas com 18 anos ou mais, e o Bo também.
 
 **Se você precisa de alguém agora**
-Toque em "Quer conversar com alguém?". Ele mostra linhas de apoio e números de emergência onde os temos.{pending:bo_live} Na web, ele está sempre na tela do Bo.{/pending}{pending:app_bo_two} No app, ele está sempre no fim de **Perfil**{pending:!app_two_two} e também pela boia em **Hoje**{/pending}.{/pending} Se você está em perigo agora, ligue para o número de emergência local.
+Toque em "Quer conversar com alguém?". Ele mostra linhas de apoio e números de emergência onde os temos.{pending:app_bo_two} No app, ele está sempre no fim de **Perfil**{pending:!app_two_two} e também pela boia em **Hoje**{/pending}.{/pending} Se você está em perigo agora, ligue para o número de emergência local.
 
 {pending:bo_tone_live}{pending:plus|app_plus}**Como o Bo fala**
 Com o Plus, o Bo fala no tom que você escolher: acolhedor, direto ou breve. Escolha em **Tom**, no menu no alto da conversa, à direita, nas versões mais recentes do app, ou em **Perfil**. Em **Perfil**, o tom também define como soam suas reflexões, com ou sem o Plus, e seu relatório semanal. Sem o Plus, o Bo sempre fala em um tom acolhedor. O tom nunca muda a ajuda que você vê.{/pending}{/pending}

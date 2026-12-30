@@ -15,8 +15,6 @@ Elle apparaît une fois que vous avez fait le point au moins 30 jours dans l'ann
 - **Ce qui vous aide :** quelques-unes de vos propres choses qui aident, dans votre ordre, et les étiquettes que vous avez souvent choisies les bons jours.
 - **Un lien,** quand il ressort, par exemple « Les jours où vous avez dormi davantage, votre humeur était meilleure. » Cela peut montrer ce qui va souvent ensemble, pas ce qui cause quoi.
 
-Si les humeurs basses ont rempli une grande partie de votre année, les écrans des moments forts, de ce qui aide et du lien sont remplacés par une seule ligne, **« Cette année vous a beaucoup demandé. Vous avez continué à revenir. »**
-
 Elle est calculée à partir de vos bilans avec des règles fixes, sans IA, et rien de nouveau n'est enregistré. Elle ne lit jamais ce que vous écrivez.
 
 **Partager votre année** crée une image avec les couleurs de votre année, le nombre de jours où vous étiez là et l'année. Vos notes, étiquettes, moments forts et dates n'y figurent jamais ; vous pouvez ajouter une ligne à vous, si vous le souhaitez. Elle n'est partagée que si vous le choisissez, avec les options de partage de votre téléphone ou de votre navigateur.{/pending}

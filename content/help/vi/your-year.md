@@ -14,8 +14,6 @@ Nó xuất hiện khi bạn đã check-in ít nhất 30 ngày trong năm đó.
 - **Điều giúp bạn dễ chịu hơn:** một vài điều giúp bạn của riêng bạn, theo thứ tự của bạn, và các thẻ bạn thường dùng vào những ngày tốt.
 - **Một xu hướng,** khi có xu hướng nổi bật, chẳng hạn “Vào những ngày bạn ngủ nhiều hơn, tâm trạng của bạn tốt hơn.” Điều này có thể cho thấy những gì thường đi cùng nhau, không phải cái gì gây ra cái gì.
 
-Nếu tâm trạng thấp chiếm phần lớn năm của bạn, các màn hình khoảnh khắc, điều giúp bạn và xu hướng sẽ được thay bằng một dòng, **“Năm nay đã đòi hỏi ở bạn rất nhiều. Bạn vẫn tiếp tục có mặt.”**
-
 Nội dung được tính từ các check-in của bạn theo quy tắc cố định, không dùng AI, và không có gì mới được lưu. Nó không bao giờ đọc điều bạn viết.
 
 **Chia sẻ năm của bạn** tạo một hình ảnh với màu sắc của năm, số ngày bạn có mặt và năm đó. Bài viết, thẻ, khoảnh khắc và các ngày của bạn không bao giờ có trên đó; bạn có thể thêm một dòng của riêng mình nếu muốn. Hình ảnh chỉ được chia sẻ nếu bạn chọn, qua tùy chọn chia sẻ của chính điện thoại hoặc trình duyệt.{/pending}

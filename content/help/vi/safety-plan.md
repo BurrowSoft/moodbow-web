@@ -17,7 +17,7 @@ Kế hoạch có sáu phần:
 
 Chạm **Lưu** dưới một phần khi bạn đã viết vào đó. Mỗi phần 4 và 5 chứa tối đa 10 người.
 
-Khi kế hoạch đã có nội dung, **Kế hoạch an toàn của mình** cũng xuất hiện dưới các số điện thoại trong **Bạn muốn nói chuyện với ai đó?**{pending:your_week_live}, và bên cạnh mục đó trên một **Tuần của bạn** khó khăn{/pending}. Kế hoạch trống sẽ không hiện nút nào.
+Khi kế hoạch đã có nội dung, **Kế hoạch an toàn của mình** cũng xuất hiện dưới các số điện thoại trong **Bạn muốn nói chuyện với ai đó?**. Kế hoạch trống sẽ không hiện nút nào.
 
 **Ai có thể xem:** chỉ mình bạn. AI của Moodbow không bao giờ đọc kế hoạch của bạn. Kế hoạch có trong dữ liệu khi bạn xuất, và bị xóa cùng tài khoản.{pending:app_safety_plan}
 
