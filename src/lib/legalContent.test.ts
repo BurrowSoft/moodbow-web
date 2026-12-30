@@ -809,9 +809,8 @@ describe("paws in the terms and the policy", () => {
     it(`${language}: the paws line names bought ones only with the shop`, () => {
       const bought = language === "en" ? "one for each day you check in, the ones you bought, and the ones you've used." : "una por cada día en que haces un registro, las que compraste y las que usaste.";
       const free = language === "en" ? "one for each day you check in, and the ones you've used." : "una por cada día en que haces un registro, y las que usaste.";
-      const now = language === "en" ? free : "una por cada día en que haces un registro y las que usaste.";
       expect(times(page("privacy", language, true, true, true), bought)).toBe(1);
-      expect(times(page("privacy", language, true, false, true), now)).toBe(1);
+      expect(times(page("privacy", language, true, false, true), free)).toBe(1);
       expect(times(page("privacy", language, false, false, true), free)).toBe(1);
     });
   }
