@@ -133,23 +133,6 @@ describe("LettersEditor: the help card while a letter is being saved (UX, 25 Dec
     expect(screen.getByTestId("safety-close")).toHaveFocus();
   });
 
-  it("a delete lands under the card opened from that letter: both stay until they close the card", async () => {
-    let answer!: (r: object) => void;
-    remove.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
-    page([{ ...opened, body: `Dear me, ${phrase}` }]);
-    fireEvent.click(screen.getByTestId("letter-delete"));
-    fireEvent.click(screen.getByTestId("letter-delete-yes"));
-    // The question can be closed while the delete is on its way, and then the letter's own help button is there to tap.
-    fireEvent.click(screen.getByTestId("letter-delete-keep"));
-    fireEvent.click(screen.getByTestId("letter-open-help"));
-    const help = screen.getByTestId("safety-card");
-    await act(async () => answer({ status: "ok", letters: [] }));
-    expect(screen.getByTestId("safety-card")).toBe(help);
-    await act(async () => fireEvent.click(screen.getByTestId("safety-close")));
-    expect(screen.queryByTestId("safety-card")).toBeNull();
-    expect(screen.queryByTestId("letter")).toBeNull();
-  });
-
   it.each([
     ["with the card open: it goes on at sign-in", `Dear me, ${phrase}`, "1"],
     ["with none open: nothing is left", "Dear me, hello.", null],
@@ -174,26 +157,24 @@ describe("LettersEditor: the open-early confirm only before its day (L2)", () =>
 });
 
 describe("LettersEditor: a letter opened from Me is matched too (the Reviewer, #267)", () => {
-  it("its text matches: the help card opens, and help sits above the letter", async () => {
+  it("its text matches: the help card opens, with no help button left at the letter", async () => {
     const phrase = CRISIS_KEYWORDS?.languages.en.phrases[0] as string;
     open.mockReturnValueOnce(Promise.resolve({ status: "ok", body: `Dear me, ${phrase}` }));
     page([locked]);
     fireEvent.click(screen.getByTestId("letter-open"));
     await act(async () => fireEvent.click(screen.getByTestId("letter-open-now")));
     expect(screen.getByTestId("safety-card")).toBeInTheDocument();
-    const help = screen.getByTestId("letter-open-help");
-    expect(help.compareDocumentPosition(screen.getByTestId("letter-body")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByTestId("letter-open-help")).toBeNull();
   });
 
-  it("an opened letter whose text matches, shown again later: help above it every time, no card popped (L1)", () => {
+  it("an opened letter whose text matches, shown again later: the letter alone, no card and no button", () => {
     const phrase = CRISIS_KEYWORDS?.languages.en.phrases[0] as string;
     page([{ ...opened, body: `Dear me, ${phrase}` }]);
-    const help = screen.getByTestId("letter-open-help");
-    expect(help.compareDocumentPosition(screen.getByTestId("letter-body")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByTestId("letter-open-help")).toBeNull();
     expect(screen.queryByTestId("safety-card")).toBeNull();
   });
 
-  it("no match: no card, no help added", async () => {
+  it("no match: no card", async () => {
     open.mockReturnValueOnce(Promise.resolve({ status: "ok", body: "Dear me, the garden grew." }));
     page([locked]);
     fireEvent.click(screen.getByTestId("letter-open"));
@@ -526,15 +507,15 @@ describe("LettersEditor: leaving with a letter that isn't saved asks first (UX, 
     const help = () =>
       render(
         <NextIntlClientProvider locale="en" messages={messages}>
-          <GetHelpNow country="NZ" testId="letters-get-help" neutral />
+          <GetHelpNow country="NZ" testId="a-help-button" neutral />
         </NextIntlClientProvider>,
       );
 
-    it("the help button opens it at once, and while it's open nothing asks, not even for a link in it; closed, leaving asks again", () => {
+    it("a help button opens it at once, and while it's open nothing asks, not even for a link in it; closed, leaving asks again", () => {
       help();
       page();
       write("Dear me, hello.");
-      fireEvent.click(screen.getByTestId("letters-get-help"));
+      fireEvent.click(screen.getByTestId("a-help-button"));
       expect(screen.getByTestId("safety-card")).toBeInTheDocument();
       expect(question()).toBeNull();
       expect(screen.getByTestId("letter-text")).toHaveValue("Dear me, hello.");

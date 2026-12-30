@@ -303,8 +303,7 @@
     "tagsTooLong": "Ein Tag darf bis zu 32 Zeichen haben.",
     "setupLaterBody": "Deine tägliche Erinnerung ist aus. Du kannst sie jederzeit einschalten und eine Uhrzeit wählen.",
     "setupLaterOpen": "Einrichten",
-    "setupLaterClose": "Nicht jetzt",
-    "lateNote": "Es ist spät. Ruhe ist auch wichtig. Wenn sich diese Nacht schwer anfühlt, ist Hilfe nur einen Fingertipp entfernt."
+    "setupLaterClose": "Nicht jetzt"
   },
   "entry": {
     "writeButton": "Über deinen Tag schreiben",
@@ -605,7 +604,6 @@
     "yourWeekLookSteady": "Deine Woche war meist ausgeglichen.",
     "yourWeekLookMixed": "Deine Woche hatte gute und schlechte Tage.",
     "yourWeekMoment": "Ein Moment aus dieser Woche: {date}",
-    "yourWeekHard": "Das sah nach einer schweren Woche aus.",
     "yourWeekCaption": "Das zeigt vielleicht, was oft zusammen auftritt, aber nicht, was was auslöst.",
     "pairTag": "„{tag}“",
     "pairWith": "Mit {tag}",
@@ -1125,8 +1123,6 @@
     "momentsLine": "{count, plural, one {Du hast # Moment markiert} other {Du hast # Momente markiert}}.",
     "helpedTitle": "Was dir hilft",
     "tagsTitle": "An guten Tagen hast du oft diese Tags gewählt:",
-    "hardTitle": "Dein Jahr",
-    "hardLine": "Dieses Jahr hat dir viel abverlangt. Du warst trotzdem immer wieder da.",
     "closing": "Danke, dass du dieses Jahr für dich da warst.",
     "morePlus": "Mehr von deinem Jahr ansehen",
     "notEnough": "Dein Jahr {year} in Moodbow erscheint, sobald du in dem Jahr an 30 Tagen eingetragen hast. Du bist bei {count}.",

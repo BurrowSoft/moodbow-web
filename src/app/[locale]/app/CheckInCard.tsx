@@ -4,7 +4,6 @@ import { startTransition, useActionState, useCallback, useEffect, useId, useRef,
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { EXERCISE_MINUTES, MOODS, SLEEP_HOURS, SLEEP_QUALITIES, SLEEP_START, STRESS_LEVELS, type CheckIn, type SleepQuality } from "@/lib/journal/checkIn";
-import { CHECKIN_SAVED_EVENT } from "@/lib/journal/checkInSaved";
 import { dateLine } from "@/lib/journal/today";
 import { valueHex } from "@/lib/journal/valueColours";
 import { localKey } from "@/lib/localData";
@@ -23,8 +22,7 @@ import { publishTodayMood } from "@/lib/journal/todayMood";
 import { useCheckInDraft } from "./CheckInDraft";
 import { TagsField } from "./TagsField";
 import { RoutineFailed, RoutineField, RoutineSummary, sameTicks, type CardRoutine } from "./RoutineField";
-import { GetHelpNow, SafetyCard } from "@/components/SafetyCard";
-import { claimLateNote, lateNoteKey } from "@/lib/journal/lateNote";
+import { SafetyCard } from "@/components/SafetyCard";
 import { parseTags, tagsFlagCrisis } from "@/lib/journal/tags";
 import { helpCardShown, keepHelpCard, useHelpCardShown } from "@/lib/safety/helpCardShown";
 import { useWordCheck } from "@/lib/safety/useWordCheck";
@@ -164,7 +162,6 @@ function toFormData(fields: Fields, expectedUpdatedAt: string, date: string, fro
 // initialTags: the day's tags where tags are on (null: off); recentTags: the person's, for the picker.
 // routine (1.4 F, routine-live): the items that can be ticked on this day and the day's ticks
 // (item ids); null: off, or the read failed (no row).
-// lateNote (1.4 D, late-note-live): the profile's time zone for the late-night note; null: off.
 type Props = {
   initial: CheckIn | null;
   uid: string;
@@ -177,7 +174,6 @@ type Props = {
   recentTags?: string[];
   country?: string | null;
   routine?: CardRoutine | null;
-  lateNote?: { zone: string | null } | null;
 };
 
 // An offline copy the server refused ("rejected": e.g. a day that is in the
@@ -320,16 +316,7 @@ export function CheckInCard(props: Props) {
   );
 }
 
-function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, autoFocus, keepDraft, loadFailed, initialTags = null, recentTags = [], country = null, routine = null, lateNote = null }: Props & { notify: Notify; announce: (text: string) => void }) {
-  // The late-night note (1.4 D): judged at the moment the person saves, from the card only (online
-  // or offline; a queued copy syncing later never shows it), once a night per user.
-  const [lateShown, setLateShown] = useState(false);
-  const lateSaid = useRef(false);
-  const savedAt = useRef<Date | null>(null);
-  const maybeLateNote = (mood: number | null | undefined) => {
-    if (lateNote && savedAt.current && claimLateNote(uid, mood, savedAt.current, lateNote.zone)) setLateShown(true);
-    savedAt.current = null;
-  };
+function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, autoFocus, keepDraft, loadFailed, initialTags = null, recentTags = [], country = null, routine = null }: Props & { notify: Notify; announce: (text: string) => void }) {
   const t = useTranslations("today");
   // The day's routine ticks, as the tags: what's saved and what the form holds; sent only when
   // they differ. They never queue offline: the failed line says so instead (UX, 19 Nov).
@@ -352,7 +339,7 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       if (document.activeElement === document.body) document.querySelector<HTMLElement>('[data-testid="checkin-summary-mood"]')?.focus();
     });
   }, []);
-  // Any help card on the page: this one, Today's own button's, or the late note's.
+  // Any help card on the page: this one, or one that went on from another page.
   const helpShown = useHelpCardShown();
   const tagsChanged = tagsOn && JSON.stringify(tags) !== JSON.stringify(savedTags);
   const locale = useLocale();
@@ -394,12 +381,6 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       onSignOut(({ uid: who, mode }) => {
         if (who !== uid) return;
         signedOut.current = true;
-        // The late-night note's mark is no journal data to keep: it goes at any sign-out.
-        try {
-          window.localStorage.removeItem(lateNoteKey(uid));
-        } catch {
-          // storage unavailable
-        }
         if (mode === "delete") for (const { key } of readAllPending(uid)) removePending(key);
       }),
     [uid],
@@ -465,8 +446,6 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       }
       // The copy carries no routine ticks (they never queue): say so.
       if (form.has("routine")) setRoutineFailed(true);
-      // Kept in this browser, as saving offline: the person is here, so the late note can show.
-      maybeLateNote(pendingFromForm(form).fields.mood);
       setOffline(true);
       setEditing(false);
       return prev;
@@ -554,8 +533,6 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
     }
     if (next.status === "saved") {
       countTap("checkin_saved");
-      // For what follows on Today (its Plus card hides after one of the two lowest faces).
-      window.dispatchEvent(new CustomEvent(CHECKIN_SAVED_EVENT, { detail: { date: next.checkIn.local_date, mood: next.checkIn.mood } }));
       // The tags went with it, or the check-in is saved and they weren't (shown under the field).
       if (next.tags) setSavedTags(next.tags);
       setTagsFailed(next.tagsSaved === false);
@@ -567,8 +544,6 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
         }
         setRoutineFailed(next.routineSaved === false);
       }
-      // The person's own save (never a queued copy syncing later): the late-night note may show.
-      if (form.get("from_pending") !== "1") maybeLateNote(next.checkIn.mood);
       setRow(next.checkIn);
       publishTodayMood(next.checkIn.local_date, next.checkIn.mood);
       setDraftBase(null);
@@ -609,19 +584,15 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       if (!helpCardShown()) setHelpOpen(true);
     };
     if (tagsChanged && check((keywords) => tagsFlagCrisis(tags, keywords), late)) setHelpOpen(true);
-    // The moment of the person's save, for the late-night note (judged when it's kept or saved).
-    savedAt.current = new Date();
     if (!navigator.onLine) {
       try {
         putPending(pendingKey(uid, cardDate), JSON.stringify({ fields, expected, date: cardDate, ...(tagsChanged ? { tags } : {}) } satisfies Pending));
       } catch {
         // storage unavailable: nothing was kept, so don't say it was saved
         setStorageFailed(true);
-        savedAt.current = null;
         return;
       }
       if (routineChanged) setRoutineFailed(true);
-      maybeLateNote(fields.mood);
       setOffline(true);
       setEditing(false);
       return;
@@ -638,7 +609,6 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
         return;
       }
       keptFor.current = form;
-      maybeLateNote(fields.mood);
       setOffline(true);
       setEditing(false);
     }, SAVE_WAIT_MS);
@@ -785,13 +755,7 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       return;
     }
     if (showsSummary) {
-      // The late-night note (1.4 D) is said with it, in the card's own live region, which is there
-      // before the save (a region that appears with its text is often not read: the Reviewer, #366).
-      // Said once: a later save the same night leaves the line on screen but doesn't say it again.
-      const saved = offline ? t("checkinSavedOfflineWeb") : t("checkinSaved");
-      const sayLate = lateShown && !lateSaid.current;
-      if (sayLate) lateSaid.current = true;
-      announce(sayLate ? `${saved} ${t("lateNote")}` : saved);
+      announce(offline ? t("checkinSavedOfflineWeb") : t("checkinSaved"));
       // Not under an open help card: the focus stays in it, and comes here when it closes (closeHelp).
       const heading = root.current?.querySelector<HTMLElement>("h2");
       if (!heading?.closest("[inert]")) heading?.focus();
@@ -868,14 +832,6 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
         )}
         {routine && <RoutineSummary items={routine.items} ticks={savedTicks} />}
         {routineFailed && <RoutineFailed />}
-        {/* 1.4 D: one soft line, with the help button; its tap is never counted (it'd say a low
-            mood late at night). */}
-        {lateShown && (
-          <div data-testid="checkin-late-note" className="mt-3 flex flex-col items-start gap-2">
-            <p className="text-sm text-text">{t("lateNote")}</p>
-            <GetHelpNow country={country} testId="late-note-get-help" neutral />
-          </div>
-        )}
         {chips.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-2" data-testid="checkin-summary-chips">
             {chips.map(({ label, hex }) => (

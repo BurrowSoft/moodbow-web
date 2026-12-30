@@ -118,12 +118,3 @@ describe("PrintMonth (1.1 N)", () => {
   });
 });
 
-describe("PrintMonth: help on screen", () => {
-  it("first, above the title and every day; hidden on paper", () => {
-    renderIt();
-    const help = screen.getByTestId("print-get-help");
-    expect(help.compareDocumentPosition(screen.getByTestId("print-day-2026-10-01")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(help.compareDocumentPosition(screen.getByTestId("print-button")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(help.closest('[class~="print:hidden"]')).not.toBeNull();
-  });
-});

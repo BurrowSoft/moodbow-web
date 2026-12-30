@@ -65,7 +65,7 @@ Network failure / no response → errOffline. Retry with the **same** client_key
 
 ## AI plans (migration 047; specs/ai-plans.md v1)
 A client that supports the weekly pools sends **`"plans": 1`** (an integer of 1 or more; anything else is `invalid_value`). Without it, everything above holds exactly: every 1.4.x app and the web until it opts in. The new rules apply only while `app_config.ai_plans.enabled` is true; with it off, a `plans` request also runs today's rules.
-- **Begin** gets `p_plans` and `p_crisis` (the shared crisis matcher on the entry, server-side). A request without `plans` sends exactly today's parameters.
+- **Begin** gets `p_plans` and `p_crisis` (whether the entry holds a direct phrase of the shared crisis list, `crisis-direct.json`, server-side; from 3.3 on a phrase that isn't direct changes nothing). A request without `plans` sends exactly today's parameters.
 - **Pools:** Basic 7 a week on Haiku 5.5, Plus 21 on Sonnet 5.5 (or Haiku: Me → AI → Replies, `set_ai_reply_model`), per the person's local Monday. Then credits at the planned model's price, in thousandths with a carry, never below zero. A crisis entry is never counted, debited or capped (Haiku past the daily cap).
 - **The language retry** runs on `ai_models.plus` (Sonnet) for a plan request; a credits payer is still debited at the planned model's price.
 - **200:** as above, plus `"plan"`: `{plan, reply_model, pool: {total, used, left, week_start, refills_on}, credits: {balance}, estimate: {credits}}` (also on a replay of a plan request; a replayed legacy request answers as today).
@@ -77,3 +77,19 @@ A client that supports the weekly pools sends **`"plans": 1`** (an integer of 1 
 | 409 | `nothing_new` | Reflect again with the prompt's inputs unchanged (`_reflect_input_sha`) | refresh quietly, hide Reflect again |
 
 - **Reads:** `get_my_ai_plan()` (`{"enabled": false}` while the switch is off), `reflect_again_allowed(entry_id)`.
+
+## Reflect on my answer (migration 072; plans/reflect-answer-2.2-spec.md v4)
+A plans client may add **`"about": "answer"`** (only with `plans`; any other value, or `about` without `plans`, is `invalid_value`). It asks for one reflection on the person's answer to their reflection's question: one such round per entry, ever, on the person's usual allowance (plans on: the pool or credits; plans off: the daily limit). The reply replaces the reflection, like Reflect again.
+- **Crisis first:** the shared matcher runs before anything else. A crisis entry (one with a direct phrase) takes today's crisis path whatever `about` says: no answer check, no `p_about`, no extra block, and the round stays unused.
+- **The answer check (server-side, before begin):** the stored reflection's last question, in curly quotes, alone on a line of the entry (the last such line), followed by at least 3 letters (`\p{L}`). The cases are `supabase/contracts/reflect-answer-cases.json`; the app runs the same table. A retry of a request that already ran (same `client_key`) skips the check and replays as today.
+- **Begin** gets `p_about: 'answer'`; a request without `about` sends exactly the parameters above. Begin refuses `answer_used` under its lock when the entry's round was used (a succeeded round) or one is still started.
+- **The model** gets the usual system prompt and user turn, then the earlier reflection (escaped, up to 2,000 characters, in `<earlier_reflection>`) and the answer rule (`answer.ts`).
+- **Finish** records the round only on success; a failed round can be asked again.
+- **New codes:**
+
+| HTTP | code | When | Client |
+|---|---|---|---|
+| 409 | `no_answer` | No saved answer to the reflection's question (or no reflection) | "Save an answer to the question first." |
+| 409 | `answer_used` | The entry's answer round was used, or one is running | "This entry already has a reflection on your answer."; show Reflect again |
+
+- **Read:** `reflect_answer_allowed(entry_id)`.

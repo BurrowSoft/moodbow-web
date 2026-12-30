@@ -21,7 +21,7 @@ afterEach(cleanup);
 
 const letter = (id: string, body: string): Letter => ({ id, body, writtenOn: "2026-09-01", opensOn: "2026-10-01", opened: true });
 
-it("the card for the letter just saved, and Get help now on the opened one it concerns; neither goes again", async () => {
+it("the card for the letter just saved comes when the part does, and stays", async () => {
   const there = [letter("a", TYPO), letter("b", "Dear me, tall trees.")];
   save.mockResolvedValueOnce({ status: "ok", letters: [...there, { ...letter("new", ""), body: null, opensOn: "2026-12-10", opened: false }] });
   render(
@@ -35,7 +35,6 @@ it("the card for the letter just saved, and Get help now on the opened one it co
   expect(save).toHaveBeenCalledTimes(1);
   expect(screen.getByTestId("letter-saved")).toBeInTheDocument();
   expect(screen.queryByTestId("safety-card")).toBeNull();
-  expect(screen.queryAllByTestId("letter-open-help")).toHaveLength(0);
   // A question is open when it arrives: it makes way, or the two dialogs would lock each other.
   fireEvent.click(screen.getAllByTestId("letter-delete")[1]);
   expect(screen.getByTestId("letter-delete-confirm")).toBeInTheDocument();
@@ -47,10 +46,7 @@ it("the card for the letter just saved, and Get help now on the opened one it co
   expect(screen.getByTestId("safety-card")).toBeInTheDocument();
   expect(screen.queryByTestId("letter-delete-confirm")).toBeNull();
   expect(screen.getByTestId("safety-card").closest("[inert]")).toBeNull();
-  expect(screen.getAllByTestId("letter-open-help")).toHaveLength(1);
-  expect(screen.getAllByTestId("letter")[0]).toContainElement(screen.getByTestId("letter-open-help"));
 
   fireEvent.change(screen.getByTestId("letter-text"), { target: { value: "Dear me, hello." } });
   expect(screen.getByTestId("safety-card")).toBeInTheDocument();
-  expect(screen.getAllByTestId("letter-open-help")).toHaveLength(1);
 });

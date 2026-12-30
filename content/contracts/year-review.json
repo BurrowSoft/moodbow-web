@@ -1,7 +1,7 @@
 {
   "version": 2,
   "draft": "Web Dev 18 Nov 2026 (UX rulings 18 Nov). Moves to moodbow-app supabase/contracts when the Mobile Dev starts A on the app.",
-  "about": "Your year in Moodbow (1.4 A). Year: December → this year; January → the year just ended; else the newest complete year with 30 days, else last year. A day counts with a mood 1-5 (one per date, the first). Under 30 days: notEnough. Hard = Your week v2 (low 1-2 on more than half, or no 4-5 and low on at least half): colours, days, hard, closing. Otherwise colours (each month's most frequent mood, ties higher, from 1 check-in; a month with none = null; UX 18 Nov), days, moments (if any in the year: count + the first, middle (floor((n-1)/2) from 0) and last dates, date order then id; all under 4), helped (if any: up to 3 Things that help me by position; tags only when on: the 3 tags on the most good days, at least 3 each, case-insensitive, ties by the lowercased tag in code-point order, shown as typed most recently), pattern (Patterns' sides, 5 a side, rounded gap ≥ 1.0 in the expected direction, largest, ties in sleep/movement/stress order), closing. cardMonths (ready only): months with 5 or more check-ins, the Year card's own rule; Share is offered at 3 or more. insightsRow (each case): December and January, always the year on offer (fixed); otherwise the newest complete year with 30 days, or null (no row on Insights). checkIns are [date, mood, sleep_hours, exercise_minutes, stress].",
+  "about": "Your year in Moodbow (1.4 A). Year: December → this year; January → the year just ended; else the newest complete year with 30 days, else last year. A day counts with a mood 1-5 (one per date, the first). Under 30 days: notEnough. From 3.3.0 of the app no year is a hard one (UX, 29 Dec 2026): hard is always false. The screens: colours (each month's most frequent mood, ties higher, from 1 check-in; a month with none = null; UX 18 Nov), days, moments (if any in the year: count + the first, middle (floor((n-1)/2) from 0) and last dates, date order then id; all under 4), helped (if any: up to 3 Things that help me by position; tags only when on: the 3 tags on the most good days, at least 3 each, case-insensitive, ties by the lowercased tag in code-point order, shown as typed most recently), pattern (Patterns' sides, 5 a side, rounded gap ≥ 1.0 in the expected direction, largest, ties in sleep/movement/stress order), closing. cardMonths (ready only): months with 5 or more check-ins, the Year card's own rule; Share is offered at 3 or more. insightsRow (each case): December and January, always the year on offer (fixed); otherwise the newest complete year with 30 days, or null (no row on Insights). checkIns are [date, mood, sleep_hours, exercise_minutes, stress].",
   "rules": {
     "minDays": 30,
     "maxMoments": 3,
@@ -35,7 +35,7 @@
   ],
   "cases": [
     {
-      "name": "A full year: Jan good with sleep, Feb low without; not hard (low on exactly half, some good); every screen",
+      "name": "A full year: Jan good with sleep, Feb low without (low on exactly half, some good); every screen",
       "today": "2026-12-10",
       "checkIns": [
         [
@@ -542,7 +542,7 @@
       "insightsRow": 2026
     },
     {
-      "name": "B hard: low on 16 of 30; moments, helps and tags are never shown, no pattern",
+      "name": "B low on 16 of 30: a year as any other, with its moment, what helped and its pattern",
       "today": "2027-01-20",
       "checkIns": [
         [
@@ -829,7 +829,7 @@
       "expect": {
         "year": 2026,
         "state": "ready",
-        "hard": true,
+        "hard": false,
         "days": 30,
         "cardMonths": 1,
         "screens": [
@@ -855,7 +855,24 @@
             "days": 30
           },
           {
-            "screen": "hard"
+            "screen": "moments",
+            "count": 1,
+            "dates": [
+              "2026-03-20"
+            ]
+          },
+          {
+            "screen": "helped",
+            "helps": [
+              "A walk"
+            ],
+            "tags": [
+              "walk"
+            ]
+          },
+          {
+            "screen": "pattern",
+            "template": "patternSleep"
           },
           {
             "screen": "closing"
@@ -865,7 +882,7 @@
       "insightsRow": 2026
     },
     {
-      "name": "C hard by v2: no good day at all and low on exactly half; a tie month goes to the higher mood",
+      "name": "C no good day at all and low on exactly half: the same screens; a tie month goes to the higher mood",
       "today": "2026-12-31",
       "checkIns": [
         [
@@ -1085,7 +1102,7 @@
       "expect": {
         "year": 2026,
         "state": "ready",
-        "hard": true,
+        "hard": false,
         "days": 30,
         "cardMonths": 1,
         "screens": [
@@ -1109,9 +1126,6 @@
           {
             "screen": "days",
             "days": 30
-          },
-          {
-            "screen": "hard"
           },
           {
             "screen": "closing"

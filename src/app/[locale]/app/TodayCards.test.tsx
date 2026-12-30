@@ -1,9 +1,8 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
-import { CHECKIN_SAVED_EVENT } from "@/lib/journal/checkInSaved";
 import { TODAY_CARD_PRICE, TODAY_CARD_TRIAL } from "@/lib/ui/priceFirst";
 
 vi.mock("@/i18n/navigation", () => ({
@@ -21,7 +20,7 @@ afterEach(cleanup);
 
 describe("TodayPlusCard (1.3 §6)", () => {
   it("compact (board 21): the tag, the title to the Plus screen, 7 days free over the price, and Close", () => {
-    wrap(<TodayPlusCard trial price="US$59.99" date="2026-12-10" />);
+    wrap(<TodayPlusCard trial price="US$59.99" />);
     expect(screen.getByTestId("today-plus-card")).toHaveTextContent(messages.plus.label);
     // The title (2.2): the app's plusBannerTitle (app #542); en "See the bigger picture".
     expect(messages.plus.todayCardTitle).toBe("See the bigger picture");
@@ -39,17 +38,10 @@ describe("TodayPlusCard (1.3 §6)", () => {
     expect(screen.queryByTestId("today-plus-card")).toBeNull();
   });
   it("the free week used: the yearly price alone, bold, no trial line (price first, unchanged)", () => {
-    wrap(<TodayPlusCard trial={false} price="US$59.99" date="2026-12-10" />);
+    wrap(<TodayPlusCard trial={false} price="US$59.99" />);
     expect(screen.getByTestId("today-plus-price")).toHaveTextContent("US$59.99 a year");
     expect(screen.getByTestId("today-plus-price").className).toBe(TODAY_CARD_PRICE);
     expect(screen.queryByTestId("today-plus-trial")).toBeNull();
-  });
-  it("a check-in saved here with one of the two lowest faces: gone at once; a good one keeps it", () => {
-    wrap(<TodayPlusCard trial price="US$59.99" date="2026-12-10" />);
-    act(() => void window.dispatchEvent(new CustomEvent(CHECKIN_SAVED_EVENT, { detail: { date: "2026-12-10", mood: 4 } })));
-    expect(screen.getByTestId("today-plus-card")).toBeInTheDocument();
-    act(() => void window.dispatchEvent(new CustomEvent(CHECKIN_SAVED_EVENT, { detail: { date: "2026-12-10", mood: 2 } })));
-    expect(screen.queryByTestId("today-plus-card")).toBeNull();
   });
 });
 
@@ -68,7 +60,7 @@ describe("SetupLaterCard (1.3 §6)", () => {
 
 describe("TodayPlusCard in December: the compact Christmas look (board 21b)", () => {
   it("the price line first, the gold tag, the short small print with where to cancel; no body", () => {
-    wrap(<TodayPlusCard trial price="€49.99" offer={{ firstYear: "€24.99", price: "€49.99" }} date="2026-12-10" />);
+    wrap(<TodayPlusCard trial price="€49.99" offer={{ firstYear: "€24.99", price: "€49.99" }} />);
     const card = screen.getByTestId("today-plus-card");
     expect(card).toHaveAttribute("data-offer", "");
     expect(card).toHaveTextContent(messages.plus.offerLabel);

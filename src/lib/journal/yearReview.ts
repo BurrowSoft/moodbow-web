@@ -1,6 +1,5 @@
 import { roundFor, type InsightRow } from "./insights";
 import { PATTERN_IDS, PATTERN_SIDE, patternSide, type PatternId } from "./patterns";
-import { isHard } from "./yourWeek";
 import { yearOnOffer } from "../share/year";
 import { MIN_CHECK_INS } from "../share/moodbow";
 import { flagsCrisis, type CrisisKeywords } from "../safety/crisis";
@@ -12,9 +11,8 @@ import { flagsCrisis, type CrisisKeywords } from "../safety/crisis";
 // - the year: December → this year; January → the year just ended; otherwise the most recent
 //   complete year with 30 days (last year when none has);
 // - a day counts if its check-in has a mood 1-5; under 30 such days: "not enough";
-// - hard (Your week's v2 rule, exactly): low on more than half, or no good day at all and low on
-//   at least half. Then the moments, helped and pattern screens are replaced by one kind line
-//   with the help offer, and there is no pattern sentence;
+// - no year is a hard one: low days change nothing here, as in the app (the contract keeps the
+//   field "hard", always false);
 // - colours: each month's most frequent mood, ties to the higher, from 1 check-in; a month with
 //   none is empty (null) (UX, 18 Nov). cardMonths counts the months with 5 or more, the Year
 //   card's own rule (share/year.ts), which offers the share at 3;
@@ -52,12 +50,11 @@ export type YearScreen =
   | { screen: "moments"; count: number; dates: string[] }
   | { screen: "helped"; helps: string[]; tags: string[] }
   | { screen: "pattern"; template: "patternSleep" | "patternMovement" | "patternStress" }
-  | { screen: "hard" }
   | { screen: "closing" };
 
 export type YearReview =
   | { year: number; state: "notEnough"; days: number }
-  | { year: number; state: "ready"; hard: boolean; days: number; cardMonths: number; screens: YearScreen[] };
+  | { year: number; state: "ready"; hard: false; days: number; cardMonths: number; screens: YearScreen[] };
 
 export type YearReviewInput = {
   today: string;
@@ -94,12 +91,8 @@ function qualifyingYear(rows: InsightRow[], last: number): number | null {
 export function insightsRowYear(today: string, rows: InsightRow[]): number | null {
   return yearOnOffer(today) ?? qualifyingYear(rows, Number(today.slice(0, 4)) - 1);
 }
-// The card on Today: 1 December to 31 January (the profile's date).
+// The card on Today: 1 December to 31 January (the profile's date), whatever was written that day.
 export const yearCardOnToday = (today: string): boolean => yearOnOffer(today) !== null;
-// ...but never on a day the crisis matcher flagged (an entry or a tag that day): Today shows help
-// then, not a look-back (UX, 19 Nov). A hard week alone doesn't hide it: the year's own screens
-// meet a hard year gently. flagged null: couldn't be checked, so hidden (fails closed).
-export const yearCardShows = (today: string, flagged: boolean | null): boolean => yearCardOnToday(today) && flagged === false;
 // Its "New" label: the first week it's there, 1 to 7 December (UX, 19 Nov).
 export const yearCardIsNew = (today: string): boolean => today.slice(5, 7) === "12" && Number(today.slice(8, 10)) <= 7;
 
@@ -181,33 +174,28 @@ export function yearReview(input: YearReviewInput): YearReview {
   const days = rows.length;
   if (days < YEAR_REVIEW_RULES.minDays) return { year, state: "notEnough", days };
 
-  const hard = isHard(rows);
   const screens: YearScreen[] = [
     { screen: "colours", months: monthMoods(rows) },
     { screen: "days", days },
   ];
-  if (hard) {
-    screens.push({ screen: "hard" });
-  } else {
-    const prefix = `${year}-`;
-    const moments = input.moments
-      .filter((m) => m.entry_date?.startsWith(prefix))
-      .sort((x, y) => (x.entry_date === y.entry_date ? (x.id < y.id ? -1 : x.id > y.id ? 1 : 0) : x.entry_date < y.entry_date ? -1 : 1));
-    if (moments.length > 0) screens.push({ screen: "moments", count: moments.length, dates: firstMiddleLast(moments).map((m) => m.entry_date) });
+  const prefix = `${year}-`;
+  const moments = input.moments
+    .filter((m) => m.entry_date?.startsWith(prefix))
+    .sort((x, y) => (x.entry_date === y.entry_date ? (x.id < y.id ? -1 : x.id > y.id ? 1 : 0) : x.entry_date < y.entry_date ? -1 : 1));
+  if (moments.length > 0) screens.push({ screen: "moments", count: moments.length, dates: firstMiddleLast(moments).map((m) => m.entry_date) });
 
-    const helps = [...input.helps]
-      .filter((h) => typeof h.text === "string" && h.text.trim() !== "")
-      .sort((a, b) => a.position - b.position)
-      .slice(0, YEAR_REVIEW_RULES.maxHelps)
-      .map((h) => h.text);
-    const goodDays = new Set(rows.filter((r) => (YEAR_REVIEW_RULES.goodMoods as readonly number[]).includes(r.mood)).map((r) => r.local_date));
-    const keywords = input.keywords;
-    const tags = input.tags && keywords ? topTags(input.tags.filter((t) => !flagsCrisis(t.tag ?? "", keywords)), goodDays) : [];
-    if (helps.length > 0 || tags.length > 0) screens.push({ screen: "helped", helps, tags });
+  const helps = [...input.helps]
+    .filter((h) => typeof h.text === "string" && h.text.trim() !== "")
+    .sort((a, b) => a.position - b.position)
+    .slice(0, YEAR_REVIEW_RULES.maxHelps)
+    .map((h) => h.text);
+  const goodDays = new Set(rows.filter((r) => (YEAR_REVIEW_RULES.goodMoods as readonly number[]).includes(r.mood)).map((r) => r.local_date));
+  const keywords = input.keywords;
+  const tags = input.tags && keywords ? topTags(input.tags.filter((t) => !flagsCrisis(t.tag ?? "", keywords)), goodDays) : [];
+  if (helps.length > 0 || tags.length > 0) screens.push({ screen: "helped", helps, tags });
 
-    const pattern = bestPattern(rows);
-    if (pattern) screens.push({ screen: "pattern", template: PATTERN_TEMPLATE[pattern] });
-  }
+  const pattern = bestPattern(rows);
+  if (pattern) screens.push({ screen: "pattern", template: PATTERN_TEMPLATE[pattern] });
   screens.push({ screen: "closing" });
-  return { year, state: "ready", hard, days, cardMonths: cardMonths(rows), screens };
+  return { year, state: "ready", hard: false, days, cardMonths: cardMonths(rows), screens };
 }

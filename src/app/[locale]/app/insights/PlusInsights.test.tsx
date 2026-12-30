@@ -98,12 +98,12 @@ describe("periodLine: the browser's own month names", () => {
 });
 
 // What lifts me (1.3 part 2): inside More patterns, the lines as given (lib/plus/whatLiftsMe picks
-// and orders them), its own footer, the quiet help beside its title; with none, the invitation;
+// and orders them), its own footer; with none, the invitation;
 // with tags off or unread (null), nothing.
 describe("MorePatternsCard: What lifts me", () => {
   const notEnough: MorePattern[] = [{ id: "sleep", state: "not_enough", a: null, b: null }];
-  it("the lines in order, as written, with the averages to one decimal; the footer and Get help now", () => {
-    wrap(<MorePatternsCard window="year" patterns={notEnough} lifts={[{ tag: "Walk <b>", a: side(6, 4.2), b: side(20, 3), gap: 1.2 }, { tag: "Tea", a: side(5, 3.6), b: side(21, 3.2), gap: 0.4 }]} country="NZ" />);
+  it("the lines in order, as written, with the averages to one decimal; the footer; no help button", () => {
+    wrap(<MorePatternsCard window="year" patterns={notEnough} lifts={[{ tag: "Walk <b>", a: side(6, 4.2), b: side(20, 3), gap: 1.2 }, { tag: "Tea", a: side(5, 3.6), b: side(21, 3.2), gap: 0.4 }]} />);
     const section = screen.getByTestId("insights-lifts");
     expect(section).toHaveTextContent(m.liftsTitle);
     const lifts = screen.getAllByTestId("insights-lift");
@@ -118,12 +118,11 @@ describe("MorePatternsCard: What lifts me", () => {
     ]);
     expect(section.querySelector("b")).toBeNull();
     expect(screen.getByTestId("insights-lifts-footer")).toHaveTextContent(m.liftsFooter);
-    // No help control of its own: the page's one lifebuoy is by the Insights title (audit batch H).
     expect(screen.queryByTestId("lifts-get-help")).toBeNull();
     expect(screen.queryByRole("link", { name: messages.me.meGetHelpNow })).toBeNull();
     expect(screen.queryByTestId("insights-lifts-none")).toBeNull();
   });
-  it("none qualifies: the invitation to keep tagging, still with the footer (help is the page's)", () => {
+  it("none qualifies: the invitation to keep tagging, still with the footer", () => {
     wrap(<MorePatternsCard window="year" patterns={notEnough} lifts={[]} />);
     expect(screen.getByTestId("insights-lifts-none")).toHaveTextContent(m.liftsNone);
     expect(screen.queryByTestId("insights-lift")).toBeNull();

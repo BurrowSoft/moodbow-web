@@ -22,7 +22,6 @@ import { InsightsTabs, type InsightsSegment } from "./InsightsTabs";
 import { AiPane, WeekPlusPrompt } from "./AiPane";
 import { MorePatternsCard, PlusTabs } from "./PlusInsights";
 import { InsightsExample } from "./InsightsExample";
-import { GetHelpNow } from "@/components/SafetyCard";
 import { readPlusView } from "@/lib/plus/view";
 import { isLongRange, longRangeStart, longSummary } from "@/lib/plus/longRange";
 import { morePatterns, moreWindowStart } from "@/lib/plus/morePatterns";
@@ -119,7 +118,7 @@ export default async function InsightsPage({ params, searchParams }: PageProps<"
     const row = (stored?.data ?? null) as { id: string; period_start: string; body: unknown; tier: string; created_at: string } | null;
     const body = row ? parseReportBody(row.body) : null;
     const initial: Report | null = row && body ? { id: row.id, week_start: row.period_start, body, tier: row.tier === "lite" ? "lite" : "full", created_at: row.created_at } : null;
-    return <WeeklyReport initial={initial} weekStart={weekStart} weekLabel={weekRange(weekStart, dateLocaleTag)} dateLocaleTag={dateLocaleTag} balance={me.credits?.balance ?? 0} country={me.profile?.country ?? null} />;
+    return <WeeklyReport initial={initial} weekStart={weekStart} weekLabel={weekRange(weekStart, dateLocaleTag)} dateLocaleTag={dateLocaleTag} balance={me.credits?.balance ?? 0} />;
   };
   // The segments, only where AI is available (else the page is Patterns alone, with its own heading).
   // ?view=ai opens on AI (without scripts too); else Patterns, then the last choice on this device.
@@ -158,8 +157,7 @@ export default async function InsightsPage({ params, searchParams }: PageProps<"
   // when a complete year has 30 days, naming the year the page will show (UX, 18 Nov).
   const yearRow = rowYear !== null ? <YearInsightsRow year={rowYear} query={previewTodayQuery(yearToday, me.today)} /> : undefined;
   if (plus && plus.kind !== "plus") {
-    const help = <GetHelpNow country={me.profile?.country} testId="insights-example-help" counted neutral icon />;
-    return withSegments(<InsightsExample yearRow={yearRow} help={help} heading={!available} ai={available} />, <InsightsHeading help={help} ai={available} />, false);
+    return withSegments(<InsightsExample yearRow={yearRow} heading={!available} ai={available} />, <InsightsHeading ai={available} />, false);
   }
   const longRange = hasPlus && isLongRange(asked) ? asked : null;
   const moreWindow = longRange === "all" ? "all" : "year";
@@ -189,7 +187,7 @@ export default async function InsightsPage({ params, searchParams }: PageProps<"
       year={pageGate("year-card") !== "hidden" ? yearOnOffer(me.today) : null}
     />
   ) : null;
-  // Your week moved to Today, for everyone (ruling 1): its hard-week help never waits behind Plus.
+  // Your week moved to Today, for everyone (ruling 1).
   let long: React.ComponentProps<typeof InsightsView>["long"];
   if (longRange) {
     const firstCheckIn = rows.length > 0 ? rows[0].local_date : null;
@@ -222,16 +220,14 @@ export default async function InsightsPage({ params, searchParams }: PageProps<"
         if (pageGate("lifts-live") !== "hidden") lifts = whatLiftsMe(rows, me.today, moreWindow, byDay, ALL_KEYWORDS);
       }
     }
-    plusMore = <MorePatternsCard window={moreWindow} patterns={morePatterns(rows, me.today, moreWindow, written ?? new Set()).filter((p) => written || p.id !== "writing")} tags={tagLines} lifts={lifts} country={me.profile?.country ?? null} />;
+    plusMore = <MorePatternsCard window={moreWindow} patterns={morePatterns(rows, me.today, moreWindow, written ?? new Set()).filter((p) => written || p.id !== "writing")} tags={tagLines} lifts={lifts} />;
   }
-  const help = <GetHelpNow country={me.profile?.country} testId="insights-help" counted neutral icon />;
   return withSegments(
     <InsightsView
       rows={rows}
       today={me.today}
       range={range}
       share={share}
-      help={help}
       heading={!available}
       ai={available}
       summary={null}
@@ -243,7 +239,7 @@ export default async function InsightsPage({ params, searchParams }: PageProps<"
       showedUp={showedUpLine}
       yearRow={yearRow}
     />,
-    <InsightsHeading share={share} help={help} ai={available} />,
+    <InsightsHeading share={share} ai={available} />,
     true,
   );
 }

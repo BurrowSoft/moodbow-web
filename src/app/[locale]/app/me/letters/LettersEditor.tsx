@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Dialog, dialogButton } from "@/components/Dialog";
-import { GetHelpNow, SafetyCard } from "@/components/SafetyCard";
+import { SafetyCard } from "@/components/SafetyCard";
 import { LETTER_RULES, type Letter, type LetterMonths } from "@/lib/journal/letters";
 import { DEFAULT_REMINDERS, opensOn, remindersValid, type LetterReminder } from "@/lib/journal/letterReminders";
 import { LetterReminders } from "./LetterReminders";
@@ -57,9 +57,7 @@ export function LettersEditor({
   const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState<string | null>(null);
   const [card, setCard] = useState(false);
-  const { keywords, check } = useWordCheck();
-  // The opened letters that get Get help now, from the letters alone: typing a new one doesn't read them all again.
-  const withHelp = useMemo(() => new Set(letters.filter((l) => l.opened && flagsCrisis(l.body ?? "", keywords)).map((l) => l.id)), [letters, keywords]);
+  const { check } = useWordCheck();
   // The same function every render: the dialog sets itself up again for a new one, and took the focus back to its title
   // each time an answer came.
   const closeCard = useCallback(() => setCard(false), []);
@@ -148,7 +146,7 @@ export function LettersEditor({
     setConfirm(null);
     if (result?.status !== "ok") return setFailed(true);
     setLetters((list) => list.map((l) => (l.id === letter.id ? { ...l, body: result.body, opened: true } : l)));
-    // Opened outside Today's card (which the server matched first): matched here, as at saving.
+    // Matched as it's opened, as at saving.
     const helpFirst = () => {
       // Help first: a leave question opened meanwhile makes way, in the same step, so the card gets the focus.
       setLeaving(null);
@@ -274,12 +272,6 @@ export function LettersEditor({
             <li key={letter.id} data-testid="letter" data-locked={letter.opened ? undefined : ""} className="rounded-2xl border border-border bg-surface p-[16px]">
               {letter.opened ? (
                 <>
-                  {/* Matched each time it's shown, not only on the visit it was opened (the Reviewer's read, L1). */}
-                  {withHelp.has(letter.id) && (
-                    <div className="mb-3">
-                      <GetHelpNow country={country} testId="letter-open-help" neutral />
-                    </div>
-                  )}
                   <p className="font-medium text-text">{t("cardLine", { date: date(letter.writtenOn) })}</p>
                   <p data-testid="letter-body" className="mt-2 whitespace-pre-wrap text-text [overflow-wrap:break-word]">
                     {letter.body}

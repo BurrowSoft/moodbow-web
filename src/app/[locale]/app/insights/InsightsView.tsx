@@ -45,7 +45,6 @@ export function InsightsView({
   today,
   range,
   share,
-  help,
   heading = true,
   ai = false,
   summary,
@@ -61,8 +60,6 @@ export function InsightsView({
   today: string;
   range: Range;
   share?: React.ReactNode;
-  // help: the lifebuoy by the title (audit batch H).
-  help?: React.ReactNode;
   heading?: boolean;
   ai?: boolean;
   summary?: React.ReactNode;
@@ -102,7 +99,7 @@ export function InsightsView({
 
   return (
     <section>
-      {heading && <InsightsHeading share={share} help={help} ai={ai} />}
+      {heading && <InsightsHeading share={share} ai={ai} />}
       {yearRow && <div className="mt-4">{yearRow}</div>}
       {summary}
       <nav aria-label={ta(insightsName(ai).spoken)} className="mt-4 flex flex-wrap gap-2">
@@ -191,19 +188,15 @@ export function InsightsView({
   );
 }
 
-// Insights' heading: the title, then the share button and the lifebuoy (audit batch H: help
-// everywhere, on every range, as on the example; the screen's one help control). Above the Patterns
-// | AI tabs where AI is available, so it's the same on both. ai: aiShown(me), from the page: "AI &
-// Insights" there, "Insights" where AI isn't shown (insightsName).
-export function InsightsHeading({ share, help, ai = false }: { share?: React.ReactNode; help?: React.ReactNode; ai?: boolean }) {
+// Insights' heading: the title, then the share button. Above the Patterns | AI tabs where AI is
+// available, so it's the same on both. ai: aiShown(me), from the page: "AI & Insights" there,
+// "Insights" where AI isn't shown (insightsName).
+export function InsightsHeading({ share, ai = false }: { share?: React.ReactNode; ai?: boolean }) {
   const t = useTranslations("insights");
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
       <h1 className={`min-w-0 ${JOURNAL_HEADING}`}>{t(insightsName(ai).title)}</h1>
-      <div className="flex flex-wrap items-center gap-2">
-        {share}
-        {help}
-      </div>
+      {share}
     </div>
   );
 }

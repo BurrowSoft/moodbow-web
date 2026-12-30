@@ -1,6 +1,5 @@
 import { useLocale, useTranslations } from "next-intl";
 import { BackLink } from "@/components/BackLink";
-import { GetHelpNow } from "@/components/SafetyCard";
 import { Link } from "@/i18n/navigation";
 import { dateLine } from "@/lib/journal/today";
 import type { YearReview } from "@/lib/plus/yearReview";
@@ -10,15 +9,13 @@ import { YearPicker } from "./YearPicker";
 
 const CARD = "rounded-3xl border border-border bg-surface p-[20px]";
 
-// Year in review (Plus, decision 246; UX's copy, 11 Nov): help first, then the
-// year's data as it is. No scores, best or worst, no special tone for a hard
-// year, and no AI text.
+// Year in review (Plus, decision 246; UX's copy, 11 Nov): the year's data as it
+// is. No scores, best or worst, no special tone for a hard year, and no AI text.
 export function YearReviewView({
   year,
   years,
   soFar,
   review,
-  country,
   backLabel,
   dateLocaleTag,
 }: {
@@ -26,7 +23,6 @@ export function YearReviewView({
   years: string[];
   soFar: boolean;
   review: YearReview | null;
-  country: string | null | undefined;
   backLabel: string;
   dateLocaleTag: string;
 }) {
@@ -43,7 +39,6 @@ export function YearReviewView({
     <section className="space-y-6">
       <div className="flex flex-wrap items-center gap-x-[12px] gap-y-[8px]">
         <BackLink href="/app/insights" label={backLabel} testId="nav-back" />
-        <GetHelpNow country={country} testId="review-get-help" counted neutral />
       </div>
       <h1 className={JOURNAL_HEADING} data-testid="review-title">
         {soFar ? t("reviewTitleSoFar", { year }) : t("reviewTitle", { year })}

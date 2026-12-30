@@ -3,7 +3,6 @@
 import { useTranslations } from "next-intl";
 import { BackLink } from "@/components/BackLink";
 import { dialogButton } from "@/components/Dialog";
-import { GetHelpNow } from "@/components/SafetyCard";
 import { useRouter } from "@/i18n/navigation";
 import type { PrintDay } from "@/lib/journal/printMonth";
 import { byMonth, pdfCounts, type PdfPeriod } from "@/lib/plus/journalPdf";
@@ -23,7 +22,6 @@ export function JournalPdf({
   months,
   years,
   dateLocaleTag,
-  country,
   backLabel,
 }: {
   period: PdfPeriod | null;
@@ -32,7 +30,6 @@ export function JournalPdf({
   months: string[];
   years: string[];
   dateLocaleTag: string;
-  country: string | null | undefined;
   backLabel: string;
 }) {
   const t = useTranslations("plus");
@@ -46,12 +43,7 @@ export function JournalPdf({
 
   const picker = (
     <div className="space-y-4 print:hidden" data-testid="pdf-picker">
-      {/* Help on screen first, beside Back, above up to a year of entries
-          (the Reviewer, #273); the printed copy keeps its last line. */}
-      <div className="flex flex-wrap items-center gap-x-[12px] gap-y-[8px]">
-        <BackLink href="/app/me" label={backLabel} testId="nav-back" />
-        <GetHelpNow country={country} testId="pdf-get-help" counted neutral />
-      </div>
+      <BackLink href="/app/me" label={backLabel} testId="nav-back" />
       <h1 className="text-2xl font-medium tracking-tight [overflow-wrap:anywhere] max-sm:[font-size:min(1.5rem,max(11.25vw,36px))]">{t("rowPdf")}</h1>
       <p className="text-text">{t("pdfIntro")}</p>
       <fieldset className="space-y-3">

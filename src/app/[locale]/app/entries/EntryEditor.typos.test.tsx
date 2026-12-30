@@ -74,7 +74,7 @@ it("saved, and the page already goes: no card that would vanish while they read"
   expect(screen.queryByTestId("safety-card")).toBeNull();
 });
 
-it("a save still on its way: the card opens, and the save's answer doesn't take it away", async () => {
+it("a save still on its way: the card opens, the save's answer doesn't take it away, and the page goes on once it's closed", async () => {
   let answer: (value: unknown) => void = () => {};
   saveEntry.mockReturnValue(new Promise((done) => (answer = done)));
   renderEditor(null);
@@ -87,4 +87,6 @@ it("a save still on its way: the card opens, and the save's answer doesn't take 
   await act(async () => answer({ status: "saved", entry: entry(TEXT) }));
   expect(screen.getByTestId("safety-card")).toBeInTheDocument();
   expect(push).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByTestId("safety-close"));
+  expect(push.mock.calls).toEqual([["/app"]]);
 });

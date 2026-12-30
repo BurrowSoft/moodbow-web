@@ -12,6 +12,8 @@ import { YOUR_WEEK_RULES, yourWeek, type YourWeekMoment } from "./yourWeek";
 // content/contracts/your-week.json: the app runs these same cases when its side is built,
 // and takes the file over then (see its "about").
 type Case = { name: string; today?: string; rows: InsightRow[]; moments: YourWeekMoment[]; expect: unknown };
+// The contract keeps the line of a hard week for what an older app has stored; the website has none.
+const copy = Object.entries(contract.copy).filter(([key]) => key !== "hard");
 
 describe("Your week: the contract", () => {
   it("the rules are the contract's", () => {
@@ -27,7 +29,8 @@ describe("Your week: the contract", () => {
   it("the web's English is the contract's, word for word", () => {
     const name = (key: string) => `yourWeek${key[0].toUpperCase()}${key.slice(1)}`;
     const messages = en.insights as Record<string, string>;
-    for (const [key, line] of Object.entries(contract.copy)) expect(messages[name(key)], key).toBe(line);
+    for (const [key, line] of copy) expect(messages[name(key)], key).toBe(line);
+    expect(messages).not.toHaveProperty(name("hard"));
   });
 
   it("the copy keeps to its rules: no causes, advice, scores or diagnosis words", () => {
@@ -47,7 +50,7 @@ describe("Your week: no diagnosis words", () => {
   it.each([...new Set([...Object.keys(lists), "vi", "id"])])("%s", (locale) => {
     const messages = JSON.parse(readFileSync(join(process.cwd(), "src", "messages", `${locale}.json`), "utf8")) as { insights: Record<string, string> };
     const lines = Object.entries(messages.insights).filter(([key]) => key.startsWith("yourWeek"));
-    expect(lines.length, "the strings are there to check").toBe(Object.keys(contract.copy).length);
+    expect(lines.length, "the strings are there to check").toBe(copy.length);
     for (const [key, line] of lines) for (const word of diagnosisWords(locale)) expect(line.toLowerCase(), key).not.toContain(word);
   });
 });
@@ -87,41 +90,33 @@ describe("Your week: Patterns' sides", () => {
   });
 });
 
-// Contract v2 (UX 14 Nov; the Reviewer's checklist): every week of 4 to 7 check-ins, as a multiset of
-// moods (no pattern, no moment), is hard or has exactly one "how it looked" line. Never no card.
-describe("Your week v2: every week of 4-7 check-ins says something", () => {
+// Every week of 4 to 7 check-ins, as a multiset of moods (no pattern, no moment): exactly one "how it
+// looked" line, or no card. No week is a hard one: low days change nothing.
+describe("Your week: every week of 4-7 check-ins", () => {
   const multisets = (n: number, from = 1): number[][] => (n === 0 ? [[]] : [1, 2, 3, 4, 5].filter((m) => m >= from).flatMap((m) => multisets(n - 1, m).map((rest) => [m, ...rest])));
   const days = ["2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31", "2026-11-01"];
   const weeks = [4, 5, 6, 7].flatMap((n) => multisets(n));
 
-  it("all 736 of them: hard exactly when low*2 > n, or no good day and low*2 >= n; otherwise one look line", () => {
+  it("all 736 of them: no card exactly when there's no good day and it isn't mostly steady; otherwise one look line", () => {
     expect(weeks).toHaveLength(70 + 126 + 210 + 330);
-    const silent: string[] = [];
     for (const moods of weeks) {
       const rows = moods.map((mood, i) => ({ local_date: days[i], mood, sleep_hours: null, stress: null, exercise_minutes: null })) as unknown as InsightRow[];
       const n = moods.length;
-      const low = moods.filter((m) => m <= 2).length;
       const good = moods.filter((m) => m >= 4).length;
-      const hard = low * 2 > n || (good === 0 && low * 2 >= n);
+      const steady = moods.filter((m) => m === 3).length * 2 > n;
       const week = yourWeek(rows, "2026-11-04", []);
-      if (!week) {
-        silent.push(moods.join(","));
+      if (good === 0 && !steady) {
+        expect(week, moods.join(",")).toBeNull();
         continue;
       }
-      if (hard) expect(week, moods.join(",")).toEqual({ start: "2026-10-26", end: "2026-11-01", kind: "hard" });
-      else {
-        expect(week.kind, moods.join(",")).toBe("lines");
-        const lines = week.kind === "lines" ? week.lines : [];
-        expect(lines.map((l) => l.template), moods.join(",")).toHaveLength(1);
-        expect(lines[0].template, moods.join(",")).toMatch(/^look(Steady|MoreGood|Mixed)$/);
-      }
+      expect(week?.kind, moods.join(",")).toBe("lines");
+      expect(week!.lines.map((l) => l.template), moods.join(",")).toHaveLength(1);
+      expect(week!.lines[0].template, moods.join(",")).toMatch(/^look(Steady|MoreGood|Mixed)$/);
     }
-    // Named, so a rule that leaves a week silent says which.
-    expect(silent).toEqual([]);
   });
 
-  it("the hard branch: no moment, no pattern, no lines, whatever else qualifies", () => {
-    const rows = [2, 2, 3, 3].map((mood, i) => ({ local_date: days[i], mood, sleep_hours: i < 2 ? 5 : 8, stress: null, exercise_minutes: null })) as unknown as InsightRow[];
-    expect(yourWeek(rows, "2026-11-04", [{ id: "m", entry_date: days[1] }])).toEqual({ start: "2026-10-26", end: "2026-11-01", kind: "hard" });
+  it("a week of low days has its pattern and its moment, as any other", () => {
+    const rows = [1, 1, 2, 2].map((mood, i) => ({ local_date: days[i], mood, sleep_hours: i < 2 ? 5 : 8, stress: null, exercise_minutes: null })) as unknown as InsightRow[];
+    expect(yourWeek(rows, "2026-11-04", [{ id: "m", entry_date: days[1] }])).toEqual({ start: "2026-10-26", end: "2026-11-01", kind: "lines", lines: [{ template: "patternSleep" }, { template: "moment", id: "m", date: days[1] }], caption: true });
   });
 });

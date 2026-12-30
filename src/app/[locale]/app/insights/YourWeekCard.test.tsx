@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { dateLine, dateLocale, dateRangeLine } from "@/lib/journal/today";
+import { yourWeek } from "@/lib/journal/yourWeek";
 import { YourWeekCard } from "./YourWeekCard";
 
 vi.mock("next-intl/server", () => ({ getTranslations: async () => (key: string) => key }));
@@ -11,7 +12,6 @@ vi.mock("@/i18n/navigation", () => ({
     </a>
   ),
 }));
-vi.mock("@/components/SafetyCard", () => ({ GetHelpNow: () => null }));
 afterEach(cleanup);
 
 describe("YourWeekCard", () => {
@@ -19,7 +19,6 @@ describe("YourWeekCard", () => {
     render(
       await YourWeekCard({
         week: { start: "2026-10-26", end: "2026-11-01", kind: "lines", lines: [{ template: "patternSleep" }, { template: "moment", id: "a", date: "2026-10-28" }], caption: true },
-        country: "NZ",
         dateLocaleTag: "en-NZ",
       }),
     );
@@ -57,14 +56,14 @@ describe("the first of a month in French and Brazilian Portuguese", () => {
   });
 });
 
-describe("YourWeekCard: a hard week and the safety plan (1.2)", () => {
-  const hard = { start: "2026-10-26", end: "2026-11-01", kind: "hard" } as const;
-  it("with content: the plan's link beside the help", async () => {
-    render(await YourWeekCard({ week: hard, country: "NZ", dateLocaleTag: "en-NZ", planLink: true }));
-    expect(screen.getByTestId("your-week-plan")).toHaveAttribute("href", "/app/me/safety-plan");
-  });
-  it("without: no link", async () => {
-    render(await YourWeekCard({ week: hard, country: "NZ", dateLocaleTag: "en-NZ" }));
-    expect(screen.queryByTestId("your-week-plan")).toBeNull();
+describe("YourWeekCard: a week of low days", () => {
+  it("shows its usual lines, with no help button and no link to the safety plan", async () => {
+    const low = [1, 1, 2, 2, 4].map((mood, i) => ({ local_date: `2026-10-${26 + i}`, mood, sleep_hours: null, stress: null, exercise_minutes: null }));
+    const week = yourWeek(low, "2026-11-04", [{ id: "a", entry_date: "2026-10-28" }]);
+    render(await YourWeekCard({ week: week!, dateLocaleTag: "en-NZ" }));
+    expect(screen.getByTestId("your-week-lookMixed")).toBeVisible();
+    expect(screen.getByTestId("your-week-moment")).toBeVisible();
+    expect(screen.getByTestId("your-week").querySelectorAll("button")).toHaveLength(0);
+    expect([...screen.getByTestId("your-week").querySelectorAll("a")].map((a) => a.dataset.testid)).toEqual(["your-week-moment"]);
   });
 });

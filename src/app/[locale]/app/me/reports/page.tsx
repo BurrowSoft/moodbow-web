@@ -48,10 +48,8 @@ export default async function PastReportsPage({ params }: PageProps<"/[locale]/a
   const reports = ((data ?? []) as { id: string; period_start: string; body: unknown }[]).map((r) => ({ ...r, parsed: parseReportBody(r.body) })).filter((r) => r.parsed);
   return (
     <section className="space-y-6">
-      {/* Help first, beside Back (every page with journal content), hidden on paper. */}
       <div className="flex flex-wrap items-center gap-x-[12px] gap-y-[8px] print:hidden">
         <BackLink href="/app/me" label={ta("navBackTo", { screen: ta("tabMe") })} testId="nav-back" />
-        <GetHelpNow country={me?.profile?.country} testId="past-reports-get-help" counted neutral />
       </div>
       <h1 className={JOURNAL_HEADING} data-testid="past-reports-title">
         {t("pastReports")}

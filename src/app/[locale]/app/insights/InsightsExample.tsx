@@ -14,8 +14,8 @@ import { JOURNAL_CARD, JOURNAL_HEADING, segment } from "@/lib/ui/journalLayout";
 // EXAMPLE, clearly labelled, from a static fixture (never their data). The range chips switch
 // the example; everything else in the sample area is ONE link to the Plus screen, named by the
 // strip and See Plus, so a screen reader never reads the sample numbers as theirs (ruling 3). The
-// tab bar, Back and help stay usable (help is passed in, beside the title). A diagonal "EXAMPLE"
-// sits behind it all, whole at every width (an SVG that scales to fit), aria-hidden.
+// tab bar and Back stay usable. A diagonal "EXAMPLE" sits behind it all, whole at every width (an
+// SVG that scales to fit), aria-hidden.
 const RANGE_LABEL: Record<ExampleRange, [ns: "insights" | "plus", key: string]> = {
   week: ["insights", "rangeWeek"],
   month: ["insights", "rangeMonth"],
@@ -28,7 +28,7 @@ const TITLE: Record<ExampleCard["metric"], string> = { mood: "chartMood", sleep_
 // example's strip and outside the example's cards.
 // heading: false inside the Patterns | AI tabs (decision 258), which have Insights' heading above them.
 // ai: aiShown(me), from the page: Insights' name in the heading (insightsName).
-export function InsightsExample({ help, yearRow, heading = true, ai = false }: { help?: React.ReactNode; yearRow?: React.ReactNode; heading?: boolean; ai?: boolean }) {
+export function InsightsExample({ yearRow, heading = true, ai = false }: { yearRow?: React.ReactNode; heading?: boolean; ai?: boolean }) {
   const t = useTranslations("insights");
   const tp = useTranslations("plus");
   const locale = useLocale();
@@ -48,10 +48,7 @@ export function InsightsExample({ help, yearRow, heading = true, ai = false }: {
         </text>
       </svg>
       {heading && (
-        <div className="flex flex-wrap items-center justify-between gap-x-[12px] gap-y-[8px]">
-          <h1 className={JOURNAL_HEADING}>{t(insightsName(ai).title)}</h1>
-          {help}
-        </div>
+        <h1 className={JOURNAL_HEADING}>{t(insightsName(ai).title)}</h1>
       )}
       {yearRow}
       {/* The dark strip with the gold See Plus, first (board 3 v58), in every theme. Its words and See Plus share the

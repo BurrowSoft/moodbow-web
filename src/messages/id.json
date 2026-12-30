@@ -303,8 +303,7 @@
     "tagsTooLong": "Tag bisa sampai 32 karakter.",
     "setupLaterBody": "Pengingat harianmu nonaktif. Kamu bisa menyalakannya dan memilih waktunya kapan saja.",
     "setupLaterOpen": "Atur sekarang",
-    "setupLaterClose": "Nanti saja",
-    "lateNote": "Sudah larut. Istirahat juga penting. Jika malam ini terasa berat, bantuan hanya sekali ketuk."
+    "setupLaterClose": "Nanti saja"
   },
   "entry": {
     "writeButton": "Tulis tentang harimu",
@@ -605,7 +604,6 @@
     "yourWeekLookSteady": "Minggumu sebagian besar stabil.",
     "yourWeekLookMixed": "Minggumu punya hari-hari baik dan hari-hari muram.",
     "yourWeekMoment": "Momen dari minggu itu: {date}",
-    "yourWeekHard": "Ini tampaknya minggu yang berat.",
     "yourWeekCaption": "Ini mungkin menunjukkan hal-hal yang cenderung muncul bersamaan, bukan apa yang menyebabkan apa.",
     "pairTag": "“{tag}”",
     "pairWith": "Dengan {tag}",
@@ -1125,8 +1123,6 @@
     "momentsLine": "{count, plural, one {Kamu menandai # momen} other {Kamu menandai # momen}}.",
     "helpedTitle": "Hal yang membantumu",
     "tagsTitle": "Di hari-hari baik, kamu sering memberi tag",
-    "hardTitle": "Tahunmu",
-    "hardLine": "Tahun ini banyak menuntut darimu. Kamu tetap terus hadir.",
     "closing": "Terima kasih sudah hadir untuk dirimu sendiri tahun ini.",
     "morePlus": "Lihat lebih banyak tentang tahunmu",
     "notEnough": "Tahunmu di Moodbow untuk {year} muncul setelah kamu check-in selama 30 hari di tahun itu. Kamu sudah {count}.",

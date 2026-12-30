@@ -17,7 +17,7 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 vi.mock("@/components/SafetyCard", () => ({
-  GetHelpNow: ({ testId, counted }: { testId: string; counted?: boolean }) => <button data-testid={testId} data-counted={String(!!counted)} />,
+  GetHelpNow: () => null,
   SafetyCard: () => null,
 }));
 const { EntryEditor } = await import("./EntryEditor");
@@ -39,21 +39,18 @@ beforeEach(() => window.localStorage.clear());
 afterEach(cleanup);
 
 describe("the editor's mood prompt", () => {
-  it("Free, a low mood: the hard-days prompt of the day, with its own uncounted help; Another goes back to the daily list", () => {
+  it("Free, a low mood: the hard-days prompt of the day; Another goes back to the daily list", () => {
     renderIt({ mood: 2, plus: false });
     expect(screen.getByTestId("entry-prompt-text")).toHaveTextContent(lib("hard-days", 3));
-    expect(screen.getByTestId("entry-prompt-help").dataset.counted).toBe("false");
     fireEvent.click(screen.getByTestId("entry-prompt-another"));
     expect(screen.getByTestId("entry-prompt-text")).toHaveTextContent(daily("prompt16"));
-    expect(screen.queryByTestId("entry-prompt-help")).toBeNull();
     fireEvent.click(screen.getByTestId("entry-prompt-another"));
     expect(screen.getByTestId("entry-prompt-text")).toHaveTextContent(daily("prompt17"));
   });
 
-  it("Free, an okay or good mood: noticing or gratitude, and no help", () => {
+  it("Free, an okay or good mood: noticing or gratitude", () => {
     renderIt({ mood: 3, plus: false });
     expect(screen.getByTestId("entry-prompt-text")).toHaveTextContent(lib("noticing", 3));
-    expect(screen.queryByTestId("entry-prompt-help")).toBeNull();
     cleanup();
     renderIt({ mood: 5, plus: false });
     expect(screen.getByTestId("entry-prompt-text")).toHaveTextContent(lib("gratitude", 3));
@@ -88,24 +85,20 @@ describe("the editor's mood prompt", () => {
   it("off (no moodPrompt): the day's prompt even with a check-in", () => {
     renderIt(undefined);
     expect(screen.getByTestId("entry-prompt-text")).toHaveTextContent(daily("prompt16"));
-    expect(screen.queryByTestId("entry-prompt-help")).toBeNull();
   });
 
-  // The storybook's board 31c (25 Nov): Get help now stays with its prompt while writing.
-  it("writing on the hard-days prompt: it stays, with its Get help now in reach; a mood changed meanwhile changes neither", () => {
+  it("writing on the hard-days prompt: it stays, also with a mood changed meanwhile, with no help button", () => {
     const { rerender } = renderIt({ mood: 2, plus: false });
     type("Everything felt too much today.");
     expect(screen.getByTestId("entry-prompt-text")).toHaveTextContent(lib("hard-days", 3));
-    expect(screen.getByTestId("entry-prompt-help").closest("[inert]")).toBeNull();
     expect(screen.getByTestId("entry-prompt-another-fold")).toHaveAttribute("inert");
     // Frozen: the question being answered doesn't change under the words.
     rerender(tree({ mood: 5, plus: false }));
     expect(screen.getByTestId("entry-prompt-text")).toHaveTextContent(lib("hard-days", 3));
-    expect(screen.getByTestId("entry-prompt-help")).toBeInTheDocument();
+    expect(screen.queryByTestId("entry-prompt-help")).toBeNull();
     // Emptied: the live prompt again, the new mood's, with Another.
     type("");
     expect(screen.getByTestId("entry-prompt-text")).toHaveTextContent(lib("gratitude", 3));
-    expect(screen.queryByTestId("entry-prompt-help")).toBeNull();
     expect(screen.getByTestId("entry-prompt-another-fold")).not.toHaveAttribute("inert");
   });
 });

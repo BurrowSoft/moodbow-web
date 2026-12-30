@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { dialogButton } from "@/components/Dialog";
 import { Link } from "@/i18n/navigation";
-import { CHECKIN_SAVED_EVENT, isLowMood, type CheckInSavedDetail } from "@/lib/journal/checkInSaved";
 import { markSetupLaterDone, readSetupLaterDone } from "@/lib/journal/setupLater";
 import type { PlusOfferPrices } from "@/lib/plus/page";
 import { PlusBanner, useClosedToday } from "./me/PlusInMe";
@@ -12,21 +11,11 @@ import { LABEL_TRACKING } from "@/lib/ui/largeText";
 import { TODAY_CARD_PRICE, TODAY_CARD_TRIAL } from "@/lib/ui/priceFirst";
 
 // Today's Plus card on first landing (1.3 §6): the same card as Me's, closed for the day on either.
-// The server decides whether it may show at all (free, Plus row read, nothing flagged or low saved
-// today); a check-in saved here with one of the two lowest faces hides it at once.
-export function TodayPlusCard({ trial, price, offer = null, date }: { trial: boolean; price: string; offer?: PlusOfferPrices | null; date: string }) {
-  const [low, setLow] = useState(false);
-  useEffect(() => {
-    const onSaved = (e: Event) => {
-      const d = (e as CustomEvent<CheckInSavedDetail>).detail;
-      if (d?.date === date && isLowMood(d.mood)) setLow(true);
-    };
-    window.addEventListener(CHECKIN_SAVED_EVENT, onSaved);
-    return () => window.removeEventListener(CHECKIN_SAVED_EVENT, onSaved);
-  }, [date]);
+// The server decides whether it may show at all (free, Plus row read); no mood and nothing written
+// changes that.
+export function TodayPlusCard({ trial, price, offer = null }: { trial: boolean; price: string; offer?: PlusOfferPrices | null }) {
   const t = useTranslations("plus");
   const [closed, close] = useClosedToday();
-  if (low) return null;
   // In December, for someone eligible: the compact Christmas card (board 21b), its own close.
   if (offer) return <PlusBanner trial={trial} price={price} offer={offer} id="today-plus-card" tryId="today-plus-try" compact />;
   if (closed) return null;

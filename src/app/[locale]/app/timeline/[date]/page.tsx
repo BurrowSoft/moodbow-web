@@ -14,7 +14,6 @@ import { aiShown } from "@/lib/journal/ai";
 import { isIsoDate } from "@/lib/journal/timeline";
 import { withOrigin } from "@/lib/journal/origin";
 import { BackLink } from "@/components/BackLink";
-import { GetHelpNow } from "@/components/SafetyCard";
 import { backLabel } from "@/lib/journal/backLabel";
 import { dateLine, dateLocale } from "@/lib/journal/today";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -72,11 +71,7 @@ export default async function DayPage({ params }: PageProps<"/[locale]/app/timel
   return (
     <section className="space-y-8">
       {/* Opened from the Timeline (decision 152). */}
-      {/* Help everywhere (audit batch H): the lifebuoy beside Back. */}
-      <div className="flex items-center gap-1">
-        <BackLink href="/app/timeline" label={await backLabel("/app/timeline", dateLocaleTag, aiShown(me))} testId="nav-back" />
-        <GetHelpNow country={me.profile?.country} testId="day-help" counted neutral icon />
-      </div>
+      <BackLink href="/app/timeline" label={await backLabel("/app/timeline", dateLocaleTag, aiShown(me))} testId="nav-back" />
       <h1 className={JOURNAL_HEADING} data-testid="day-date">
         {dateLine(date, dateLocaleTag)}
       </h1>

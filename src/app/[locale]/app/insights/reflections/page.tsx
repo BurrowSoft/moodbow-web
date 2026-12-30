@@ -4,7 +4,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { BackLink } from "@/components/BackLink";
 import { JournalUnavailable } from "@/components/JournalUnavailable";
-import { GetHelpNow } from "@/components/SafetyCard";
 import { SessionEnded } from "@/components/SessionEnded";
 import { Link, redirect } from "@/i18n/navigation";
 import { aiShown, canReflect } from "@/lib/journal/ai";
@@ -46,10 +45,8 @@ export default async function ReflectionsPage({ params, searchParams }: PageProp
   const tag = dateLocale(locale, requestHeaders.get("accept-language"), me.profile?.country ?? null);
   return (
     <section className="space-y-6">
-      {/* Help first, beside Back (every page with journal content). */}
       <div className="flex flex-wrap items-center gap-x-[12px] gap-y-[8px]">
         <BackLink href={INSIGHTS_AI} label={ta("navBackTo", { screen: ta(insightsName(aiShown(me)).spoken) })} testId="nav-back" />
-        <GetHelpNow country={me.profile?.country} testId="reflections-get-help" counted neutral />
       </div>
       <h1 className={JOURNAL_HEADING} data-testid="reflections-title">
         {t("reflectionsTitle")}
@@ -62,7 +59,7 @@ export default async function ReflectionsPage({ params, searchParams }: PageProp
         </p>
       ) : (
         <div className={JOURNAL_CARD}>
-          <ReflectionList rows={read.rows} dateLocaleTag={tag} origin={ALL_REFLECTIONS} crisisWord={t("reflectionsRowCrisis")} topRule={false} />
+          <ReflectionList rows={read.rows} dateLocaleTag={tag} origin={ALL_REFLECTIONS} emptyWord={t("reflectionsRowCrisis")} topRule={false} />
         </div>
       )}
       {read?.more && shown < REFLECTIONS_MAX && (

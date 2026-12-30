@@ -8,9 +8,9 @@ const row = (over: Partial<LetterRow>): LetterRow => ({ id: "a", body: "Dear me,
 
 describe("letters rules (content/contracts/letters.json)", () => {
   it("are the contract's: 1, 3, 6 or 12 months; a week for Not now", () => {
-    // The app's contract also carries the reminders block (letterReminders.test checks it).
+    // The app's contract also carries the reminders block (letterReminders.test checks it) and the pictures block (the app only).
     expect(LETTER_RULES).toMatchObject({ monthChoices: [1, 3, 6, 12], maxChars: 20000, notNowDays: 7 });
-    expect(Object.keys(LETTER_RULES).sort()).toEqual(["maxChars", "monthChoices", "notNowDays", "reminders"]);
+    expect(Object.keys(LETTER_RULES).sort()).toEqual(["maxChars", "monthChoices", "notNowDays", "pictures", "reminders"]);
     expect([0, 1, 2, 3, 6, 12, 24, "1"].map(isLetterMonths)).toEqual([false, true, false, true, true, true, false, false]);
   });
 
@@ -50,21 +50,13 @@ describe("letters rules (content/contracts/letters.json)", () => {
   });
 });
 
-describe("Today's letter: matched on the server, before it renders (the Reviewer's read)", () => {
-  const match = (text: string) => text.includes("a matched phrase");
-  it("its text matches: the help offer goes above it; the result never carries the text", () => {
-    const today = letterForToday([row({ body: "Dear me, a matched phrase" })], "2026-11-09", false, match);
-    expect(today).toEqual({ id: "a", writtenOn: "2026-10-09", helpFirst: true });
-    expect(JSON.stringify(today)).not.toContain("Dear me");
-  });
-  it("no match, an ordinary week: no help offer above it", () => {
-    expect(letterForToday([row({})], "2026-11-09", false, match)?.helpFirst).toBe(false);
-  });
-  it("a hard last week: the help offer above it, whatever the text", () => {
-    expect(letterForToday([row({})], "2026-11-09", true, match)?.helpFirst).toBe(true);
+describe("Today's letter", () => {
+  it("its id and when it was written, nothing else: the text comes with Open only", () => {
+    const today = letterForToday([row({})], "2026-11-09");
+    expect(today).toEqual({ id: "a", writtenOn: "2026-10-09" });
   });
   it("none due: nothing", () => {
-    expect(letterForToday([row({ opens_on: "2027-01-01" })], "2026-11-09", true, match)).toBeNull();
+    expect(letterForToday([row({ opens_on: "2027-01-01" })], "2026-11-09")).toBeNull();
   });
 });
 

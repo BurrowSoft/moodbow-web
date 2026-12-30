@@ -303,8 +303,7 @@
     "tagsTooLong": "Mỗi thẻ dài tối đa 32 ký tự.",
     "setupLaterBody": "Nhắc nhở hằng ngày của bạn đang tắt. Bạn có thể bật và chọn giờ bất cứ khi nào bạn muốn.",
     "setupLaterOpen": "Thiết lập",
-    "setupLaterClose": "Để sau",
-    "lateNote": "Đã khuya rồi. Nghỉ ngơi cũng quan trọng. Nếu đêm nay thấy nặng nề, sự trợ giúp chỉ cách bạn một chạm."
+    "setupLaterClose": "Để sau"
   },
   "entry": {
     "writeButton": "Viết về ngày của bạn",
@@ -605,7 +604,6 @@
     "yourWeekLookSteady": "Tuần của bạn khá ổn định.",
     "yourWeekLookMixed": "Tuần của bạn có cả ngày vui lẫn ngày buồn.",
     "yourWeekMoment": "Một khoảnh khắc trong tuần đó: {date}",
-    "yourWeekHard": "Tuần này có vẻ là một tuần khó khăn.",
     "yourWeekCaption": "Điều này có thể cho thấy những điều thường đi cùng nhau, chứ không phải điều gì gây ra điều gì.",
     "pairTag": "“{tag}”",
     "pairWith": "Có {tag}",
@@ -1125,8 +1123,6 @@
     "momentsLine": "{count, plural, one {Bạn đã đánh dấu # khoảnh khắc} other {Bạn đã đánh dấu # khoảnh khắc}}.",
     "helpedTitle": "Điều giúp bạn dễ chịu hơn",
     "tagsTitle": "Vào những ngày vui, bạn thường gắn thẻ",
-    "hardTitle": "Năm của bạn",
-    "hardLine": "Năm nay đã đòi hỏi ở bạn rất nhiều. Bạn vẫn tiếp tục có mặt.",
     "closing": "Cảm ơn bạn đã có mặt vì chính mình trong năm nay.",
     "morePlus": "Xem thêm về năm của bạn",
     "notEnough": "Năm của bạn trong Moodbow cho năm {year} sẽ hiện ra khi bạn đã check-in 30 ngày trong năm đó. Bạn đang có {count} ngày.",

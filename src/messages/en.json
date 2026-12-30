@@ -303,8 +303,7 @@
     "tagsTooLong": "A tag can be up to 32 characters.",
     "setupLaterBody": "Your daily reminder is off. You can turn it on and choose a time whenever you like.",
     "setupLaterOpen": "Set it up",
-    "setupLaterClose": "Not now",
-    "lateNote": "It's late. Rest matters too. If tonight feels heavy, help is one tap away."
+    "setupLaterClose": "Not now"
   },
   "entry": {
     "writeButton": "Write about your day",
@@ -605,7 +604,6 @@
     "yourWeekLookSteady": "Your week was mostly steady.",
     "yourWeekLookMixed": "Your week had good days and low ones.",
     "yourWeekMoment": "A moment from that week: {date}",
-    "yourWeekHard": "This looked like a hard week.",
     "yourWeekCaption": "This may show what tends to go together, not what causes what.",
     "pairTag": "“{tag}”",
     "pairWith": "With {tag}",
@@ -1125,8 +1123,6 @@
     "momentsLine": "{count, plural, one {You marked # moment} other {You marked # moments}}.",
     "helpedTitle": "Things that help you",
     "tagsTitle": "On good days you often tagged",
-    "hardTitle": "Your year",
-    "hardLine": "This year asked a lot of you. You kept showing up.",
     "closing": "Thank you for showing up for yourself this year.",
     "morePlus": "See more of your year",
     "notEnough": "Your year in Moodbow for {year} appears once you've checked in on 30 days that year. You're on {count}.",

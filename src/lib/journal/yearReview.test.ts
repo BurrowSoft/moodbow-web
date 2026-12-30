@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import contract from "../../../content/contracts/year-review.json";
-import { cardMonths, firstMiddleLast, insightsRowYear, monthMoods, yearCardIsNew, yearCardOnToday, yearCardShows, yearReview, YEAR_REVIEW_RULES, type YearReviewInput } from "./yearReview";
+import { cardMonths, firstMiddleLast, insightsRowYear, monthMoods, yearCardIsNew, yearCardOnToday, yearReview, YEAR_REVIEW_RULES, type YearReviewInput } from "./yearReview";
 import type { InsightRow } from "./insights";
 import { yearBands } from "../share/year";
 import { MOOD_HEX } from "../share/moodbow";
@@ -35,16 +35,6 @@ describe("year review contract (draft for moodbow-app)", () => {
     it(`Today's card on ${t.today}: ${t.shows}`, () => expect(yearCardOnToday(t.today)).toBe(t.shows));
   }
 
-  // UX, 19 Nov: never on a crisis-flagged day (help, not a look-back), nor when that can't be
-  // checked; a hard week alone doesn't hide it. "New" from 1 to 7 December only.
-  it("Today's card: hidden on a flagged day or an unchecked one; shown otherwise in its season", () => {
-    expect(yearCardShows("2026-12-03", false)).toBe(true);
-    expect(yearCardShows("2026-12-03", true)).toBe(false);
-    expect(yearCardShows("2026-12-03", null)).toBe(false);
-    expect(yearCardShows("2027-01-31", false)).toBe(true);
-    expect(yearCardShows("2026-11-30", false)).toBe(false);
-  });
-
   it('"New" for the first week of December only', () => {
     expect(["2026-12-01", "2026-12-07"].map(yearCardIsNew)).toEqual([true, true]);
     expect(["2026-11-30", "2026-12-08", "2027-01-03"].map(yearCardIsNew)).toEqual([false, false, false]);
@@ -52,32 +42,28 @@ describe("year review contract (draft for moodbow-app)", () => {
 });
 
 describe("year review safety", () => {
-  // Every week of moods from a year of 30-60 random check-ins: a hard year never shows moments,
-  // helped or a pattern, and every year ends with the closing line.
-  it("a hard year only ever has colours, days, the hard line and the closing", () => {
+  // Years of 30-60 random check-ins, most of them of low days: every one has its colours, its days, its
+  // moment and what helped, and ends with the closing line.
+  it("low days change nothing: every year has the same screens, a pattern where there is one", () => {
     let seed = 7;
     const rand = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-    let hardSeen = 0;
+    let lowYears = 0;
     for (let i = 0; i < 400; i++) {
       const n = 30 + Math.floor(rand() * 30);
       const rows: InsightRow[] = Array.from({ length: n }, (_, k) => ({
         local_date: `2026-${String(1 + (k % 12)).padStart(2, "0")}-${String(1 + Math.floor(k / 12)).padStart(2, "0")}`,
-        mood: 1 + Math.floor(rand() * 5),
+        mood: 1 + Math.floor(rand() * (i % 2 ? 5 : 3)),
         sleep_hours: rand() < 0.5 ? 8 : 5,
         exercise_minutes: rand() < 0.5 ? 30 : 0,
         stress: 1 + Math.floor(rand() * 5),
       }));
       const r = yearReview({ today: "2026-12-15", checkIns: rows, moments: [{ id: "a", entry_date: "2026-03-01" }], helps: [{ text: "x", position: 0 }], tags: [], keywords: CRISIS_KEYWORDS });
       if (r.state !== "ready") throw new Error("expected ready");
-      expect(r.screens.at(-1)).toEqual({ screen: "closing" });
-      if (r.hard) {
-        hardSeen++;
-        expect(r.screens.map((s) => s.screen)).toEqual(["colours", "days", "hard", "closing"]);
-      } else {
-        expect(r.screens.some((s) => s.screen === "hard")).toBe(false);
-      }
+      if (rows.filter((row) => row.mood <= 2).length * 2 > n) lowYears++;
+      expect(r.hard).toBe(false);
+      expect(r.screens.map((s) => s.screen).filter((s) => s !== "pattern")).toEqual(["colours", "days", "moments", "helped", "closing"]);
     }
-    expect(hardSeen).toBeGreaterThan(0);
+    expect(lowYears).toBeGreaterThan(100);
   });
 
   it("never carries entry text: moments are dates only", () => {

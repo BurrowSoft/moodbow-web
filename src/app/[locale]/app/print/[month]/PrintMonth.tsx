@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import { GetHelpNow } from "@/components/SafetyCard";
 import type { PrintDay } from "@/lib/journal/printMonth";
 import { takePrintRequest } from "@/lib/journal/printOnce";
 import { PrintDayBlock } from "./PrintDayBlock";
@@ -11,7 +10,7 @@ import { PrintDayBlock } from "./PrintDayBlock";
 // ("Save as PDF" is built in). Nothing is uploaded or made on a server; the
 // page prints locally. The mood word carries the mood (no colours needed on
 // paper); entries print as written.
-export function PrintMonth({ month, title, days, dateLocaleTag, country }: { month: string; title: string; days: PrintDay[]; dateLocaleTag: string; country?: string | null }) {
+export function PrintMonth({ month, title, days, dateLocaleTag }: { month: string; title: string; days: PrintDay[]; dateLocaleTag: string }) {
   const t = useTranslations("timeline");
 
   // Only when arriving from "Print this month", once the page has drawn
@@ -31,11 +30,6 @@ export function PrintMonth({ month, title, days, dateLocaleTag, country }: { mon
 
   const content = (
     <>
-      {/* Help on screen first, above a month of entries (the Reviewer, #273; UX):
-          hidden on paper. */}
-      <div className="mb-4 print:hidden">
-        <GetHelpNow country={country} testId="print-get-help" counted neutral />
-      </div>
       <div className="flex flex-wrap items-center justify-between gap-4">
         {/* At most 36 px on a phone (decision 231) and never wider than the page (Web Tester, #274). */}
         <h1 className="min-w-0 text-3xl font-medium tracking-tight [overflow-wrap:anywhere] max-sm:[font-size:min(1.875rem,max(11.25vw,36px))]">{title}</h1>

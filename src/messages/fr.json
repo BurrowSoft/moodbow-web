@@ -303,8 +303,7 @@
     "tagsTooLong": "Une étiquette peut faire jusqu'à 32 caractères.",
     "setupLaterBody": "Votre rappel quotidien est désactivé. Vous pouvez l'activer et choisir une heure quand vous voulez.",
     "setupLaterOpen": "Configurer",
-    "setupLaterClose": "Pas maintenant",
-    "lateNote": "Il est tard. Le repos compte aussi. Si cette nuit vous semble lourde, l'aide est à portée de main."
+    "setupLaterClose": "Pas maintenant"
   },
   "entry": {
     "writeButton": "Raconter votre journée",
@@ -605,7 +604,6 @@
     "yourWeekLookSteady": "Votre semaine a été plutôt stable.",
     "yourWeekLookMixed": "Votre semaine a eu de bons jours et des jours moins bons.",
     "yourWeekMoment": "Un moment de cette semaine-là : {date}",
-    "yourWeekHard": "Cette semaine a semblé difficile.",
     "yourWeekCaption": "Cela peut montrer ce qui va souvent ensemble, pas ce qui cause quoi.",
     "pairTag": "« {tag} »",
     "pairWith": "Avec {tag}",
@@ -1125,8 +1123,6 @@
     "momentsLine": "{count, plural, one {Vous avez marqué # moment fort} other {Vous avez marqué # moments forts}}.",
     "helpedTitle": "Ce qui vous aide",
     "tagsTitle": "Les bons jours, vous avez souvent choisi ces étiquettes :",
-    "hardTitle": "Votre année",
-    "hardLine": "Cette année vous a beaucoup demandé. Vous avez continué à revenir.",
     "closing": "Merci d'avoir été là pour vous cette année.",
     "morePlus": "Voir plus de votre année",
     "notEnough": "Votre année {year} dans Moodbow apparaît après 30 jours avec un bilan cette année-là. Vous en êtes à {count}.",

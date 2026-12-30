@@ -48,7 +48,7 @@ export async function AiPane(
             {t("reflectionsEmpty")}
           </p>
         ) : (
-          <ReflectionList rows={reflections.rows} dateLocaleTag={dateLocaleTag} origin={INSIGHTS_AI} crisisWord={t("reflectionsRowCrisis")} />
+          <ReflectionList rows={reflections.rows} dateLocaleTag={dateLocaleTag} origin={INSIGHTS_AI} emptyWord={t("reflectionsRowCrisis")} />
         )}
         {reflections?.more && (
           <Link href="/app/insights/reflections" data-testid="insights-reflections-see-all" className={`mt-2 ${TEXT_LINK}`}>
@@ -78,13 +78,12 @@ export async function AiPane(
 }
 
 // The reflection rows (the AI segment's 3, and See all's): each one link to its entry, the entry's
-// date read first, then the reflection's first line, at most two lines. A crisis reply's row has only
-// the date and the neutral word (crisisWord, ai.reflectionsRowCrisis): its line was never read into the
-// row (lib/journal/reflections).
+// date read first, then the reflection's first line, at most two lines; a neutral word (emptyWord,
+// ai.reflectionsRowCrisis) for one with no text at all.
 // first: the index of the first row here, for See all's anchors (#reflection-20 after Show more).
 // topRule: a rule above the first row too, under a heading in the same card (the AI segment); See all's card has none
 // inside, so there the first row has no rule above it (the Web Tester, B1a).
-export function ReflectionList({ rows, dateLocaleTag, origin, crisisWord, first = 0, topRule = true }: { rows: ReflectionRow[]; dateLocaleTag: string; origin: Origin; crisisWord: string; first?: number; topRule?: boolean }) {
+export function ReflectionList({ rows, dateLocaleTag, origin, emptyWord, first = 0, topRule = true }: { rows: ReflectionRow[]; dateLocaleTag: string; origin: Origin; emptyWord: string; first?: number; topRule?: boolean }) {
   return (
     <ul data-testid="insights-reflections-list" className={topRule ? "mt-2" : "[&>li:first-child>a]:border-t-0"}>
       {rows.map((row, i) => (
@@ -99,7 +98,7 @@ export function ReflectionList({ rows, dateLocaleTag, origin, crisisWord, first 
               {dateLine(row.entryDate, dateLocaleTag)}
             </span>
             <span data-testid="insights-reflection-line" className={`line-clamp-2 [overflow-wrap:anywhere] ${row.line === null ? "text-muted" : ""}`}>
-              {row.line ?? crisisWord}
+              {row.line ?? emptyWord}
             </span>
           </Link>
         </li>

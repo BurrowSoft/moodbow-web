@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { BackLink } from "@/components/BackLink";
-import { GetHelpNow } from "@/components/SafetyCard";
 import { JournalUnavailable } from "@/components/JournalUnavailable";
 import { SessionEnded } from "@/components/SessionEnded";
 import { pageGate } from "@/lib/conditions";
@@ -24,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/app/me/s
 
 // Me → Share your week (1.4 G, trusted-share-live): the person's links and a new one. The person's
 // own rows through RLS (040's granted columns, never the token hash) and their Routine items for the
-// options. A failed read says so and offers nothing to change. Help beside Back, as everywhere.
+// options. A failed read says so and offers nothing to change.
 export default async function SharePage({ params }: PageProps<"/[locale]/app/me/share">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
@@ -50,7 +49,6 @@ export default async function SharePage({ params }: PageProps<"/[locale]/app/me/
     <section className="space-y-6">
       <div className="flex flex-wrap items-center gap-x-[12px] gap-y-[8px]">
         <BackLink href="/app/me" label={ta("navBackTo", { screen: ta("tabMe") })} testId="nav-back" />
-        <GetHelpNow country={me?.profile?.country} testId="share-get-help" counted neutral />
       </div>
       <h1 className={JOURNAL_HEADING} data-testid="share-title">
         {t("title")}
