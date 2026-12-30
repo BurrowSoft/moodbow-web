@@ -1216,12 +1216,12 @@ test("the Plus table: every word whole in every language, 320–390 px and wide,
   const cdp = await page.context().newCDPSession(page);
   const icon = '<svg width="18" height="18" class="mx-auto" aria-hidden="true"></svg>';
   const free = ["rowNoAds", "rowJournal", "rowBoPet", "rowTimeline", "rowHelpNoPlan", "rowHelp", "rowAppointment", "rowData"] as const;
-  const plus = ["rowInsights", "rowAiWeek", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes", "rowPets", "rowPetsTwoTwo", "rowPetsRoom"] as const;
+  const plus = ["rowInsights", "rowAiWeek", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes", "rowThemesOnly", "rowIcons", "rowPets", "rowPetsTwoTwo", "rowPetsRoom"] as const;
   const table = (p: typeof en.plus, words: string) => {
     const row = (name: string, cell: string, content: string) =>
       `<tr><th scope="row" data-words="name" class="${PLUS_TABLE_NAME}">${name}</th><td data-label="${p.colFree}" class="${cell}">${content}</td><td data-label="${p.colPlus}" data-plus-col class="${PLUS_TABLE_CELL}">${icon}</td></tr>`;
     return `<table data-plus-table class="${PLUS_TABLE}"><thead><tr class="bg-pill"><th class="px-[12px] py-2"></th><th class="${PLUS_TABLE_HEAD}">${p.colFree}</th><th class="${PLUS_TABLE_HEAD}">${p.colPlus}</th></tr></thead><tbody>${[...free, ...plus]
-      .map((k) => (k.startsWith("rowPets") ? row(p[k], PLUS_TABLE_WORDS_CELL, `<span data-words="free" class="${words}">${p.rowPetsFreePaws}</span>`) : row(p[k], PLUS_TABLE_CELL, icon)))
+      .map((k) => (k.startsWith("rowPets") || k === "rowThemesOnly" ? row(p[k], PLUS_TABLE_WORDS_CELL, `<span data-words="free" class="${words}">${k === "rowThemesOnly" ? p.rowThemesFreePaws : p.rowPetsFreePaws}</span>`) : row(p[k], PLUS_TABLE_CELL, icon)))
       .join("")}</tbody></table>`;
   };
   // What's too narrow for its widest piece though the row has room for it, and what sticks out of the table or is cut.

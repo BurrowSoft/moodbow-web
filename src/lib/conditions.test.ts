@@ -77,6 +77,12 @@ describe("conditions", () => {
     expect(!conditionMet("app-pet-feelings") || conditionMet("app-pet-room")).toBe(true);
   });
 
+  // What paws can buy is said inside the Room's Help, and the shop sells paws for it.
+  it("app-paw-extras only once app-pet-room and paws-live are met, paw-shop-live only once app-paw-extras is", () => {
+    expect(!conditionMet("app-paw-extras") || (conditionMet("app-pet-room") && conditionMet("paws-live"))).toBe(true);
+    expect(!conditionMet("paw-shop-live") || conditionMet("app-paw-extras")).toBe(true);
+  });
+
   // Pinned: flipping any of these is its own reviewed PR (text = enforcement).
   // Live since the first closed-test build with M7 + M8 (Vitor, decisions 162 + 164): the legal pages, account
   // deletion, export and the help card (app side; the web side comes with the web journal).

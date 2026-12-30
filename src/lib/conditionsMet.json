@@ -116,5 +116,7 @@
   "app-pet-feelings": false,
   "entry-pictures-live": true,
   "letter-pictures-live": true,
-  "app-my-year": true
+  "app-my-year": true,
+  "app-paw-extras": false,
+  "paw-shop-live": false
 }

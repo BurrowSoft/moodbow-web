@@ -28,8 +28,11 @@ const narrowLargeText = () => typeof window !== "undefined" && window.matchMedia
 // Moodbow 2.0's pets (UX, 14 Dec): Bo free and the 14 others with Plus, both "in the app" (the web has no pets; a
 // Plus bought here unlocks them there). Only with the page's pets (app-bo-two and ai-live met). Left out, neither.
 const FREE_ROWS = ["rowNoAds", "rowJournal", "rowBoPet", "rowTimeline", "rowHelp", "rowAppointment", "rowData"] as const;
-const PLUS_ROWS = ["rowInsights", "rowAiWeek", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes", "rowPets"] as const;
+const PLUS_ROWS = ["rowInsights", "rowAiWeek", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes", "rowThemesOnly", "rowIcons", "rowPets"] as const;
 const PET_ROWS: readonly string[] = ["rowBoPet", "rowPets"];
+// Themes and app icons share a row until themes can be had with paws in the app (pawExtras, app-paw-extras): then a row
+// each, and themes' Free cell says so, as the pets' does.
+const EXTRAS_ROWS: readonly string[] = ["rowThemesOnly", "rowIcons"];
 
 // Rows that show a value in each column instead of a tick (Free, Plus).
 const VALUES: Partial<Record<(typeof FREE_ROWS)[number] | (typeof PLUS_ROWS)[number], [string, string]>> = { rowAiWeek: ["7", "21"] };
@@ -62,7 +65,7 @@ function Lock({ label }: { label: string }) {
 // unchanged).
 // yourWeek: whether the Your week row shows (decision 265): weekly-report-live met and aiShown(me), from the page.
 // Left out, no AI row. aiPlans: the AI plans' two rows (above). Left out, neither. pets: the 2.0 pet rows (above). morePets: the pets row counts 2.2's 25 (app-two-two). petRoom: it names their things and colours too (app-pet-room). paws: with paws live (paws-live), the pets row's Free cell says how a free account gets pets, with paws, in the app's words (UX, 21 Dec); Plus keeps every pet at once.
-export function PlusScreen({ view, price, offer = null, started, safetyPlan = false, yourWeek = false, aiPlans = false, pets = false, morePets = false, petRoom = false, paws = false }: { view: PlusView; price: string | null; offer?: PlusOfferPrices | null; started: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean; morePets?: boolean; petRoom?: boolean; paws?: boolean }) {
+export function PlusScreen({ view, price, offer = null, started, safetyPlan = false, yourWeek = false, aiPlans = false, pets = false, morePets = false, petRoom = false, paws = false, pawExtras = false }: { view: PlusView; price: string | null; offer?: PlusOfferPrices | null; started: boolean; safetyPlan?: boolean; yourWeek?: boolean; aiPlans?: boolean; pets?: boolean; morePets?: boolean; petRoom?: boolean; paws?: boolean; pawExtras?: boolean }) {
   const t = useTranslations("plus");
   const tt = useTranslations("today");
   const locale = useLocale();
@@ -114,7 +117,9 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
     setBusy(false);
   };
 
-  const shown = (k: string) => (PLAN_ROWS.includes(k) ? aiPlans : PET_ROWS.includes(k) ? pets : true);
+  const shown = (k: string) => (PLAN_ROWS.includes(k) ? aiPlans : PET_ROWS.includes(k) ? pets : EXTRAS_ROWS.includes(k) ? pawExtras : k !== "rowThemes" || !pawExtras);
+  // A Free cell in words: how to have it without Plus.
+  const freeWords = (k: string) => (k === "rowPets" && paws ? { text: t("rowPetsFreePaws"), testId: "plus-pets-free-paws" } : k === "rowThemesOnly" ? { text: t("rowThemesFreePaws"), testId: "plus-themes-free-paws" } : null);
   const rows = FREE_ROWS.filter(shown).map((k) => ({ k, free: true }));
   const plusRows = PLUS_ROWS.filter((k) => (k !== "rowYourWeek" || yourWeek) && shown(k)).map((k) => ({ k, free: false }));
 
@@ -454,8 +459,8 @@ export function PlusScreen({ view, price, offer = null, started, safetyPlan = fa
                 <th scope="row" role="rowheader" className={PLUS_TABLE_NAME}>
                   {t(k === "rowHelp" && !safetyPlan ? "rowHelpNoPlan" : k === "rowPets" && petRoom ? "rowPetsRoom" : k === "rowPets" && morePets ? "rowPetsTwoTwo" : k)}
                 </th>
-                <td role="cell" data-label={t("colFree")} className={k === "rowPets" && paws ? PLUS_TABLE_WORDS_CELL : PLUS_TABLE_CELL}>
-                  {VALUES[k] ? <span className="block text-center font-medium tabular-nums">{VALUES[k][0]}</span> : k === "rowPets" && paws ? <span data-testid="plus-pets-free-paws" className={PLUS_TABLE_WORDS}>{t("rowPetsFreePaws")}</span> : free ? <Tick label={t("included")} /> : <Lock label={t("plusOnly")} />}
+                <td role="cell" data-label={t("colFree")} className={freeWords(k) ? PLUS_TABLE_WORDS_CELL : PLUS_TABLE_CELL}>
+                  {VALUES[k] ? <span className="block text-center font-medium tabular-nums">{VALUES[k][0]}</span> : freeWords(k) ? <span data-testid={freeWords(k)?.testId} className={PLUS_TABLE_WORDS}>{freeWords(k)?.text}</span> : free ? <Tick label={t("included")} /> : <Lock label={t("plusOnly")} />}
                 </td>
                 <td role="cell" data-label={t("colPlus")} data-plus-col="" className={PLUS_TABLE_CELL}>
                   {VALUES[k] ? <span className="block text-center font-medium tabular-nums text-accent">{VALUES[k][1]}</span> : <Tick label={t("included")} plus />}
