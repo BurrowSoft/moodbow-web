@@ -10,7 +10,7 @@ Bo es la IA de Moodbow. Puedes hablarle de tu día o de lo que tengas en mente. 
 {pending:!app_bo_two}Toca «Hablar con Bo» en Hoy, Cronología, Resumen o Yo.{/pending}{pending:app_bo_two}En la app, toca el botón central de la barra inferior para abrir el chat.{pending:bo_live} En la web, toca «Hablar con Bo» en Hoy, Cronología, Resumen o Yo.{/pending}{/pending}
 
 {pending:app_bo_two}{pending:plus|app_plus}**Tu mascota**
-Con Plus{pending:paws_live}, o con patitas{/pending}, puedes elegir otra mascota en la app (consulta **Tu mascota**). Su cara aparece entonces en el centro de la barra inferior, y su nombre en el chat. Es la misma IA, y todo lo de esta página sigue valiendo.
+Con Plus{pending:paws_live}, o con patas{/pending}, puedes elegir otra mascota en la app (consulta **Tu mascota**). Su cara aparece entonces en el centro de la barra inferior, y su nombre en el chat. Es la misma IA, y todo lo de esta página sigue valiendo.
 
 {/pending}En el chat, toca a tu mascota para moverla a la esquina y dejar más espacio a tus mensajes. Tócala otra vez para volver a subirla. Su cara y los colores que la rodean siguen el ánimo de la conversación.
 

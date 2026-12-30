@@ -1206,7 +1206,7 @@ test("price first: Plus's buttons never name the trial, free or the offer, in an
   }
 });
 
-// Me → Plus's comparison: "Adopta / r con / patitas" in the Free column at 390 px, and Thai letter by letter. The page
+// Me → Plus's comparison: "Adopta / r con / patas" in the Free column at 390 px, and Thai letter by letter. The page
 // needs a session, so this builds its table from the same classes. A cell's words are whole when the cell is at least as
 // wide as the widest piece the browser won't break by itself, which holds for Thai too, whose words have no spaces. Only
 // a piece wider than the whole row may break (names at 300 % on a 320 px phone).
