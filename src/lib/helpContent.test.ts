@@ -374,8 +374,9 @@ describe("Help for 2.3: each text only with its own condition", () => {
   const NEW = ["bo_tone_live", "app_bo_pictures", "app_pet_room", "app_pet_feelings", "entry_pictures_live", "letter_pictures_live", "app_my_year"] as const;
   type New = (typeof NEW)[number];
   const text = (html: string) => html.replace(/<[^>]+>/g, "").split("&#39;").join("'").split("&quot;").join('"').split("&amp;").join("&");
-  // Everything on but `id`, which is as the case says.
-  const rest = (id: New, on: boolean) => (one: string) => (one === id ? on : true);
+  // Everything on but `id`, which is as the case says, and what came later: what paws get besides pets has its own tests below.
+  const LATER = ["app_paw_extras", "paw_shop_live"];
+  const rest = (id: New, on: boolean) => (one: string) => (one === id ? on : !LATER.includes(one));
 
   // What each condition brings, in English: once with it, never without it.
   const BRINGS: [string, New, string][] = [
@@ -391,11 +392,10 @@ describe("Help for 2.3: each text only with its own condition", () => {
     ["moodbow-plus", "letter_pictures_live", "letters to future me, pictures in your entries and letters, up to 10 goals"],
     ["moodbow-plus", "bo_tone_live", "With Plus, Bo also talks in the tone you chose in Me: warm, direct or brief."],
     ["moodbow-plus", "app_pet_room", "In the app, Plus also adds six new feelings for your pet. See Your pet."],
-    ["moodbow-plus", "app_pet_room", "Your paws, and the pets, colors and things you got with them, stay yours."],
+    ["moodbow-plus", "app_pet_room", "Your paws and everything you got with them stay yours."],
     ["moodbow-plus", "app_pet_room", "Colors and things you got for your other pets are kept too, and come back when you have that pet again."],
     ["your-pet", "app_pet_room", "On Today, tap the house button next to your pet. In the chat, it's at the top right, and …'s Room is in the menu next to it. In Choose your pet, tap a pet of yours, then the house button on its picture. With Plus, that works for every pet."],
     ["your-pet", "app_pet_room", "The small pictures in Choose your pet always show pets in their usual colors."],
-    ["your-pet", "app_pet_room", "On such a day, the house button is only in the chat."],
     ["your-pet", "app_pet_room", "All of this works with AI off too."],
     ["your-pet", "app_pet_room", "Without Plus, each thing costs 2 paws."],
     ["your-pet", "app_pet_room", "With Moodbow Plus, you have every pet at once, and you don't see paws or prices."],
@@ -407,8 +407,6 @@ describe("Help for 2.3: each text only with its own condition", () => {
     ["your-pet", "app_pet_room", "The first is free. Without Plus, the other two cost 7 paws each."],
     ["your-pet", "app_pet_room", "Feelings: with Plus, there are six: Loved, Proud, Curious, Surprised, Sleepy and Here for you. Tap one and your pet shows it."],
     ["your-pet", "app_pet_feelings", "It can also show them by itself when it replies to you."],
-    ["your-pet", "app_pet_room", "the Room shows only your pet, the lamp, Moods and, with Plus, Feelings."],
-    ["your-pet", "app_pet_room", "Your pet stays awake then, also with the lights off."],
     ["your-pet", "app_pet_room", "It's only to try: your own check-ins don't change."],
     ["your-pet", "app_pet_room", "The lamp: tap it to turn off the lights. The app changes to dark mode, and your pet falls asleep."],
     ["your-pet", "app_pet_room", "stay yours. So do their colors and things. If your pet isn't one of them"],
@@ -530,5 +528,17 @@ describe("app_paw_extras and paw_shop_live: not met, their words are nowhere in 
     expect(waiting.sort()).toEqual([...PAGES].sort());
     const named = (met: (id: string) => boolean) => JSON.stringify(helpIndex(language, met).map((g) => g.articles.map((a) => [a.slug, a.title, a.summary])));
     expect(named(off) === named((id) => IDS.includes(id) || isPendingMet(id)), `${language}: the index is the same`).toBe(true);
+  });
+
+  it.each([
+    [false, false, "goes back to its usual warm way of talking."],
+    [false, true, "goes back to its usual warm way of talking, unless you got tones with paws."],
+    [true, false, "goes back to its usual feelings and its usual warm way of talking."],
+    [true, true, "goes back to its usual feelings and its usual warm way of talking. Feelings and tones you got with paws stay."],
+  ])("Your pet after Plus, with app_pet_feelings %s and app_paw_extras %s", (feelings, extras, end) => {
+    const met = (id: string) => (id === "app_pet_feelings" ? feelings : id === "app_paw_extras" ? extras : isPendingMet(id));
+    const article = findArticle("en", "your-pet", met)!;
+    const last = plain(renderArticle(article, met).match(/<p>(?:(?!<\/p>)[\s\S])*Without Plus, your pet goes back(?:(?!<\/p>)[\s\S])*<\/p>/)![0]);
+    expect(last.slice(last.indexOf("Without Plus, your pet ") + "Without Plus, your pet ".length)).toBe(end);
   });
 });
