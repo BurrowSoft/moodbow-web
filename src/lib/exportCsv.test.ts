@@ -187,6 +187,20 @@ describe("export-csv.json (the contract the app's CSV export matches)", () => {
   }
 });
 
+// A day with several check-ins: one more column, once the server names them (written by hand in the app).
+describe("renderExportCsv: a day's check-ins", () => {
+  for (const c of csvContract.checkCases) {
+    it(`renders "${c.name}" byte for byte`, () => {
+      expect(renderExportCsv(c.input as unknown as ExportDoc, t, { routine: "routine" in c && c.routine === true })).toBe(c.csv);
+    });
+  }
+
+  it("without the server's word for them the file is as it was", () => {
+    const before = { ...csvContract.checkCases[0].input, day_check_ins: undefined };
+    expect(renderExportCsv(before as unknown as ExportDoc, t).split("\r\n")[0].endsWith(",note")).toBe(true);
+  });
+});
+
 // export-csv.json at the app's 586c90e: only day data has rows; Plus (030, the entitlements row)
 // is JSON only, never a column.
 describe("renderExportCsv: Plus is never a column", () => {

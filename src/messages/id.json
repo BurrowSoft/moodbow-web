@@ -512,7 +512,10 @@
     "exportRoutineTicked": "Dicentang: {dates}",
     "exportRoutineNoTicks": "Belum dicentang",
     "exportSuggestions": "Usulanku",
-    "exportSuggestionReply": "Balasan dari tim Moodbow ({date})"
+    "exportSuggestionReply": "Balasan dari tim Moodbow ({date})",
+    "oneNoTime": "Tanpa waktu",
+    "exportYearGoals": "Tujuanku",
+    "exportYearGoalReached": "tercapai {date}"
   },
   "help": {
     "helpTitle": "Bantuan & FAQ",

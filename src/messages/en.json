@@ -512,7 +512,10 @@
     "exportRoutineTicked": "Ticked: {dates}",
     "exportRoutineNoTicks": "Not ticked yet",
     "exportSuggestions": "My suggestions",
-    "exportSuggestionReply": "Reply from the Moodbow team ({date})"
+    "exportSuggestionReply": "Reply from the Moodbow team ({date})",
+    "oneNoTime": "No time",
+    "exportYearGoals": "My goals",
+    "exportYearGoalReached": "reached {date}"
   },
   "help": {
     "helpTitle": "Help & FAQ",

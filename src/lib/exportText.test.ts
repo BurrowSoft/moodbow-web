@@ -37,6 +37,19 @@ describe("readable export (content/contracts/export-text.md)", () => {
     expect(second(base)[2]).toBe(`Account: ${base.account.email}`);
   });
 
+  it("goals and a day's check-ins: nothing of either, nothing in the text", () => {
+    const base = JSON.parse(fs.readFileSync(path.join(dir, "export_fixture.json"), "utf8"));
+    const day = { local_date: "2026-10-01", mood: 3, sleep_hours: null, sleep_quality: null, exercise_minutes: null, stress: null };
+    const doc = { format: "moodbow-export", format_version: 1, exported_at: base.exported_at, check_ins: [day] };
+    const plain = renderExportText(doc as never, t);
+    const one = { date: "2026-10-01", time: "08:10", mood: 3, tags: ["Work"] };
+    expect(renderExportText({ ...doc, year_goals: [], day_check_ins: [one] } as never, t)).toBe(plain);
+    const two = renderExportText({ ...doc, day_check_ins: [{ ...one, time: null, mood: 2, tags: [] }, one] } as never, t);
+    expect(two).toBe(plain.replace("Mood: Okay (3/5)", "Mood: Okay (3/5)\n  No time · Mood: Bad (2/5)\n  08:10 · Mood: Okay (3/5) · Tags: Work"));
+    const goals = renderExportText({ ...doc, year_goals: [{ text: "Read\nmore", year: 2027, created_on: "2026-12-26", reached_on: "2027-02-01", steps: [{ day: "2027-01-02", note: " " }, { day: "2027-01-03", note: "One\nbook" }] }] } as never, t);
+    expect(goals).toBe(`${plain}\nMy goals\n- Read more · 2027 · started 2026-12-26 · reached 2027-02-01\n  2027-01-02\n  2027-01-03 · One book\n`);
+  });
+
   it("only moodbow-export v1 is rendered", () => {
     expect(canRenderText({ format: "moodbow-export", format_version: 2 })).toBe(false);
     expect(canRenderText({ format: "other", format_version: 1 })).toBe(false);

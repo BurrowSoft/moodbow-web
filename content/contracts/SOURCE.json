@@ -5,6 +5,11 @@
   "held": {
     "crisis-keywords.json": "bfec4b5335aafd6d5f0f4bcdfd0be2bcf6d47f7d",
     "crisis-typo-cases.json": "bfec4b5335aafd6d5f0f4bcdfd0be2bcf6d47f7d",
+    "day-check-ins.json": "55a90d5381f0506a1c2428599795a13c78d34000",
+    "export-csv.json": "55a90d5381f0506a1c2428599795a13c78d34000",
+    "export-text.md": "55a90d5381f0506a1c2428599795a13c78d34000",
+    "export_fixture.json": "55a90d5381f0506a1c2428599795a13c78d34000",
+    "export_fixture.txt": "55a90d5381f0506a1c2428599795a13c78d34000",
     "text-marks.json": "7da3c16c497d0a996b3a1fbfb1e8b9c35ffd2958"
   },
   "sha256": {
@@ -15,11 +20,12 @@
     "countries.json": "e99b29810311e1b1045d21ec3dd7c1790a7052394e656735d3a47eaffba5d082",
     "crisis-keywords.json": "d1ff8e591c7f8cb4e67673f9334cb10abb5bdecb0799c3be49ddb024874af131",
     "crisis-typo-cases.json": "1a743108d4118851373e0b4cdfc599599e2b290f6aaebb972bdb94cb23b15831",
+    "day-check-ins.json": "7f97c48d01929d2174b6b8143f247bc41f8e3da75c01121ef40164cdabf4cc34",
     "errors.md": "745e881de4ae8accc939f79bc8df4054c20d89822da5e5c1674eaa9d511dbd3d",
-    "export-csv.json": "8dc537d49dae974110663fce9c57a4877dd47c67c6e3a1587f94915695deb0d5",
-    "export-text.md": "e612c96f1016d0afa4c2013fd0bcbedb90ccafa68f1e5ca9d68efd02bd8925a8",
-    "export_fixture.json": "9a6ae763b182bd47e48ad7c0d6c1d7631807b8086577518e6f8b15f1fdbd60c1",
-    "export_fixture.txt": "b274dffcdaae1109042f7a4bd45ddea842dd970edf2120e2b2de3c952550d67e",
+    "export-csv.json": "cc2899617461c1a291a87c62e859205f5c2820d337d18b6a6906e6d38b6445ea",
+    "export-text.md": "cbe16b437a85da51d87987cba13074ffef405852c98c1b80df44949163ebe106",
+    "export_fixture.json": "8ecba09ad7628227f6b9274055a7ac0d6d6c1d7ee0defa795aafe339ee584bde",
+    "export_fixture.txt": "ff0c57e3b9a3e4b0662864b441d84ec969992b6e598cf0c93c9fb4cf1e07f679",
     "get-help-label.json": "3a8ae81bab3dcf7f336b6299030b820f2a67e7cdee744eb0bdc7ed4c456d1fb4",
     "late-note.json": "9b729bbf02ac84010539fd89f1c9eac4a6a50274b19f95407fe9d2cf7f68ef2b",
     "letters.json": "ecbf403aca14aebf148ad0837b96b499405708b06340cf99134155e0920436cb",

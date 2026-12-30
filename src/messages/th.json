@@ -512,7 +512,10 @@
     "exportRoutineTicked": "ทำแล้ว: {dates}",
     "exportRoutineNoTicks": "ยังไม่ได้ทำ",
     "exportSuggestions": "ข้อเสนอแนะของฉัน",
-    "exportSuggestionReply": "คำตอบจากทีม Moodbow ({date})"
+    "exportSuggestionReply": "คำตอบจากทีม Moodbow ({date})",
+    "oneNoTime": "ไม่ระบุเวลา",
+    "exportYearGoals": "เป้าหมายของฉัน",
+    "exportYearGoalReached": "สำเร็จ {date}"
   },
   "help": {
     "helpTitle": "ความช่วยเหลือและคำถามที่พบบ่อย",

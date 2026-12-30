@@ -17,17 +17,24 @@ import { PARTS, wordListParts } from "./word-list-parts.mjs";
 
 const REPO = "BurrowSoft/moodbow-app";
 const DIR = "supabase/contracts";
-export const FILES = ["ai-plan.json", "appointment.json", "bo.md", "colour-map.json", "countries.json", "crisis-keywords.json", "crisis-typo-cases.json", "errors.md", "export-csv.json", "export-text.md", "export_fixture.json", "export_fixture.txt", "get-help-label.json", "late-note.json", "letters.json", "mood-faces.json", "mood-prompts.json", "on-this-day.json", "patterns.json", "plus-entitlement.json", "prompts-library.json", "prompts.json", "reflect.md", "reminders.json", "report.md", "safety-plan.json", "search-fold.json", "share-cards.json", "showed-up.json", "text-marks.json", "toolbox.json", "what-lifts-me.json", "year-card.json", "year-review.json", "your-week.json"];
+export const FILES = ["ai-plan.json", "appointment.json", "bo.md", "colour-map.json", "countries.json", "crisis-keywords.json", "crisis-typo-cases.json", "day-check-ins.json", "errors.md", "export-csv.json", "export-text.md", "export_fixture.json", "export_fixture.txt", "get-help-label.json", "late-note.json", "letters.json", "mood-faces.json", "mood-prompts.json", "on-this-day.json", "patterns.json", "plus-entitlement.json", "prompts-library.json", "prompts.json", "reflect.md", "reminders.json", "report.md", "safety-plan.json", "search-fold.json", "share-cards.json", "showed-up.json", "text-marks.json", "toolbox.json", "what-lifts-me.json", "year-card.json", "year-review.json", "your-week.json"];
 
 // Files held at another app commit than the one synced, with why. Each is listed in SOURCE.json's
 // "held". Drop an entry once the app's master carries that file's version.
 // None held since the 7 Dec sync at app master 0b0a4c72: the web renders "My suggestions" (export-text.md, 048), so
 // the text export and its fixtures are the app's again (#456 had held them at 59438be9).
 // How bold, italics and lists stand in an entry's text comes ahead too, until the app's master has it.
+// The two exports and a day's check-ins as well.
+const EXPORTS = "55a90d5381f0506a1c2428599795a13c78d34000";
 // The help word list, version 9, and its shared cases come ahead of the other files: they stay at the app commit in SOURCE.json.
 export const HELD = {
   "crisis-keywords.json": "bfec4b5335aafd6d5f0f4bcdfd0be2bcf6d47f7d",
   "crisis-typo-cases.json": "bfec4b5335aafd6d5f0f4bcdfd0be2bcf6d47f7d",
+  "day-check-ins.json": EXPORTS,
+  "export-csv.json": EXPORTS,
+  "export-text.md": EXPORTS,
+  "export_fixture.json": EXPORTS,
+  "export_fixture.txt": EXPORTS,
   "text-marks.json": "7da3c16c497d0a996b3a1fbfb1e8b9c35ffd2958",
 };
 

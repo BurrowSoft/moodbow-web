@@ -512,7 +512,10 @@
     "exportRoutineTicked": "Dias marcados: {dates}",
     "exportRoutineNoTicks": "Nenhum dia marcado ainda",
     "exportSuggestions": "Minhas sugestões",
-    "exportSuggestionReply": "Resposta da equipe do Moodbow ({date})"
+    "exportSuggestionReply": "Resposta da equipe do Moodbow ({date})",
+    "oneNoTime": "Sem horário",
+    "exportYearGoals": "Minhas metas",
+    "exportYearGoalReached": "alcançada em {date}"
   },
   "help": {
     "helpTitle": "Ajuda e perguntas frequentes",
