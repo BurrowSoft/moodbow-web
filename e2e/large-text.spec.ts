@@ -1217,11 +1217,14 @@ test("the Plus table: every word whole in every language, 320–390 px and wide,
   const icon = '<svg width="18" height="18" class="mx-auto" aria-hidden="true"></svg>';
   const free = ["rowNoAds", "rowJournal", "rowBoPet", "rowTimeline", "rowHelpNoPlan", "rowHelp", "rowAppointment", "rowData"] as const;
   const plus = ["rowInsights", "rowAiWeek", "rowAiDeeper", "rowYourWeek", "rowMorePatterns", "rowReview", "rowLetters", "rowExtras", "rowPdf", "rowThemes", "rowThemesOnly", "rowIcons", "rowPets", "rowPetsTwoTwo", "rowPetsRoom"] as const;
+  // The rows whose Free cell is words, not a tick.
+  const inWords = (k: string) => k.startsWith("rowPets") || k === "rowThemesOnly";
+  const wordCells = [...free, ...plus].filter(inWords).length;
   const table = (p: typeof en.plus, words: string) => {
     const row = (name: string, cell: string, content: string) =>
       `<tr><th scope="row" data-words="name" class="${PLUS_TABLE_NAME}">${name}</th><td data-label="${p.colFree}" class="${cell}">${content}</td><td data-label="${p.colPlus}" data-plus-col class="${PLUS_TABLE_CELL}">${icon}</td></tr>`;
     return `<table data-plus-table class="${PLUS_TABLE}"><thead><tr class="bg-pill"><th class="px-[12px] py-2"></th><th class="${PLUS_TABLE_HEAD}">${p.colFree}</th><th class="${PLUS_TABLE_HEAD}">${p.colPlus}</th></tr></thead><tbody>${[...free, ...plus]
-      .map((k) => (k.startsWith("rowPets") || k === "rowThemesOnly" ? row(p[k], PLUS_TABLE_WORDS_CELL, `<span data-words="free" class="${words}">${k === "rowThemesOnly" ? p.rowThemesFreePaws : p.rowPetsFreePaws}</span>`) : row(p[k], PLUS_TABLE_CELL, icon)))
+      .map((k) => (inWords(k) ? row(p[k], PLUS_TABLE_WORDS_CELL, `<span data-words="free" class="${words}">${k === "rowThemesOnly" ? p.rowThemesFreePaws : p.rowPetsFreePaws}</span>`) : row(p[k], PLUS_TABLE_CELL, icon)))
       .join("")}</tbody></table>`;
   };
   // What's too narrow for its widest piece though the row has room for it, and what sticks out of the table or is cut.
@@ -1259,17 +1262,17 @@ test("the Plus table: every word whole in every language, 320–390 px and wide,
       const where = `${language === "/" ? "/en" : language} at ${viewport} px, ${percent} %`;
       expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), where).toBe(`${(16 * percent) / 100}px`);
       const got = await look();
-      expect(got.cells, where).toBe(free.length + plus.length + 3);
+      expect(got.cells, where).toBe(free.length + plus.length + wordCells);
       expect.soft(got.narrow, `${where}: words whole`).toEqual([]);
       expect.soft(got.out, `${where}: inside the table`).toEqual([]);
       expect.soft(got.sideways, `${where}: nothing scrolls sideways`).toBe(0);
     }
   }
-  // The check itself: with the wrapping it had before, the same measure finds the Free column too narrow.
+  // The check itself: with the wrapping it had before, the same measure finds the Free column too narrow, the three pets' cells at least.
   await page.setViewportSize({ width: 390, height: 800 });
   await cdp.send("Page.setFontSizes", { fontSizes: { standard: 16, fixed: 13 } });
   for (const [language, m] of [["/pt-br", pt], ["/th", th]] as const) {
     await mountIn(page, language, 358, table(m.plus, `${PLUS_TABLE_WORDS} [overflow-wrap:anywhere]`));
-    expect((await look()).narrow.filter((n) => n.startsWith("free")).length, `${language}: the old wrapping is found`).toBe(3);
+    expect((await look()).narrow.filter((n) => n.startsWith("free")).length, `${language}: the old wrapping is found`).toBeGreaterThanOrEqual(3);
   }
 });
