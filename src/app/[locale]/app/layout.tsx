@@ -83,7 +83,6 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
       <div data-journal="" className="flex flex-1 flex-col md:flex-row">
         {/* It reads the search params: its own Suspense boundary. */}
         {boMayShow && <BoButton uid={user.id} />}
-        {/* Bo's answer, flagged by the server after they left the chat: its help card, on whichever page they're on. */}
         <Suspense fallback={null}>
           <NavProgress />
         </Suspense>

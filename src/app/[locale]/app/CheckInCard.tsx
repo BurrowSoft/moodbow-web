@@ -339,7 +339,7 @@ function Card({ initial, uid, date: cardDate, dateLocaleTag, notify, announce, a
       if (document.activeElement === document.body) document.querySelector<HTMLElement>('[data-testid="checkin-summary-mood"]')?.focus();
     });
   }, []);
-  // Any help card on the page: this one, or one that went on from another page.
+  // Whether the help card is open.
   const helpShown = useHelpCardShown();
   const tagsChanged = tagsOn && JSON.stringify(tags) !== JSON.stringify(savedTags);
   const locale = useLocale();

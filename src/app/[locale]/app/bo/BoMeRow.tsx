@@ -17,7 +17,7 @@ import { ClearBo } from "./ClearBo";
 // (canTurnOn). The journal switch needs it on, and never shows without its line.
 // turnedOff: the person turned Bo off themselves (their saved bo_off). Then the switch is
 // always here, whatever the status says or how late it answers, so there's always a way back;
-// if Bo isn't available, Bo's screen says why, with help (UX, 2026-11-09).
+// if Bo isn't available, Bo's screen says why (UX, 2026-11-09).
 export function BoMeRow({ hasConversation, readsJournal, consented, canTurnOn, turnedOff }: { hasConversation: boolean; readsJournal: boolean; consented: boolean; canTurnOn: boolean; turnedOff: boolean }) {
   const untilLoaded = useUntilLoaded();
   const router = useRouter();

@@ -5,7 +5,7 @@ import messages from "@/messages/en.json";
 import { PROMPTS } from "@/lib/journal/prompts";
 import { LIBRARY } from "@/lib/journal/promptLibrary";
 import type { Entry } from "@/lib/journal/entry";
-import { takeHelpCardMark } from "@/lib/safety/helpCardShown";
+import { helpCardOpened, takeHelpCardMark } from "@/lib/safety/helpCardShown";
 
 // The entry editor against mocked actions (CI has no Supabase to sign in to).
 const saveEntry = vi.fn();
@@ -497,6 +497,18 @@ describe("EntryEditor: every way out asks (decision 206)", () => {
     expect(screen.queryByTestId("entry-leave-dialog")).toBeNull();
     expect(reached).not.toHaveBeenCalled();
     expect(push).not.toHaveBeenCalled();
+  });
+
+  it("with a help card open its link isn't held: no question goes over the card, and the text stays a draft", () => {
+    const { reached, unmount } = renderWithLink();
+    type("Half a thought");
+    const closed = helpCardOpened();
+    fireEvent.click(screen.getByTestId("nav-link"));
+    expect(screen.queryByTestId("entry-leave-dialog")).toBeNull();
+    expect(reached).toHaveBeenCalledTimes(1);
+    unmount();
+    expect(stored(NEW_KEY)).toMatchObject({ body: "Half a thought" });
+    closed();
   });
 
   it("Keep draft keeps it and goes on through the same link (once), not to Today", async () => {

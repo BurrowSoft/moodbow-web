@@ -217,8 +217,9 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   }, [arrival]);
   const [dialog, setDialog] = useState<null | "leave" | "delete" | { conflict: Entry | null }>(null);
   // The safety card, as Save is pressed on a text the keyword check flags
-  // (M8, decision 124): we stay on the entry, and closing the card puts focus
-  // back in it. The check runs here only; nothing about it is sent or kept
+  // (M8, decision 124): it opens over the entry. Closing it goes on as after any
+  // save when that save has landed (afterCard), else it puts focus back in the
+  // entry. The check runs here only; nothing about it is sent or kept
   // (decision 125).
   const [safety, setSafety] = useState<"closed" | "open">("closed");
   const { check } = useWordCheck();
@@ -396,6 +397,8 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
         return;
       }
       if (!keepRef.current || finished.current || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      // The link in an open help card (My safety plan): no question goes over the card, and the text stays a draft.
+      if (helpCardShown()) return;
       const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
       if (!(a instanceof HTMLAnchorElement) || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
       const url = new URL(a.href, window.location.href);
@@ -435,7 +438,8 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   }, [restore, startAt, arrival]);
 
   // The last version saved from here: the view shows it even when leaving
-  // later by Cancel (after a save the safety card kept us on the entry).
+  // later by Cancel (typed on while the save was out, a save that landed late,
+  // or the other version taken).
   const lastSaved = useRef<Entry | null>(null);
   const leave = useCallback(() => (onLeave ? onLeave(lastSaved.current) : router.push(backTo)), [router, backTo, onLeave]);
   // After the leave dialog: on through the link that opened it, if any (and

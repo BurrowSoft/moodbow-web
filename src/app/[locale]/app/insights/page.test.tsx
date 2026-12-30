@@ -62,7 +62,7 @@ vi.mock("./YourWeekCard", () => ({ YourWeekCard: () => null }));
 let exampleProps: { heading?: boolean } | null = null;
 vi.mock("./InsightsExample", () => ({ InsightsExample: (p: { heading?: boolean }) => ((exampleProps = p), <div data-testid="insights-example" />) }));
 vi.mock("./ShareMonth", () => ({ ShareMonth: () => null }));
-vi.mock("./WeeklyReport", () => ({ WeeklyReport: () => <div data-testid="weekly-report" /> }));
+vi.mock("./WeeklyReport", () => ({ WeeklyReport: ({ country }: { country?: string | null }) => <div data-testid="weekly-report" data-country={country ?? "none"} /> }));
 // The segments and the AI pane (their own tests render them): here, what the page hands them.
 let tabsProps: { initial: string; named: boolean; hrefs: Record<string, string> } | null = null;
 vi.mock("./InsightsTabs", () => ({
@@ -254,7 +254,7 @@ describe("Insights → Patterns | AI (decision 258)", () => {
   });
 
   it("AI on, with Plus: the 3 newest reflections read with the page's batch, the weekly report in the AI segment, past reports once there's one", async () => {
-    me = { ...ME, ...AI_ON };
+    me = { ...ME, ...AI_ON, profile: { country: "NZ", time_zone: "UTC" } };
     live = new Set(["plus", "patterns-live", "ai-live", "weekly-report-live"]);
     plusView = PLUS;
     reportCount = 2;
@@ -263,6 +263,8 @@ describe("Insights → Patterns | AI (decision 258)", () => {
     expect((readReflections.mock.calls[0] as unknown[])[1]).toBe(3);
     expect(paneProps).toMatchObject({ state: "on", pastReports: true });
     expect(screen.getByTestId("ai-pane-on")).toContainElement(screen.getByTestId("weekly-report"));
+    // For the numbers behind the help button of a report that names it.
+    expect(screen.getByTestId("weekly-report")).toHaveAttribute("data-country", "NZ");
     expect(screen.queryByTestId("week-plus")).toBeNull();
     // Patterns keeps everything else, minus the report.
     expect(viewProps?.heading).toBe(false);

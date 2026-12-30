@@ -13,6 +13,7 @@ import { useAiChange } from "@/lib/journal/aiOff";
 import { BO_CLIENT_WAIT_MS, BO_DEFAULT_MAX_CHARS, BO_ERROR_TEXT, BO_WAIT_RETRY_MS, boReasonProblem, type BoMessage, type BoProblem, type BoSend, type BoStatus } from "@/lib/journal/bo";
 import { BO_PICTURE_ACCEPT, preparePicture } from "@/lib/journal/boPicture";
 import { flagsDirect, trustsServer } from "@/lib/safety/crisis";
+import { afterHelpCard } from "@/lib/safety/helpCardShown";
 import { useWordCheck } from "@/lib/safety/useWordCheck";
 import { useKeyboardOpen } from "@/lib/ui/keyboardOpen";
 import { focusUnclaimed, markLeftBo, takeOpenedByButton } from "./boFocus";
@@ -82,6 +83,8 @@ export function BoConversation({ initial, country, back, healthData = false, con
   const [pending, setPending] = useState<string | null>(null);
   // The server's answer to the last message asked for the help card.
   const [serverCard, setServerCard] = useState(false);
+  // Which message the card is about: each brings its own, so a screen reader hears it again. A retry is the same one.
+  const [cardFor, setCardFor] = useState("");
   // The page's read, and the function's answer on a send. The text stays, for after a yes.
   const [needsConsent, setNeedsConsent] = useState(!consented);
   // Status's or the last reply's help_country: the card's first numbers, only ever a country the
@@ -169,7 +172,8 @@ export function BoConversation({ initial, country, back, healthData = false, con
   useEffect(() => {
     cardNow.current = card;
   }, [card]);
-  const signedOut = useCallback((line: BoProblem) => (cardNow.current ? setProblem(line) : window.location.reload()), []);
+  // An answer can also come when they've gone on to another page: a help card open there is closed first.
+  const signedOut = useCallback((line: BoProblem) => (cardNow.current ? setProblem(line) : afterHelpCard(() => window.location.reload())), []);
   const box = useRef<HTMLTextAreaElement>(null);
 
   const showStatus = useCallback((status: BoStatus | { status: "no_answer" }) => {
@@ -284,6 +288,7 @@ export function BoConversation({ initial, country, back, healthData = false, con
     setPending(sent);
     setServerCard(false);
     if (attempt.current?.text !== sent || attempt.current.picture !== sentPicture?.base64) attempt.current = { key: crypto.randomUUID(), text: sent, picture: sentPicture?.base64 };
+    setCardFor(attempt.current.key);
     // Known to be offline: no request. navigator.onLine can also say online with no
     // connection, and that ends as no_answer.
     if (!navigator.onLine) return setProblem("offline");
@@ -420,7 +425,7 @@ export function BoConversation({ initial, country, back, healthData = false, con
             <span className="sr-only">{t("typing")}</span>
           </p>
         )}
-        {card && <SafetyCard inline country={country} where={helpCountry} />}
+        {card && <SafetyCard key={cardFor} inline country={country} where={helpCountry} />}
       </div>
       {full && (
         <div ref={fullLine} data-testid="bo-full" className="flex flex-col items-start gap-2 text-sm text-text">

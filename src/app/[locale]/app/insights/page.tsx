@@ -118,7 +118,7 @@ export default async function InsightsPage({ params, searchParams }: PageProps<"
     const row = (stored?.data ?? null) as { id: string; period_start: string; body: unknown; tier: string; created_at: string } | null;
     const body = row ? parseReportBody(row.body) : null;
     const initial: Report | null = row && body ? { id: row.id, week_start: row.period_start, body, tier: row.tier === "lite" ? "lite" : "full", created_at: row.created_at } : null;
-    return <WeeklyReport initial={initial} weekStart={weekStart} weekLabel={weekRange(weekStart, dateLocaleTag)} dateLocaleTag={dateLocaleTag} balance={me.credits?.balance ?? 0} />;
+    return <WeeklyReport initial={initial} weekStart={weekStart} weekLabel={weekRange(weekStart, dateLocaleTag)} dateLocaleTag={dateLocaleTag} balance={me.credits?.balance ?? 0} country={me.profile?.country ?? null} />;
   };
   // The segments, only where AI is available (else the page is Patterns alone, with its own heading).
   // ?view=ai opens on AI (without scripts too); else Patterns, then the last choice on this device.

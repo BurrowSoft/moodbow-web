@@ -39,7 +39,7 @@ export default async function WelcomePage({ params }: PageProps<"/[locale]/welco
   return (
     <main id="main" className="relative flex flex-1 flex-col items-center justify-center px-[24px] py-16 [overflow-wrap:anywhere]">
       {/* Round 3, batch E: help before any account, as the app's pre-account screens have it (its
-          OnboardingPage's lifebuoy at the bar's end). The same quiet 48 px lifebuoy as Today's,
+          OnboardingPage's lifebuoy at the bar's end). A quiet 48 px lifebuoy
           named "Want to talk to someone?": a real link to /help/get-help-now, opening the neutral
           card once scripts run. No account yet, so the numbers follow this request's country. */}
       <div className="absolute end-[16px] top-[16px]">

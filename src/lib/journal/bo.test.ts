@@ -41,7 +41,7 @@ describe("what each of the status's reasons shows (bo.md, Client column; decisio
   it("Me offers Bo back only where the person's own switch, consent or the budget is all that's in the way", () => {
     for (const reason of BO_REASONS) expect(boCanTurnOn(no(reason)), reason).toBe(reason === "budget" || reason === "bo_off" || reason === "consent");
   });
-  it("on Bo's screen a reason is its send error, which closes the box with help", () => {
+  it("on Bo's screen a reason is its send error, which closes the box", () => {
     expect(boReasonProblem(null)).toBe(null);
     expect(boReasonProblem("consent")).toBe(null);
     expect(boReasonProblem("off")).toBe("bo_not_available");

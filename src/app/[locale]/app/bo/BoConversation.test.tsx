@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/messages/en.json";
 import type { BoMessage } from "@/lib/journal/bo";
+import { helpCardOpened } from "@/lib/safety/helpCardShown";
 import { BoConversation } from "./BoConversation";
 
 const prepare = vi.fn(async (_file: File): Promise<unknown> => ({ ok: true, blob: new Blob(["jpeg"]), base64: "QUJD", width: 10, height: 10 }));
@@ -634,6 +635,19 @@ describe("BoConversation: the help card beside the message it's about (UX, 29 De
     }
   });
 
+  it("each message brings its own card, so it's read out again; a second try of the same one doesn't", async () => {
+    await open([{ id: "1", author: "person", body: flagged }]);
+    const kept = card();
+    answers.push("throw", reply());
+    type(`${flagged} again`);
+    await send();
+    const own = card();
+    expect(own).not.toBe(kept);
+    await send();
+    expect(sends()).toHaveLength(2);
+    expect(card()).toBe(own);
+  });
+
   it("the page says no and the server yes: the card is there, and gone with the next message", async () => {
     await open();
     answers.push(reply({ openCard: true }), reply());
@@ -725,6 +739,22 @@ describe("BoConversation: the help card beside the message it's about (UX, 29 De
     expect(reload).not.toHaveBeenCalled();
     type("A walk");
     await send();
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it("the session's end comes once they've gone on to another page: a help card open there is closed first", async () => {
+    const reload = vi.fn();
+    vi.stubGlobal("location", { ...window.location, reload });
+    await open();
+    let answer!: (r: object) => void;
+    answers.push(new Promise((resolve) => (answer = resolve)));
+    type("Hello");
+    await send();
+    cleanup();
+    const closed = helpCardOpened();
+    await act(async () => answer({ status: "error", code: "not_authenticated" }));
+    expect(reload).not.toHaveBeenCalled();
+    closed();
     expect(reload).toHaveBeenCalledTimes(1);
   });
 

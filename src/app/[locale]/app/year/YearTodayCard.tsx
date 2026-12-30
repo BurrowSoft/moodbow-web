@@ -27,8 +27,8 @@ const hiddenFor = (key: string) => {
 // re-offer after signing back in; deleting the account removes it (localData's wipe).
 export const yearCardHiddenKey = (uid: string, year: number) => localKey("year-card-hidden", uid, String(year));
 
-// Today's card for Your year in Moodbow (1.4 A): 1 December to 31 January, never on a flagged day
-// (the page decides). isNew: a small "New" label its first week, 1 to 7 December, read before the
+// Today's card for Your year in Moodbow (1.4 A): 1 December to 31 January, every day (the page looks
+// at the date). isNew: a small "New" label its first week, 1 to 7 December, read before the
 // title. Open goes to the year; Not now hides it for the season (the year stays in Insights).
 // `query` carries a Preview's ?today= (lib/journal/previewToday); it's empty everywhere else.
 export function YearTodayCard({ uid, year, query, isNew = false }: { uid: string; year: number; query: string; isNew?: boolean }) {

@@ -183,9 +183,9 @@ export function SafetyCard({ country, onClose, neutral = false, where = null, in
 // The help button (meGetHelpNow, "Want to talk to someone?", decision 153).
 // Its tap is the one help event counted (cta_help_open, specs/analytics.md),
 // and only where the button is always there (counted, UX & PM + the Reviewer,
-// 17 Nov): one shown because of a crisis match or a hard week would tell, by its
-// page, that the match happened, so those never count. The card showing by
-// itself, and every helpline or call tap, never do.
+// 17 Nov): one beside an AI answer that names it would tell, by its page, what
+// the answer was about, so those never count. The card showing by itself, and
+// every helpline or call tap, never do.
 //
 // opens the card, at the top
 // of Me on its own and under a reflection that names it. A calm secondary
@@ -195,9 +195,9 @@ export function SafetyCard({ country, onClose, neutral = false, where = null, in
 // country, so that page can show its numbers without reading the account. Its words stay whole: browser
 // hyphens split "par-ler" with room to spare (Web Tester). It stops growing at about 200 % on a narrow
 // screen, in em, so at the normal size it's the size of the text around it.
-// icon: Today's standing help button (UX & PM, 13 Nov; specs/1.2-features.md): a lifebuoy, named
-// and titled with the same words, opening the same card. Quiet (no colour of its own, no banner) and
-// 48 px in px, so large text never makes it push Write out of Today's header.
+// icon: the Welcome page's (UX & PM, 13 Nov): a lifebuoy, named and titled with the same words, opening
+// the same card. Quiet (no colour of its own, no banner) and 48 px in px, so large text never makes it
+// push the page's own content away.
 // reopen: sign-in's. The card was open when the session ended, so it opens again here by itself (UX, 25 Dec;
 // lib/safety/helpCardShown), with this button's neutral words whatever had opened it. Not counted: nobody tapped.
 export function GetHelpNow({ country, testId, className, neutral, icon, counted = false, reopen = false }: { country: string | null | undefined; testId: string; className?: string; neutral?: boolean; icon?: boolean; counted?: boolean; reopen?: boolean }) {

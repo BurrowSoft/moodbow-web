@@ -6,7 +6,7 @@ import type { BoMessage } from "@/lib/journal/bo";
 import { reportBoReply } from "./actions";
 
 // One of Bo's replies as plain text, with Report under it. A reply that wasn't kept
-// has nothing to report. The help button stays in the header throughout.
+// has nothing to report.
 export function BoReply({ message, className }: { message: BoMessage; className: string }) {
   const t = useTranslations("bo");
   const [state, setState] = useState<"idle" | "pending" | "done" | "failed">("idle");

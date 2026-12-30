@@ -3,9 +3,9 @@ import { promptText, type Prompt } from "./prompts";
 
 // The prompt library (Plus wave 2; UX, 12 Nov; specs/plus-prompts-draft.md): 30 prompts in five
 // groups, from the shared list (content/contracts/prompts-library.json, the same on the app).
-// Hard days is free for everyone and shows Get help now (its "plus" and "help"); the other four
-// are Plus. The same rules as the free prompts: only above an empty entry, never on a day the
-// crisis matcher flagged (the Write page's promptDate), the UI language's text else English.
+// Hard days is free for everyone (its "plus"); the other four are Plus. "help" is the shared list's,
+// and nothing here shows by it. The same rules as the free prompts: only above an empty entry, on
+// every day, the UI language's text else English.
 // Each group goes in list order, resuming where the person left off, kept on this device.
 
 export type LibraryGroupId = "noticing" | "gratitude" | "hard-days" | "relationships" | "ahead";
