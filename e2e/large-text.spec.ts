@@ -1220,10 +1220,10 @@ test("the Plus table: every word whole in every language, 320–390 px and wide,
   // The rows whose Free cell is words, not a tick.
   const inWords = (k: string) => k.startsWith("rowPets") || k === "rowThemesOnly";
   const wordCells = [...free, ...plus].filter(inWords).length;
-  const table = (p: typeof en.plus, words: string) => {
+  const table = (p: typeof en.plus, words: string, rows: readonly (typeof free | typeof plus)[number][] = [...free, ...plus]) => {
     const row = (name: string, cell: string, content: string) =>
       `<tr><th scope="row" data-words="name" class="${PLUS_TABLE_NAME}">${name}</th><td data-label="${p.colFree}" class="${cell}">${content}</td><td data-label="${p.colPlus}" data-plus-col class="${PLUS_TABLE_CELL}">${icon}</td></tr>`;
-    return `<table data-plus-table class="${PLUS_TABLE}"><thead><tr class="bg-pill"><th class="px-[12px] py-2"></th><th class="${PLUS_TABLE_HEAD}">${p.colFree}</th><th class="${PLUS_TABLE_HEAD}">${p.colPlus}</th></tr></thead><tbody>${[...free, ...plus]
+    return `<table data-plus-table class="${PLUS_TABLE}"><thead><tr class="bg-pill"><th class="px-[12px] py-2"></th><th class="${PLUS_TABLE_HEAD}">${p.colFree}</th><th class="${PLUS_TABLE_HEAD}">${p.colPlus}</th></tr></thead><tbody>${rows
       .map((k) => (inWords(k) ? row(p[k], PLUS_TABLE_WORDS_CELL, `<span data-words="free" class="${words}">${k === "rowThemesOnly" ? p.rowThemesFreePaws : p.rowPetsFreePaws}</span>`) : row(p[k], PLUS_TABLE_CELL, icon)))
       .join("")}</tbody></table>`;
   };
@@ -1268,11 +1268,13 @@ test("the Plus table: every word whole in every language, 320–390 px and wide,
       expect.soft(got.sideways, `${where}: nothing scrolls sideways`).toBe(0);
     }
   }
-  // The check itself: with the wrapping it had before, the same measure finds the Free column too narrow, the three pets' cells at least.
+  // The check itself: with the wrapping it had before, the same measure finds the Free column too narrow. In the table that
+  // had the fault, with Portuguese's word of then: today's is short enough to fit even so.
+  const then = [...free, ...plus].filter((k) => k !== "rowThemesOnly" && k !== "rowIcons");
   await page.setViewportSize({ width: 390, height: 800 });
   await cdp.send("Page.setFontSizes", { fontSizes: { standard: 16, fixed: 13 } });
-  for (const [language, m] of [["/pt-br", pt], ["/th", th]] as const) {
-    await mountIn(page, language, 358, table(m.plus, `${PLUS_TABLE_WORDS} [overflow-wrap:anywhere]`));
-    expect((await look()).narrow.filter((n) => n.startsWith("free")).length, `${language}: the old wrapping is found`).toBeGreaterThanOrEqual(3);
+  for (const [language, m] of [["/pt-br", { ...pt.plus, rowPetsFreePaws: "Adotar com patinhas" }], ["/th", th.plus]] as const) {
+    await mountIn(page, language, 358, table(m, `${PLUS_TABLE_WORDS} [overflow-wrap:anywhere]`, then));
+    expect((await look()).narrow.filter((n) => n.startsWith("free")).length, `${language}: the old wrapping is found`).toBe(3);
   }
 });
