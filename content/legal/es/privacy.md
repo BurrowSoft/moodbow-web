@@ -1,12 +1,14 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 5d92082b914541893cf2803ccf98276ded80db906480b280e5703e0cb887e0a8
+  en-sha256: 7befb24b69bbd3fdf6d7ddeffba32b9d23accea1bb5570d81d49dac8fc326099
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
 ## Política de privacidad de Moodbow
 Última actualización: 30 de diciembre de 2026
+
+{pending:app_paw_extras}**Qué ha cambiado el 30 de diciembre de 2026:** en la versión más reciente de la app, también puedes usar patas para escenarios, temas, emociones y tonos (§1). Lo que conseguiste se guarda con tu cuenta. Así, también puedes tener tonos sin Moodbow Plus, y el tono que elegiste se envía a Anthropic con tus mensajes (§4). También contamos para qué se usan las patas, solo en totales (§1).{/pending}
 
 **Qué ha cambiado el 30 de diciembre de 2026:** las palabras que añades a un registro ahora también se llaman actividades, hasta 20 al día (§1). En la app puedes ponerles un icono y un grupo y crear las tuyas; lo que configures se guarda con tu cuenta. En la app también puedes hacer más de un registro al día, usar tus propios nombres y caritas para los estados de ánimo y ponerte metas semanales para tus actividades (§1). Puedes poner tu mascota en la pantalla de inicio de tu teléfono (§1). Puedes tener tus propios recordatorios y plantillas para escribir, que se quedan en tu teléfono y nunca se nos envían (§1). Y puedes compartir una sola foto de tu diario, si tú lo eliges (§1). También describimos ahora cómo se revisa lo que escribes en busca de señales de crisis (§1), y ahora también miramos cuántas cuentas nuevas vuelven por día (§1).
 

@@ -9,6 +9,8 @@
 ## Moodbow Privacy Policy
 Last updated: 30 December 2026
 
+{pending:app_paw_extras}**What changed on 30 December 2026:** in the newest version of the app, you can also use paws for scenarios, themes, feelings and tones (§1). What you've got is kept with your account. So you can have tones without Moodbow Plus too, and the tone you chose goes to Anthropic with your messages (§4). We also count what paws are used for, in totals only (§1).{/pending}
+
 **What changed on 30 December 2026:** the words you add to a check-in are now also called activities, up to 20 a day (§1). In the app you can give them an icon and a group and make your own; what you set up is kept with your account. In the app you can also check in more than once a day, use your own names and faces for moods, and set weekly goals for activities (§1). You can put your pet on your phone's home screen (§1). You can have your own reminders and writing templates, which stay on your phone and are never sent to us (§1). And you can share a single picture from your journal, if you choose to (§1). We also now describe how what you write is checked for signs of crisis (§1), and we now also look at how many new accounts come back per day (§1).
 
 **What changed on 29 December 2026:** we may email you news about Moodbow now and then, such as a New Year greeting (§2, §3). You can stop these emails at any time.

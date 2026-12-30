@@ -7,6 +7,8 @@
 ## Moodbow: Consumer Health Data Privacy Policy
 Last updated: 30 December 2026
 
+{pending:app_paw_extras}**What changed on 30 December 2026:** in the newest version of the app, you can have tones without Moodbow Plus. If you do, the tone you chose goes to Anthropic with your messages.{/pending}
+
 **What changed on 30 December 2026:** we added activities, which are the words you add to a check-in, and the names you give your own.
 
 **What changed on 26 December 2026:** this page said that AI features were off. That was out of date. It now describes the optional AI features, the totals we count and the other things you can write or add.

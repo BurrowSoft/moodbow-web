@@ -472,7 +472,7 @@
     "what": "Privacy, the health data policy, Help and its page about goals (plans/legal-goals-lines.md part B, the owner's OK 26 Dec): the goals for a year in the app (My 2027 and the years after it). Met in the small PR that turns on the release's texts, just before the app's my_year goes on in Production, and before the release's build goes to the store, so the text is there before anyone can make a goal. Shows the policy's paragraph after Letters to future you (en and es), one item in the health data policy, and Help's page about goals with its lines elsewhere. App only: the web has no goals."
   },
   "app-paw-extras": {
-    "met": false,
+    "met": true,
     "what": "Privacy, the health data policy, Help and the Plus page: themes, scenarios, feelings and tones can be had with paws in the app's newest build, and that build's Room has scenarios, room objects, Options and Screenshot. In the policy it changes what the paws line lists and says that the tone goes to Anthropic for whoever has the tones (the owner's OK on those words, 30 Dec, via UX). Met right after moodbow-app's 101 and the pet chat's change are on Production (the totals of what paws are used for start with 101), before that build is in the store, so Help says 'newest version'; together with the policy's dated note and its last-updated day, in both languages and in the health data policy. The web has no pets and keeps its own three themes with Plus."
   },
   "paw-shop-live": {

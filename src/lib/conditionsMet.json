@@ -117,6 +117,6 @@
   "entry-pictures-live": true,
   "letter-pictures-live": true,
   "app-my-year": true,
-  "app-paw-extras": false,
+  "app-paw-extras": true,
   "paw-shop-live": false
 }
