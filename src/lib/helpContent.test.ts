@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ALL_LOCALES, routing } from "@/i18n/routing";
 import { findArticle, helpArticles, helpIndex, helpPageMet, parseArticle, renderArticle, TOPICS } from "./helpContent";
-import { isPendingMet, pendingIds } from "./legalContent";
+import { applyPending, isPendingMet, pendingIds } from "./legalContent";
 import { isHiddenPage } from "./sitemapPages";
 
 const all = () => helpArticles("en");
@@ -505,5 +505,30 @@ describe("a title and a summary with {pending:…} blocks", () => {
     const ids = (l: string) => pendingIds(readFileSync(`content/help/${l}/pictures.md`, "utf8").split(/^---\s*$/m)[1]);
     expect(ids(language)).toEqual(ids("en"));
     expect(ids(language)).toContain("letter_pictures_live");
+  });
+});
+
+// What paws can get in the app beyond a pet, and paws from the store: none of its words are in a page's source before its condition.
+describe("app_paw_extras and paw_shop_live: not met, their words are nowhere in Help", () => {
+  const IDS = ["app_paw_extras", "paw_shop_live"];
+  const off = (id: string) => !IDS.includes(id) && isPendingMet(id);
+  const plain = (s: string) => s.replace(/<[^>]+>/g, "").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\*\*/g, "").replace(/^(?:- |#+ |\d+\. )/gm, "").replace(/\s+/g, " ").trim();
+  const PAGES = ["your-pet", "moodbow-plus", "themes", "bo"];
+
+  it.each(ALL_LOCALES)("%s", (language) => {
+    for (const slug of PAGES) {
+      const article = findArticle(language, slug, off)!;
+      const words = applyPending(article.source, off).hidden.filter((b) => IDS.includes(b.id)).map((b) => plain(b.text)).filter((w) => w.length > 11);
+      expect(words.length, `${language}/${slug}: blocks`).toBeGreaterThan(0);
+      const page = plain(renderArticle(article, off)), with_ = plain(renderArticle(article, (id) => IDS.includes(id) || isPendingMet(id)));
+      // Counted, not shown: a failure names the page and the block's number.
+      expect(words.flatMap((w, i) => (page.includes(w) ? [i] : [])), `${language}/${slug}: in the page before its condition`).toEqual([]);
+      expect(words.some((w) => with_.includes(w)), `${language}/${slug}: in the page once it's met`).toBe(true);
+    }
+    // No other article waits on them, and no title or summary does (the Help index and the sitemap are made of these).
+    const waiting = helpArticles(language, off).filter((a) => pendingIds(a.source).some((id) => IDS.includes(id))).map((a) => a.slug);
+    expect(waiting.sort()).toEqual([...PAGES].sort());
+    const named = (met: (id: string) => boolean) => JSON.stringify(helpIndex(language, met).map((g) => g.articles.map((a) => [a.slug, a.title, a.summary])));
+    expect(named(off) === named((id) => IDS.includes(id) || isPendingMet(id)), `${language}: the index is the same`).toBe(true);
   });
 });
