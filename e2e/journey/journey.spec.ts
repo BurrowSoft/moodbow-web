@@ -728,7 +728,7 @@ test.describe("importing the same file again", () => {
 // Your week is on Today for everyone, free accounts included (Vitor, 14 Nov, #316); Insights shows
 // a free account the example instead.
 test.describe("Your week on Today", () => {
-  test("a free account: under 4 check-ins no card; a pattern and how it looked; a hard week, only that and the way to help", async ({ page }) => {
+  test("a free account: under 4 check-ins no card; a pattern and how it looked; a week of low days, the usual lines", async ({ page }) => {
     const email = newEmail();
     const password = newPassword();
     try {
@@ -1815,7 +1815,7 @@ test("the Timeline doesn't shift when Share this month arrives (CLS)", async ({ 
   }
 });
 
-test("large text, set in the browser: Print this month stays inside a 320 px phone, help first", async ({ page, browserName }) => {
+test("large text, set in the browser: Print this month stays inside a 320 px phone", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
   test.setTimeout(180_000);
   const email = newEmail();

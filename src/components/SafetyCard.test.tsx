@@ -492,7 +492,7 @@ describe("SafetyCard: the default colours under any palette (#277)", () => {
 
 // Today's standing help (UX & PM, 13 Nov; specs/1.2-features.md): a lifebuoy named with the
 // existing words, the same destination as Me's, quiet, 48 px.
-describe("Get help now as Today's lifebuoy (icon)", () => {
+describe("Get help now as the Welcome page's lifebuoy (icon)", () => {
   it("named and titled with the same words in each language, no new copy, and the picture hidden", () => {
     for (const [locale, m] of [["en", messages], ["fr", fr], ["es", es], ["pt-br", ptBr]] as const) {
       const { unmount } = render(

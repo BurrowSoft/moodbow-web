@@ -1451,7 +1451,7 @@ describe("EntryEditor: writing prompts (1.1 I, decision 183)", () => {
     expect(screen.getByTestId("entry-prompt")).toBeInTheDocument();
   });
 
-  it("no promptDate (off, or a crisis-flagged day): no prompt", () => {
+  it("no promptDate (off): no prompt", () => {
     renderWithPrompt(null);
     expect(screen.queryByTestId("entry-prompt")).toBeNull();
   });
