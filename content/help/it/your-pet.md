@@ -24,7 +24,7 @@ Con **Moodbow Plus** hai subito tutte le mascotte{pending:app_pet_room} e non ve
 Le tue zampette e le tue mascotte appartengono al tuo account. Per non perderle se perdi o cambi telefono, aggiungi un'email: vedi **Fare il backup del diario**.{/pending}
 
 {pending:app_pet_room}**La stanza della tua mascotte**
-Nelle versioni più recenti dell'app, la tua mascotte ha una stanza tutta sua. In **Oggi**, tocca il pulsante con la casetta accanto alla tua mascotte. Nella chat, il pulsante è in alto a destra, e **La stanza di …** è nel menu accanto. In **Scegli la tua mascotte**, tocca una delle tue mascotte, poi il pulsante con la casetta sulla sua immagine. Con Plus, funziona con tutte le mascotte.
+Nelle versioni più recenti dell'app, la tua mascotte ha una stanza tutta sua. In **Oggi**, tocca il pulsante con la casetta accanto alla tua mascotte. Nella chat, il pulsante è in alto a destra, e **La stanza di …** è nel menu accanto. In **Scegli la tua mascotte**, tocca una delle tue mascotte, poi il pulsante con la casetta sulla sua immagine. Con Plus, funziona con tutte le mascotte.{pending:app_paw_extras} Quello che segue vale per la versione più recente dell'app. In una più vecchia, alcune cose mancano.{/pending}
 
 {pending:!app_paw_extras}- **Cose:** ogni mascotte ne ha 10 tutte sue, da indossare, da tenere in mano o da avere accanto. Sono divise in due set, e puoi combinarle. Senza Plus, ogni cosa costa 2 zampette.{/pending}
 {pending:app_paw_extras}- **Accessori:** ogni mascotte ha i suoi, da indossare o da tenere in mano. Sono divisi in set, e puoi combinarli. Senza Plus, ognuno costa 2 zampette.{/pending}

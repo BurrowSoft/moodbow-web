@@ -24,7 +24,7 @@ With **Moodbow Plus**, you have every pet at once{pending:app_pet_room}, and you
 Your paws and your pets belong to your account. To keep them if you lose or change your phone, add an email: see **Backing up your journal**.{/pending}
 
 {pending:app_pet_room}**Your pet's Room**
-In newer versions of the app, your pet has a Room of its own. On **Today**, tap the house button next to your pet. In the chat, it's at the top right, and **…'s Room** is in the menu next to it. In **Choose your pet**, tap a pet of yours, then the house button on its picture. With Plus, that works for every pet.
+In newer versions of the app, your pet has a Room of its own. On **Today**, tap the house button next to your pet. In the chat, it's at the top right, and **…'s Room** is in the menu next to it. In **Choose your pet**, tap a pet of yours, then the house button on its picture. With Plus, that works for every pet.{pending:app_paw_extras} What follows is for the newest version of the app. In an older one, some of it is missing.{/pending}
 
 {pending:!app_paw_extras}- **Things:** each pet has 10 of its own, to wear, to hold or to keep nearby. They come in two sets, and you can mix them. Without Plus, each thing costs 2 paws.{/pending}
 {pending:app_paw_extras}- **Wearables:** each pet has its own things to wear or hold. They come in sets, and you can mix them. Without Plus, each costs 2 paws.{/pending}

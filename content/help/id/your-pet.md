@@ -24,7 +24,7 @@ Dengan **Moodbow Plus**, kamu langsung punya semua peliharaan{pending:app_pet_ro
 Tapak dan peliharaanmu tersimpan di akunmu. Agar tidak hilang jika ponselmu hilang atau kamu ganti ponsel, tambahkan email: lihat **Mencadangkan jurnalmu**.{/pending}
 
 {pending:app_pet_room}**Kamar peliharaanmu**
-Di aplikasi versi yang lebih baru, peliharaanmu punya kamar sendiri. Di **Hari ini**, ketuk tombol bergambar rumah di sebelah peliharaanmu. Di obrolan, tombol itu ada di kanan atas, dan **Kamar …** ada di menu di sebelahnya. Di **Pilih peliharaanmu**, ketuk salah satu peliharaanmu, lalu ketuk tombol bergambar rumah pada gambarnya. Dengan Plus, ini berlaku untuk semua peliharaan.
+Di aplikasi versi yang lebih baru, peliharaanmu punya kamar sendiri. Di **Hari ini**, ketuk tombol bergambar rumah di sebelah peliharaanmu. Di obrolan, tombol itu ada di kanan atas, dan **Kamar …** ada di menu di sebelahnya. Di **Pilih peliharaanmu**, ketuk salah satu peliharaanmu, lalu ketuk tombol bergambar rumah pada gambarnya. Dengan Plus, ini berlaku untuk semua peliharaan.{pending:app_paw_extras} Penjelasan berikut berlaku untuk versi terbaru aplikasi. Di versi yang lebih lama, sebagian belum ada.{/pending}
 
 {pending:!app_paw_extras}- **Barang:** tiap peliharaan punya 10 barang sendiri, untuk dipakai, dipegang, atau ditaruh di dekatnya. Barang-barang itu terbagi dalam dua set, dan kamu bisa memadukannya. Tanpa Plus, harga tiap barang 2 tapak.{/pending}
 {pending:app_paw_extras}- **Aksesori:** tiap peliharaan punya barangnya sendiri untuk dipakai atau dipegang. Barang-barang itu terbagi dalam set, dan kamu bisa memadukannya. Tanpa Plus, harga masing-masing 2 tapak.{/pending}

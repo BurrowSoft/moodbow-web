@@ -25,7 +25,7 @@ Mit **Moodbow Plus** hast du alle Begleiter auf einmal{pending:app_pet_room} und
 Deine Pfoten und deine Begleiter gehören zu deinem Konto. Damit du sie behältst, wenn du dein Handy verlierst oder wechselst, füge eine E-Mail hinzu: siehe **Dein Tagebuch sichern**.{/pending}
 
 {pending:app_pet_room}**Das Zimmer deines Begleiters**
-In neueren Versionen der App hat dein Begleiter ein eigenes Zimmer. Tippe unter **Heute** auf den Knopf mit dem Haus neben deinem Begleiter. Im Chat ist der Knopf oben rechts, und **…s Zimmer** findest du im Menü daneben. Unter **Wähle deinen Begleiter** tippst du auf einen deiner Begleiter und dann auf den Knopf mit dem Haus auf seinem Bild. Mit Plus geht das bei allen Begleitern.
+In neueren Versionen der App hat dein Begleiter ein eigenes Zimmer. Tippe unter **Heute** auf den Knopf mit dem Haus neben deinem Begleiter. Im Chat ist der Knopf oben rechts, und **…s Zimmer** findest du im Menü daneben. Unter **Wähle deinen Begleiter** tippst du auf einen deiner Begleiter und dann auf den Knopf mit dem Haus auf seinem Bild. Mit Plus geht das bei allen Begleitern.{pending:app_paw_extras} Was jetzt folgt, gilt für die neueste Version der App. In einer älteren fehlt manches davon.{/pending}
 
 {pending:!app_paw_extras}- **Sachen:** jeder Begleiter hat 10 eigene, zum Anziehen, zum Festhalten oder zum Danebenstellen. Es gibt sie in zwei Sets, und du kannst sie mischen. Ohne Plus kostet jede Sache 2 Pfoten.{/pending}
 {pending:app_paw_extras}- **Zum Anziehen:** jeder Begleiter hat eigene Sachen zum Anziehen oder Festhalten. Es gibt sie in Sets, und du kannst sie mischen. Ohne Plus kostet jede 2 Pfoten.{/pending}

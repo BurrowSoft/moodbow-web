@@ -25,7 +25,7 @@ Com o **Moodbow Plus**, você tem todos os pets de uma vez{pending:app_pet_room}
 Suas patas e seus pets pertencem à sua conta. Para não perdê-los se você perder ou trocar de celular, adicione um e-mail: veja **Backup do seu diário**.{/pending}
 
 {pending:app_pet_room}**O quarto do seu pet**
-Nas versões mais recentes do app, seu pet tem um quarto só dele. Em **Hoje**, toque no botão da casinha ao lado do seu pet. Na conversa, o botão fica no alto, à direita, e **O quarto de …** está no menu ao lado. Em **Escolha seu pet**, toque em um dos seus pets e depois no botão da casinha na imagem dele. Com o Plus, isso funciona com todos os pets.
+Nas versões mais recentes do app, seu pet tem um quarto só dele. Em **Hoje**, toque no botão da casinha ao lado do seu pet. Na conversa, o botão fica no alto, à direita, e **O quarto de …** está no menu ao lado. Em **Escolha seu pet**, toque em um dos seus pets e depois no botão da casinha na imagem dele. Com o Plus, isso funciona com todos os pets.{pending:app_paw_extras} O que vem a seguir vale para a versão mais recente do app. Em uma mais antiga, falta uma parte.{/pending}
 
 {pending:!app_paw_extras}- **Itens:** cada pet tem 10 só dele, para vestir, segurar ou deixar por perto. Os itens vêm em dois conjuntos, e você pode misturar os dois. Sem o Plus, cada item custa 2 patas.{/pending}
 {pending:app_paw_extras}- **Acessórios:** cada pet tem os seus, para vestir ou segurar. Eles vêm em conjuntos, e você pode misturar. Sem o Plus, cada um custa 2 patas.{/pending}

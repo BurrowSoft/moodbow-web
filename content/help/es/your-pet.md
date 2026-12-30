@@ -25,7 +25,7 @@ Con **Moodbow Plus** tienes todas las mascotas a la vez{pending:app_pet_room}, y
 Tus patas y tus mascotas pertenecen a tu cuenta. Para no perderlas si pierdes o cambias de teléfono, añade un correo: consulta **Guardar una copia de tu diario**.{/pending}
 
 {pending:app_pet_room}**La habitación de tu mascota**
-En las versiones más recientes de la app, tu mascota tiene su propia habitación. En **Hoy**, toca el botón de la casita, junto a tu mascota. En el chat, el botón está arriba a la derecha, y **La habitación de …** está en el menú de al lado. En **Elige tu mascota**, toca una de tus mascotas y luego el botón de la casita en su imagen. Con Plus, esto funciona con todas las mascotas.
+En las versiones más recientes de la app, tu mascota tiene su propia habitación. En **Hoy**, toca el botón de la casita, junto a tu mascota. En el chat, el botón está arriba a la derecha, y **La habitación de …** está en el menú de al lado. En **Elige tu mascota**, toca una de tus mascotas y luego el botón de la casita en su imagen. Con Plus, esto funciona con todas las mascotas.{pending:app_paw_extras} Lo que sigue es para la versión más reciente de la app. En una más antigua, falta una parte.{/pending}
 
 {pending:!app_paw_extras}- **Cosas:** cada mascota tiene 10 propias, para ponerse, sostener o tener cerca. Vienen en dos conjuntos, y puedes combinarlos. Sin Plus, cada cosa cuesta 2 patas.{/pending}
 {pending:app_paw_extras}- **Accesorios:** cada mascota tiene los suyos, para ponerse o sostener. Vienen en conjuntos, y puedes combinarlos. Sin Plus, cada uno cuesta 2 patas.{/pending}

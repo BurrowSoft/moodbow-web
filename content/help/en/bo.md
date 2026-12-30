@@ -15,8 +15,8 @@ With Plus{pending:paws_live}, or with paws{/pending}, you can choose another pet
 {/pending}In the chat, tap your pet to move it to the corner and give your messages more room. Tap it again to move it back. Its face, and the colors around it, follow the mood of the conversation.
 
 In newer versions of the app:
-- The menu at the top right of the chat has these options: **Show feelings**, **Keep … at the top**, **Hide …** and **Change pet**.{pending:app_save_chat} It also has **Save today's chat**.{/pending}{pending:app_two_two} You can also turn **Let … read my recent check-ins and entries** on or off there.{/pending}{pending:app_pet_room}{pending:plus|app_plus} With Plus{pending:app_paw_extras} or with paws{/pending}, **Tone** is there too: how your pet talks to you.{/pending}{/pending}
-{pending:app_pet_room}{pending:plus|app_plus}- The house button next to it opens your pet's Room: its things, colors and moods and, with Plus{pending:app_paw_extras} or with paws{/pending}, its feelings. See **Your pet**.{/pending}{/pending}
+- The menu at the top right of the chat has these options: **Show feelings**, **Keep … at the top**, **Hide …** and **Change pet**.{pending:app_save_chat} It also has **Save today's chat**.{/pending}{pending:app_two_two} You can also turn **Let … read my recent check-ins and entries** on or off there.{/pending}{pending:app_pet_room}{pending:plus|app_plus} With Plus{pending:app_paw_extras}, or with paws in the newest version of the app{/pending}, **Tone** is there too: how your pet talks to you.{/pending}{/pending}
+{pending:app_pet_room}{pending:plus|app_plus}- The house button next to it opens your pet's Room: its things, colors and moods and, with Plus{pending:app_paw_extras}, or with paws in the newest version of the app{/pending}, its feelings. See **Your pet**.{/pending}{/pending}
 {pending:app_two_two}- Tap a message to see its day and time.{/pending}
 - Double-tap a message to put a heart on it, and again to remove it. Hearts stay on this phone only and aren't part of your export. If you sign out, they're removed.{/pending}
 

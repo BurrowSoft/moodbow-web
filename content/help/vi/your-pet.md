@@ -24,7 +24,7 @@ Với **Moodbow Plus**, bạn có tất cả thú cưng cùng lúc{pending:app_p
 Dấu chân và thú cưng của bạn thuộc về tài khoản của bạn. Để giữ chúng nếu bạn mất hoặc đổi điện thoại, hãy thêm email: xem **Sao lưu nhật ký**.{/pending}
 
 {pending:app_pet_room}**Phòng của thú cưng**
-Trong các phiên bản mới hơn của ứng dụng, thú cưng của bạn có phòng riêng. Trên **Hôm nay**, chạm vào nút hình ngôi nhà bên cạnh thú cưng của bạn. Trong cuộc trò chuyện, nút này ở góc trên bên phải, và **Phòng của …** nằm trong menu bên cạnh. Trong **Chọn thú cưng của bạn**, chạm vào một thú cưng của bạn, rồi chạm vào nút hình ngôi nhà trên hình của nó. Với Plus, bạn làm được vậy với mọi thú cưng.
+Trong các phiên bản mới hơn của ứng dụng, thú cưng của bạn có phòng riêng. Trên **Hôm nay**, chạm vào nút hình ngôi nhà bên cạnh thú cưng của bạn. Trong cuộc trò chuyện, nút này ở góc trên bên phải, và **Phòng của …** nằm trong menu bên cạnh. Trong **Chọn thú cưng của bạn**, chạm vào một thú cưng của bạn, rồi chạm vào nút hình ngôi nhà trên hình của nó. Với Plus, bạn làm được vậy với mọi thú cưng.{pending:app_paw_extras} Phần dưới đây dành cho phiên bản mới nhất của ứng dụng. Ở phiên bản cũ hơn, một số mục chưa có.{/pending}
 
 {pending:!app_paw_extras}- **Phụ kiện:** mỗi thú cưng có 10 món riêng, để đeo, cầm hoặc đặt bên cạnh. Các món này chia thành hai bộ, và bạn có thể kết hợp cả hai. Nếu không có Plus, mỗi món có giá 2 dấu chân.{/pending}
 {pending:app_paw_extras}- **Phụ kiện:** mỗi thú cưng có những món riêng để đeo hoặc cầm. Chúng chia thành từng bộ, và bạn có thể kết hợp. Nếu không có Plus, mỗi món có giá 2 dấu chân.{/pending}
