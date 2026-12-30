@@ -143,8 +143,7 @@ describe("countTap at run time", () => {
 });
 
 // The Reviewer's blocker on #353 and UX & PM's ruling (17 Nov): a help button shown only because
-// of a crisis match, a hard week or the Hard days prompts would tell, by its page, that the match
-// happened. Only the always-present ones count.
+// of a crisis match would tell, by its page, that the match happened. Only the always-present ones count.
 describe("which help buttons count (cta_help_open)", () => {
   const helpButtons = FILES.flatMap(({ path, text }) =>
     [...text.matchAll(/<GetHelpNow\b([^>]*?)\/>/g)].map((m) => ({
@@ -155,16 +154,11 @@ describe("which help buttons count (cta_help_open)", () => {
   );
   const counted = (b: { props: string }) => /\scounted(\s|=\{true\}|$)/.test(b.props);
 
-  // Bo's typing and end rows sit inside the conversation, next to a crisis turn or after a crisis
-  // close (UX & PM's veto): never. Bo's header and Bo off count.
-  const NEVER = ["import-get-help", "weekly-report-get-help", "reflect-get-help", "letter-open-help", "letter-help", "your-week-help", "past-report-get-help", "entry-library-help", "plan-get-help", "bo-get-help-typing", "bo-get-help-end", "year-hard-help", "entry-prompt-help", "late-note-get-help"];
+  // The only places with the button (UX, 30 Dec): beside an AI answer that names it, and on the safety plan.
+  const NEVER = ["weekly-report-get-help", "reflect-get-help", "past-report-get-help", "plan-get-help"];
+  // Me, and the pages somebody meets signed out, before the journal, or when it can't open.
   const ALWAYS = [
-    "bo-get-help", "editor-help", "entry-help", "insights-example-help", "insights-help", "review-get-help",
-    "appointment-get-help", "pdf-get-help", "letters-get-help", "me-get-help", "past-reports-get-help", "toolbox-get-help", "routine-get-help", "grounding-get-help", "sounds-get-help",
-    // Insights → AI's See all (decision 258): beside Back, on every visit (a crisis reflection there is only its date).
-    "reflections-get-help",
-    "today-help", "print-get-help", "timeline-help", "day-help", "consent-get-help", "signup-get-help", "welcome-help",
-    "journal-unavailable-help", "session-ended-help", "year-help", "share-get-help",
+    "me-get-help", "consent-get-help", "signup-get-help", "welcome-help", "journal-unavailable-help", "session-ended-help",
     // The saved-language gate (#401): there every time someone's saved language differs from the page's, like
     // session-ended and journal-unavailable, never because of anything they wrote.
     "saved-language-help",
@@ -172,12 +166,12 @@ describe("which help buttons count (cta_help_open)", () => {
     "testId",
   ];
 
-  it("found them all, each on one of the two lists", () => {
-    expect(helpButtons.length).toBeGreaterThanOrEqual(35);
+  it("every button is on one of the two lists, and nowhere else", () => {
     for (const b of helpButtons) expect([...NEVER, ...ALWAYS], `${b.path}: ${b.testId}`).toContain(b.testId);
+    expect(new Set(helpButtons.map((b) => b.testId))).toEqual(new Set([...NEVER, ...ALWAYS]));
   });
 
-  it("a conditional one (crisis, hard week, hard days, the safety plan) never counts", () => {
+  it("a conditional one (an AI answer that names it, the safety plan) never counts", () => {
     const conditional = helpButtons.filter((b) => NEVER.includes(b.testId));
     expect(new Set(conditional.map((b) => b.testId))).toEqual(new Set(NEVER));
     for (const b of conditional) expect(counted(b), `${b.path}: ${b.testId}`).toBe(false);

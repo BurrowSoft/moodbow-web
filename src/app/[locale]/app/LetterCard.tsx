@@ -4,18 +4,15 @@ import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { dialogButton } from "@/components/Dialog";
 import { localKey } from "@/lib/localData";
-import { GetHelpNow } from "@/components/SafetyCard";
 import { keepHelpCard } from "@/lib/safety/helpCardShown";
 import { JOURNAL_CARD } from "@/lib/ui/journalLayout";
 import { letterNotNow, openLetter } from "./me/letters/actions";
 
 // A letter from you, on its day (1.2; content/contracts/letters.json). Only the date it was written
-// until Open: the text isn't in the page before then, only fetched by Open. helpFirst: the
-// server matched the text, or last week looked hard, so the help offer comes above it (the
-// Reviewer's read); this card is given a yes or no, never the text. Not now: that letter a week
-// on (the server), and no letter card again today on this device (UX 12 Nov, as the app and the
-// toolbox card): one offer a day, not one letter after another. Stored per user and day, removed
-// on sign-out (SIGN_OUT_TRACE_KINDS).
+// until Open: the text isn't in the page before then, only fetched by Open. Not now: that letter a
+// week on (the server), and no letter card again today on this device (UX 12 Nov, as the app and
+// the toolbox card): one offer a day, not one letter after another. Stored per user and day,
+// removed on sign-out (SIGN_OUT_TRACE_KINDS).
 const listeners = new Set<() => void>();
 const subscribe = (cb: () => void) => {
   listeners.add(cb);
@@ -23,16 +20,14 @@ const subscribe = (cb: () => void) => {
     listeners.delete(cb);
   };
 };
-// The day's hide: "help" when the card was showing the help offer first (a matched letter or a
-// hard week), else "1"; null when not hidden.
+// The day's hide. "help" is what an older version of the page kept for some letters: hidden too.
 const HIDDEN = "1";
-const HIDDEN_WITH_HELP = "help";
-const hiddenFor = (key: string): string | null => {
+const hiddenFor = (key: string): boolean => {
   try {
     const value = window.localStorage.getItem(key);
-    return value === HIDDEN || value === HIDDEN_WITH_HELP ? value : null;
+    return value === HIDDEN || value === "help";
   } catch {
-    return null;
+    return false;
   }
 };
 
@@ -42,38 +37,26 @@ const unanswered = (e: unknown) => {
   return { status: "error" as const };
 };
 
-export type TodayLetter = { id: string; writtenLabel: string; helpFirst: boolean };
+export type TodayLetter = { id: string; writtenLabel: string };
 
-// Rendered whenever letters are on, with or without a letter due: after Not now a reload may have
-// no letter left to offer, and a hide that had help first still owes the help line (UX 12 Nov,
-// the Reviewer's finding: Today has no standing Get help now). So Not now on a help-first card
-// leaves the help offer alone on Today for the rest of that day, on this device, reload or not.
-export function LetterCard({ letter, uid, today, country }: { letter: TodayLetter | null; uid: string; today: string; country: string | null | undefined }) {
+// Rendered whenever letters are on, with or without a letter due: the opened one stays when the
+// page is read again and brings none.
+export function LetterCard({ letter, uid, today }: { letter: TodayLetter | null; uid: string; today: string }) {
   const key = localKey("letter-card-hidden", uid, today);
-  const hidden = useSyncExternalStore(subscribe, () => hiddenFor(key), () => null);
+  const hidden = useSyncExternalStore(subscribe, () => hiddenFor(key), () => false);
   // Not now this visit, when storage can't keep it: the same, until the page reloads.
-  const [gone, setGone] = useState<string | null>(null);
+  const [gone, setGone] = useState(false);
   // The letter opened on this visit. It isn't due any more, so when the page is read again it brings none, or the next one:
   // the one they're reading stays (UX, 25 Dec).
   const [opened, setOpened] = useState<TodayLetter | null>(null);
-  const hide = gone ?? hidden;
   // Hidden for today, unless this letter is open here (it was opened before Not now could hide it).
-  const away = hide !== null && !opened;
-  const due = away ? null : (opened ?? letter);
-  const helpLine = away ? hide === HIDDEN_WITH_HELP : due?.helpFirst === true;
-  if (!due && !helpLine) return null;
-  // One help button, with the letter and after it: when Not now lands under its open help card, the letter goes and the
-  // card stays (UX, 25 Dec).
-  return (
-    <div className="space-y-3">
-      {helpLine && <GetHelpNow country={country} testId="letter-help" neutral />}
-      {due && <DueLetter letter={due} storageKey={key} onOpened={() => setOpened(due)} onNotNow={setGone} />}
-    </div>
-  );
+  const due = opened ?? (gone || hidden ? null : letter);
+  if (!due) return null;
+  return <DueLetter letter={due} storageKey={key} onOpened={() => setOpened(due)} onNotNow={() => setGone(true)} />;
 }
 
-function DueLetter({ letter, storageKey, onOpened, onNotNow }: { letter: TodayLetter; storageKey: string; onOpened: () => void; onNotNow: (value: string) => void }) {
-  const { id, writtenLabel, helpFirst } = letter;
+function DueLetter({ letter, storageKey, onOpened, onNotNow }: { letter: TodayLetter; storageKey: string; onOpened: () => void; onNotNow: () => void }) {
+  const { id, writtenLabel } = letter;
   const t = useTranslations("letters");
   const tt = useTranslations("today");
   const [body, setBody] = useState<string | null>(null);
@@ -88,17 +71,6 @@ function DueLetter({ letter, storageKey, onOpened, onNotNow }: { letter: TodayLe
     if (result.status === "ok") {
       setBody(result.body);
       onOpened();
-      // Opened, the letter isn't due any more, so the next load of Today has no card to put the
-      // help offer above: keep the help line alone for the rest of the day (UX 12 Nov, as the
-      // app's letters/app 71eef38). This visit still shows the opened letter (onOpened).
-      if (helpFirst) {
-        try {
-          window.localStorage.setItem(storageKey, HIDDEN_WITH_HELP);
-        } catch {
-          // storage unavailable: the help shows with the letter until the page reloads
-        }
-        listeners.forEach((cb) => cb());
-      }
     } else setFailed(true);
   };
   const notNow = async () => {
@@ -107,14 +79,13 @@ function DueLetter({ letter, storageKey, onOpened, onNotNow }: { letter: TodayLe
     const result = await letterNotNow(id).catch(unanswered);
     setBusy(false);
     if (result.status !== "ok") return setFailed(true);
-    const value = helpFirst ? HIDDEN_WITH_HELP : HIDDEN;
     try {
-      window.localStorage.setItem(storageKey, value);
+      window.localStorage.setItem(storageKey, HIDDEN);
     } catch {
       // storage unavailable: gone until the page reloads
     }
     listeners.forEach((cb) => cb());
-    onNotNow(value);
+    onNotNow();
     // The card goes with its button: focus to Today's heading, as other cards do.
     document.getElementById("today-title")?.focus();
   };

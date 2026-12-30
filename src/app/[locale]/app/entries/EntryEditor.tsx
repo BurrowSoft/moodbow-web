@@ -4,7 +4,7 @@ import { startTransition, useActionState, useCallback, useEffect, useLayoutEffec
 import { useLocale, useTranslations } from "next-intl";
 import { promptFor, promptText } from "@/lib/journal/prompts";
 import { Dialog, dialogButton } from "@/components/Dialog";
-import { GetHelpNow, SafetyCard } from "@/components/SafetyCard";
+import { SafetyCard } from "@/components/SafetyCard";
 import { Switch } from "@/components/Switch";
 import { useRouter } from "@/i18n/navigation";
 import { useAnnounce } from "../Announcer";
@@ -12,20 +12,21 @@ import { withQuestion } from "@/lib/journal/answer";
 import { readServerBox, withTyped } from "@/lib/journal/typedBeforeLoad";
 import { MAX_ENTRY_CHARS, sameEntry, type Entry } from "@/lib/journal/entry";
 import { localKey } from "@/lib/localData";
-import { flagsCrisis } from "@/lib/safety/crisis";
+import { flagsDirect } from "@/lib/safety/crisis";
 import { helpCardShown, keepHelpCard, useHelpCardShown } from "@/lib/safety/helpCardShown";
 import { holdLeaving } from "@/lib/ui/leaveGuard";
 import { goodThingsBody, goodThingsLines, NO_GOOD_THINGS, type GoodThingsLines } from "@/lib/journal/goodThings";
+import { hasMarks } from "@/lib/journal/textMarks";
 import { JOURNAL_HEADING } from "@/lib/ui/journalLayout";
 import { useUntilLoaded } from "@/lib/ui/untilLoaded";
 import { Link } from "@/i18n/navigation";
 import { onSignOut } from "@/lib/signOutSignal";
 import { SAVE_WAIT_MS, TimedOut, withTimeout } from "@/lib/ui/withTimeout";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { useWordCheck } from "@/lib/safety/useWordCheck";
 import { PRIMARY_SAVE } from "@/lib/ui/journalLayout";
 import { getEntry, saveEntry, type EntryState } from "./actions";
 import { isRedirect, useDeleteEntry } from "./useDeleteEntry";
-import { PromptLibrary, type ChosenPrompt } from "./PromptLibrary";
+import { PromptLibrary } from "./PromptLibrary";
 import { Fold } from "./Fold";
 import { moodGroup, moodPrompt as moodPromptFor } from "@/lib/journal/moodPrompts";
 import { readPlace, savePlace, LIBRARY } from "@/lib/journal/promptLibrary";
@@ -104,10 +105,9 @@ export const hasDraft = (uid: string, entryId: string) => {
 // clicked, or at the end; with a question ("Write your answer") it's quoted
 // after the entry first. onLeave replaces going to backTo: Save and Cancel
 // return to the view, with the saved entry when there's a new version.
-// promptDate: the writing prompt's day (1.1 I), where prompts are on and
-// nothing earlier that day was crisis-flagged (the page decides); shown only
-// while the entry is still on that day (reviewer #83): with Another while the
-// text is empty, then as the question being answered (board 31b, 25 Nov).
+// promptDate: the writing prompt's day (1.1 I), where prompts are on; shown
+// only while the entry is still on that day (reviewer #83): with Another while
+// the text is empty, then as the question being answered (board 31b, 25 Nov).
 export type EditorStart = { at: number | "end"; question?: string };
 // Stops growing at about 200 % on a narrow screen (decision 231), like PRIMARY_SAVE.
 const CAPPED = "max-sm:[font-size:min(1rem,max(10vw,32px))]";
@@ -160,9 +160,8 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   const language = useLocale();
   // "Another" steps through the list from the day's prompt.
   const [promptStep, setPromptStep] = useState(0);
-  // A prompt chosen from the library: shown where the day's prompt is, until "Another", with
-  // Get help now under it when it's from Hard days (UX, 25 Nov).
-  const [chosenPrompt, setChosenPrompt] = useState<ChosenPrompt | null>(null);
+  // A prompt chosen from the library: shown where the day's prompt is, until "Another".
+  const [chosenPrompt, setChosenPrompt] = useState<string | null>(null);
   // With Plus, the mood's group from its saved place on this device (the library's), read once in
   // the browser (restore); Free uses the day's own prompt and promptStep.
   const moodGroupId = moodPrompt ? moodGroup(moodPrompt.mood) : null;
@@ -218,10 +217,12 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   }, [arrival]);
   const [dialog, setDialog] = useState<null | "leave" | "delete" | { conflict: Entry | null }>(null);
   // The safety card, as Save is pressed on a text the keyword check flags
-  // (M8, decision 124): we stay on the entry, and closing the card puts focus
-  // back in it. The check runs here only; nothing about it is sent or kept
+  // (M8, decision 124): it opens over the entry. Closing it goes on as after any
+  // save when that save has landed (afterCard), else it puts focus back in the
+  // entry. The check runs here only; nothing about it is sent or kept
   // (decision 125).
   const [safety, setSafety] = useState<"closed" | "open">("closed");
+  const { check } = useWordCheck();
   const dirty = !same(fields, saved);
   // Whether there's anything to keep in this browser (see draft above): an
   // emptied box, new or an edit, has nothing, so its draft goes at once, leaving
@@ -281,12 +282,20 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   const leaveVia = useRef<HTMLAnchorElement | null>(null);
   const leaveGo = useRef<(() => void) | null>(null);
   // Saved as it stands: a leave question that's open has nothing left to ask, so it closes by itself (UX, 25 Dec). Where
-  // the save doesn't leave the page (a flagged one, an open help card, a late answer), they're on the saved entry.
+  // the save doesn't leave the page (an open help card, a late answer), they're on the saved entry.
   const dropLeaveQuestion = useCallback(() => {
     leaveVia.current = null;
     leaveGo.current = null;
     setDialog((d) => (d === "leave" ? null : d));
   }, []);
+  // A card that comes later, by itself (useWordCheck): the leave and delete questions make way, two dialogs would lock
+  // each other. Not over a card that's open already, and not while the page goes: it would vanish as they read.
+  const lateCard = useCallback(() => {
+    if (helpCardShown() || finished.current) return;
+    dropLeaveQuestion();
+    setDialog((d) => (d === "delete" ? null : d));
+    setSafety("open");
+  }, [dropLeaveQuestion]);
 
   // A restored "new" draft may already be saved (the answer to its save was
   // lost) and even edited since. Ask the server before treating it as new,
@@ -307,7 +316,8 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
           setFields({ body: "", date: startDate ?? today, isMoment: false });
           dropLeaveQuestion();
           // The answer to that save never came: they may have left before reading its card.
-          if (flagsCrisis(result.entry.body, CRISIS_KEYWORDS)) setSafety("open");
+          const { body } = result.entry;
+          if (check((keywords) => flagsDirect(body, keywords), lateCard)) setSafety("open");
         } else {
           setDialog({ conflict: result.entry });
         }
@@ -319,7 +329,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
     return () => {
       cancelled = true;
     };
-  }, [restore, initial, draft, draftKey, newId, today, startDate, dropLeaveQuestion]);
+  }, [restore, initial, draft, draftKey, newId, today, startDate, dropLeaveQuestion, check, lateCard]);
 
   // Autosave the draft a moment after each change; an editor put back to
   // the saved version has nothing to keep. Not before the draft was read
@@ -387,10 +397,10 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
         return;
       }
       if (!keepRef.current || finished.current || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      // The link in an open help card (My safety plan): no question goes over the card, and the text stays a draft.
+      if (helpCardShown()) return;
       const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
       if (!(a instanceof HTMLAnchorElement) || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
-      // The help button opens the card over the page and leaves nothing: never held, whatever is typed.
-      if (a.hasAttribute("data-help-entry")) return;
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin || (url.pathname === window.location.pathname && url.search === window.location.search)) return;
       e.preventDefault();
@@ -428,7 +438,8 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   }, [restore, startAt, arrival]);
 
   // The last version saved from here: the view shows it even when leaving
-  // later by Cancel (after a save the safety card kept us on the entry).
+  // later by Cancel (typed on while the save was out, a save that landed late,
+  // or the other version taken).
   const lastSaved = useRef<Entry | null>(null);
   const leave = useCallback(() => (onLeave ? onLeave(lastSaved.current) : router.push(backTo)), [router, backTo, onLeave]);
   // After the leave dialog: on through the link that opened it, if any (and
@@ -452,25 +463,25 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
       } else leave();
     }, 0);
   }, [leave]);
-  // Set when the card comes on the way out of a deleted entry: leaving first
-  // would take the card away with the editor.
-  const leaveAfterCard = useRef(false);
+  // Where the page goes once the card is closed: a save landed under it, or it came on the way out of
+  // a deleted entry. Leaving first would take the card away with the editor.
+  const afterCard = useRef<(() => void) | null>(null);
   const closeSafety = useCallback(() => {
     setSafety("closed");
-    if (leaveAfterCard.current) return router.push(backTo);
+    if (afterCard.current) return afterCard.current();
     // After the card's own focus restore (on its unmount): back into the entry, unless a question
     // that waited for the card has just opened (it makes the page behind it inert).
     window.setTimeout(() => {
       const el = document.getElementById("entry-text") ?? document.getElementById("good-things-1");
       if (!el?.closest("[inert]")) el?.focus();
     }, 0);
-  }, [router, backTo]);
+  }, []);
 
   // Whether the text a press of Save sends is flagged. The card opens at the press, before the
   // request (send, below; UX, 25 Dec; letters and the check-in do the same): the answer can take
   // 30 s, and whoever left meanwhile never saw it. Once for each press, offline too (its numbers
-  // and words are bundled). The answer never opens it; it only keeps a flagged save on the entry.
-  const flagged = (form: FormData) => flagsCrisis(String(form.get("body") ?? ""), CRISIS_KEYWORDS);
+  // and words are bundled). The answer never opens it, and never takes it away.
+  const flagged = (form: FormData) => check((keywords) => flagsDirect(String(form.get("body") ?? ""), keywords), lateCard);
 
   // A save that lands after the wait (Web Tester, #190 R6): its error would
   // say it failed, so it goes, and this is the version edits start from. The
@@ -555,13 +566,9 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
       setSaved(fromEntry(next.entry));
       setFields(fromEntry(next.entry));
       dropLeaveQuestion();
-      if (flagged(form) || helpCardShown()) {
-        // Staying on the saved entry: a flagged press's card (open or already closed), or one opened
-        // with a help button meanwhile, isn't taken away. It's now the version edits start from, and
-        // further edits are a draft again (reviewer #35).
-        finished.current = false;
-        setBase(next.entry.updated_at);
-      } else leave();
+      // Saved: the page goes on as after any save, with the card still open once it's closed.
+      if (helpCardShown()) afterCard.current = leave;
+      else leave();
     } else if (next.status === "error" && next.error === "stale") {
       setDialog({ conflict: next.latest });
     }
@@ -612,6 +619,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
   const tooLong = fields.body.length > MAX_ENTRY_CHARS;
   const future = fields.date > today;
   const blank = fields.body.trim() === "";
+  const marked = hasMarks(fields.body);
   const cantSave = blank || tooLong || future || deleting;
   const errorText = tooLong
     ? t("entryTooLong")
@@ -639,24 +647,22 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
 
   // The prompt's rows on a new entry on the prompt's day (the storybook's boards 31–31c, 25 Nov).
   // Empty: all of them, the prompt with Another. From the first text, the prompt then showing is
-  // the question being answered: it stays as it was, without Another, with its Get help now when
-  // it's a hard-days one, while Three good things and Need a prompt? fold away (Fold); emptied,
-  // everything comes back the same way. Typed before the page's code ran: the prompt it showed.
+  // the question being answered: it stays as it was, without Another, while Three good things and
+  // Need a prompt? fold away (Fold); emptied, everything comes back the same way. Typed before the
+  // page's code ran: the prompt it showed.
   // A draft that comes back with its text answered no prompt that's known: none until it's empty.
   const promptOn = !!promptDate && fields.date === promptDate;
   const writing = hasText(fields);
   // What the prompt line shows (lib/journal/moodPrompts): the mood's group where it applies, else
-  // the day's list. The page has already left out a flagged day (no promptDate at all).
+  // the day's list.
   const shownPrompt = promptOn
     ? moodPrompt
       ? moodPromptFor({ today: promptDate!, mood: moodPrompt.mood, flagged: false, plus: moodPrompt.plus, place: moodPlace, another: moodPrompt.plus && moodGroupId ? 0 : promptStep })
-      : ({ source: "daily", prompt: promptFor(promptDate!, promptStep), help: false } as const)
+      : ({ source: "daily", prompt: promptFor(promptDate!, promptStep) } as const)
     : null;
-  const livePrompt: ChosenPrompt | null = !promptOn
-    ? null
-    : (chosenPrompt ?? (shownPrompt && shownPrompt.source !== "none" ? { text: promptText(shownPrompt.prompt, language), help: shownPrompt.source === "group" && shownPrompt.help } : null));
+  const livePrompt = !promptOn ? null : (chosenPrompt ?? (shownPrompt && shownPrompt.source !== "none" ? promptText(shownPrompt.prompt, language) : null));
   // Kept as it was at the first text (React's "storing information from previous renders").
-  const [answered, setAnswered] = useState<ChosenPrompt | null>(() => (writing && !draft ? livePrompt : null));
+  const [answered, setAnswered] = useState<string | null>(() => (writing && !draft ? livePrompt : null));
   const [wasWriting, setWasWriting] = useState(writing);
   if (writing !== wasWriting) {
     setWasWriting(writing);
@@ -682,12 +688,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
           just above Save at the bottom (sm:order-last, as the buttons). */}
       <div className="sticky top-0 z-10 flex flex-col gap-2 bg-bg pb-2 sm:contents">
         <div className="flex min-h-11 flex-wrap items-center justify-between gap-3" data-testid="entry-top-row">
-          {/* Help everywhere (audit batch H): the lifebuoy beside Back wherever someone writes their
-              own words (writing, editing an entry, Three good things). */}
-          <span className="flex min-w-0 items-center gap-1">
-            {back}
-            <GetHelpNow country={country} testId="editor-help" counted neutral icon />
-          </span>
+          <span className="flex min-w-0 items-center">{back}</span>
           <button type="submit" data-testid="entry-save-top" disabled={cantSave} aria-disabled={busy || undefined} className={TOP_SAVE}>
             {t("entrySave")}
           </button>
@@ -734,7 +735,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
       {promptLine && (
         <p className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 text-muted ${CAPPED}`} data-testid="entry-prompt">
           <span id="entry-prompt-text" data-testid="entry-prompt-text" className="min-w-0 [overflow-wrap:anywhere]">
-            {promptLine.text}
+            {promptLine}
           </span>
           {/* Folds in place, its width kept, so the prompt's words don't rewrap. */}
           <Fold inline folded={writing} testId="entry-prompt-another-fold">
@@ -759,12 +760,9 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
           </Fold>
         </p>
       )}
-      {/* A hard-days prompt's Get help now, from the mood or from the library: it stays while
-          writing and never folds (board 31c). */}
-      {promptLine?.help && <GetHelpNow country={country} testId="entry-prompt-help" neutral />}
       {promptOn && library !== undefined && (
         <Fold folded={writing} testId="entry-library-fold">
-          <PromptLibrary uid={uid} country={country} hasPlus={library} onUse={setChosenPrompt} />
+          <PromptLibrary uid={uid} hasPlus={library} onUse={setChosenPrompt} />
         </Fold>
       )}
       {goodThings ? (
@@ -806,9 +804,15 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
         placeholder={t("entryPlaceholder")}
         // Too long: the message is tied to the text (a11y pass).
         aria-invalid={tooLong || undefined}
-        aria-describedby={[tooLong && "entry-error", promptLine && "entry-prompt-text"].filter(Boolean).join(" ") || undefined}
+        aria-describedby={[tooLong && "entry-error", promptLine && "entry-prompt-text", marked && "entry-marks-hint"].filter(Boolean).join(" ") || undefined}
         className="min-h-[50dvh] w-full flex-1 resize-none rounded-3xl border border-border bg-surface p-[24px] text-lg leading-relaxed text-text placeholder:text-muted"
       />
+      {/* This box shows the stars the app keeps bold and italics with: say what they do. */}
+      {marked && (
+        <p id="entry-marks-hint" data-testid="entry-marks" className="text-sm text-muted">
+          {t("entryMarks")}
+        </p>
+      )}
       </>
       )}
 
@@ -931,7 +935,7 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
               setSaved(fromEntry(conflict));
               setFields(fromEntry(conflict));
               // The text given up here was written all the same (the app, #171).
-              if (flagsCrisis(fields.body, CRISIS_KEYWORDS)) setSafety("open");
+              if (check((keywords) => flagsDirect(fields.body, keywords), lateCard)) setSafety("open");
             }}
           >
             {t("entryConflictUseOther")}
@@ -967,8 +971,8 @@ function Editor({ initial, newId, uid, today, startDate, country, backTo = "/app
               // The text given up here was written all the same (the app, #171):
               // the card first, and closing it leaves. The text goes now, so
               // the autosave can't put the draft back behind the card.
-              if (flagsCrisis(fields.body, CRISIS_KEYWORDS)) {
-                leaveAfterCard.current = true;
+              if (check((keywords) => flagsDirect(fields.body, keywords))) {
+                afterCard.current = () => router.push(backTo);
                 setFields(saved);
                 setSafety("open");
                 return;

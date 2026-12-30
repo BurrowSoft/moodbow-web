@@ -22,27 +22,21 @@ import { lastWeekStart } from "@/lib/journal/report";
 import { sixDaysAfter, yourWeek, type YourWeekMoment } from "@/lib/journal/yourWeek";
 import { YourWeekCard } from "./insights/YourWeekCard";
 import { ToolboxCard } from "./ToolboxCard";
-import { safetyPlanHasContent } from "./me/safety-plan/actions";
 import { lettersGate } from "@/lib/plus/letters";
 import { LetterCard } from "./LetterCard";
 import { letterForToday, parseLetterRows } from "@/lib/journal/letters";
 import { parseToolboxItems } from "@/lib/journal/toolbox";
 import { SecurityNoticeRead } from "./SecurityNoticeRead";
 import { JOURNAL_HEADING } from "@/lib/ui/journalLayout";
-import { isLowMood } from "@/lib/journal/checkInSaved";
 import { readPlusPage } from "@/lib/plus/page";
 import { withTimeout } from "@/lib/ui/withTimeout";
-import { flagsCrisis } from "@/lib/safety/crisis";
-import { tagsFlagCrisis } from "@/lib/journal/tags";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
 import { SetupLaterCard, TodayPlusCard } from "./TodayCards";
 import { readCardTags } from "@/lib/journal/tagsData";
 import { readCardRoutine } from "@/lib/journal/routineData";
-import { GetHelpNow } from "@/components/SafetyCard";
 import { parseShareLinks, shareNotes, SHARE_LINK_COLUMNS } from "@/lib/share/shareLinks";
 import { ShareNotes } from "./ShareNotes";
 import { previewToday, previewTodayQuery } from "@/lib/journal/previewToday";
-import { reviewYear, yearCardIsNew, yearCardShows } from "@/lib/journal/yearReview";
+import { reviewYear, yearCardIsNew, yearCardOnToday } from "@/lib/journal/yearReview";
 import { YearTodayCard } from "./year/YearTodayCard";
 
 // A stuck request ends here at the latest (UX, the timeout audit); each
@@ -84,16 +78,13 @@ export default async function TodayPage({ params, searchParams }: PageProps<"/[l
   // Things that help (1.2): read whenever it's on, as a save here can make today low. A failed
   // read is no list at all: the card still offers a minute to breathe (UX), and nothing else.
   const toolboxOn = pageGate("toolbox-live") !== "hidden";
-  // The safety plan link on a hard week (1.2, moved here with Your week; the PLAN's Today row): read
-  // in the same round, not after the week is known, so it never adds a round trip on a hard week.
-  const planOn = weekOn && pageGate("safety-plan-live") !== "hidden";
   // Letters (1.2): read with the rest; the body stays on the server (below).
   // Letters wait for Plus (lettersGate); the card on the day never asks about Plus itself.
   const lettersOn = lettersGate() !== "hidden";
   // Share your week (1.4 G): the notes about a link created or first opened (UX's coercion defence),
   // read with the rest. A failed read shows no note this time, and the next Today tries again.
   const shareOn = pageGate("trusted-share-live") !== "hidden";
-  const [checkIn, todaysEntries, requestHeaders, plusPage, weekRead, momentsRead, toolboxRead, planHas, lettersRead, shareRead] = await Promise.all([
+  const [checkIn, todaysEntries, requestHeaders, plusPage, weekRead, momentsRead, toolboxRead, lettersRead, shareRead] = await Promise.all([
     supabase.from("check_ins").select("local_date, mood, sleep_hours, sleep_quality, exercise_minutes, stress, updated_at").eq("local_date", me.today).maybeSingle(),
     // Today's entries, newest first (previews only; the editor loads the rest).
     supabase.from("entries").select("id, body, is_moment, entry_date, created_at").eq("entry_date", me.today).order("created_at", { ascending: false }),
@@ -103,7 +94,6 @@ export default async function TodayPage({ params, searchParams }: PageProps<"/[l
     weekOn ? supabase.from("check_ins").select("local_date, mood, sleep_hours, stress, exercise_minutes").gte("local_date", weekStart).lte("local_date", weekEnd) : null,
     weekOn ? supabase.from("entries").select("id, entry_date").eq("is_moment", true).gte("entry_date", weekStart).lte("entry_date", weekEnd) : null,
     toolboxOn ? supabase.from("toolbox_items").select("id, text, position").order("position") : null,
-    planOn ? safetyPlanHasContent().catch(() => false) : false,
     lettersOn ? supabase.from("letters").select("id, body, written_on, opens_on, card_from, opened_at") : null,
     shareOn ? supabase.from("share_links").select(SHARE_LINK_COLUMNS) : null,
   ]);
@@ -121,15 +111,14 @@ export default async function TodayPage({ params, searchParams }: PageProps<"/[l
   const timeZone = me.profile?.time_zone ?? "UTC";
   const dateLocaleTag = dateLocale(locale, requestHeaders.get("accept-language"), me.profile?.country ?? null);
   // Today's Plus card on first landing (1.3 §6 and the rulings): only for someone without Plus (never
-  // with Plus, never past due), only when today's rows were read, and never on a day when anything
-  // saved was flagged or was one of the two lowest faces. Help is always above it on the page.
+  // with Plus, never past due), and only when today's rows were read. What was saved today, or how
+  // the week was, changes nothing.
   const plus = plusPage?.view ?? null;
-  // Your week, for everyone (Insights become Plus, ruling 1): its hard-week help is never behind
-  // Plus. A failed read, or a week it can't work out: no card, and the check-in is untouched. Moments
-  // that couldn't be read only drop the moment line (the hard-week help comes from check-ins).
-  // The app shows the same card above Write (Mobile Dev).
+  const plusCard = plus?.kind === "free" && !checkInError && !entriesError ? plus : null;
+  // Your week, for everyone (Insights become Plus, ruling 1). A failed read, or a week it can't work
+  // out: no card, and the check-in is untouched. Moments that couldn't be read only drop the moment
+  // line. The app shows the same card above Write (Mobile Dev).
   let yourWeekCard: React.ReactNode = null;
-  let hardWeek = false;
   if (weekRead && !weekRead.error) {
     let week: ReturnType<typeof yourWeek> = null;
     try {
@@ -137,50 +126,27 @@ export default async function TodayPage({ params, searchParams }: PageProps<"/[l
     } catch {
       week = null;
     }
-    hardWeek = week?.kind === "hard";
-    if (week) yourWeekCard = <YourWeekCard week={week} country={me.profile?.country} dateLocaleTag={dateLocaleTag} planLink={hardWeek && planHas === true} />;
+    if (week) yourWeekCard = <YourWeekCard week={week} dateLocaleTag={dateLocaleTag} />;
   }
-  const flaggedToday = (entries ?? []).some((e) => flagsCrisis(String((e as { body?: unknown }).body ?? ""), CRISIS_KEYWORDS));
-  // Never under a hard week's help either (the rule Your week brought with it).
-  const plusCard = plus?.kind === "free" && !hardWeek && !checkInError && !entriesError && !flaggedToday && !isLowMood((data as CheckIn | null)?.mood) ? plus : null;
   // Setup after first use (1.3 §6): offered once there's a check-in, while the reminder is still off.
   const setupLater = Boolean(data) && me.settings?.reminder_on === false;
   // Tags on the check-in (tags-live): the day's and the person's recent ones.
   const cardTags = await readCardTags(supabase, me.today);
 
-  // Your year in Moodbow (1.4 A): 1 December to 31 January, for everyone, never on a day an entry or
-  // a tag is crisis-flagged (UX, 19 Nov: help, not a look-back), and not when that can't be checked
-  // (an unread entries or tags read). "New" its first week. A Preview's ?today= stands in for the
-  // date (never on Production).
+  // Your year in Moodbow (1.4 A): 1 December to 31 January, for everyone. "New" its first week. A
+  // Preview's ?today= stands in for the date (never on Production).
   const yearToday = previewToday((await searchParams)?.today, me.today);
-  const tagsUnread = pageGate("tags-live") !== "hidden" && cardTags.initialTags === null;
-  const flaggedForYear = entriesError || tagsUnread ? null : flaggedToday || tagsFlagCrisis(cardTags.initialTags ?? [], CRISIS_KEYWORDS);
   const yearCard =
-    pageGate("year-review-live") !== "hidden" && yearCardShows(yearToday, flaggedForYear)
+    pageGate("year-review-live") !== "hidden" && yearCardOnToday(yearToday)
       ? { year: reviewYear(yearToday), query: previewTodayQuery(yearToday, me.today), isNew: yearCardIsNew(yearToday) }
       : null;
   // Routine on the check-in (routine-live): the items and the day's ticks.
   const cardRoutine = await readCardRoutine(supabase, me.today);
   const toolbox = toolboxRead && !toolboxRead.error ? parseToolboxItems(toolboxRead.data) : null;
-  // A letter from you (1.2), on its day: the oldest due one. Its text is matched here, before
-  // anything renders, and stays on the server: the card gets a yes or no (the Reviewer's read).
-  // A hard last week puts the help offer above it too. A failed read: no card.
-  let letter: { id: string; writtenLabel: string; helpFirst: boolean } | null = null;
-  if (lettersRead) {
-    const letters = lettersRead.error ? [] : parseLetterRows(lettersRead.data);
-    if (letterForToday(letters, me.today, false, () => false)) {
-      // Your week's own read already judged last week (same round, above): reuse it; read again only
-      // when Your week is off or its read failed (audit trial: no second sequential read).
-      let hard = hardWeek;
-      if (!weekRead || weekRead.error) {
-        const start = lastWeekStart(me.today);
-        const { data: week } = await supabase.from("check_ins").select("local_date, mood, sleep_hours, stress, exercise_minutes").gte("local_date", start).lte("local_date", sixDaysAfter(start));
-        hard = yourWeek((week ?? []) as InsightRow[], me.today, [])?.kind === "hard";
-      }
-      const due = letterForToday(letters, me.today, hard, (text) => flagsCrisis(text, CRISIS_KEYWORDS))!;
-      letter = { id: due.id, writtenLabel: dateLine(due.writtenOn, dateLocaleTag), helpFirst: due.helpFirst };
-    }
-  }
+  // A letter from you (1.2), on its day: the oldest due one. Its text stays on the server until it's
+  // opened. A failed read: no card.
+  const due = lettersRead && !lettersRead.error ? letterForToday(parseLetterRows(lettersRead.data), me.today) : null;
+  const letter = due && { id: due.id, writtenLabel: dateLine(due.writtenOn, dateLocaleTag) };
 
   // The notice of a privacy change, here and not everywhere: Today comes after consent and
   // setup, so it never meets someone on their first screen (UX, Reviewer).
@@ -193,33 +159,27 @@ export default async function TodayPage({ params, searchParams }: PageProps<"/[l
         <SecurityNoticeRead supabase={supabase} uid={user.id} />
       </Suspense>
       {notice && <PolicyNotice key={notice.id} id={notice.id} slug={notice.slug} date={noticeDate ? dateInSentence(noticeDate, dateLocaleTag) : null} />}
-      {/* Today's standing help (UX & PM, 13 Nov): a quiet lifebuoy at the header's end, always
-          there whatever the cards show, opening Me's help card. A fixed 48 px, so at large text
-          it takes no more room and Write under the date stays in the first view. */}
-      <header className="flex items-start gap-[12px]">
-        <div className="min-w-0 flex-1">
-          {/* Focusable from code only: where focus goes when the milestone card is dismissed. */}
-          <h1 id="today-title" tabIndex={-1} className={`${JOURNAL_HEADING} focus:outline-none`} data-testid="today-greeting">
-            {t(greetingKey(localHour(timeZone)))}
-          </h1>
-          {/* Large text on a narrow screen: the date stops growing at about 200 %, as the help
-              buttons do (decision 231), so Write below it is in the first view (Web Tester, #282). */}
-          <p className="mt-1 text-muted max-[16em]:[font-size:min(1rem,max(10vw,32px))]" data-testid="today-date">
-            {dateLine(me.today, dateLocaleTag)}
-          </p>
-          {/* Large text on a narrow screen (UX, 2026-11-12): the check-in card runs to ~1,400 px at
-              320 px / 300 %, so Write is also offered here, in the first view. CSS only: em in a media
-              query is the reader's own text size, so at 100 % this never shows, and nothing moves after
-              load or depends on scripts. The card and the Write button below stay as they are. */}
-          <Link
-            href="/app/write"
-            data-testid="today-write-top"
-            className="mt-[8px] hidden min-h-[44px] max-w-full items-center font-medium text-accent underline underline-offset-4 [font-size:min(1rem,max(10vw,32px))] [overflow-wrap:anywhere] max-[16em]:inline-flex"
-          >
-            {te("writeButton")}
-          </Link>
-        </div>
-        <GetHelpNow country={me.profile?.country} testId="today-help" counted neutral icon />
+      <header>
+        {/* Focusable from code only: where focus goes when the milestone card is dismissed. */}
+        <h1 id="today-title" tabIndex={-1} className={`${JOURNAL_HEADING} focus:outline-none`} data-testid="today-greeting">
+          {t(greetingKey(localHour(timeZone)))}
+        </h1>
+        {/* Large text on a narrow screen: the date stops growing at about 200 % (decision 231), so
+            Write below it is in the first view (Web Tester, #282). */}
+        <p className="mt-1 text-muted max-[16em]:[font-size:min(1rem,max(10vw,32px))]" data-testid="today-date">
+          {dateLine(me.today, dateLocaleTag)}
+        </p>
+        {/* Large text on a narrow screen (UX, 2026-11-12): the check-in card runs to ~1,400 px at
+            320 px / 300 %, so Write is also offered here, in the first view. CSS only: em in a media
+            query is the reader's own text size, so at 100 % this never shows, and nothing moves after
+            load or depends on scripts. The card and the Write button below stay as they are. */}
+        <Link
+          href="/app/write"
+          data-testid="today-write-top"
+          className="mt-[8px] hidden min-h-[44px] max-w-full items-center font-medium text-accent underline underline-offset-4 [font-size:min(1rem,max(10vw,32px))] [overflow-wrap:anywhere] max-[16em]:inline-flex"
+        >
+          {te("writeButton")}
+        </Link>
       </header>
       <CheckInCard
         key={checkInError ? "unread" : "read"}
@@ -232,22 +192,21 @@ export default async function TodayPage({ params, searchParams }: PageProps<"/[l
         {...cardTags}
         {...cardRoutine}
         country={me.profile?.country}
-        lateNote={pageGate("late-note-live") !== "hidden" ? { zone: me.profile?.time_zone ?? null } : null}
       />
-      {/* Today's order (UX ruling, audit 14 Nov; the app and board 22): check-in → Your week (first,
-          so its hard-week help is high) → Plus card → setup/reminder offer → things that help →
-          a letter → entries → Write last. */}
+      {/* Today's order (UX ruling, audit 14 Nov; the app and board 22): check-in → Your week → Plus
+          card → setup/reminder offer → things that help → a letter → entries → Write last. The same
+          on every day. */}
       {/* Right under the check-in, before anything else: someone may have made a link on this
           account (UX). */}
       {shareNotesToShow.length > 0 && <ShareNotes notes={shareNotesToShow} />}
       {yourWeekCard}
       {yearCard && <YearTodayCard uid={user.id} year={yearCard.year} query={yearCard.query} isNew={yearCard.isNew} />}
       {/* No price from Stripe: no Today card (UX, 13 Dec). */}
-      {plusCard && plusPage?.price && <TodayPlusCard trial={plusCard.trial} price={plusPage.price} offer={plusPage.offer} date={me.today} />}
+      {plusCard && plusPage?.price && <TodayPlusCard trial={plusCard.trial} price={plusPage.price} offer={plusPage.offer} />}
       {setupLater && <SetupLaterCard />}
       {toolboxOn && <ToolboxCard uid={user.id} today={me.today} todayMood={(data as CheckIn | null)?.mood ?? null} items={toolbox} />}
-      {/* With letters on, always: a day's Not now may leave the help offer alone (LetterCard). */}
-      {lettersOn && <LetterCard letter={letter} uid={user.id} today={me.today} country={me.profile?.country} />}
+      {/* With letters on, always: an opened one stays when the page is read again (LetterCard). */}
+      {lettersOn && <LetterCard letter={letter} uid={user.id} today={me.today} />}
       {entriesError && (
         <p role="alert" data-testid="today-entries-error" className="font-medium text-accent">
           {t("errGeneric")}

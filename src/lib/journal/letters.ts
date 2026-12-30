@@ -35,10 +35,8 @@ export function dueLetter(rows: LetterRow[], today: string): LetterRow | null {
   );
 }
 
-// Today's letter (1.2): the due one, matched here on the server against the current crisis
-// list before anything renders (nothing about it is stored), and returned without its text.
-// helpFirst: a match, or a hard last week (Your week's rule): the help offer goes above it.
-export function letterForToday(rows: LetterRow[], today: string, hardWeek: boolean, matches: (text: string) => boolean): { id: string; writtenOn: string; helpFirst: boolean } | null {
+// Today's letter (1.2): the due one, returned without its text.
+export function letterForToday(rows: LetterRow[], today: string): { id: string; writtenOn: string } | null {
   const due = dueLetter(rows, today);
-  return due ? { id: due.id, writtenOn: due.written_on, helpFirst: hardWeek || matches(due.body) } : null;
+  return due ? { id: due.id, writtenOn: due.written_on } : null;
 }

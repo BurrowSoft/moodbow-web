@@ -5,7 +5,7 @@ import messages from "@/messages/en.json";
 import { PROMPTS } from "@/lib/journal/prompts";
 import { LIBRARY } from "@/lib/journal/promptLibrary";
 import type { Entry } from "@/lib/journal/entry";
-import { takeHelpCardMark } from "@/lib/safety/helpCardShown";
+import { helpCardOpened, takeHelpCardMark } from "@/lib/safety/helpCardShown";
 
 // The entry editor against mocked actions (CI has no Supabase to sign in to).
 const saveEntry = vi.fn();
@@ -17,7 +17,7 @@ vi.mock("./actions", () => ({
   deleteEntry: (...args: unknown[]) => deleteEntry(...args),
   getEntry: (...args: unknown[]) => getEntry(...args),
 }));
-// Link: the help card's own links (the lifebuoy beside Back, audit batch H).
+// Link: the help card's own links.
 vi.mock("@/i18n/navigation", () => ({
   useRouter: () => ({ push }),
   Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
@@ -33,6 +33,12 @@ vi.mock("@/lib/safety/keywords", () => ({
     return keywords;
   },
 }));
+// My safety plan in the help card: offered only where a test says so.
+let planOffered = false;
+vi.mock("@/lib/conditions", async (orig) => {
+  const real = await orig<typeof import("@/lib/conditions")>();
+  return { ...real, pageGate: (id: Parameters<typeof real.pageGate>[0]) => (id === "safety-plan-live" && planOffered ? "live" : real.pageGate(id)) };
+});
 // The save's wait, shortened (30 s in the app; withTimeout.test pins it).
 // held: the action's own wait never settles either, as when Next holds the
 // action's result behind its open router transition (Web Tester, #122 T2b).
@@ -73,31 +79,6 @@ beforeEach(() => {
   window.localStorage.clear();
 });
 afterEach(cleanup);
-
-// Help everywhere (audit batch H): one lifebuoy beside Back, and it opens the help card.
-describe("EntryEditor: help", () => {
-  it("exactly one help control, named as everywhere, opening the help card", () => {
-    renderEditor();
-    const help = screen.getAllByRole("link", { name: messages.me.meGetHelpNow });
-    expect(help).toHaveLength(1);
-    expect(screen.getByTestId("entry-top-row")).toContainElement(help[0]);
-    fireEvent.click(help[0]);
-    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
-  });
-
-  it("with unsaved text too: the card at once, never the leave question; the text stays, and leaving still asks", () => {
-    renderEditor();
-    type("Half a thought");
-    fireEvent.click(screen.getByTestId("editor-help"));
-    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
-    expect(screen.queryByTestId("entry-leave-dialog")).toBeNull();
-    fireEvent.click(screen.getByTestId("safety-close"));
-    expect(screen.queryByTestId("safety-card")).toBeNull();
-    expect(screen.getByTestId("entry-text")).toHaveValue("Half a thought");
-    fireEvent.click(screen.getByTestId("entry-cancel"));
-    expect(screen.getByTestId("entry-leave-dialog")).toBeInTheDocument();
-  });
-});
 
 describe("EntryEditor: a new entry", () => {
   it("Save waits for text; a save sends the draft's id and today, then goes back to Today", async () => {
@@ -359,10 +340,15 @@ describe("EntryEditor: leaving", () => {
     expect(stored(NEW_KEY)).toMatchObject({ body: "Before closing" });
   });
 
-  it("with the help card open: no browser prompt (Chrome takes a tap on its numbers for leaving), and the draft is written all the same", () => {
+  it("with the help card open: no browser prompt (Chrome takes a tap on its numbers for leaving), and the draft is written all the same", async () => {
+    // A made-up list of one phrase.
+    keywords = { version: 1, languages: { en: { match: "word", phrases: ["before calling"] } } };
+    saveEntry.mockResolvedValueOnce({ status: "error", error: "offline" });
     renderEditor();
     type("Before calling");
-    fireEvent.click(screen.getByTestId("editor-help"));
+    fireEvent.click(screen.getByTestId("entry-save"));
+    expect(await screen.findByTestId("entry-error")).toBeInTheDocument();
+    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
     const call = new Event("beforeunload", { cancelable: true });
     window.dispatchEvent(call);
     expect(call.defaultPrevented).toBe(false);
@@ -517,6 +503,18 @@ describe("EntryEditor: every way out asks (decision 206)", () => {
     expect(screen.queryByTestId("entry-leave-dialog")).toBeNull();
     expect(reached).not.toHaveBeenCalled();
     expect(push).not.toHaveBeenCalled();
+  });
+
+  it("with a help card open its link isn't held: no question goes over the card, and the text stays a draft", () => {
+    const { reached, unmount } = renderWithLink();
+    type("Half a thought");
+    const closed = helpCardOpened();
+    fireEvent.click(screen.getByTestId("nav-link"));
+    expect(screen.queryByTestId("entry-leave-dialog")).toBeNull();
+    expect(reached).toHaveBeenCalledTimes(1);
+    unmount();
+    expect(stored(NEW_KEY)).toMatchObject({ body: "Half a thought" });
+    closed();
   });
 
   it("Keep draft keeps it and goes on through the same link (once), not to Today", async () => {
@@ -963,7 +961,7 @@ describe("EntryEditor: a new entry for an earlier day (Timeline → Add an entry
 });
 
 describe("EntryEditor: the safety card after a flagged save (M8, decisions 124/125)", () => {
-  it("a flagged save stays on the saved entry and opens the card; closing it puts focus back in the entry", async () => {
+  it("a flagged save opens the card; the page stays under it, and goes on as after any save once it's closed", async () => {
     keywords = { version: 1, languages: { en: { match: "word", phrases: ["want to die"] } } };
     saveEntry.mockResolvedValue({ status: "saved", entry: { ...ENTRY, id: NEW_ID, entry_date: "2026-10-02", body: "Some days I want to die." } });
     renderEditor();
@@ -977,40 +975,8 @@ describe("EntryEditor: the safety card after a flagged save (M8, decisions 124/1
     await waitFor(() => expect(screen.getByRole("heading", { name: messages.safety.safetyTitle })).toHaveFocus());
     fireEvent.click(screen.getByTestId("safety-close"));
     expect(screen.queryByTestId("safety-card")).toBeNull();
-    await waitFor(() => expect(screen.getByTestId("entry-text")).toHaveFocus());
-  });
-
-  it("after the card, saving again is an ordinary update of that version (no conflict), and a flagged text shows the card again (reviewer #35)", async () => {
-    keywords = { version: 1, languages: { en: { match: "word", phrases: ["want to die"] } } };
-    const first = { ...ENTRY, id: NEW_ID, entry_date: "2026-10-02", body: "I want to die.", updated_at: "2026-10-02T10:00:00Z" };
-    saveEntry.mockResolvedValueOnce({ status: "saved", entry: first });
-    renderEditor();
-    type("I want to die.");
-    fireEvent.click(screen.getByTestId("entry-save"));
-    fireEvent.click(await screen.findByTestId("safety-close"));
-    await answered();
-    saveEntry.mockResolvedValueOnce({ status: "saved", entry: { ...first, body: "I want to die. Still.", updated_at: "2026-10-02T10:05:00Z" } });
-    type("I want to die. Still.");
-    fireEvent.click(screen.getByTestId("entry-save"));
-    expect(await screen.findByTestId("safety-card")).toBeInTheDocument();
-    expect(sent(1)).toMatchObject({ id: NEW_ID, body: "I want to die. Still.", expected_updated_at: "2026-10-02T10:00:00Z" });
-    await answered();
-    fireEvent.click(screen.getByTestId("safety-close"));
-    expect(screen.queryByTestId("entry-conflict-dialog")).toBeNull();
-    expect(push).not.toHaveBeenCalled();
-  });
-
-  it("edits typed after the card are kept as a draft on leaving, based on the saved version", async () => {
-    keywords = { version: 1, languages: { en: { match: "word", phrases: ["want to die"] } } };
-    saveEntry.mockResolvedValueOnce({ status: "saved", entry: { ...ENTRY, id: NEW_ID, entry_date: "2026-10-02", body: "I want to die.", updated_at: "2026-10-02T10:00:00Z" } });
-    const view = renderEditor();
-    type("I want to die.");
-    fireEvent.click(screen.getByTestId("entry-save"));
-    fireEvent.click(await screen.findByTestId("safety-close"));
-    await answered();
-    type("I want to die. And more.");
-    view.unmount();
-    expect(stored(NEW_KEY)).toMatchObject({ id: NEW_ID, body: "I want to die. And more.", base: "2026-10-02T10:00:00Z" });
+    expect(push.mock.calls).toEqual([["/app"]]);
+    expect(window.localStorage.getItem(NEW_KEY)).toBeNull();
   });
 
   it("an ordinary save, or no list yet: no card, back to Today as before", async () => {
@@ -1046,7 +1012,7 @@ describe("EntryEditor: the safety card as Save is pressed, before the answer (UX
     expect(window.localStorage.getItem(EDIT_KEY)).toBeNull();
   });
 
-  it("closed before the answer: the save stays on the entry, and the card doesn't come back", async () => {
+  it("closed before the answer: the page goes on with it, as after any save, and the card doesn't come back", async () => {
     renderEditor(ENTRY);
     type(FLAGGED);
     fireEvent.click(screen.getByTestId("entry-save"));
@@ -1055,9 +1021,49 @@ describe("EntryEditor: the safety card as Save is pressed, before the answer (UX
     await act(async () => answer(landed()));
     await answered();
     expect(screen.queryByTestId("safety-card")).toBeNull();
-    expect(push).not.toHaveBeenCalled();
-    expect(screen.getByTestId("entry-text")).toHaveValue(FLAGGED);
+    expect(push.mock.calls).toEqual([["/app"]]);
     expect(window.localStorage.getItem(EDIT_KEY)).toBeNull();
+  });
+
+  it.each(["a new entry, opened from the Timeline", "an entry changed on its own page"])("the card's safety plan link once the save has landed: the page's own way on goes first, the link last (%s)", async (which) => {
+    planOffered = true;
+    vi.stubGlobal("fetch", async () => ({ json: async () => ({ has: true }) }));
+    const onLeave = vi.fn();
+    // What the browser does with the link comes after every handler: nothing has stopped it, and what went before it.
+    const atLink: { stopped: boolean; ways: number }[] = [];
+    const ways = () => push.mock.calls.length + onLeave.mock.calls.length;
+    const last = (e: MouseEvent) => {
+      atLink.push({ stopped: e.defaultPrevented, ways: ways() });
+      e.preventDefault();
+    };
+    try {
+      const isNew = which.startsWith("a new");
+      render(
+        <NextIntlClientProvider locale="en" messages={messages}>
+          <EntryEditor initial={isNew ? null : ENTRY} newId={isNew ? NEW_ID : ENTRY.id} uid="u1" today="2026-10-02" {...(isNew ? { backTo: "/app/timeline" } : { onLeave })} />
+        </NextIntlClientProvider>,
+      );
+      type(FLAGGED);
+      fireEvent.click(screen.getByTestId("entry-save"));
+      const link = await screen.findByTestId("safety-plan-button");
+      await act(async () => answer(landed()));
+      await answered();
+      expect(ways()).toBe(0);
+      // Only now: before this it would hold Save's own click.
+      window.addEventListener("click", last);
+      fireEvent.click(link);
+      expect(atLink).toEqual([{ stopped: false, ways: 1 }]);
+      expect(link).toHaveAttribute("href", "/app/me/safety-plan");
+      expect(push.mock.calls).toEqual(isNew ? [["/app/timeline"]] : []);
+      // Nothing goes anywhere after the link.
+      await act(async () => new Promise((done) => setTimeout(done, 20)));
+      expect(ways()).toBe(1);
+      expect(screen.queryByTestId("safety-card")).toBeNull();
+    } finally {
+      planOffered = false;
+      window.removeEventListener("click", last);
+      vi.unstubAllGlobals();
+    }
   });
 
   it("closed, and typed on before the answer: no second card, and the newer text is a draft on the saved version", async () => {
@@ -1108,7 +1114,7 @@ describe("EntryEditor: the safety card as Save is pressed, before the answer (UX
     await answered();
     expect(saveEntry).toHaveBeenCalledTimes(2);
     expect(screen.queryByTestId("safety-card")).toBeNull();
-    expect(push).not.toHaveBeenCalled();
+    expect(push.mock.calls).toEqual([["/app"]]);
   });
 
   it("an ordinary text while its save is out: no card", async () => {
@@ -1121,36 +1127,6 @@ describe("EntryEditor: the safety card as Save is pressed, before the answer (UX
     expect(screen.queryByTestId("safety-card")).toBeNull();
   });
 
-  it("the help button's card while an ordinary save is out: a question waits for it too", async () => {
-    renderEditor(ENTRY);
-    type("A calm day.");
-    fireEvent.click(screen.getByTestId("entry-save"));
-    fireEvent.click(screen.getByTestId("editor-help"));
-    await act(async () => answer({ status: "error", error: "stale", latest: { ...ENTRY, body: "Another version" } }));
-    await answered();
-    expect(screen.getByTestId("safety-card").closest("[inert]")).toBeNull();
-    expect(screen.queryByTestId("entry-conflict-dialog")).toBeNull();
-    fireEvent.click(screen.getByTestId("safety-close"));
-    expect(screen.queryByTestId("safety-card")).toBeNull();
-    expect(screen.getByTestId("entry-conflict-dialog").closest("[inert]")).toBeNull();
-  });
-
-  it("the help button's card while an ordinary save is out: the save landing doesn't take it away", async () => {
-    renderEditor(ENTRY);
-    type("A calm day.");
-    fireEvent.click(screen.getByTestId("entry-save"));
-    fireEvent.click(screen.getByTestId("editor-help"));
-    await act(async () => answer(landed({ body: "A calm day." })));
-    await answered();
-    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
-    expect(push).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByTestId("safety-close"));
-    // It's saved: leaving asks nothing.
-    expect(window.localStorage.getItem(EDIT_KEY)).toBeNull();
-    fireEvent.click(screen.getByTestId("entry-cancel"));
-    expect(screen.queryByTestId("entry-leave-dialog")).toBeNull();
-    expect(push).toHaveBeenCalledWith("/app");
-  });
 });
 
 describe("EntryEditor: the session ends while a help card is open (UX, 25 Dec)", () => {
@@ -1175,20 +1151,16 @@ describe("EntryEditor: the session ends while a help card is open (UX, 25 Dec)",
     takeHelpCardMark();
   });
 
-  it.each([
-    ["the save's own card", FLAGGED, false],
-    ["the help button's card, over an ordinary save", "A calm day.", true],
-  ])("%s goes on at sign-in, and the text is a draft", async (_, text, button) => {
+  it("the save's own card goes on at sign-in, and the text is a draft", async () => {
     saveEntry.mockReturnValueOnce(waiting());
     renderEditor(ENTRY);
-    type(text);
+    type(FLAGGED);
     fireEvent.click(screen.getByTestId("entry-save"));
-    if (button) fireEvent.click(screen.getByTestId("editor-help"));
     expect(screen.getByTestId("safety-card")).toBeInTheDocument();
     refuse(ended());
     await gone();
     expect(mark()).toBe("1");
-    expect(stored(EDIT_KEY)).toMatchObject({ body: text });
+    expect(stored(EDIT_KEY)).toMatchObject({ body: FLAGGED });
   });
 
   it.each([
@@ -1205,17 +1177,6 @@ describe("EntryEditor: the session ends while a help card is open (UX, 25 Dec)",
     expect(mark()).toBeNull();
   });
 
-  it("a delete, with the help button's card open: the same", async () => {
-    deleteEntry.mockReturnValueOnce(waiting());
-    renderEditor(ENTRY);
-    fireEvent.click(screen.getByTestId("entry-delete"));
-    fireEvent.click(screen.getByTestId("entry-delete-confirm"));
-    fireEvent.click(screen.getByTestId("editor-help"));
-    refuse(ended());
-    // The way to sign-in is Next's own here (useDeleteEntry.ts), so in this test the editor stays; the card's mark is what counts.
-    await waitFor(() => expect(mark()).toBe("1"));
-  });
-
   it("a save answered after the wait: the same", async () => {
     saveEntry.mockReturnValueOnce(waiting());
     renderEditor(ENTRY);
@@ -1226,15 +1187,6 @@ describe("EntryEditor: the session ends while a help card is open (UX, 25 Dec)",
     await waitFor(() => expect(mark()).toBe("1"));
   });
 
-  it("the question about a restored draft: the same", async () => {
-    window.localStorage.setItem(NEW_KEY, JSON.stringify({ id: DRAFT_ID, body: "Half a thought", date: "2026-10-02", isMoment: false, base: null }));
-    getEntry.mockReturnValueOnce(waiting());
-    renderEditor();
-    fireEvent.click(screen.getByTestId("editor-help"));
-    refuse(ended());
-    await waitFor(() => expect(mark()).toBe("1"));
-    expect(screen.getByTestId("safety-card")).toBeInTheDocument();
-  });
 });
 
 describe("EntryEditor: a leave question open as the save lands (UX, 25 Dec)", () => {
@@ -1247,7 +1199,7 @@ describe("EntryEditor: a leave question open as the save lands (UX, 25 Dec)", ()
     saveEntry.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
   });
 
-  it("a flagged save, its card closed: the question closes by itself, on the saved entry, and leaving asks nothing", async () => {
+  it("a flagged save, its card closed: the question closes by itself, and the page goes on as after any save", async () => {
     renderEditor(ENTRY);
     type(FLAGGED);
     fireEvent.click(screen.getByTestId("entry-save"));
@@ -1257,11 +1209,7 @@ describe("EntryEditor: a leave question open as the save lands (UX, 25 Dec)", ()
     await act(async () => answer(landed(FLAGGED)));
     await answered();
     expect(question()).toBeNull();
-    expect(push).not.toHaveBeenCalled();
-    expect(screen.getByTestId("entry-text")).toHaveValue(FLAGGED);
-    fireEvent.click(screen.getByTestId("entry-cancel"));
-    expect(question()).toBeNull();
-    expect(push).toHaveBeenCalledWith("/app");
+    expect(push.mock.calls).toEqual([["/app"]]);
   });
 
   it("a save that lands after the wait: the same", async () => {
@@ -1379,7 +1327,7 @@ describe("EntryEditor: the safety card after a failed save (UX & PM 2026-11-06)"
     expect(screen.queryByTestId("safety-card")).toBeNull();
   });
 
-  it("the wait runs out and the save lands after it: one card, closed stays closed", async () => {
+  it("the wait runs out and the save lands after it: one card, closed stays closed, and the page goes on as after any save", async () => {
     let answer: (state: unknown) => void = () => {};
     saveEntry.mockReturnValue(new Promise((resolve) => (answer = resolve)));
     held = true;
@@ -1394,8 +1342,7 @@ describe("EntryEditor: the safety card after a failed save (UX & PM 2026-11-06)"
       await act(async () => answer({ status: "saved", entry: { ...ENTRY, id: NEW_ID, entry_date: "2026-10-02", body: FLAGGED } }));
     }
     expect(screen.queryByTestId("safety-card")).toBeNull();
-    expect(push).not.toHaveBeenCalled();
-    expect(screen.getByTestId("entry-text")).toHaveValue(FLAGGED);
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/app"));
   });
 
   it("nothing flagged: no card", async () => {
@@ -1551,7 +1498,7 @@ describe("EntryEditor: writing prompts (1.1 I, decision 183)", () => {
     expect(screen.getByTestId("entry-prompt")).toBeInTheDocument();
   });
 
-  it("no promptDate (off, or a crisis-flagged day): no prompt", () => {
+  it("no promptDate (off): no prompt", () => {
     renderWithPrompt(null);
     expect(screen.queryByTestId("entry-prompt")).toBeNull();
   });
@@ -1606,26 +1553,14 @@ describe("EntryEditor: the prompt's rows while writing (the storybook's boards 3
     expect(screen.getByTestId("entry-prompt-text")).toHaveTextContent(daily("prompt18"));
   });
 
-  it("a Hard days pick from the library (31c): Get help now under it before any text, and it stays while writing", () => {
+  it("a Hard days pick from the library (31c) stays while writing, with no help button under it", () => {
     renderRows();
     fireEvent.click(screen.getByTestId("entry-library-open"));
     fireEvent.click(screen.getByTestId("entry-library-group-hard-days"));
     fireEvent.click(screen.getByTestId("entry-library-use"));
     expect(screen.getByTestId("entry-prompt-text")).toHaveTextContent(hardDays);
-    expect(screen.getByTestId("entry-prompt-help")).toBeInTheDocument();
     type("Everything felt too much today.");
     expect(screen.getByTestId("entry-prompt-text")).toHaveTextContent(hardDays);
-    expect(screen.getByTestId("entry-prompt-help")).toBeInTheDocument();
-    expect(screen.getByTestId("entry-prompt-help").closest("[inert]")).toBeNull();
-  });
-
-  it("another group's pick has no help, before or while writing", () => {
-    renderRows(true);
-    fireEvent.click(screen.getByTestId("entry-library-open"));
-    fireEvent.click(screen.getByTestId("entry-library-group-noticing"));
-    fireEvent.click(screen.getByTestId("entry-library-use"));
-    expect(screen.queryByTestId("entry-prompt-help")).toBeNull();
-    type("Noticed the light.");
     expect(screen.queryByTestId("entry-prompt-help")).toBeNull();
   });
 

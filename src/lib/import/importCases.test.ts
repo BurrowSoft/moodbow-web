@@ -15,7 +15,8 @@ import { IMPORT_NAMESPACE, importEntryId } from "./uuidv5";
 // web's import as a shared contract, so the app's port is checked against it
 // byte for byte. The web generates it; the app keeps its copy in
 // supabase/contracts (content/contracts holds only what's synced from the
-// app, decision 99, as with export-csv.json). Each case's result is exactly what planImport returns,
+// app, decision 99, as with export-csv.json). Each case's result is what planImport returns (the plan;
+// a day's single check-ins have their own cases, dayChecks.test.ts),
 // and ids are importEntryId for each planned entry, in order. This test
 // fails when the file and the code disagree; regenerate with
 //   WRITE_IMPORT_CASES=1 npx vitest run src/lib/import/importCases.test.ts
@@ -103,7 +104,7 @@ const CASES: Case[] = [
   { name: "ours: the ' before a formula start comes off; one that isn't ours stays", csv: "date,mood,note\n2026-10-01,4,'- milk\n2026-10-02,4,''=x\n2026-10-03,4,'hello\n" },
   { name: "duplicates: the same words twice on a day, once the next day (dup index)", csv: "date,mood,note\n2026-10-01,4,Same\n2026-10-01,4,Same\n2026-10-02,4,Same\n2026-10-01,4,Same\n" },
   // Tags (UX, 11 Nov; options.tags where tags-live is on): Daylio's activities and our
-  // export's tags column become the day's tags, the day's rows together, the first 5
+  // export's tags column become the day's tags, the day's rows together, the first 20
   // different (trimmed, cut to 32); off, activities are listed as not imported, as before.
   { name: "tags: Daylio activities become the day's tags, the day's rows together", csv: daylio(["2026-10-19,x,x,8:15 pm,rad,friends | walk | good meal,,Dinner.", "2026-10-19,x,x,7:30 am,meh,work | Walk,,", "2026-10-18,x,x,9:00 pm,good,a | b | c | d | e | f,,"]), options: { tags: true } },
   { name: "tags: our export's tags column comes back as the day's tags", csv: [`${OURS.replace(",moment,note", ",moment,tags,note")}`, "2026-10-01,4,Good,,,,,,Walk | Rain,A", "2026-10-01,4,Good,,,,,yes,Walk | Rain,B", `2026-10-02,3,Okay,,,,,,${"y".repeat(40)},`].join("\n"), options: { tags: true } },
@@ -126,7 +127,7 @@ async function run(c: Case): Promise<Outcome> {
   const result = planImport(text, TODAY, c.options ?? {});
   if (result.status !== "ok") return { result };
   const ids = await Promise.all(result.plan.entries.map((e) => importEntryId(USER, e)));
-  if (!("generate" in c)) return { result, ids };
+  if (!("generate" in c)) return { result: { status: "ok", plan: result.plan } as ImportResult, ids };
   // Generated cases: the counts and ends, not thousands of rows.
   const { plan } = result;
   return {

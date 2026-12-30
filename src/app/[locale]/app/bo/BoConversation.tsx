@@ -1,21 +1,20 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { wholeNames } from "@/lib/wholeNames";
-import { GetHelpNow, SafetyCard } from "@/components/SafetyCard";
+import { SafetyCard } from "@/components/SafetyCard";
 import { BoConsent } from "./BoConsent";
-import { boAnsweredLate } from "./BoLateCard";
 import { BoReply } from "./BoReply";
 import { ClearBo } from "./ClearBo";
 import { Link } from "@/i18n/navigation";
 import { useAiChange } from "@/lib/journal/aiOff";
-import { BO_CLIENT_WAIT_MS, BO_DEFAULT_MAX_CHARS, BO_ERROR_TEXT, BO_WAIT_RETRY_MS, boCardMayOpen, boReasonProblem, type BoMessage, type BoProblem, type BoSend, type BoStatus } from "@/lib/journal/bo";
+import { BO_CLIENT_WAIT_MS, BO_DEFAULT_MAX_CHARS, BO_ERROR_TEXT, BO_WAIT_RETRY_MS, boReasonProblem, type BoMessage, type BoProblem, type BoSend, type BoStatus } from "@/lib/journal/bo";
 import { BO_PICTURE_ACCEPT, preparePicture } from "@/lib/journal/boPicture";
-import { flagsCrisis } from "@/lib/safety/crisis";
+import { flagsDirect, trustsServer } from "@/lib/safety/crisis";
 import { afterHelpCard } from "@/lib/safety/helpCardShown";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { useWordCheck } from "@/lib/safety/useWordCheck";
 import { useKeyboardOpen } from "@/lib/ui/keyboardOpen";
 import { focusUnclaimed, markLeftBo, takeOpenedByButton } from "./boFocus";
 import { PRIMARY_SAVE } from "@/lib/ui/journalLayout";
@@ -29,15 +28,14 @@ const BO_SEND = `${PRIMARY_SAVE} !min-h-[48px] !py-[8px] !px-[24px]`;
 // Beside the box while a phone's keyboard is up, so the row, the box and Send all fit in what's
 // left of the window, at 300 % too: the text is capped and the height doesn't grow with it.
 const BO_TYPING_SEND = "inline-flex min-h-[48px] max-w-[45%] shrink-0 items-center justify-center rounded-full bg-accent px-[12px] text-center font-medium text-on-accent [font-size:min(1rem,max(8vw,16px))] [overflow-wrap:anywhere] hover:bg-accent-hover disabled:opacity-50";
-// The compact row's text, capped to the phone, and a help button that doesn't grow with it.
+// The compact row's text, capped to the phone.
 const BO_END_TEXT = "[font-size:min(1rem,max(8vw,16px))]";
-const BO_END_HELP = `inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full border border-border bg-bg px-[12px] text-center font-medium text-text hover:bg-pill ${BO_END_TEXT}`;
 
 // These end the conversation for now: there's no sending from here.
 const CLOSED: BoProblem[] = ["region_off", "region_unknown", "bo_unavailable", "needs_email", "bo_not_available", "language_off", "age_off", "bo_off"];
 // The same message may simply go again, or (region_unknown: the route may have failed)
 // Bo may answer on a second look.
-const RETRY: BoProblem[] = ["bo_failed", "no_answer", "offline", "in_progress", "rate_limited", "region_unknown"];
+const RETRY: BoProblem[] = ["bo_failed", "no_answer", "offline", "in_progress", "rate_limited", "slow_down", "region_unknown"];
 
 async function callBo<T>(body: object): Promise<T | { status: "no_answer" }> {
   try {
@@ -49,16 +47,16 @@ async function callBo<T>(body: object): Promise<T | { status: "no_answer" }> {
 }
 
 // The conversation. Replies are plain text, never links or markup. The unsent text
-// lives only here, in memory: never a draft, gone on leaving or signing out. Whether
-// a turn was flagged is used and dropped, never kept (rule 6). The help button is
-// always on screen, so every limit and error has it. On a phone it's a full screen
+// lives only here, in memory: never a draft, gone on leaving or signing out. The help
+// card stands beside the last message, only if that message itself asks for it, and
+// nothing of that is kept (rule 6; UX, 29 Dec). On a phone it's a full screen
 // with a back link, on a wider one the tabs stay (UX), through the mark on the root
 // (globals.css), as SignedInMark does. The footer goes in both, so this page carries
 // the Consumer Health Data link itself: it collects personal information (Footer).
 // The keys that scroll a page, outside a field.
 const BO_SCROLL_KEYS = ["PageUp", "PageDown", "ArrowUp", "ArrowDown", "Home", "End", " "];
 
-export function BoConversation({ uid, initial, country, back, healthData = false, consented = true, picturesAllowed = false }: { uid: string; initial: BoMessage[]; country: string | null | undefined; back?: ReactNode; healthData?: boolean; consented?: boolean; picturesAllowed?: boolean }) {
+export function BoConversation({ initial, country, back, healthData = false, consented = true, picturesAllowed = false }: { initial: BoMessage[]; country: string | null | undefined; back?: ReactNode; healthData?: boolean; consented?: boolean; picturesAllowed?: boolean }) {
   const t = useTranslations("bo");
   // Bo is asked in the page's language, which the function checks against its own list.
   const language = useLocale();
@@ -81,7 +79,12 @@ export function BoConversation({ uid, initial, country, back, healthData = false
   const noticeLine = useRef<HTMLParagraphElement>(null);
   const [full, setFull] = useState(false);
   const [maxChars, setMaxChars] = useState(BO_DEFAULT_MAX_CHARS);
-  const [card, setCard] = useState(false);
+  // The message on its way, or the one that didn't go: not in the conversation yet.
+  const [pending, setPending] = useState<string | null>(null);
+  // The server's answer to the last message asked for the help card.
+  const [serverCard, setServerCard] = useState(false);
+  // Which message the card is about: each brings its own, so a screen reader hears it again. A retry is the same one.
+  const [cardFor, setCardFor] = useState("");
   // The page's read, and the function's answer on a send. The text stays, for after a yes.
   const [needsConsent, setNeedsConsent] = useState(!consented);
   // Status's or the last reply's help_country: the card's first numbers, only ever a country the
@@ -106,13 +109,12 @@ export function BoConversation({ uid, initial, country, back, healthData = false
   }, []);
   // A retry of the same message keeps its key, so it can't be answered or saved twice.
   const attempt = useRef<{ key: string; text: string; picture?: string } | null>(null);
-  const cardOpenedAt = useRef<number | null>(null);
   const end = useRef<HTMLDivElement>(null);
-  // The line and help are always on screen (UX; the disclosures in specs/bo-risk-read.md).
+  // The line that says Bo is an AI is always on screen (UX; the disclosures in specs/bo-risk-read.md).
   // At large text the header can fill the window and cover what's under it, so past a
-  // quarter of it, it scrolls away and a compact row holds them at the bottom instead.
+  // quarter of it, it scrolls away and a compact row holds the line at the bottom instead.
   // Whichever is pinned, focus and scrolling clear it. A phone's keyboard shrinks only what's
-  // visible, leaving anything sticky out of sight (Reviewer), so while it's up they sit just
+  // visible, leaving anything sticky out of sight (Reviewer), so while it's up the line sits just
   // above the box, which is what the browser keeps in view.
   const keyboard = useKeyboardOpen();
   const typingRow = useRef<HTMLDivElement>(null);
@@ -152,47 +154,41 @@ export function BoConversation({ uid, initial, country, back, healthData = false
     };
   }, [pinned]);
 
-  // An answer can come after they've left the chat: its card then opens over the page they're on (BoLateCard), with the
-  // country that answer was checked with.
-  const here = useRef(true);
+  // Over the limit the server stops before its crisis check, and Send is off, so the text in the box is checked here.
+  const tooLong = [...text].length > maxChars;
+  const longText = useDeferredValue(tooLong ? text : "");
+  // The help card, worked out from what's on the screen and never remembered: the last message has a direct phrase, or
+  // the server's answer to it says so (either is enough: this page's list can be older than the server's, and offline
+  // there's no server), or the text in the box is too long to send and has one. The page alone needs no network. Back in
+  // the chat, the last kept message is looked at again.
+  const { keywords, check } = useWordCheck();
+  const last = pending ?? messages.findLast((m) => m.author === "person")?.body ?? "";
+  const lastDirect = useMemo(() => flagsDirect(last, keywords), [last, keywords]);
+  const longDirect = useMemo(() => longText !== "" && flagsDirect(longText, keywords), [longText, keywords]);
+  const card = lastDirect || serverCard || (tooLong && longDirect);
+  // The session went: the page loads again, and the layout sends them to sign in. Not while the card is there: the load
+  // would take it away. The page then says it with a line, and any other page of the journal goes on to sign-in.
+  const cardNow = useRef(false);
   useEffect(() => {
-    here.current = true;
-    return () => {
-      here.current = false;
-    };
-  }, []);
-  const openCard = useCallback(
-    (where: string | null = null) => {
-      const now = Date.now();
-      if (!boCardMayOpen(cardOpenedAt.current, now)) return;
-      cardOpenedAt.current = now;
-      if (here.current) setCard(true);
-      else boAnsweredLate(uid, where);
-    },
-    [uid],
-  );
+    cardNow.current = card;
+  }, [card]);
+  // An answer can also come when they've gone on to another page: a help card open there is closed first.
+  const signedOut = useCallback((line: BoProblem) => (cardNow.current ? setProblem(line) : afterHelpCard(() => window.location.reload())), []);
   const box = useRef<HTMLTextAreaElement>(null);
-  // Back to the box, rather than to nothing: Send is off while a message goes, so it can't
-  // take the focus back itself.
-  const closeCard = useCallback(() => {
-    setCard(false);
-    requestAnimationFrame(() => box.current?.focus());
-  }, []);
 
   const showStatus = useCallback((status: BoStatus | { status: "no_answer" }) => {
     if (status.status === "ok") {
       setMaxChars(status.maxChars);
       setPicturesOffered(status.pictures);
       setPicturesLimit(status.picturesLimit === true);
-      // Kept even when a switch says no: help is on this screen too.
+      // Kept even when a switch says no: the help card can be on this screen all the same.
       setHelpCountry(status.helpCountry ?? null);
       setProblem(status.available ? null : boReasonProblem(status.reason));
     } else if (status.status === "error") {
-      // Not under an open help card: the page goes to sign-in once they close it.
-      if (status.code === "not_authenticated") afterHelpCard(() => window.location.reload());
+      if (status.code === "not_authenticated") signedOut("region_unknown");
       else setProblem(status.code);
     } else setProblem(navigator.onLine ? "region_unknown" : "offline");
-  }, []);
+  }, [signedOut]);
   // The status read before consent can say less than after it (pictures: app #228, Bo window
   // 2026-11-09), so the function is asked again once it's given.
   const consentGiven = useCallback(() => {
@@ -230,7 +226,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
   // at large text: then to its start, as the start is what says what happened (UX, #205). A
   // notice or a full conversation from an earlier send doesn't pull the page back. A new reply
   // that doesn't fit shows its start too, on arrival only, and a person who scrolled away while
-  // it came stays where they went. Bo's line and help stay in the window: they're sticky.
+  // it came stays where they went. Bo's line stays in the window: it's sticky. The help card comes at the end.
   const problemLine = useRef<HTMLDivElement>(null);
   const fullLine = useRef<HTMLDivElement>(null);
   const placed = useRef({ noticeShows: 0, full: false, reply: initial.at(-1)?.id });
@@ -269,18 +265,14 @@ export function BoConversation({ uid, initial, country, back, healthData = false
       if (line && line.getBoundingClientRect().top < top) line.scrollIntoView?.({ block: "start" });
     }
     placed.current = { noticeShows, full, reply: last?.id };
-  }, [messages, sending, problem, noticeShows, full]);
+  }, [messages, sending, problem, noticeShows, full, card]);
 
   // Me's AI off may still be on its way (lib/journal/aiOff): nothing is sent to the AI until it's answered.
   const aiChanging = useAiChange() !== null;
-  const tooLong = [...text].length > maxChars;
   const closed = problem !== null && CLOSED.includes(problem);
   const canSend = (text.trim() !== "" || picture !== null) && !tooLong && !sending && !closed && pictureState !== "reading" && !aiChanging;
 
-  // Over the limit the server stops before its crisis check, and Send is off, so
-  // this is the only check that text gets: once, when it crosses (Mobile Dev, H10).
   const change = (next: string) => {
-    if ([...next].length > maxChars && !tooLong && flagsCrisis(next, CRISIS_KEYWORDS)) openCard();
     // A line about the last send doesn't belong to what's now in the box.
     if (problem && !closed) setProblem(null);
     setText(next);
@@ -291,9 +283,12 @@ export function BoConversation({ uid, initial, country, back, healthData = false
     const sent = text;
     // The picture that goes: one added while it waits stays for the next message (#210).
     const sentPicture = picture;
-    // Before any request: the card needs no network (as for entries, #190).
-    if (flagsCrisis(sent, CRISIS_KEYWORDS)) openCard();
+    // The next message: a card beside the one before goes, whoever asked for it, and this one's comes now, before any
+    // request (as for entries, #190).
+    setPending(sent);
+    setServerCard(false);
     if (attempt.current?.text !== sent || attempt.current.picture !== sentPicture?.base64) attempt.current = { key: crypto.randomUUID(), text: sent, picture: sentPicture?.base64 };
+    setCardFor(attempt.current.key);
     // Known to be offline: no request. navigator.onLine can also say online with no
     // connection, and that ends as no_answer.
     if (!navigator.onLine) return setProblem("offline");
@@ -318,7 +313,9 @@ export function BoConversation({ uid, initial, country, back, healthData = false
       // The country this message was checked with beats the last status's, none included: the
       // server's line then used Me's, and so does the card (Reviewer, 2026-11-09).
       setHelpCountry(answer.helpCountry ?? null);
-      if (answer.openCard) openCard(answer.helpCountry ?? null);
+      // Not for words this page knows as not direct: a server not yet on the marks says yes to those too.
+      setServerCard(answer.openCard && check((list) => trustsServer(sent, list)));
+      setPending(null);
       if (answer.showNotice) {
         setNoticeShows((n) => n + 1);
         setNoticeBefore(`${client_key}-reply`);
@@ -336,8 +333,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
       return;
     }
     if (answer.status === "no_answer") return setProblem(navigator.onLine ? "no_answer" : "offline");
-    // The session went: the layout sends them to sign in, once a flagged message's card is closed.
-    if (answer.code === "not_authenticated") return afterHelpCard(() => window.location.reload());
+    if (answer.code === "not_authenticated") return signedOut("not_authenticated");
     // Nothing was sent or stored (bo.md).
     if (answer.code === "ai_consent_required") return setNeedsConsent(true);
     // The text can still go, without the picture.
@@ -378,11 +374,10 @@ export function BoConversation({ uid, initial, country, back, healthData = false
       <header ref={header} data-testid="bo-header" data-pinned={pinned ? "" : undefined} className={`flex flex-wrap items-center gap-x-[8px] gap-y-[4px] bg-bg py-[8px] ${pinned && !keyboard ? "sticky top-0 z-10" : ""}`}>
         {back && <div className="md:hidden">{back}</div>}
         {/* Its own row where the page is a 13em column, where "Moodbow" fits, so the name stays whole (UX, 20 Nov:
-            "Mood / bow" at fr 320 px / 300 %); Get help now goes under it. */}
+            "Mood / bow" at fr 320 px / 300 %). */}
         <h1 ref={heading} tabIndex={-1} className={BO_HEADING}>
           {wholeNames(t("screenLine"))}
         </h1>
-        <GetHelpNow country={country} where={helpCountry} testId="bo-get-help" counted neutral />
       </header>
       <p className="text-sm text-muted">
         {t("smallLine")}
@@ -430,6 +425,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
             <span className="sr-only">{t("typing")}</span>
           </p>
         )}
+        {card && <SafetyCard key={cardFor} inline country={country} where={helpCountry} />}
       </div>
       {full && (
         <div ref={fullLine} data-testid="bo-full" className="flex flex-col items-start gap-2 text-sm text-text">
@@ -442,6 +438,8 @@ export function BoConversation({ uid, initial, country, back, healthData = false
               testId="bo-full-clear"
               onCleared={() => {
                 setMessages([]);
+                setPending(null);
+                setServerCard(false);
                 setFull(false);
               }}
             />
@@ -459,7 +457,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
         </div>
       )}
       {/* Today's pictures used: where attach was, plain text (no button, nothing to tap). In the
-          page's flow, above the box, so at large text it scrolls away; help never moves (UX, app #228). */}
+          page's flow, above the box, so at large text it scrolls away (UX, app #228). */}
       {picturesAllowed && picturesLimit && !picturesOffered && !closed && !needsConsent && (
         <p data-testid="bo-picture-limit" className="text-sm text-muted">
           {t("pictureLimit")}
@@ -477,7 +475,6 @@ export function BoConversation({ uid, initial, country, back, healthData = false
           {keyboard && (
             <div ref={typingRow} data-testid="bo-typing-row" className="flex w-full flex-wrap items-center justify-between gap-x-[8px] gap-y-[2px]">
               <p className={`min-w-0 font-medium leading-tight text-text [overflow-wrap:anywhere] ${BO_END_TEXT}`}>{t("screenLine")}</p>
-              <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-typing" className={BO_END_HELP} neutral />
             </div>
           )}
           <textarea
@@ -488,7 +485,7 @@ export function BoConversation({ uid, initial, country, back, healthData = false
             value={text}
             rows={keyboard ? 2 : 3}
             // At most this tall, and scrolling inside, at any text size: a phone's keyboard leaves
-            // about half the window, and the line and help sit just above this.
+            // about half the window, and the line sits just above this.
             autoComplete="off"
             onChange={(e) => change(e.target.value)}
             className={`w-full resize-none overflow-y-auto rounded-2xl border border-border bg-surface p-[12px] text-text ${keyboard ? "max-h-[96px] min-w-0 flex-1 basis-0" : "max-h-[160px]"}`}
@@ -545,10 +542,8 @@ export function BoConversation({ uid, initial, country, back, healthData = false
           <p data-testid="bo-end-line" className={`min-w-0 font-medium leading-tight text-text [overflow-wrap:anywhere] ${BO_END_TEXT}`}>
             {t("screenLine")}
           </p>
-          <GetHelpNow country={country} where={helpCountry} testId="bo-get-help-end" className={BO_END_HELP} neutral />
         </div>
       )}
-      {card && <SafetyCard country={country} where={helpCountry} onClose={closeCard} />}
       <div ref={end} />
     </div>
   );

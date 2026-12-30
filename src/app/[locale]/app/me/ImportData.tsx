@@ -3,16 +3,13 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { dialogButton } from "@/components/Dialog";
-import { GetHelpNow } from "@/components/SafetyCard";
 import { decodeImportFile, displayOrder, IMPORT_BATCH, MAX_IMPORT_BYTES, planImport, type DateOrder, type ImportEntry, type ImportPlan, type Mood } from "@/lib/import/journalImport";
-import { keepImportHelp, onImportHelp } from "@/lib/import/importHelp";
+import type { ImportCheck } from "@/lib/import/dayChecks";
 import { dropExistingNotes } from "@/lib/import/noteDedupe";
 import { importEntryId } from "@/lib/import/uuidv5";
 import { IMPORT_BATCH_WAIT_MS, withTimeout } from "@/lib/ui/withTimeout";
-import { flagsCrisis } from "@/lib/safety/crisis";
 import { helpCardShown, keepHelpCard } from "@/lib/safety/helpCardShown";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
-import { existingNoteCounts, importCheckIns, importEntries } from "./importActions";
+import { existingNoteCounts, importCheckIns, importDayChecks, importEntries, severalCheckIns, type ImportDayChecks } from "./importActions";
 import { useUntilLoaded } from "@/lib/ui/untilLoaded";
 import { countTap } from "@/lib/analyticsEvents";
 
@@ -21,19 +18,17 @@ import { countTap } from "@/lib/analyticsEvents";
 // isn't imported, the date reading or mood levels when the file can't tell)
 // → Import writes the confirmed plan in batches, never overwriting → a
 // summary. The file itself (and its name) is never sent or kept; only the
-// rows the person imports are saved. Imported notes run past the crisis
-// matcher without a safety card each; one quiet line at the end if any of
-// the notes actually written did. An import that ends after they've left Me
-// keeps that line for when they're back (lib/import/importHelp).
+// rows the person imports are saved.
 
 // keptExisting: a day counted as imported (something of it was written)
 // kept the check-in it already had: the file's wasn't written (never
 // overwritten). A day with nothing new is just "skipped" (decision 214).
-type Summary = { days: number; skippedDays: number; crisis: boolean; keptExisting: boolean };
+// tooMany: check-ins of the file that a day had no room for (24 a day).
+type Summary = { days: number; skippedDays: number; keptExisting: boolean; tooMany: number };
 type Phase =
   | { kind: "idle" }
   | { kind: "error" }
-  | { kind: "preview"; plan: ImportPlan }
+  | { kind: "preview"; plan: ImportPlan; checks: ImportCheck[] }
   | { kind: "importing"; done: number; total: number }
   | ({ kind: "done" } & Summary)
   // Stopped part-way: what's written stays (a re-import skips it).
@@ -44,6 +39,24 @@ type Phase =
 type MoodChoice = Mood | "skip";
 const MOODS: Mood[] = [5, 4, 3, 2, 1];
 const chunks = <T,>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
+// The days with their check-ins, at most IMPORT_BATCH check-ins a call: each is a write of its own on the server. A day is
+// never split, so one with more than that goes alone.
+function checkBatches(days: ImportPlan["days"], checks: ImportCheck[]): ImportDayChecks[][] {
+  const byDay = new Map<string, ImportCheck[]>();
+  for (const c of checks) byDay.set(c.date, [...(byDay.get(c.date) ?? []), c]);
+  const out: ImportDayChecks[][] = [];
+  let size = 0;
+  for (const d of days) {
+    const its = byDay.get(d.date) ?? [];
+    if (out.length === 0 || size + its.length > IMPORT_BATCH) {
+      out.push([]);
+      size = 0;
+    }
+    out.at(-1)!.push({ ...d, checks: its });
+    size += its.length;
+  }
+  return out;
+}
 // A request's answer, or a failure once the wait is over. The session ended: the page goes to sign-in, also when that
 // answer comes after the wait, and an open help card goes on there.
 const answerTo = <T,>(call: Promise<T>): Promise<T> => {
@@ -54,7 +67,7 @@ const levelsOnly = (choices: Record<string, MoodChoice>) =>
   Object.fromEntries(Object.entries(choices).filter((e): e is [string, Mood] => e[1] !== "skip"));
 
 // tags: tags are on here (tags-live), so a file's activities or tags column come in as the days' tags.
-export function ImportData({ uid, today, dateLocaleTag, country, tags = false }: { uid: string; today: string; dateLocaleTag: string; country?: string | null; tags?: boolean }) {
+export function ImportData({ uid, today, dateLocaleTag, tags = false }: { uid: string; today: string; dateLocaleTag: string; tags?: boolean }) {
   const untilLoaded = useUntilLoaded();
   const t = useTranslations("me");
   const tt = useTranslations("today");
@@ -67,17 +80,6 @@ export function ImportData({ uid, today, dateLocaleTag, country, tags = false }:
   const [moodChoices, setMoodChoices] = useState<Record<string, MoodChoice>>({});
   // Set the moment Import is pressed, before any await (reviewer #92 B1).
   const running = useRef(false);
-
-  // The crisis line of an import that ended while they were on another page.
-  const [late, setLate] = useState(false);
-  useEffect(() => onImportHelp(uid, () => setLate(true)), [uid]);
-  const mounted = useRef(true);
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
 
   // Leaving mid-import asks first; what's written so far stays either way.
   const importing = phase.kind === "importing";
@@ -97,12 +99,11 @@ export function ImportData({ uid, today, dateLocaleTag, country, tags = false }:
   const replan = (order: DateOrder, choices: Record<string, MoodChoice>) => {
     if (text.current === null) return;
     const result = planImport(text.current, today, { dateOrder: order, customMoods: levelsOnly(choices), tags });
-    setPhase(result.status === "ok" ? { kind: "preview", plan: result.plan } : { kind: "error" });
+    setPhase(result.status === "ok" ? { kind: "preview", plan: result.plan, checks: result.checks } : { kind: "error" });
   };
 
   const choose = async (file: File | undefined) => {
     if (!file || running.current) return;
-    setLate(false);
     text.current = null;
     // Too big is refused before a byte is read (reviewer #92 B2).
     if (file.size > MAX_IMPORT_BYTES) {
@@ -125,7 +126,7 @@ export function ImportData({ uid, today, dateLocaleTag, country, tags = false }:
     setPhase({ kind: "idle" });
   };
 
-  const run = async (plan: ImportPlan) => {
+  const run = async (plan: ImportPlan, checks: ImportCheck[]) => {
     if (running.current) return;
     running.current = true;
     setPhase({ kind: "importing", done: 0, total: plan.days.length + plan.entries.length });
@@ -134,29 +135,32 @@ export function ImportData({ uid, today, dateLocaleTag, country, tags = false }:
     // importing your own export again adds nothing (1.1 P "M1").
     let kept: ImportEntry[];
     let dropped: ImportEntry[];
+    // Whether a day can have several check-ins: asked once, for the whole import.
+    let several: boolean;
     try {
       // Each call gets 60 s; past it the import stops ("failed"), safe to run
       // again: the same file gives the same ids (the timeout audit).
       const counts = await answerTo(existingNoteCounts([...new Set(plan.entries.map((e) => e.date))]));
       if (counts.status !== "ok") throw new Error("counts");
       ({ keep: kept, dropped } = await dropExistingNotes(plan.entries, new Map(counts.counts)));
+      const answer = plan.days.length > 0 && (await answerTo(severalCheckIns()));
+      if (answer === "error") throw new Error("several");
+      several = answer;
     } catch (e) {
       if (typeof (e as { digest?: unknown })?.digest === "string") throw e; // a redirect (signed out)
       text.current = null;
       running.current = false;
-      setPhase({ kind: "failed", offline: !navigator.onLine, days: 0, skippedDays: 0, crisis: false, keptExisting: false });
+      setPhase({ kind: "failed", offline: !navigator.onLine, days: 0, skippedDays: 0, keptExisting: false, tooMany: 0 });
       return;
     }
     const total = plan.days.length + kept.length;
     setPhase({ kind: "importing", done: 0, total });
     const entries = await Promise.all(kept.map(async (e) => ({ id: await importEntryId(uid, e), date: e.date, body: e.body, ...(e.isMoment ? { isMoment: true } : {}) })));
     const byId = new Map(entries.map((e) => [e.id, e]));
-    // What was actually written: its days, and its notes (for the crisis line).
+    // The days something was written on.
     const writtenDates = new Set<string>();
-    const writtenBodies: string[] = [];
-    // The batch being sent: with no answer, or a refusal, its notes may be there all the same, so they count for the
-    // crisis line too.
-    let unanswered: string[] = [];
+    // Check-ins of the file that a day had no room for.
+    let tooMany = 0;
     // Per day: how many items (its check-in, its notes) the plan has, and how
     // many were sent in a batch that ran. A day is "already in Moodbow" only
     // when all of it was tried and nothing was new; after a part-way stop,
@@ -173,16 +177,21 @@ export function ImportData({ uid, today, dateLocaleTag, country, tags = false }:
     const summary = (): Summary => ({
       days: writtenDates.size,
       skippedDays: [...items].filter(([d, n]) => tried.get(d) === n && !writtenDates.has(d)).length,
-      crisis: [...writtenBodies, ...unanswered].some((b) => flagsCrisis(b, CRISIS_KEYWORDS)),
       keptExisting: [...keptDates].some((d) => writtenDates.has(d)),
+      tooMany,
     });
-    const ended = (): Summary => {
-      const all = summary();
-      if (all.crisis && !mounted.current) keepImportHelp(uid);
-      return all;
-    };
     try {
-      for (const batch of chunks(plan.days, IMPORT_BATCH)) {
+      for (const batch of several ? checkBatches(plan.days, checks) : []) {
+        const r = await answerTo(importDayChecks(batch));
+        if (r.status !== "ok") throw new Error("batch");
+        r.written.forEach((d) => writtenDates.add(d));
+        r.kept.forEach((d) => keptDates.add(d));
+        tooMany += r.tooMany;
+        markTried(batch.map((d) => d.date));
+        done += batch.length;
+        setPhase({ kind: "importing", done, total });
+      }
+      for (const batch of several ? [] : chunks(plan.days, IMPORT_BATCH)) {
         const r = await answerTo(importCheckIns(batch));
         if (r.status !== "ok") throw new Error("batch");
         r.written.forEach((d) => writtenDates.add(d));
@@ -192,15 +201,12 @@ export function ImportData({ uid, today, dateLocaleTag, country, tags = false }:
         setPhase({ kind: "importing", done, total });
       }
       for (const batch of chunks(entries, IMPORT_BATCH)) {
-        unanswered = batch.map((e) => e.body);
         const r = await answerTo(importEntries(batch));
         if (r.status !== "ok") throw new Error("batch");
-        unanswered = [];
         for (const id of r.written) {
           const e = byId.get(id);
           if (!e) continue;
           writtenDates.add(e.date);
-          writtenBodies.push(e.body);
         }
         markTried(batch.map((e) => e.date));
         done += batch.length;
@@ -210,12 +216,12 @@ export function ImportData({ uid, today, dateLocaleTag, country, tags = false }:
       if (typeof (e as { digest?: unknown })?.digest === "string") throw e; // a redirect (signed out)
       text.current = null;
       running.current = false;
-      setPhase({ kind: "failed", offline: !navigator.onLine, ...ended() });
+      setPhase({ kind: "failed", offline: !navigator.onLine, ...summary() });
       return;
     }
     text.current = null;
     running.current = false;
-    setPhase({ kind: "done", ...ended() });
+    setPhase({ kind: "done", ...summary() });
     countTap("import_done");
   };
 
@@ -281,7 +287,8 @@ export function ImportData({ uid, today, dateLocaleTag, country, tags = false }:
         {/* Done, and nothing was new (your own export again): one line, not
             "0 days are in your Timeline" plus the skipped count (UX, 1.1 §K). */}
         {phase.kind === "done" && phase.days === 0 && phase.skippedDays > 0 ? (
-          <p data-testid="import-nothing-new">{t("importNothingNew")}</p>
+          // Not beside "had no room": then something in the file was new.
+          phase.tooMany === 0 && <p data-testid="import-nothing-new">{t("importNothingNew")}</p>
         ) : finished && (
           <>
             {phase.kind === "done" && <p data-testid="import-done">{t("importDone", { days: phase.days })}</p>}
@@ -292,6 +299,7 @@ export function ImportData({ uid, today, dateLocaleTag, country, tags = false }:
             {phase.keptExisting && <p data-testid="import-kept-existing">{t("importKeptExisting")}</p>}
           </>
         )}
+        {finished && phase.tooMany > 0 && <p data-testid="import-too-many">{t("importTooMany", { n: phase.tooMany })}</p>}
         {/* Stopped part-way (a lost connection, a server error): the file
             was fine and what's done is saved, so the fix is the same file
             again (Web Tester I13; UX). Offline says so first. */}
@@ -317,7 +325,7 @@ export function ImportData({ uid, today, dateLocaleTag, country, tags = false }:
             data-testid="import-confirm"
             disabled={!allMapped(phase.plan)}
             className={`${dialogButton(true)} disabled:opacity-50`}
-            onClick={() => void run(phase.plan)}
+            onClick={() => void run(phase.plan, phase.checks)}
           >
             {t("importConfirm")}
           </button>
@@ -327,17 +335,6 @@ export function ImportData({ uid, today, dateLocaleTag, country, tags = false }:
         </div>
       )}
 
-      {/* One quiet line at the end, never a card per note (decision 189):
-          over the notes actually written, also after a part-way stop (B5).
-          late: that of an import that ended while they were elsewhere. */}
-      {((finished && phase.crisis) || late) && (
-        <div data-testid="import-crisis" className="mt-4">
-          <p className="text-sm text-muted">{t("importCrisisLine")}</p>
-          <div className="mt-2">
-            <GetHelpNow country={country} testId="import-get-help" />
-          </div>
-        </div>
-      )}
     </section>
   );
 }

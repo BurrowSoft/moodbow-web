@@ -8,14 +8,23 @@ const FREE_ROWS = [{ local_date: "2026-11-06", mood: 3 }] as InsightRow[];
 const PLUS_ROWS = [{ local_date: "2025-12-01", mood: 4 }, { local_date: "2026-11-06", mood: 3 }] as InsightRow[];
 let checkInsResult: { data: unknown; error: unknown } = { data: FREE_ROWS, error: null };
 const asked: string[] = [];
-const chain = (table: string, result: () => unknown) => {
+const chain = (table: string, result: (from: number) => unknown) => {
   const c: Record<string, unknown> = {};
-  for (const step of ["select", "eq", "gte", "lte", "order", "range"]) c[step] = () => c;
-  c.maybeSingle = async () => (asked.push(table), result());
-  c.then = (done: (value: unknown) => unknown) => (asked.push(table), Promise.resolve(result()).then(done));
+  let from = 0;
+  for (const step of ["select", "eq", "gte", "lte", "order"]) c[step] = () => c;
+  c.range = (at: number) => ((from = at), c);
+  c.maybeSingle = async () => (asked.push(table), result(from));
+  c.then = (done: (value: unknown) => unknown) => (asked.push(table), Promise.resolve(result(from)).then(done));
   return c;
 };
-const client = { from: (table: string) => chain(table, () => (table === "check_ins" ? checkInsResult : { data: [], error: null, count: table === "ai_reports" ? reportCount : null })) };
+// The tags, as the database gives them: at most 1,000 rows, whatever is asked for.
+let tagRows: { local_date: string; tag: string; created_at: string }[] = [];
+const client = {
+  from: (table: string) =>
+    chain(table, (from) =>
+      table === "check_ins" ? checkInsResult : table === "check_in_tags" ? { data: tagRows.slice(from, from + 1000), error: null } : { data: [], error: null, count: table === "ai_reports" ? reportCount : null },
+    ),
+};
 let reportCount = 0;
 // get_me's answer: AI not available unless a test says so.
 const ME = { today: "2026-11-07", profile: { country: null, time_zone: "UTC" }, credits: { balance: 0 } };
@@ -44,15 +53,16 @@ vi.mock("@/lib/plus/view", async (orig) => ({ ...(await orig<typeof import("@/li
 vi.mock("@/lib/plus/insightsData", async (orig) => ({ ...(await orig<typeof import("@/lib/plus/insightsData")>()), readCheckInsSince: (...a: unknown[]) => readCheckInsSince(...(a as [])), readWrittenDays: async () => new Set<string>() }));
 let viewProps: { rows: InsightRow[]; heading?: boolean } | null = null;
 vi.mock("./InsightsView", () => ({
-  InsightsView: (p: { rows: InsightRow[] }) => ((viewProps = p), <div data-testid="insights-view" />),
+  InsightsView: (p: { rows: InsightRow[]; plusPatterns?: React.ReactNode }) => ((viewProps = p), <div data-testid="insights-view">{p.plusPatterns}</div>),
   InsightsHeading: () => <h1 data-testid="insights-heading" />,
 }));
-vi.mock("./PlusInsights", () => ({ MorePatternsCard: () => null, PlusTabs: () => null }));
+let moreProps: { tags: { tag: string }[] } | null = null;
+vi.mock("./PlusInsights", () => ({ MorePatternsCard: (p: { tags: { tag: string }[] }) => ((moreProps = p), null), PlusTabs: () => null }));
 vi.mock("./YourWeekCard", () => ({ YourWeekCard: () => null }));
 let exampleProps: { heading?: boolean } | null = null;
 vi.mock("./InsightsExample", () => ({ InsightsExample: (p: { heading?: boolean }) => ((exampleProps = p), <div data-testid="insights-example" />) }));
 vi.mock("./ShareMonth", () => ({ ShareMonth: () => null }));
-vi.mock("./WeeklyReport", () => ({ WeeklyReport: () => <div data-testid="weekly-report" /> }));
+vi.mock("./WeeklyReport", () => ({ WeeklyReport: ({ country }: { country?: string | null }) => <div data-testid="weekly-report" data-country={country ?? "none"} /> }));
 // The segments and the AI pane (their own tests render them): here, what the page hands them.
 let tabsProps: { initial: string; named: boolean; hrefs: Record<string, string> } | null = null;
 vi.mock("./InsightsTabs", () => ({
@@ -99,6 +109,8 @@ beforeEach(() => {
   holdPlus = false;
   viewProps = null;
   exampleProps = null;
+  tagRows = [];
+  moreProps = null;
   tabsProps = null;
   paneProps = null;
   me = ME;
@@ -161,6 +173,18 @@ describe("Insights' reads with Plus (#272 × #293)", () => {
     plusView = { kind: "plus", source: "stripe", daysLeft: null };
     render(await page("all"));
     expect((readCheckInsSince.mock.calls[0] as unknown as [unknown, string | null])[1]).toBeNull();
+  });
+
+  it("with Plus: the patterns by tag count every tag of the year, also past the database's 1,000 rows", async () => {
+    plusView = { kind: "plus", source: "stripe", daysLeft: null };
+    live.add("tags-live");
+    const days = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2026, 8, 1 + i)).toISOString().slice(0, 10));
+    readCheckInsSince.mockResolvedValueOnce(days.map((local_date, i) => ({ local_date, mood: i >= 50 ? 5 : 3 })) as InsightRow[]);
+    // Twenty different ones a day, but for the last ten days: the rows from 1,000 on.
+    tagRows = days.flatMap((local_date, i) => (i >= 50 ? ["Sailing"] : Array.from({ length: 20 }, (_, k) => `${i}-${k}`)).map((tag) => ({ local_date, tag, created_at: `${local_date}T08:00:00Z` })));
+    expect(tagRows.findIndex((r) => r.tag === "Sailing")).toBe(1000);
+    render(await page("year"));
+    expect(moreProps!.tags.map((t) => t.tag)).toEqual(["Sailing"]);
   });
 
   it("the free read failed: the couldn't-load page, as before", async () => {
@@ -230,7 +254,7 @@ describe("Insights → Patterns | AI (decision 258)", () => {
   });
 
   it("AI on, with Plus: the 3 newest reflections read with the page's batch, the weekly report in the AI segment, past reports once there's one", async () => {
-    me = { ...ME, ...AI_ON };
+    me = { ...ME, ...AI_ON, profile: { country: "NZ", time_zone: "UTC" } };
     live = new Set(["plus", "patterns-live", "ai-live", "weekly-report-live"]);
     plusView = PLUS;
     reportCount = 2;
@@ -239,6 +263,8 @@ describe("Insights → Patterns | AI (decision 258)", () => {
     expect((readReflections.mock.calls[0] as unknown[])[1]).toBe(3);
     expect(paneProps).toMatchObject({ state: "on", pastReports: true });
     expect(screen.getByTestId("ai-pane-on")).toContainElement(screen.getByTestId("weekly-report"));
+    // For the numbers behind the help button of a report that names it.
+    expect(screen.getByTestId("weekly-report")).toHaveAttribute("data-country", "NZ");
     expect(screen.queryByTestId("week-plus")).toBeNull();
     // Patterns keeps everything else, minus the report.
     expect(viewProps?.heading).toBe(false);
@@ -273,21 +299,3 @@ describe("Insights → Patterns | AI (decision 258)", () => {
   });
 });
 
-// Help everywhere (audit batch H; the Reviewer's guard for #301, which drops What lifts me's own
-// lifebuoy): a Plus view's one help control is the lifebuoy by the title, on every range.
-describe("Insights with Plus: the page's one help control (audit batch H)", () => {
-  it("every range: InsightsView gets the GetHelpNow lifebuoy (insights-help, icon, neutral), and nothing else on the page opens help", async () => {
-    const { GetHelpNow } = await import("@/components/SafetyCard");
-    for (const range of [undefined, "month", "3months", "year", "all"]) {
-      plusView = { kind: "plus", source: "stripe", daysLeft: null };
-      viewProps = null;
-      render(await page(range));
-      const help = (viewProps as unknown as { help?: React.ReactElement<{ testId: string; icon?: boolean; neutral?: boolean }> } | null)?.help;
-      expect(help?.type, String(range)).toBe(GetHelpNow);
-      expect(help?.props, String(range)).toMatchObject({ testId: "insights-help", icon: true, neutral: true });
-      // The rest of the page (the mocked view aside) has no help link of its own.
-      expect(document.querySelectorAll('a[href="/help/get-help-now"]'), String(range)).toHaveLength(0);
-      cleanup();
-    }
-  });
-});

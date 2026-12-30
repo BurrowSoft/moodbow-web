@@ -41,5 +41,5 @@ export default async function YearPage({ params, searchParams }: PageProps<"/[lo
   if (!review) return <JournalUnavailable />;
   const dateLocaleTag = dateLocale(locale, requestHeaders.get("accept-language"), me.profile?.country ?? null);
   const share = pageGate("share-cards") !== "hidden" && pageGate("year-card") !== "hidden";
-  return <YearView review={review} country={me.profile?.country} dateLocaleTag={dateLocaleTag} share={share} morePlus={view?.kind === "plus"} />;
+  return <YearView review={review} dateLocaleTag={dateLocaleTag} share={share} morePlus={view?.kind === "plus"} />;
 }

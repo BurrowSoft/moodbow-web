@@ -8,10 +8,10 @@ import { dataLocale, routing } from "@/i18n/routing";
 // content/contracts is a byte-for-byte copy of the app repo's
 // supabase/contracts (decision 99), made by scripts/sync-contracts.mjs,
 // which pins each file's SHA-256 in SOURCE.json. The web never edits these
-// files; a mismatch means one changed here (an editor stripping the
+// files, but for the ones it changed first on purpose (SOURCE.json's "ahead", the script says why); a mismatch means one changed here (an editor stripping the
 // fixture's trailing spaces, say): re-sync instead.
 const DIR = join(process.cwd(), "content", "contracts");
-const source = JSON.parse(readFileSync(join(DIR, "SOURCE.json"), "utf8")) as { repo: string; commit: string; held?: Record<string, string>; sha256: Record<string, string> };
+const source = JSON.parse(readFileSync(join(DIR, "SOURCE.json"), "utf8")) as { repo: string; commit: string; held?: Record<string, string>; ahead?: string[]; sha256: Record<string, string> };
 
 describe("shared contracts (synced from the app)", () => {
   it("every file matches its pin, and nothing unpinned is there", () => {
@@ -26,6 +26,7 @@ describe("shared contracts (synced from the app)", () => {
       expect(Object.keys(source.sha256), name).toContain(name);
       expect(commit, name).toMatch(/^[0-9a-f]{40}$/);
     }
+    for (const name of source.ahead ?? []) expect(Object.keys(source.sha256), name).toContain(name);
   });
 
   it("the Get help label equals get-help-label.json in every web locale (the reflect function names it)", async () => {

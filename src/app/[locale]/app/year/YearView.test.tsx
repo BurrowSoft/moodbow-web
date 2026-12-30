@@ -14,7 +14,6 @@ vi.mock("@/i18n/navigation", () => ({
     </a>
   ),
 }));
-vi.mock("@/components/SafetyCard", () => ({ GetHelpNow: ({ testId, counted }: { testId: string; counted?: boolean }) => <button data-testid={testId} data-counted={String(!!counted)} /> }));
 vi.mock("../insights/ShareMonth", () => ({ ShareMonth: ({ testId, yearOnly, year }: { testId: string; yearOnly?: boolean; year: number }) => <button data-testid={testId} data-year-only={String(!!yearOnly)} data-year={year} /> }));
 afterEach(cleanup);
 
@@ -31,7 +30,7 @@ const threeMonths = (): YearReview => {
   return yearReview({ today: c.today, checkIns, moments: c.moments, helps: c.helps, tags: c.tags, keywords: CRISIS_KEYWORDS });
 };
 const view = async (review: YearReview, extra: Partial<{ share: boolean; morePlus: boolean }> = {}) =>
-  render(await YearView({ review, country: "NZ", dateLocaleTag: "en-NZ", share: true, morePlus: false, ...extra }));
+  render(await YearView({ review, dateLocaleTag: "en-NZ", share: true, morePlus: false, ...extra }));
 const shown = () => screen.getAllByTestId(/^year-screen-/).filter((el) => !el.hidden);
 
 describe("YearView", () => {
@@ -59,20 +58,17 @@ describe("YearView", () => {
     expect(shown()[0].dataset.testid).toBe("year-screen-days");
   });
 
-  it("the help is under every screen and counted; the share is the Year card alone", async () => {
+  it("the share is the Year card alone", async () => {
     await view(threeMonths());
-    expect(screen.getByTestId("year-help").dataset.counted).toBe("true");
     expect(screen.getByTestId("year-share").dataset.yearOnly).toBe("true");
     expect(screen.getByTestId("year-share").dataset.year).toBe("2026");
   });
 
-  it("a hard year: colours, days, the kind line with its own uncounted help, the closing", async () => {
+  it("a year with low days on more than half: the same screens, with its moment, what helped and its pattern", async () => {
     await view(reviewOf(1));
-    expect(screen.getAllByTestId(/^year-screen-/).map((el) => el.dataset.testid)).toEqual(["year-screen-colours", "year-screen-days", "year-screen-hard", "year-screen-closing"]);
-    expect(screen.getByTestId("year-hard").textContent).toBe("hardLine");
-    expect(screen.getByTestId("year-hard-help").dataset.counted).toBe("false");
-    expect(screen.queryByTestId("year-helps")).toBeNull();
-    expect(screen.queryByTestId("year-tags")).toBeNull();
+    expect(screen.getAllByTestId(/^year-screen-/).map((el) => el.dataset.testid)).toEqual(["year-screen-colours", "year-screen-days", "year-screen-moments", "year-screen-helped", "year-screen-pattern", "year-screen-closing"]);
+    expect(screen.getByTestId("year-helps")).toBeTruthy();
+    expect(screen.getByTestId("year-tags")).toBeTruthy();
   });
 
   it("the Plus link only for Plus, on the last screen", async () => {
@@ -93,10 +89,9 @@ describe("YearView", () => {
     expect(screen.queryByTestId("year-share")).toBeNull();
   });
 
-  it("not enough days: the line with the count, and the help", async () => {
+  it("not enough days: the line with the count", async () => {
     await view(reviewOf(4));
     expect(screen.getByTestId("year-not-enough").textContent).toBe('notEnough {"year":2026,"count":28}');
-    expect(screen.getByTestId("year-help")).toBeTruthy();
     expect(screen.queryByTestId("year-carousel")).toBeNull();
   });
 

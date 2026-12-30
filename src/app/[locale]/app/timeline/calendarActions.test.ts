@@ -11,7 +11,11 @@ const pictureReads: string[][] = [];
 const client = {
   from: (table: string) => (table === "entry_pictures" ? {
     select: () => ({
-      in: async (_col: string, ids: string[]) => (pictureReads.push(ids), { data: [{ entry_id: "e2" }], error: null }),
+      in: (_col: string, ids: string[]) => {
+        pictureReads.push(ids);
+        const read = { order: () => read, range: async () => (failTable === table ? { data: null, error: { message: "boom" } } : { data: [{ entry_id: "e2" }], error: null }) };
+        return read;
+      },
     }),
   } : {
     select: (select: string) => {
@@ -68,6 +72,13 @@ describe("loadCalendarMonth", () => {
     });
     expect(calls.find((c) => c.table === "entries")?.select).toBe("id, entry_date, is_moment");
     expect(pictureReads).toEqual([["e2", "e3"]]);
+  });
+
+  it("the pictures can't be read: the month without their marks, never an error", async () => {
+    pictures = true;
+    failTable = "entry_pictures";
+    const result = await loadCalendarMonth("2026-10");
+    expect(result.status === "ok" && result.days["2026-10-02"]).toEqual({ mood: null, moment: true, entry: true });
   });
 
   it("not a month, not live, or a failed read: error", async () => {

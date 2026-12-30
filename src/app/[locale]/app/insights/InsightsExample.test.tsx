@@ -17,7 +17,7 @@ afterEach(cleanup);
 const show = () =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <InsightsExample help={<button type="button" data-testid="insights-example-help" />} />
+      <InsightsExample />
     </NextIntlClientProvider>,
   );
 
@@ -36,11 +36,11 @@ describe("InsightsExample (Insights become Plus, rulings 3 and 4)", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(messages.insights.insightsTitle);
   });
 
-  it("the strip says it's an example, with See Plus; help is there; no lock anywhere", () => {
+  it("the strip says it's an example, with See Plus; no lock and no help button anywhere", () => {
     show();
     expect(screen.getByTestId("insights-example-strip")).toHaveTextContent(m.exampleStrip);
     expect(screen.getByTestId("insights-example-see")).toHaveAttribute("href", "/app/me/plus");
-    expect(screen.getByTestId("insights-example-help")).toBeInTheDocument();
+    expect(screen.queryByTestId("insights-example-help")).toBeNull();
     expect(screen.queryByRole("img", { name: m.lock })).toBeNull();
   });
   it("the sample area is ONE link to the Plus screen, named by the strip and See Plus; its numbers are hidden from screen readers", () => {
@@ -51,7 +51,7 @@ describe("InsightsExample (Insights become Plus, rulings 3 and 4)", () => {
     expect(sample.firstElementChild).toHaveAttribute("aria-hidden", "true");
     expect(sample.querySelectorAll("a, button")).toHaveLength(0);
   });
-  it("the range chips switch the example (the only taps besides the tab bar, Back and help that don't open Plus)", () => {
+  it("the range chips switch the example (the only taps besides the tab bar and Back that don't open Plus)", () => {
     show();
     expect(screen.getByTestId("insights-example-range-week")).toHaveAttribute("aria-pressed", "true");
     // Week (board 3): Mood this week's 7 bars and its sentence, then What lifts me's pairs, then Patterns. Not named

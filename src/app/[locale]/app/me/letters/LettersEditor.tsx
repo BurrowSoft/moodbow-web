@@ -4,14 +4,14 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Dialog, dialogButton } from "@/components/Dialog";
-import { GetHelpNow, SafetyCard } from "@/components/SafetyCard";
+import { SafetyCard } from "@/components/SafetyCard";
 import { LETTER_RULES, type Letter, type LetterMonths } from "@/lib/journal/letters";
 import { DEFAULT_REMINDERS, opensOn, remindersValid, type LetterReminder } from "@/lib/journal/letterReminders";
 import { LetterReminders } from "./LetterReminders";
 import { dateLine } from "@/lib/journal/today";
-import { flagsCrisis } from "@/lib/safety/crisis";
+import { flagsDirect } from "@/lib/safety/crisis";
 import { afterHelpCard, helpCardShown, keepHelpCard } from "@/lib/safety/helpCardShown";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
+import { useWordCheck } from "@/lib/safety/useWordCheck";
 import { holdLeaving, holdLinks } from "@/lib/ui/leaveGuard";
 import { LockedItem } from "../../PlusSheet";
 import { deleteLetter, openLetter, saveLetter, type LetterResult } from "./actions";
@@ -23,7 +23,7 @@ const SECTION = "rounded-3xl border border-border bg-surface p-[24px] max-sm:px-
 // a locked one shows only its dates (its text isn't even here until it's opened); open early
 // with a confirm (only before opens_on; on or after its day, Open just opens); delete with a
 // confirm; no edit. The matcher runs on the text at saving and opens the help card on a
-// match, as entries do. Nothing about that is stored.
+// direct match, as entries do. Nothing about that is stored.
 // Moodbow Plus (1.3 §3): write "plus" shows the editor; "locked" shows a locked row whose tap
 // opens the Plus sheet; "none" (the Plus row couldn't be read) shows neither. The list, Open,
 // Not now and Delete never depend on it. If Plus lapses while a letter is being written, the
@@ -57,10 +57,19 @@ export function LettersEditor({
   const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState<string | null>(null);
   const [card, setCard] = useState(false);
+  const { check } = useWordCheck();
   // The same function every render: the dialog sets itself up again for a new one, and took the focus back to its title
   // each time an answer came.
   const closeCard = useCallback(() => setCard(false), []);
   const [confirm, setConfirm] = useState<{ kind: "open" | "delete"; letter: Letter } | null>(null);
+  // A card that comes later, by itself (useWordCheck): an open question makes way, two dialogs would lock each other. Not
+  // over a card that's open already.
+  const lateCard = () => {
+    if (helpCardShown()) return;
+    setConfirm(null);
+    setLeaving(null);
+    setCard(true);
+  };
   const date = (iso: string) => dateLine(iso, dateLocaleTag);
 
   // The text a save has sent, until its answer comes.
@@ -108,7 +117,7 @@ export function LettersEditor({
   const save = async () => {
     if (busy || body.trim() === "") return;
     // Before any request, as entries: the card needs no network (#190).
-    if (flagsCrisis(body, CRISIS_KEYWORDS)) setCard(true);
+    if (check((list) => flagsDirect(body, list), lateCard)) setCard(true);
     // A shorter "Open it" can leave a heads-up on or before today: say so, never send it.
     if (!remindersValid(reminders, today, opensOn(today, months))) return setBadReminders(true);
     setBadReminders(false);
@@ -137,12 +146,13 @@ export function LettersEditor({
     setConfirm(null);
     if (result?.status !== "ok") return setFailed(true);
     setLetters((list) => list.map((l) => (l.id === letter.id ? { ...l, body: result.body, opened: true } : l)));
-    // Opened outside Today's card (which the server matched first): matched here, as at saving.
-    if (flagsCrisis(result.body, CRISIS_KEYWORDS)) {
+    // Matched as it's opened, as at saving.
+    const helpFirst = () => {
       // Help first: a leave question opened meanwhile makes way, in the same step, so the card gets the focus.
       setLeaving(null);
       setCard(true);
-    }
+    };
+    if (check((list) => flagsDirect(result.body, list), lateCard)) helpFirst();
   };
   const remove = async (letter: Letter) => {
     const result = await run(deleteLetter(letter.id));
@@ -262,12 +272,6 @@ export function LettersEditor({
             <li key={letter.id} data-testid="letter" data-locked={letter.opened ? undefined : ""} className="rounded-2xl border border-border bg-surface p-[16px]">
               {letter.opened ? (
                 <>
-                  {/* Matched each time it's shown, not only on the visit it was opened (the Reviewer's read, L1). */}
-                  {flagsCrisis(letter.body ?? "", CRISIS_KEYWORDS) && (
-                    <div className="mb-3">
-                      <GetHelpNow country={country} testId="letter-open-help" neutral />
-                    </div>
-                  )}
                   <p className="font-medium text-text">{t("cardLine", { date: date(letter.writtenOn) })}</p>
                   <p data-testid="letter-body" className="mt-2 whitespace-pre-wrap text-text [overflow-wrap:break-word]">
                     {letter.body}

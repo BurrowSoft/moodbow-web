@@ -37,6 +37,19 @@ describe("readable export (content/contracts/export-text.md)", () => {
     expect(second(base)[2]).toBe(`Account: ${base.account.email}`);
   });
 
+  it("goals and a day's check-ins: nothing of either, nothing in the text", () => {
+    const base = JSON.parse(fs.readFileSync(path.join(dir, "export_fixture.json"), "utf8"));
+    const day = { local_date: "2026-10-01", mood: 3, sleep_hours: null, sleep_quality: null, exercise_minutes: null, stress: null };
+    const doc = { format: "moodbow-export", format_version: 1, exported_at: base.exported_at, check_ins: [day] };
+    const plain = renderExportText(doc as never, t);
+    const one = { date: "2026-10-01", time: "08:10", mood: 3, tags: ["Work"] };
+    expect(renderExportText({ ...doc, year_goals: [], day_check_ins: [one] } as never, t)).toBe(plain);
+    const two = renderExportText({ ...doc, day_check_ins: [{ ...one, time: null, mood: 2, tags: [] }, one] } as never, t);
+    expect(two).toBe(plain.replace("Mood: Okay (3/5)", "Mood: Okay (3/5)\n  No time · Mood: Bad (2/5)\n  08:10 · Mood: Okay (3/5) · Tags: Work"));
+    const goals = renderExportText({ ...doc, year_goals: [{ text: "Read\nmore", year: 2027, created_on: "2026-12-26", reached_on: "2027-02-01", steps: [{ day: "2027-01-02", note: " " }, { day: "2027-01-03", note: "One\nbook" }] }] } as never, t);
+    expect(goals).toBe(`${plain}\nMy goals\n- Read more · 2027 · started 2026-12-26 · reached 2027-02-01\n  2027-01-02\n  2027-01-03 · One book\n`);
+  });
+
   it("only moodbow-export v1 is rendered", () => {
     expect(canRenderText({ format: "moodbow-export", format_version: 2 })).toBe(false);
     expect(canRenderText({ format: "other", format_version: 1 })).toBe(false);
@@ -76,6 +89,14 @@ describe("export file names (decision 107)", () => {
 describe("readable export: the 1.2 sections and Plus", () => {
   const base = () => ({ format: "moodbow-export", format_version: 1, exported_at: "2026-11-12T10:00:00Z", account: { email: "a@example.com" } });
   const render = (extra: Record<string, unknown>) => renderExportText({ ...base(), ...extra } as never, t);
+
+  it("entries: bold and italic words without their stars, and every line is there: lists, other stars, a heading with nothing under it", () => {
+    const body = "**What went well?**\n\n**What was hard?**\r\n- the *long* rain\n1. 2*3*4\n\n";
+    const entries = [{ id: "e1", entry_date: "2026-11-11", body, is_moment: false }];
+    expect(render({ entries })).toContain("Entries\n2026-11-11\nWhat went well?\n\nWhat was hard?\n- the long rain\n1. 2*3*4\n");
+    // A letter has no bold words: its stars are what was typed.
+    expect(render({ letters: [{ body: "**Dear** me", written_on: "2026-10-03", opens_on: "2026-11-03", opened_at: "2026-11-03T08:00:00Z" }] })).toContain("\n**Dear** me");
+  });
 
   it("things that help: one line each, a line break shown as a space", () => {
     expect(render({ things_that_help: [{ text: "Walk\nslowly" }, { text: "Tea\r\nnow" }] })).toContain("Things that help me\n- Walk slowly\n- Tea now");

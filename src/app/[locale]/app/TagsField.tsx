@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { addTag, TAG_RULES, type TagProblem } from "@/lib/journal/tags";
 
-// Tags on a check-in (UX, 11 Nov): the person's own words, up to 5 a day.
+// Tags on a check-in (UX, 11 Nov): the person's own words, up to 20 a day.
 // Typed (Enter or a comma adds it) or picked from their recent tags; each chip
 // has its own remove button. The rules are said before anything is sent.
 export function TagsField({ tags, recent, onChange }: { tags: string[]; recent: string[]; onChange: (tags: string[]) => void }) {

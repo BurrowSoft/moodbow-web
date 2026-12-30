@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useState, type MouseEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { ShortCodeLine } from "@/components/DialByHand";
@@ -25,14 +25,19 @@ import { countryName } from "@/lib/region/countries";
 // where: Bo only (UX, 2026-11-09): the country the server verified from the region token, where
 // the person is. Its numbers come first; when Me's country differs, both sets are named and Me's
 // follow below. A country with no numbers at all would head an empty set, so then Me's alone.
-export function SafetyCard({ country, onClose, neutral = false, where = null }: { country: string | null | undefined; onClose: () => void; neutral?: boolean; where?: string | null }) {
+// inline: in Bo's conversation, beside the message it's about (UX, 29 Dec): the same words and numbers as a part of the
+// page, not a dialog over it. It has nothing to close: the next message takes it away.
+type SafetyCardProps = { country: string | null | undefined; neutral?: boolean; where?: string | null } & ({ inline: true; onClose?: undefined } | { inline?: false; onClose: () => void });
+export function SafetyCard({ country, onClose, neutral = false, where = null, inline = false }: SafetyCardProps) {
   const t = useTranslations("safety");
   const tc = useTranslations("common");
+  const titleId = useId();
   // While it's open, no question comes over it and no landed save takes it away (lib/safety/helpCardShown).
-  useLayoutEffect(() => helpCardOpened(), []);
+  useLayoutEffect(() => (inline ? undefined : helpCardOpened()), [inline]);
   // Close, Escape and the plan's link: they closed it, so sign-in mustn't open it again. The same function as long as
   // onClose is: the dialog sets itself up again for a new one.
   const close = useCallback(() => {
+    if (!onClose) return;
     helpCardClosed();
     onClose();
   }, [onClose]);
@@ -104,54 +109,68 @@ export function SafetyCard({ country, onClose, neutral = false, where = null }: 
       )}
     </>
   );
-  return (
-    <Dialog title={t("safetyTitle")} body={t(neutral ? "safetyBodyNeutral" : "safetyBody")} onCancel={close} testId="safety-card" initialFocus="title" capText defaultColours>
-      <div className="w-full space-y-[max(6px,calc(28px-1rem))] text-left">
-        {fromRequest && (
-          <p data-testid="safety-request-country" className="font-medium text-text">
-            {fromRequest}
-          </p>
-        )}
-        {both && (
-          <h3 data-testid="safety-country" className="font-medium text-text">
-            {countryName(first, locale)}
-          </h3>
-        )}
-        {lines.helpline && helplineRow(lines.helpline, "safety-call-helpline", "safety-helpline-byhand")}
-        {lines.helpline?.hours && (
-          <p data-testid="safety-helpline-hours" className={small}>
-            {lines.helpline.hours}
-          </p>
-        )}
-        <p className="text-text">{t("safetyEmergency")}</p>
-        {lines.emergency && emergencyRow(lines.emergency, "safety-call-emergency", "safety-emergency-note")}
-        {/* Me's country's numbers, below where the person is (Bo, UX 2026-11-09). */}
-        {also && mine && (also.helpline || also.emergency) && (
-          <div data-testid="safety-also" className="space-y-[max(6px,calc(28px-1rem))] pt-[8px]">
-            <h3 data-testid="safety-also-country" className="font-medium text-text">
-              {countryName(mine, locale)}
-            </h3>
-            {also.helpline && helplineRow(also.helpline, "safety-also-call-helpline", "safety-also-helpline-byhand")}
-            {also.emergency && emergencyRow(also.emergency, "safety-also-call-emergency", "safety-also-emergency-note")}
-          </div>
-        )}
-        {/* Always, as a quiet link under the numbers (decision 135). */}
-        <p>
-          <a href={lines.directoryUrl} target="_blank" rel="noopener noreferrer" data-testid="safety-find-helpline" className={`${small} underline underline-offset-4`}>
-            {t("safetyFindHelpline")}
-            {" "}
-            <span className="sr-only">{tc("opensInNewTab")}</span>
-          </a>
+  const body = t(neutral ? "safetyBodyNeutral" : "safetyBody");
+  const content = (
+    <div className="w-full space-y-[max(6px,calc(28px-1rem))] text-left">
+      {fromRequest && (
+        <p data-testid="safety-request-country" className="font-medium text-text">
+          {fromRequest}
         </p>
-        {plan && (
-          <p>
-            <Link href="/app/me/safety-plan" data-testid="safety-plan-button" onClick={close} className={`${link} [font-size:min(1rem,max(10vw,32px))]`}>
-              {t("safetyPlanButton")}
-            </Link>
-          </p>
-        )}
-        <p className={small}>{t("safetyNotTherapy")}</p>
-      </div>
+      )}
+      {both && (
+        <h3 data-testid="safety-country" className="font-medium text-text">
+          {countryName(first, locale)}
+        </h3>
+      )}
+      {lines.helpline && helplineRow(lines.helpline, "safety-call-helpline", "safety-helpline-byhand")}
+      {lines.helpline?.hours && (
+        <p data-testid="safety-helpline-hours" className={small}>
+          {lines.helpline.hours}
+        </p>
+      )}
+      <p className="text-text">{t("safetyEmergency")}</p>
+      {lines.emergency && emergencyRow(lines.emergency, "safety-call-emergency", "safety-emergency-note")}
+      {/* Me's country's numbers, below where the person is (Bo, UX 2026-11-09). */}
+      {also && mine && (also.helpline || also.emergency) && (
+        <div data-testid="safety-also" className="space-y-[max(6px,calc(28px-1rem))] pt-[8px]">
+          <h3 data-testid="safety-also-country" className="font-medium text-text">
+            {countryName(mine, locale)}
+          </h3>
+          {also.helpline && helplineRow(also.helpline, "safety-also-call-helpline", "safety-also-helpline-byhand")}
+          {also.emergency && emergencyRow(also.emergency, "safety-also-call-emergency", "safety-also-emergency-note")}
+        </div>
+      )}
+      {/* Always, as a quiet link under the numbers (decision 135). */}
+      <p>
+        <a href={lines.directoryUrl} target="_blank" rel="noopener noreferrer" data-testid="safety-find-helpline" className={`${small} underline underline-offset-4`}>
+          {t("safetyFindHelpline")}
+          {" "}
+          <span className="sr-only">{tc("opensInNewTab")}</span>
+        </a>
+      </p>
+      {plan && (
+        <p>
+          <Link href="/app/me/safety-plan" data-testid="safety-plan-button" onClick={close} className={`${link} [font-size:min(1rem,max(10vw,32px))]`}>
+            {t("safetyPlanButton")}
+          </Link>
+        </p>
+      )}
+      <p className={small}>{t("safetyNotTherapy")}</p>
+    </div>
+  );
+  if (inline)
+    return (
+      <section aria-labelledby={titleId} data-testid="safety-card" data-default-colours="" className="self-stretch rounded-2xl border border-border bg-surface p-[max(8px,calc(32px-1rem))] leading-normal [font-size:min(1rem,max(8vw,16px))]">
+        <h2 id={titleId} className="font-medium leading-tight text-text [font-size:min(1.125rem,max(8vw,18px))]">
+          {t("safetyTitle")}
+        </h2>
+        <p className="mb-[max(6px,calc(28px-1rem))] mt-[max(4px,calc(24px-1rem))] text-muted">{body}</p>
+        {content}
+      </section>
+    );
+  return (
+    <Dialog title={t("safetyTitle")} body={body} onCancel={close} testId="safety-card" initialFocus="title" capText defaultColours>
+      {content}
       {/* Close is secondary (outline): the help above is what stands out
           (decision 206, the same as the app). */}
       <button type="button" data-testid="safety-close" className={`${dialogButton()} ${help}`} onClick={close}>
@@ -164,9 +183,9 @@ export function SafetyCard({ country, onClose, neutral = false, where = null }: 
 // The help button (meGetHelpNow, "Want to talk to someone?", decision 153).
 // Its tap is the one help event counted (cta_help_open, specs/analytics.md),
 // and only where the button is always there (counted, UX & PM + the Reviewer,
-// 17 Nov): one shown because of a crisis match or a hard week would tell, by its
-// page, that the match happened, so those never count. The card showing by
-// itself, and every helpline or call tap, never do.
+// 17 Nov): one beside an AI answer that names it would tell, by its page, what
+// the answer was about, so those never count. The card showing by itself, and
+// every helpline or call tap, never do.
 //
 // opens the card, at the top
 // of Me on its own and under a reflection that names it. A calm secondary
@@ -176,12 +195,12 @@ export function SafetyCard({ country, onClose, neutral = false, where = null }: 
 // country, so that page can show its numbers without reading the account. Its words stay whole: browser
 // hyphens split "par-ler" with room to spare (Web Tester). It stops growing at about 200 % on a narrow
 // screen, in em, so at the normal size it's the size of the text around it.
-// icon: Today's standing help button (UX & PM, 13 Nov; specs/1.2-features.md): a lifebuoy, named
-// and titled with the same words, opening the same card. Quiet (no colour of its own, no banner) and
-// 48 px in px, so large text never makes it push Write out of Today's header.
+// icon: the Welcome page's (UX & PM, 13 Nov): a lifebuoy, named and titled with the same words, opening
+// the same card. Quiet (no colour of its own, no banner) and 48 px in px, so large text never makes it
+// push the page's own content away.
 // reopen: sign-in's. The card was open when the session ended, so it opens again here by itself (UX, 25 Dec;
 // lib/safety/helpCardShown), with this button's neutral words whatever had opened it. Not counted: nobody tapped.
-export function GetHelpNow({ country, testId, className, neutral, icon, where, counted = false, reopen = false }: { country: string | null | undefined; testId: string; className?: string; neutral?: boolean; icon?: boolean; where?: string | null; counted?: boolean; reopen?: boolean }) {
+export function GetHelpNow({ country, testId, className, neutral, icon, counted = false, reopen = false }: { country: string | null | undefined; testId: string; className?: string; neutral?: boolean; icon?: boolean; counted?: boolean; reopen?: boolean }) {
   const count = counted ? "cta_help_open" : undefined;
   const t = useTranslations("me");
   const [open, setOpen] = useState(false);
@@ -220,7 +239,7 @@ export function GetHelpNow({ country, testId, className, neutral, icon, where, c
           {name}
         </Link>
       )}
-      {(open || asked) && <SafetyCard country={country} onClose={close} neutral={neutral} where={where} />}
+      {(open || asked) && <SafetyCard country={country} onClose={close} neutral={neutral} />}
     </>
   );
 }

@@ -2,6 +2,7 @@
 
 import { pageGate } from "@/lib/conditions";
 import { calendarMonth, type CalendarMonth } from "@/lib/journal/calendar";
+import { readEntriesWithPictures } from "@/lib/journal/pictures";
 import { isMonth, monthRange } from "@/lib/share/moodbow";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -27,10 +28,7 @@ export async function loadCalendarMonth(month: string): Promise<CalendarResult> 
   let withPictures = new Set<string>();
   if (pictures) {
     const ids = rows.map((r) => r.id).filter((id): id is string => typeof id === "string");
-    if (ids.length > 0) {
-      const read = await supabase.from("entry_pictures").select("entry_id").in("entry_id", ids);
-      if (!read.error) withPictures = new Set(((read.data ?? []) as { entry_id: string }[]).map((r) => r.entry_id));
-    }
+    withPictures = (await readEntriesWithPictures(supabase, ids)) ?? withPictures;
   }
   return {
     status: "ok",

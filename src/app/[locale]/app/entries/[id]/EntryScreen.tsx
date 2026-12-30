@@ -4,7 +4,7 @@ import { JOURNAL_HEADING } from "@/lib/ui/journalLayout";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { BackLink } from "@/components/BackLink";
-import { GetHelpNow } from "@/components/SafetyCard";
+import { EntryText } from "@/components/EntryText";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { useRouter } from "@/i18n/navigation";
 import type { CheckIn } from "@/lib/journal/checkIn";
@@ -14,6 +14,7 @@ import type { Entry } from "@/lib/journal/entry";
 import type { Origin } from "@/lib/journal/origin";
 import type { PlanState } from "@/lib/journal/aiPlan";
 import type { Reflection } from "@/lib/journal/reflect";
+import { oneLineEnd, placeInSaved } from "@/lib/journal/textMarks";
 import { dateLine } from "@/lib/journal/today";
 import { checkInChips } from "../../checkInChips";
 import { saveEntry } from "../actions";
@@ -73,8 +74,8 @@ type CaretDocument = {
   caretRangeFromPoint?: (x: number, y: number) => Range | null;
 };
 
-// Where in the entry's text a click landed, as an index into the body (the
-// text is rendered as-is, so the two match); the end when the browser can't say.
+// Where in the entry's drawn text a click landed (EntryText: the text without
+// its marks); the end when the browser can't say.
 function caretOffset(el: HTMLElement, x: number, y: number): number | "end" {
   const doc = document as unknown as CaretDocument;
   const position = doc.caretPositionFromPoint?.(x, y);
@@ -148,17 +149,19 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
   };
   const unstarDeleting = async () => {
     setDeletingPictures(true);
-    let left = pictures;
-    for (const p of pictures) {
+    // The ones on the page when "Delete them" was tapped; one that comes in after that stays.
+    const asked = pictures;
+    const gone = new Set<string>();
+    for (const p of asked) {
       // The session ended: the page goes to sign-in, and an open help card goes on there (the star and Delete, below, too).
       const result = await deletePicture(p.id).catch(keepHelpCard);
-      if (result?.status === "ok") left = left.filter((x) => x.id !== p.id);
+      if (result?.status === "ok") gone.add(p.id);
     }
-    setPictures(left);
+    setPictures((now) => now.filter((p) => !gone.has(p.id)));
     setDeletingPictures(false);
     setAskPictures(false);
-    // Every picture gone: unstarred. One that wouldn't go: still a moment, and it says so.
-    if (left.length === 0) await saveMoment();
+    // All of them gone: unstarred. One that wouldn't go: still a moment, and it says so.
+    if (gone.size === asked.length) await saveMoment();
     else setMomentFailed(true);
   };
   const saveMoment = async () => {
@@ -196,11 +199,14 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
   const { remove, failed: deleteFailed } = useDeleteEntry();
   const closeDelete = useCallback(() => setConfirmDelete(false), []);
 
+  // As in the editor's box: a click counts the letters.
+  const body = oneLineEnd(entry.body);
   const openAt = (e: React.MouseEvent<HTMLDivElement>) => {
     // The click ended a text selection: copying, not editing.
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed) return;
-    edit({ at: caretOffset(e.currentTarget, e.clientX, e.clientY) });
+    const at = caretOffset(e.currentTarget, e.clientX, e.clientY);
+    edit({ at: at === "end" ? at : placeInSaved(body, at) });
   };
 
   const chips = checkIn ? checkInChips(checkIn, tt, locale) : [];
@@ -211,8 +217,6 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
       <div className="flex flex-wrap items-center gap-1">
         {/* While editing, the editor's top row holds Back (with Save). */}
         {mode.kind === "view" && <BackLink href={from} label={backLabel} testId="nav-back" />}
-        {/* Help everywhere (audit batch H): beside Back. While editing, the editor's own shows. */}
-        {mode.kind === "view" && <GetHelpNow country={country} testId="entry-help" counted neutral icon />}
         {mode.kind === "view" && (
           <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1" data-testid="entry-actions">
             <button
@@ -340,7 +344,7 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
         onClick={openAt}
         className="-mx-[12px] cursor-text whitespace-pre-wrap rounded-2xl px-[12px] py-2 text-lg leading-relaxed text-text [overflow-wrap:anywhere] hover:bg-pill"
       >
-        {entry.body}
+        <EntryText text={body} />
       </div>
 
       {/* Pictures (035; board 20): under the text. Adding only on a moment, with Plus. */}
@@ -350,6 +354,7 @@ function Screen({ entry: initial, checkIn, from, backLabel, dateLocaleTag, uid, 
           pictures={pictures}
           onChange={setPictures}
           add={!entry.is_moment || picturesIn.plus === null ? "none" : picturesIn.plus ? "open" : "locked"}
+          counted={picturesIn.plus === true}
         />
       )}
       {/* Board 20: "Bring this back in" as a card under the entry's text (and its photos, when

@@ -30,7 +30,7 @@ describe("readable export with Routine", () => {
 
   it("the spec's keys are the web's en words", () => {
     const md = read("export-text.md").toString("utf8");
-    for (const [key, value] of Object.entries(messages.export).filter(([k]) => k.startsWith("exportRoutine"))) expect(md, key).toContain(`| ${key} | ${value} |`);
+    for (const [key, value] of Object.entries(messages.export).filter(([k]) => k.startsWith("exportRoutine"))) expect(md.includes(`| ${key} | ${value} |`) || md.includes(`| ${key} | ${value} (`), key).toBe(true);
   });
 
   it("a line break in a name shows as a space; never a mood", () => {

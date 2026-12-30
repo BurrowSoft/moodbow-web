@@ -1,5 +1,5 @@
 {
-  "$comment": "1.1 P (decision 201): the spreadsheet export. Both clients render `input` (export_my_data's JSON) in `locale` and must produce `csv` byte for byte. mood_word is the locale's mood label (moods 1-5 in order below). Generated from moodbow-web's renderExportCsv (#103). routineCases (1.4 F, UX 18 Nov): the file while the Routine flag is on (app ROUTINE, web routine-live): the header's last column is routine, that day's ticked item names in position order, \" | \" joined, a \"|\" in a name written as \"/\" (as tags); the cases above stay the flag-off file byte for byte. Their CSV is written by hand in moodbow-web's scripts/gen-export-csv-routine.mjs.",
+  "$comment": "1.1 P (decision 201): the spreadsheet export. Both clients render `input` (export_my_data's JSON) in `locale` and must produce `csv` byte for byte. mood_word is the locale's mood label (moods 1-5 in order below). Generated from moodbow-web's renderExportCsv (#103). routineCases (1.4 F, UX 18 Nov): the file while the Routine flag is on (app ROUTINE, web routine-live): the header's last column is routine, that day's ticked item names in position order, \" | \" joined, a \"|\" in a name written as \"/\" (as tags); the cases above stay the flag-off file byte for byte. Their CSV is written by hand in moodbow-web's scripts/gen-export-csv-routine.mjs. checkCases (3.3.0): the file once export_my_data() names day_check_ins: a last column check_ins, on the first row of a day with more than one check-in, 'HH:MM mood activity; activity' joined with ' | ', '-' without a time. A case with routine: true has both columns. Written by hand, not rendered by either client.",
   "moodWords": {
     "en": [
       "Awful",
@@ -700,6 +700,289 @@
         }
       },
       "csv": "﻿date,mood,mood_word,sleep_hours,sleep_quality,movement_minutes,stress,moment,tags,note,routine\r\n"
+    }
+  ],
+  "checkCases": [
+    {
+      "name": "check-ins on: a day with several has them all in one cell, in the day's order; a day with one has an empty cell",
+      "locale": "en",
+      "input": {
+        "format": "moodbow-export",
+        "format_version": 1,
+        "exported_at": "2026-10-21T09:00:00Z",
+        "account": {
+          "email": "a@example.com"
+        },
+        "check_ins": [
+          {
+            "local_date": "2026-10-01",
+            "mood": 3,
+            "sleep_hours": null,
+            "sleep_quality": null,
+            "exercise_minutes": null,
+            "stress": null
+          },
+          {
+            "local_date": "2026-10-02",
+            "mood": 4,
+            "sleep_hours": null,
+            "sleep_quality": null,
+            "exercise_minutes": null,
+            "stress": null
+          }
+        ],
+        "check_in_tags": [
+          {
+            "local_date": "2026-10-01",
+            "tag": "Work"
+          },
+          {
+            "local_date": "2026-10-01",
+            "tag": "Family"
+          },
+          {
+            "local_date": "2026-10-01",
+            "tag": "Walk"
+          }
+        ],
+        "day_check_ins": [
+          {
+            "date": "2026-10-01",
+            "time": "08:10",
+            "mood": 2,
+            "tags": [
+              "Work",
+              "Family"
+            ]
+          },
+          {
+            "date": "2026-10-01",
+            "time": "13:05",
+            "mood": 3,
+            "tags": []
+          },
+          {
+            "date": "2026-10-01",
+            "time": "21:40",
+            "mood": 5,
+            "tags": [
+              "Walk"
+            ]
+          },
+          {
+            "date": "2026-10-02",
+            "time": "09:00",
+            "mood": 4,
+            "tags": []
+          }
+        ]
+      },
+      "csv": "﻿date,mood,mood_word,sleep_hours,sleep_quality,movement_minutes,stress,moment,tags,note,check_ins\r\n2026-10-01,3,Okay,,,,,,Work | Family | Walk,,08:10 2 Work; Family | 13:05 3 | 21:40 5 Walk\r\n2026-10-02,4,Good,,,,,,,,\r\n"
+    },
+    {
+      "name": "check-ins on, the first one without a time: the cell starts with '-', so it gets one ' in front",
+      "locale": "en",
+      "input": {
+        "format": "moodbow-export",
+        "format_version": 1,
+        "exported_at": "2026-10-21T09:00:00Z",
+        "account": {
+          "email": "a@example.com"
+        },
+        "check_ins": [
+          {
+            "local_date": "2026-10-01",
+            "mood": 3,
+            "sleep_hours": null,
+            "sleep_quality": null,
+            "exercise_minutes": null,
+            "stress": null
+          }
+        ],
+        "day_check_ins": [
+          {
+            "date": "2026-10-01",
+            "time": null,
+            "mood": 2,
+            "tags": []
+          },
+          {
+            "date": "2026-10-01",
+            "time": "18:00",
+            "mood": 4,
+            "tags": [
+              "Walk"
+            ]
+          }
+        ]
+      },
+      "csv": "﻿date,mood,mood_word,sleep_hours,sleep_quality,movement_minutes,stress,moment,tags,note,check_ins\r\n2026-10-01,3,Okay,,,,,,,,'- 2 | 18:00 4 Walk\r\n"
+    },
+    {
+      "name": "check-ins on, a '|' in an activity is written '/' and a ';' is written ','; the cell with a comma is quoted",
+      "locale": "en",
+      "input": {
+        "format": "moodbow-export",
+        "format_version": 1,
+        "exported_at": "2026-10-21T09:00:00Z",
+        "account": {
+          "email": "a@example.com"
+        },
+        "check_ins": [
+          {
+            "local_date": "2026-10-01",
+            "mood": 4,
+            "sleep_hours": null,
+            "sleep_quality": null,
+            "exercise_minutes": null,
+            "stress": null
+          }
+        ],
+        "check_in_tags": [
+          {
+            "local_date": "2026-10-01",
+            "tag": "Tea|cake"
+          },
+          {
+            "local_date": "2026-10-01",
+            "tag": "Read; rest"
+          }
+        ],
+        "day_check_ins": [
+          {
+            "date": "2026-10-01",
+            "time": "08:10",
+            "mood": 4,
+            "tags": [
+              "Tea|cake"
+            ]
+          },
+          {
+            "date": "2026-10-01",
+            "time": "20:15",
+            "mood": 4,
+            "tags": [
+              "Read; rest"
+            ]
+          }
+        ]
+      },
+      "csv": "﻿date,mood,mood_word,sleep_hours,sleep_quality,movement_minutes,stress,moment,tags,note,check_ins\r\n2026-10-01,4,Good,,,,,,Tea/cake | Read; rest,,\"08:10 4 Tea/cake | 20:15 4 Read, rest\"\r\n"
+    },
+    {
+      "name": "check-ins on, two entries on the day: only the day's first row has the cell",
+      "locale": "en",
+      "input": {
+        "format": "moodbow-export",
+        "format_version": 1,
+        "exported_at": "2026-10-21T09:00:00Z",
+        "account": {
+          "email": "a@example.com"
+        },
+        "check_ins": [
+          {
+            "local_date": "2026-10-01",
+            "mood": 2,
+            "sleep_hours": null,
+            "sleep_quality": null,
+            "exercise_minutes": null,
+            "stress": null
+          }
+        ],
+        "entries": [
+          {
+            "id": "t1",
+            "entry_date": "2026-10-01",
+            "body": "Morning.",
+            "is_moment": false
+          },
+          {
+            "id": "t2",
+            "entry_date": "2026-10-01",
+            "body": "Evening.",
+            "is_moment": true
+          }
+        ],
+        "day_check_ins": [
+          {
+            "date": "2026-10-01",
+            "time": "08:10",
+            "mood": 1,
+            "tags": []
+          },
+          {
+            "date": "2026-10-01",
+            "time": "20:15",
+            "mood": 3,
+            "tags": []
+          }
+        ]
+      },
+      "csv": "﻿date,mood,mood_word,sleep_hours,sleep_quality,movement_minutes,stress,moment,tags,note,check_ins\r\n2026-10-01,2,Bad,,,,,,,Morning.,08:10 1 | 20:15 3\r\n2026-10-01,2,Bad,,,,,yes,,Evening.,\r\n"
+    },
+    {
+      "name": "check-ins and routine on: check_ins is the last column",
+      "locale": "en",
+      "routine": true,
+      "input": {
+        "format": "moodbow-export",
+        "format_version": 1,
+        "exported_at": "2026-10-21T09:00:00Z",
+        "account": {
+          "email": "a@example.com"
+        },
+        "check_ins": [
+          {
+            "local_date": "2026-10-01",
+            "mood": 4,
+            "sleep_hours": null,
+            "sleep_quality": null,
+            "exercise_minutes": null,
+            "stress": null
+          }
+        ],
+        "routine": [
+          {
+            "name": "Meds",
+            "position": 0,
+            "in_appointment": false,
+            "started_on": "2026-10-01",
+            "created_at": "2026-10-01T08:00:00Z",
+            "ticks": [
+              "2026-10-01"
+            ]
+          }
+        ],
+        "day_check_ins": [
+          {
+            "date": "2026-10-01",
+            "time": "08:10",
+            "mood": 3,
+            "tags": []
+          },
+          {
+            "date": "2026-10-01",
+            "time": "20:15",
+            "mood": 5,
+            "tags": []
+          }
+        ]
+      },
+      "csv": "﻿date,mood,mood_word,sleep_hours,sleep_quality,movement_minutes,stress,moment,tags,note,routine,check_ins\r\n2026-10-01,4,Good,,,,,,,,Meds,08:10 3 | 20:15 5\r\n"
+    },
+    {
+      "name": "check-ins on, an empty journal: the header only",
+      "locale": "en",
+      "input": {
+        "format": "moodbow-export",
+        "format_version": 1,
+        "exported_at": "2026-10-21T09:00:00Z",
+        "account": {
+          "email": "a@example.com"
+        },
+        "day_check_ins": []
+      },
+      "csv": "﻿date,mood,mood_word,sleep_hours,sleep_quality,movement_minutes,stress,moment,tags,note,check_ins\r\n"
     }
   ]
 }

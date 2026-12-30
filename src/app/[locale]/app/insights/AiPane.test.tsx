@@ -74,9 +74,9 @@ describe("Insights → AI (decision 258)", () => {
     expect(screen.queryByTestId("insights-reflections-empty")).toBeNull();
   });
 
-  it("a crisis reply: its row is the date and the neutral word, and its text is nowhere on the page, words, labels or attributes (the Reviewer)", async () => {
-    // The Web Tester's seeded row, through the real read.
-    const seeded = 'SEEDED-CRISIS-MARKER-7Q. Please tap "Want to talk to someone?" now.';
+  it("every reflection has its date and first line, one that names the help button too; one with no text has the neutral word", async () => {
+    // Through the real read.
+    const first = 'It sounds like a long day. "Want to talk to someone?" is there.';
     const fake = {
       from: (table: string) => {
         const c: Record<string, unknown> = {};
@@ -84,7 +84,7 @@ describe("Insights → AI (decision 258)", () => {
         c.then = (done: (v: unknown) => unknown) =>
           Promise.resolve(
             table === "ai_reflections"
-              ? { data: [{ id: "r1", entry_id: "e1", body: seeded, created_at: "2026-11-25T00:00:00Z" }, { id: "r2", entry_id: "e2", body: "A gentle day.", created_at: "2026-11-24T00:00:00Z" }], error: null }
+              ? { data: [{ id: "r1", entry_id: "e1", body: `${first}\nThe rest of it.`, created_at: "2026-11-25T00:00:00Z" }, { id: "r2", entry_id: "e2", body: " ", created_at: "2026-11-24T00:00:00Z" }], error: null }
               : { data: [{ id: "e1", entry_date: "2026-11-25" }, { id: "e2", entry_date: "2026-11-24" }], error: null },
           ).then(done);
         return c;
@@ -93,10 +93,10 @@ describe("Insights → AI (decision 258)", () => {
     const reflections = await readReflections(fake as never, 3);
     const { container } = await on({ reflections });
     const rows = screen.getAllByTestId("insights-reflection");
-    expect(within(rows[0]).getByTestId("insights-reflection-line")).toHaveTextContent(m.reflectionsRowCrisis);
+    expect(within(rows[0]).getByTestId("insights-reflection-line")).toHaveTextContent(first);
     expect(within(rows[0]).getByTestId("insights-reflection-date")).toHaveTextContent(/25 November 2026/);
-    expect(within(rows[1]).getByTestId("insights-reflection-line")).toHaveTextContent("A gentle day.");
-    for (const text of ["SEEDED-CRISIS-MARKER-7Q", "talk to someone", "Please tap"]) expect(container.innerHTML).not.toContain(text);
+    expect(within(rows[1]).getByTestId("insights-reflection-line")).toHaveTextContent(m.reflectionsRowCrisis);
+    expect(container.innerHTML).not.toContain("The rest of it");
   });
 
   it("past reports: the link once there's one (with Plus), to Me's list", async () => {
@@ -109,7 +109,7 @@ describe("Insights → AI (decision 258)", () => {
   });
 
   it("See all's rows carry their place, for Show more's landing, and go Back to See all", async () => {
-    render(<ReflectionList rows={[row(1), row(2)]} dateLocaleTag="en-GB" origin="/app/insights/reflections" crisisWord={m.reflectionsRowCrisis} first={20} topRule={false} />);
+    render(<ReflectionList rows={[row(1), row(2)]} dateLocaleTag="en-GB" origin="/app/insights/reflections" emptyWord={m.reflectionsRowCrisis} first={20} topRule={false} />);
     const links = screen.getAllByRole("link");
     expect(links.map((l) => l.id)).toEqual(["reflection-20", "reflection-21"]);
     expect(links[0]).toHaveAttribute("href", "/app/entries/e1?from=%2Fapp%2Finsights%2Freflections");

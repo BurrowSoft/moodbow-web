@@ -81,6 +81,21 @@ describe("PrintMonth (1.1 N)", () => {
     expect(screen.getAllByTestId("print-entry").every((p) => p.className.includes("[overflow-wrap:anywhere]"))).toBe(true);
   });
 
+  it("an entry's bold, italics and lists are drawn, never their stars", () => {
+    renderIt([{ date: "2026-10-03", checkIn: null, entries: [{ id: "a", body: "**Shop**\n- *milk*\n12. tea", isMoment: false }] }]);
+    const entry = screen.getByTestId("print-entry");
+    expect(entry.textContent).toBe("Shop\n- milk\n12. tea");
+    expect(entry.querySelector("strong")).toHaveTextContent("Shop");
+    // Each list line in a block of its own, which a page's end may cut (no inline block: it can't be cut).
+    expect([...entry.querySelectorAll("[data-testid=entry-list-line]")].map((l) => l.className)).toEqual(["block", "block"]);
+  });
+
+  it("a list is one on paper too, whatever its line ends were saved as", () => {
+    renderIt([{ date: "2026-10-03", checkIn: null, entries: [{ id: "a", body: "Shop\r- milk", isMoment: false }] }]);
+    expect(screen.getByTestId("entry-list-line")).toHaveTextContent("- milk");
+    expect(screen.getByTestId("print-entry").textContent).toBe("Shop\n- milk");
+  });
+
   it("a long day may run over a page break; its date, mood and values stay together, with its text (Web Tester P2)", () => {
     renderIt();
     const day = screen.getByTestId("print-day-2026-10-01");
@@ -103,12 +118,3 @@ describe("PrintMonth (1.1 N)", () => {
   });
 });
 
-describe("PrintMonth: help on screen", () => {
-  it("first, above the title and every day; hidden on paper", () => {
-    renderIt();
-    const help = screen.getByTestId("print-get-help");
-    expect(help.compareDocumentPosition(screen.getByTestId("print-day-2026-10-01")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(help.compareDocumentPosition(screen.getByTestId("print-button")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(help.closest('[class~="print:hidden"]')).not.toBeNull();
-  });
-});

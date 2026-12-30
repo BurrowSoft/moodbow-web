@@ -1,6 +1,5 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { GetHelpNow } from "@/components/SafetyCard";
 import { dateLine } from "@/lib/journal/today";
 import { JOURNAL_CARD, JOURNAL_HEADING } from "@/lib/ui/journalLayout";
 import { YEAR_MONTH, YEAR_MONTH_LABEL, YEAR_STRIP, YEAR_STRIP_BOX } from "@/lib/ui/largeText";
@@ -14,24 +13,19 @@ const PATTERN_TEXT = { patternSleep: "yourWeekPatternSleep", patternMovement: "y
 const H2 = "text-[22px] leading-tight font-semibold text-text focus:outline-none [overflow-wrap:anywhere]";
 
 // Your year in Moodbow (1.4 A): the screens from lib/journal/yearReview, server-rendered from the
-// person's own rows. Help is under every screen (counted: it's always there). A hard year's own
-// help sits in its line and is never counted, as it would tell which kind of year it was. The
-// share is the 1.1 J Year card alone (the person may add their own line; UX 18 Nov); offered when the card
+// person's own rows, the same for every kind of year. The share is the 1.1 J Year card alone (the
+// person may add their own line; UX 18 Nov); offered when the card
 // would draw (3 coloured months) and share cards are on. Plus people get a quiet way to the Plus
 // Year in review on the last screen; nobody gets an upsell here.
-export async function YearView({ review, country, dateLocaleTag, share, morePlus }: { review: YearReview; country: string | null | undefined; dateLocaleTag: string; share: boolean; morePlus: boolean }) {
+export async function YearView({ review, dateLocaleTag, share, morePlus }: { review: YearReview; dateLocaleTag: string; share: boolean; morePlus: boolean }) {
   const t = await getTranslations("year");
   const ti = await getTranslations("insights");
   const tt = await getTranslations("today");
-  const help = <GetHelpNow country={country} testId="year-help" counted neutral icon />;
 
   if (review.state === "notEnough") {
     return (
       <section className="space-y-6">
-        <header className="flex items-start gap-[12px]">
-          <h1 className={`${JOURNAL_HEADING} min-w-0 flex-1`}>{t("title")}</h1>
-          {help}
-        </header>
+        <h1 className={JOURNAL_HEADING}>{t("title")}</h1>
         <p data-testid="year-not-enough" className={`${JOURNAL_CARD} text-text`}>
           {t("notEnough", { year: review.year, count: review.days })}
         </p>
@@ -126,17 +120,6 @@ export async function YearView({ review, country, dateLocaleTag, share, morePlus
             <p className="mt-2 text-sm text-muted">{ti("yourWeekCaption")}</p>
           </>
         );
-      case "hard":
-        return (
-          <>
-            <h2 tabIndex={-1} className={H2}>{t("hardTitle")}</h2>
-            <p className="mt-2 text-text" data-testid="year-hard">{t("hardLine")}</p>
-            <div className="mt-3">
-              {/* An outline button, as on board 27b. */}
-              <GetHelpNow country={country} testId="year-hard-help" neutral className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full border-[1.5px] border-text px-[20px] text-center font-medium text-text hover:bg-pill [overflow-wrap:anywhere]" />
-            </div>
-          </>
-        );
       case "closing":
         return (
           <>
@@ -161,12 +144,9 @@ export async function YearView({ review, country, dateLocaleTag, share, morePlus
   ) : null;
   return (
     <section className="space-y-6">
-      <header className="flex items-start gap-[12px]">
-        <div className="min-w-0 flex-1">
-          <h1 className={JOURNAL_HEADING}>{t("title")}</h1>
-          <p className="mt-1 text-muted">{review.year}</p>
-        </div>
-        {help}
+      <header>
+        <h1 className={JOURNAL_HEADING}>{t("title")}</h1>
+        <p className="mt-1 text-muted">{review.year}</p>
       </header>
       <YearCarousel screens={screens} labels={{ previous: t("previous"), next: t("next"), region: t("title"), positions }} footer={footer} />
     </section>

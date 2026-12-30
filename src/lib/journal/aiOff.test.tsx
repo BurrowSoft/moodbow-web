@@ -34,7 +34,7 @@ const { BoConversation } = await import("@/app/[locale]/app/bo/BoConversation");
 const { BoConsent } = await import("@/app/[locale]/app/bo/BoConsent");
 
 const STATUS = { status: "ok", available: true, pictures: false, maxChars: 2000 };
-const REPLY = { status: "ok", reply: "A reply", showHelp: false, openCard: false, showNotice: false, conversationFull: false };
+const REPLY = { status: "ok", reply: "A reply", openCard: false, showNotice: false, conversationFull: false };
 const answered = (body: unknown) => ({ json: async () => body });
 const fetchMock = vi.fn();
 const offs = () => fetchMock.mock.calls.filter(([url]) => url === "/api/ai-off");
@@ -103,7 +103,7 @@ describe("AI off, while it's still being saved: nothing goes to the AI, and noth
 
   it("Bo: Send waits and the words stay; answered, they can go", async () => {
     turnOffAndLeave();
-    show(<BoConversation uid="u1" initial={[]} country="FR" />);
+    show(<BoConversation initial={[]} country="FR" />);
     await idle();
     const box = screen.getByTestId("bo-text");
     fireEvent.change(box, { target: { value: "Hello" } });

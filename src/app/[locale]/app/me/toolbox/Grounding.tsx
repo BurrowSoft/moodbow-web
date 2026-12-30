@@ -7,12 +7,10 @@ import { Link } from "@/i18n/navigation";
 import { bodyScanAt, GROUNDING } from "@/lib/journal/grounding";
 import { useUntilLoaded } from "@/lib/ui/untilLoaded";
 
-// Grounding (1.3, content/toolbox.json): pages of their own, not dialogs, so the help card opens
-// over them as it does anywhere (a dialog inside a dialog would fight over Escape and Tab). The
-// page puts Back and Get help now on top. Nothing typed, nothing saved, nothing sent: no analytics,
-// log or breadcrumb carries a step or a word (Ruling 7). No animation, so reduced motion changes
-// nothing; the body scan's clock still counts. Each is inert until its scripts run (useUntilLoaded),
-// so a tap before then isn't lost.
+// Grounding (1.3, content/toolbox.json): pages of their own, not dialogs. The page puts Back on top.
+// Nothing typed, nothing saved, nothing sent: no analytics, log or breadcrumb carries a step or a word
+// (Ruling 7). No animation, so reduced motion changes nothing; the body scan's clock still counts. Each
+// is inert until its scripts run (useUntilLoaded), so a tap before then isn't lost.
 const TOOLBOX = "/app/me/toolbox";
 // The words in focus stop growing at about 200 % on a narrow screen, as breathing's do.
 const BIG = "font-medium text-text leading-tight [font-size:min(1.125rem,max(10vw,32px))]";
@@ -24,7 +22,7 @@ const button = (primary = false) => `${dialogButton(primary).replace("min-h-11",
 function Close({ testId }: { testId: string }) {
   const t = useTranslations("toolbox");
   const line = useRef<HTMLParagraphElement>(null);
-  // A new screen starts at the top, so Back and the help are in view: at 300 % the last steps'
+  // A new screen starts at the top, so Back is in view: at 300 % the last steps'
   // Next sits below the fold, and the page was still scrolled when the close came (#299's journey).
   useEffect(() => {
     if (window.scrollY > 0) window.scrollTo(0, 0);

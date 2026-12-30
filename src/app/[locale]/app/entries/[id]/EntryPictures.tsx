@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Dialog, dialogButton } from "@/components/Dialog";
 import { Link } from "@/i18n/navigation";
 import { encodeForUpload } from "@/lib/journal/pictureEncode";
 import { PICTURES, type EntryPicture } from "@/lib/journal/pictures";
-import { keepHelpCard } from "@/lib/safety/helpCardShown";
+import { helpCardShown, keepHelpCard } from "@/lib/safety/helpCardShown";
 import type { PictureAddResult } from "@/app/api/pictures/route";
 import { PlusLock } from "../../PlusSheet";
 import { deletePicture } from "./pictureActions";
@@ -18,25 +18,59 @@ import { SAVE_WAIT_MS } from "@/lib/ui/withTimeout";
 // are). The pictures are the person's own photos, shown from signed URLs of at most 5 minutes with
 // plain <img> (never next/image). Never in AI, share cards or notifications.
 export type PictureAdd = "open" | "locked" | "none";
-type Failure = "failed" | "quota" | "generic" | "slow";
+type Failure = "failed" | "limit" | "quota" | "generic" | "slow";
 
-export function EntryPictures({ entryId, pictures, onChange, add }: { entryId: string; pictures: EntryPicture[]; onChange: (next: EntryPicture[]) => void; add: PictureAdd }) {
+// onChange gets the change, not the new list: a picture can be removed while others are on their way.
+// counted: says how many of the nine there are, from the first one on (with Plus).
+export function EntryPictures({ entryId, pictures, onChange, add, counted = false }: { entryId: string; pictures: EntryPicture[]; onChange: (change: (now: EntryPicture[]) => EntryPicture[]) => void; add: PictureAdd; counted?: boolean }) {
   const t = useTranslations("entry");
   const tt = useTranslations("today");
   const tp = useTranslations("plus");
   const input = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
+  // Which of the chosen pictures is on its way.
+  const [busy, setBusy] = useState<{ n: number; total: number } | null>(null);
   const [failure, setFailure] = useState<Failure | null>(null);
+  // More were chosen than fit: the first ones that do go up, and the limit is said.
+  const [tooMany, setTooMany] = useState(false);
   const [viewing, setViewing] = useState<number | null>(null);
-  const room = pictures.length < PICTURES.perEntry;
+  const room = PICTURES.perEntry - pictures.length;
 
-  const choose = async (file: File | undefined) => {
-    if (!file || busy) return;
-    setBusy(true);
+  // Leaving while pictures are on their way asks first: the ones still waiting would be lost.
+  const adding = busy !== null;
+  useEffect(() => {
+    if (!adding) return;
+    const onUnload = (e: BeforeUnloadEvent) => {
+      // Not with the help card open: Chrome takes a tap on one of its phone numbers for leaving the page, and would
+      // ask before calling (the entry editor does the same).
+      if (helpCardShown()) return;
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onUnload);
+    return () => window.removeEventListener("beforeunload", onUnload);
+  }, [adding]);
+
+  // One after the other: each is made smaller and sent before the next one is opened.
+  const choose = async (files: File[]) => {
+    if (files.length === 0 || busy) return;
+    const fit = files.slice(0, room);
     setFailure(null);
+    setTooMany(files.length > fit.length);
+    for (const [i, file] of fit.entries()) {
+      setBusy({ n: i + 1, total: fit.length });
+      const failed = await addOne(file);
+      if (failed) setFailure(failed);
+      // One that can't be used is left out and the others go on. After anything else the next one
+      // would meet the same.
+      if (failed && failed !== "failed") break;
+    }
+    setBusy(null);
+    if (input.current) input.current.value = "";
+  };
+  const addOne = async (file: File): Promise<Failure | null> => {
     try {
       const encoded = await encodeForUpload(file);
-      if (!encoded) return setFailure("failed");
+      if (!encoded) return "failed";
       const form = new FormData();
       form.set("entry", entryId);
       form.set("width", String(encoded.width));
@@ -46,23 +80,26 @@ export function EntryPictures({ entryId, pictures, onChange, add }: { entryId: s
       // A dead connection ends at SAVE_WAIT_MS as the generic error, never "adding" forever (audit B).
       const res = await fetch("/api/pictures", { method: "POST", body: form, signal: AbortSignal.timeout(SAVE_WAIT_MS) });
       const result = (await res.json().catch(() => null)) as PictureAddResult | null;
-      if (result?.status === "ok") onChange([...pictures, result.picture]);
-      else setFailure(result?.status === "error" && result.error === "picture_quota" ? "quota" : result?.status === "error" && result.error === "invalid" ? "failed" : "generic");
+      if (result?.status === "ok") {
+        const { picture } = result;
+        onChange((now) => [...now, picture]);
+        return null;
+      }
+      const known = { picture_quota: "quota", picture_limit: "limit", invalid: "failed" } as const;
+      return (result?.status === "error" && result.error in known && known[result.error as keyof typeof known]) || "generic";
     } catch (error) {
       // Stopped waiting (SAVE_WAIT_MS) or the connection dropped: the server may still finish, so
       // say so (audit B, UX) rather than call it a failure. Anything else: the generic line.
       const name = (error as { name?: string } | null)?.name;
-      setFailure(name === "TimeoutError" || name === "AbortError" ? "slow" : "generic");
-    } finally {
-      setBusy(false);
-      if (input.current) input.current.value = "";
+      return name === "TimeoutError" || name === "AbortError" ? "slow" : "generic";
     }
   };
   const remove = async (id: string) => {
     setFailure(null);
+    setTooMany(false);
     // The session ended: the page goes to sign-in, and an open help card goes on there.
     const result = await deletePicture(id).catch(keepHelpCard);
-    if (result?.status === "ok") onChange(pictures.filter((p) => p.id !== id));
+    if (result?.status === "ok") onChange((now) => now.filter((p) => p.id !== id));
     else setFailure("generic");
   };
 
@@ -96,15 +133,15 @@ export function EntryPictures({ entryId, pictures, onChange, add }: { entryId: s
             </button>
           </li>
         ))}
-        {room && add === "open" && (
+        {room > 0 && add === "open" && (
           <li>
-            <button type="button" disabled={busy} onClick={() => input.current?.click()} data-testid="entry-picture-add" aria-label={t("pictureAdd")} className={`${tile} flex items-center justify-center border-[1.5px] border-dashed border-border text-muted`}>
+            <button type="button" disabled={adding} onClick={() => input.current?.click()} data-testid="entry-picture-add" aria-label={room > 1 ? t("picturesChoose") : t("pictureAdd")} className={`${tile} flex items-center justify-center border-[1.5px] border-dashed border-border text-muted`}>
               <CameraPlus />
             </button>
-            <input ref={input} type="file" accept="image/*" hidden data-testid="entry-picture-input" onChange={(e) => void choose(e.target.files?.[0])} />
+            <input ref={input} type="file" accept="image/*" multiple={room > 1} hidden data-testid="entry-picture-input" onChange={(e) => void choose([...(e.target.files ?? [])])} />
           </li>
         )}
-        {room && add === "locked" && (
+        {room > 0 && add === "locked" && (
           <li>
             <Link href="/app/me/plus" data-testid="entry-picture-camera" data-locked="" aria-label={t("pictureAddLocked")} className={`${tile} flex flex-col items-center justify-center gap-1 border-[1.5px] border-dashed border-border text-muted`}>
               <CameraPlus />
@@ -113,12 +150,22 @@ export function EntryPictures({ entryId, pictures, onChange, add }: { entryId: s
           </li>
         )}
       </ul>
-      {busy && (
-        <p role="status" data-testid="entry-picture-busy" className="text-sm text-muted">
-          {t("pictureAdding")}
+      {counted && pictures.length > 0 && (
+        <p data-testid="entry-pictures-count" className="text-sm text-muted">
+          {t("picturesOf", { n: pictures.length })}
         </p>
       )}
-      {failure && (
+      {busy && (
+        <p role="status" data-testid="entry-picture-busy" className="text-sm text-muted">
+          {busy.total > 1 ? t("pictureAddingCount", { n: busy.n, total: busy.total }) : t("pictureAdding")}
+        </p>
+      )}
+      {(tooMany || failure === "limit") && (
+        <p role="alert" data-testid="entry-pictures-limit" className="text-sm font-medium text-accent">
+          {t("picturesUpTo")}
+        </p>
+      )}
+      {failure && failure !== "limit" && (
         <p role="alert" data-testid={failure === "quota" ? "entry-pictures-quota" : failure === "slow" ? "entry-picture-slow" : "entry-picture-error"} className="text-sm font-medium text-accent">
           {failure === "quota" ? t("pictureQuota") : failure === "failed" ? t("pictureFailed") : failure === "slow" ? t("pictureSlow") : tt("errGeneric")}
         </p>

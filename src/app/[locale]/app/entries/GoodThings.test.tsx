@@ -80,7 +80,7 @@ describe("Three good things", () => {
     expect(window.localStorage.getItem(KEY)).toBeNull();
   });
 
-  it("a flagged line: the same safety card as any entry, and it stays (Ruling 3)", async () => {
+  it("a flagged line: the same safety card as any entry, and the page goes on once it's closed", async () => {
     keywords = { version: 1, languages: { en: { match: "word", phrases: ["want to die"] } } };
     saveEntry.mockResolvedValue({ status: "saved", entry: saved("Three good things\n- Some days I want to die.") });
     renderGood();
@@ -90,7 +90,7 @@ describe("Three good things", () => {
     await waitFor(() => expect(screen.getByTestId("entry-save")).not.toHaveAttribute("aria-disabled"));
     expect(push).not.toHaveBeenCalled();
     fireEvent.click(screen.getByTestId("safety-close"));
-    await waitFor(() => expect(field(1)).toHaveFocus());
+    expect(push).toHaveBeenCalledTimes(1);
   });
 
   it("a failed save with a flagged line opens the card too, as any entry's", async () => {

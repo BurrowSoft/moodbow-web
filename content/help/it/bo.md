@@ -24,7 +24,7 @@ Nelle versioni più recenti dell'app:
 Bo è un'IA, non una persona né un terapeuta. Non serve a fare diagnosi né a dare consigli medici, e non può chiamare nessuno per te. Può sbagliare. Nessuno in Moodbow legge la tua conversazione. Se segnali una risposta, leggiamo quella risposta e la nota che aggiungi. Moodbow è per persone dai 18 anni in su, e lo stesso vale per Bo.
 
 **Se hai bisogno di qualcuno adesso**
-Tocca «Vuoi parlare con qualcuno?». Mostra servizi di ascolto e numeri di emergenza dove li abbiamo.{pending:bo_live} Sul web è sempre nella schermata di Bo.{/pending}{pending:app_bo_two} Nell'app è sempre in fondo a **Profilo**{pending:!app_two_two} e si apre anche dal salvagente in **Oggi**{/pending}.{/pending} Se sei in pericolo in questo momento, chiama subito il numero di emergenza del Paese in cui ti trovi (112 in Italia).
+Tocca «Vuoi parlare con qualcuno?». Mostra servizi di ascolto e numeri di emergenza dove li abbiamo.{pending:app_bo_two} Nell'app è sempre in fondo a **Profilo**{pending:!app_two_two} e si apre anche dal salvagente in **Oggi**{/pending}.{/pending} Se sei in pericolo in questo momento, chiama subito il numero di emergenza del Paese in cui ti trovi (112 in Italia).
 
 {pending:bo_tone_live}{pending:plus|app_plus}**Come parla Bo**
 Con Plus, Bo parla con il tono che scegli: caloroso, diretto o breve. Sceglilo in **Tono** nel menu in alto a destra nella chat, nelle versioni più recenti dell'app, oppure in **Profilo**. Quello che scegli in **Profilo** vale anche per le tue riflessioni, con o senza Plus, e per il tuo resoconto settimanale. Senza Plus, Bo parla sempre con un tono caloroso. Il tono non cambia mai l'aiuto che vedi.{/pending}{/pending}

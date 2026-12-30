@@ -1,5 +1,6 @@
 import { roundFor, value, type InsightRow, type Metric } from "@/lib/journal/insights";
 import { PATTERN_RULES } from "@/lib/journal/patterns";
+import { previewOfMarks } from "@/lib/journal/textMarks";
 import { LONG_RULES } from "./longRange";
 
 // Moodbow Plus: Year in review (decision 246; UX's copy, 11 Nov). One calendar
@@ -54,7 +55,7 @@ export function yearReview(
     moments: moments
       .filter((e) => e.entry_date.startsWith(`${year}-`) && e.body.trim())
       .sort((a, b) => (a.entry_date === b.entry_date ? a.id.localeCompare(b.id) : a.entry_date < b.entry_date ? -1 : 1))
-      .map((e) => ({ id: e.id, date: e.entry_date, opening: opening(e.body) })),
+      .map((e) => ({ id: e.id, date: e.entry_date, opening: opening(previewOfMarks(e.body)) })),
   };
 }
 

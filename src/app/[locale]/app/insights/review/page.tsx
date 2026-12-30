@@ -64,7 +64,6 @@ export default async function YearReviewPage({ params, searchParams }: PageProps
       years={years}
       soFar={year === me.today.slice(0, 4)}
       review={yearReview(year, (checkIns.data ?? []) as InsightRow[], entries.count ?? 0, (moments.data ?? []) as { id: string; entry_date: string; body: string }[])}
-      country={me.profile?.country}
       backLabel={ta("navBackTo", { screen: ta(insightsName(aiShown(me)).spoken) })}
       dateLocaleTag={tag}
     />

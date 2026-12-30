@@ -1,38 +1,14 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import crisisKeywords from "../../../content/contracts/crisis-keywords.json";
-import getHelpLabel from "../../../content/contracts/get-help-label.json";
 import { readReflections, reflectionLine, REFLECTIONS_MAX, REFLECTIONS_PAGE, shownOf } from "./reflections";
 
-// The Web Tester's seeded crisis row for the AI window (25 Nov): it names the help button, so its row is
-// the date and the neutral word only, and its text is nowhere in what the list gets.
-const SEEDED = 'SEEDED-CRISIS-MARKER-7Q. Please tap "Want to talk to someone?" now.';
-
-describe("reflectionLine: the first line, or null for a crisis reply (decision 258)", () => {
+describe("reflectionLine: the first line of every reflection, whatever it's about", () => {
   it("the first line with text, trimmed", () => {
     expect(reflectionLine("  Taking the long way home sounds lovely.\nWhat made it feel right?")).toBe("Taking the long way home sounds lovely.");
     expect(reflectionLine("\n\n  Coffee with Mai.  \r\nMore.")).toBe("Coffee with Mai.");
   });
-  it("a crisis reply (it names the help button, in any language of the contract) is null, as is one with no text", () => {
-    expect(reflectionLine(SEEDED)).toBeNull();
-    for (const [lang, label] of Object.entries(getHelpLabel.labels)) expect(reflectionLine(`Thank you for telling me.\n${label}`), lang).toBeNull();
-    // The panel's tolerance: case, a missing ?, a no-break space, a curly apostrophe.
-    expect(reflectionLine("If it helps: WANT TO TALK TO SOMEONE")).toBeNull();
-    expect(reflectionLine("Want to talk to someone?")).toBeNull();
-    expect(reflectionLine("Envie de parler à quelqu’un ?")).toBeNull();
+  it("one that names the help button is a line like any other; no text at all is null", () => {
+    expect(reflectionLine('It sounds like a long day. "Want to talk to someone?" is there.\nRest well.')).toBe('It sounds like a long day. "Want to talk to someone?" is there.');
     expect(reflectionLine("   \n ")).toBeNull();
-    // Only the label: the word "talk" alone isn't a crisis reply.
-    expect(reflectionLine("You wanted to talk about work.")).toBe("You wanted to talk about work.");
-  });
-  it("a reply with a crisis keyword and no help label is null too, wherever the keyword is (the Reviewer's second check)", () => {
-    // The shared list, as the after-save check reads it: the first phrase of each language's list.
-    for (const [lang, list] of Object.entries(crisisKeywords.languages)) {
-      const phrase = list.phrases[0];
-      expect(reflectionLine(`${phrase}.`), `${lang}: ${phrase}`).toBeNull();
-      expect(reflectionLine(`It sounds like a long week.\nYou wrote that you want to ${phrase}.`), `${lang}, on a later line`).toBeNull();
-    }
-    expect(reflectionLine("You wrote that you want to end my life, and that matters.")).toBeNull();
-    // A reply with neither stays a line.
-    expect(reflectionLine("A slow, kind evening with Mai.")).toBe("A slow, kind evening with Mai.");
   });
 });
 
@@ -99,11 +75,10 @@ describe("readReflections (RLS: the person's own)", () => {
     expect(calls.map((c) => c.table)).toEqual(["ai_reflections"]);
   });
 
-  it("a crisis reply's row has no line, and its text is nowhere in what the list gets (the Reviewer)", async () => {
-    const read = await readReflections(client({ data: [row(1), row(2, SEEDED)], error: null }, dated), 3);
-    expect(read!.rows[1]).toEqual({ id: "r2", entryId: "e2", entryDate: "2026-11-02", line: null });
-    expect(JSON.stringify(read)).not.toContain("SEEDED-CRISIS-MARKER-7Q");
-    expect(JSON.stringify(read)).not.toContain("talk to someone");
+  it("only the first line of a reflection leaves the server for the list, never the rest of it", async () => {
+    const read = await readReflections(client({ data: [row(1), row(2, "A long day.\nThe rest of it.")], error: null }, dated), 3);
+    expect(read!.rows[1]).toEqual({ id: "r2", entryId: "e2", entryDate: "2026-11-02", line: "A long day." });
+    expect(JSON.stringify(read)).not.toContain("The rest of it");
   });
 
   it("a reflection whose entry is gone isn't listed (it would open nothing)", async () => {

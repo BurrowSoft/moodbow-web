@@ -43,10 +43,8 @@ const FREE_LINES = new Set<MorePatternId>(["sleep", "movement", "stress"]);
 // tags: More patterns by tag (UX, 12 Nov), already chosen and ordered (lib/plus/tagPatterns), at
 // most 5; each tag shown as written, as plain text.
 // lifts: What lifts me (1.3), already chosen and ordered (lib/plus/whatLiftsMe), at most 3; null when
-// tags are off or couldn't be read (nothing shown, never a guess). It shows the person's own words,
-// so the quiet Get help now sits beside its title (the ruling, the 11 Nov rule).
-// country: kept for callers; the section no longer opens the help card itself (audit batch H).
-export function MorePatternsCard({ patterns, window, tags = [], lifts = null }: { patterns: MorePattern[]; window: MoreWindow; tags?: TagPattern[]; lifts?: Lift[] | null; country?: string | null }) {
+// tags are off or couldn't be read (nothing shown, never a guess).
+export function MorePatternsCard({ patterns, window, tags = [], lifts = null }: { patterns: MorePattern[]; window: MoreWindow; tags?: TagPattern[]; lifts?: Lift[] | null }) {
   const t = useTranslations("plus");
   const ti = useTranslations("insights");
   const number = new Intl.NumberFormat(useLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -74,8 +72,6 @@ export function MorePatternsCard({ patterns, window, tags = [], lifts = null }: 
     ) : null;
   const liftList = lifts ? (
     <section aria-labelledby="lifts-title" data-testid="insights-lifts" className="mt-4">
-      {/* No help control of its own (audit batch H, UX): What lifts me is a section of Insights,
-          whose one lifebuoy sits by the page's title. */}
       <h3 id="lifts-title" className="min-w-0 text-sm font-medium text-text">
         {t("liftsTitle")}
       </h3>

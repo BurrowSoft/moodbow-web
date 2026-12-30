@@ -15,8 +15,6 @@ Es erscheint, sobald du in dem Jahr an mindestens 30 Tagen eingecheckt hast.
 - **Was dir hilft:** ein paar deiner eigenen Dinge, die helfen, in deiner Reihenfolge, und die Tags, die du an guten Tagen oft benutzt hast.
 - **Ein Zusammenhang,** wenn einer heraussticht, etwa „An Tagen mit mehr Schlaf war deine Stimmung besser.“ Das zeigt vielleicht, was oft zusammen auftritt, aber nicht, was was auslöst.
 
-Wenn niedrige Stimmungen einen großen Teil deines Jahres ausgemacht haben, werden die Ansichten zu Momenten, zu dem, was hilft, und zum Zusammenhang durch eine einzige Zeile ersetzt, **„Dieses Jahr hat dir viel abverlangt. Du warst trotzdem immer wieder da.“**
-
 Es wird mit festen Regeln aus deinen Check-ins berechnet, ohne KI, und nichts Neues wird gespeichert. Es liest nie, was du schreibst.
 
 **Dein Jahr teilen** erstellt ein Bild mit den Farben deines Jahres, der Zahl der Tage, an denen du da warst, und dem Jahr. Deine Einträge, Tags, Momente und Daten sind nie darauf; du kannst eine eigene Zeile hinzufügen, wenn du magst. Es wird nur geteilt, wenn du es willst, über die Teilen-Optionen deines Handys oder Browsers.{/pending}

@@ -2,6 +2,7 @@
 
 import { pageGate } from "@/lib/conditions";
 import { searchTerm, snippet, SEARCH_MAX_RESULTS, type Snippet } from "@/lib/journal/search";
+import { withoutMarks } from "@/lib/journal/textMarks";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 // Search your journal (1.1 L): entry text, the user's own rows (RLS), newest
@@ -48,10 +49,12 @@ export async function searchEntries(raw: string): Promise<SearchResult> {
   }
   const hits: SearchHit[] = [];
   for (const r of shown) {
-    const s = snippet(r.body, q);
+    // As the database reads it: without the marks for bold and italics.
+    const text = withoutMarks(r.body);
+    const s = snippet(text, q);
     // The database matched it; if the snippet can't place it (a Unicode case
     // fold), show the entry's opening instead of dropping it.
-    hits.push({ id: r.id, date: r.entry_date, isMoment: r.is_moment, mood: moodOf.get(r.entry_date) ?? null, snippet: s ?? { before: "", match: "", after: r.body.replace(/\s+/g, " ").slice(0, 80) } });
+    hits.push({ id: r.id, date: r.entry_date, isMoment: r.is_moment, mood: moodOf.get(r.entry_date) ?? null, snippet: s ?? { before: "", match: "", after: text.replace(/\s+/g, " ").slice(0, 80) } });
   }
   const tagDays = [...tagged].map(([date, tags]) => ({ date, mood: moodOf.get(date) ?? null, tags }));
   return { status: "ok", hits, more: rows.length > SEARCH_MAX_RESULTS, ...(tagged.size ? { tagDays } : {}) };

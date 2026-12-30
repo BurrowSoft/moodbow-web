@@ -18,7 +18,7 @@ vi.mock("./actions", () => ({
   setRoutineInAppointment: (...a: unknown[]) => optIn(...a),
 }));
 const flags = { crisis: false };
-vi.mock("@/lib/safety/crisis", () => ({ flagsCrisis: () => flags.crisis }));
+vi.mock("@/lib/safety/crisis", () => ({ flagsDirect: () => flags.crisis }));
 const helpCard = vi.fn((_props: { onClose: () => void }) => <div data-testid="safety-card" />);
 vi.mock("@/components/SafetyCard", () => ({ SafetyCard: (props: { onClose: () => void }) => helpCard(props) }));
 const { RoutineEditor } = await import("./RoutineEditor");

@@ -48,6 +48,12 @@ describe("planImport: the Daylio sample", () => {
     expect(plan.range).toEqual({ first: "2026-10-14", last: "2026-10-19" });
   });
 
+  it("of a day's 21 activities the first 20 become its tags", () => {
+    const names = Array.from({ length: 21 }, (_, i) => `act ${i + 1}`);
+    const day = ok(daylio([`2026-10-19,x,x,8:15 pm,good,${names.join(" | ")},,`]), { tags: true }).days;
+    expect(day).toEqual([{ date: "2026-10-19", mood: 4, tags: names.slice(0, 20) }]);
+  });
+
   it("a level given for the custom mood (H2) gives that day its mood", () => {
     expect(ok(sample, { customMoods: { sleepy: 3 } }).days).toContainEqual({ date: "2026-10-15", mood: 3 });
   });

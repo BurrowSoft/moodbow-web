@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { GetHelpNow } from "@/components/SafetyCard";
 import { groupOpen, LIBRARY, libraryPrompt, libraryText, readPlace, savePlace, type LibraryGroup } from "@/lib/journal/promptLibrary";
 
 const GROUP_LABELS = { noticing: "libraryNoticing", gratitude: "libraryGratitude", "hard-days": "libraryHardDays", relationships: "libraryRelationships", ahead: "libraryAhead" } as const;
@@ -10,15 +9,13 @@ const CAPPED = "max-sm:[font-size:min(1rem,max(10vw,32px))]";
 const LINK = "min-h-11 font-medium text-accent underline underline-offset-4";
 
 // "Need a prompt?" beside the day's prompt, above the entry (the editor shows this only where
-// the day's prompt shows: never on a crisis-flagged day; it folds away while someone writes,
-// board 31b). Its groups in list order; Hard days is free and has Get help now under its line.
+// the day's prompt shows; it folds away while someone writes, board 31b). Its groups in list
+// order; Hard days is free and has a line of its own.
 // Plus never appears while writing (UX, 12 Nov): no lock or sheet here, so without Plus (or with
 // Plus unreadable) only the free group is listed, and with Plus all five. The rest are found on
 // the Plus screen and in Help. "Use this" puts the prompt above the box, as the day's prompt is;
-// nothing is written into the entry. A Hard days prompt goes with its help: the editor shows Get
-// help now under it, before and while writing (UX, 25 Nov), as this library did under its line.
-export type ChosenPrompt = { text: string; help: boolean };
-export function PromptLibrary({ uid, country, hasPlus, onUse }: { uid: string; country: string | null | undefined; hasPlus: boolean; onUse: (prompt: ChosenPrompt) => void }) {
+// nothing is written into the entry.
+export function PromptLibrary({ uid, hasPlus, onUse }: { uid: string; hasPlus: boolean; onUse: (prompt: string) => void }) {
   const t = useTranslations("entry");
   const language = useLocale();
   const [open, setOpen] = useState(false);
@@ -51,8 +48,8 @@ export function PromptLibrary({ uid, country, hasPlus, onUse }: { uid: string; c
   };
   // Not a dialog, but Escape closes it, as people expect.
   const escape = (e: KeyboardEvent) => {
-    // Only from inside the library's own DOM: Get help now's card or dialog (a portal, whose
-    // events still bubble here through React) closes itself, not the library.
+    // Only from inside the library's own DOM: a dialog (a portal, whose events still bubble here
+    // through React) closes itself, not the library.
     if (e.key !== "Escape" || e.defaultPrevented || !e.currentTarget.contains(e.target as Node)) return;
     e.preventDefault();
     focusNext.current = "entry-library-open";
@@ -67,7 +64,7 @@ export function PromptLibrary({ uid, country, hasPlus, onUse }: { uid: string; c
   };
   const use = () => {
     if (!group) return;
-    onUse({ text: libraryText(libraryPrompt(group, place), language), help: group.help });
+    onUse(libraryText(libraryPrompt(group, place), language));
     // The next one is where they'll start next time.
     savePlace(uid, group.id, (place + 1) % group.prompts.length);
     // Where they'll write.
@@ -91,13 +88,10 @@ export function PromptLibrary({ uid, country, hasPlus, onUse }: { uid: string; c
         <h2 id="entry-library-group" className="font-medium text-text">
           {t(GROUP_LABELS[group.id])}
         </h2>
-        {group.help && (
-          <>
-            <p data-testid="entry-library-intro" className="text-muted">
-              {t("libraryHardDaysIntro")}
-            </p>
-            <GetHelpNow country={country} testId="entry-library-help" neutral />
-          </>
+        {group.id === "hard-days" && (
+          <p data-testid="entry-library-intro" className="text-muted">
+            {t("libraryHardDaysIntro")}
+          </p>
         )}
         {/* The site's ring skips tabindex="-1" targets (#51), but here the prompt is where a keyboard
             user lands after choosing a group, so it shows the same ring (UX, 12 Nov): keyboard only. */}

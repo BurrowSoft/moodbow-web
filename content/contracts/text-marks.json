@@ -1,0 +1,2691 @@
+{
+  "version": 1,
+  "about": "Light marks in an ENTRY's text (3.3.0): **bold**, *italic*, \"- \" and \"1. \" lines, saved in the same text column. Entries only: not letters, Routine names or the chat. Read by the app, the website, the server functions and SQL; a change here changes all four.",
+  "rules": {
+    "lines": "The text is split at \\n; a mark never goes over a line break. \\r counts as a space and stays where it is.",
+    "space": "Tab, \\r, space, U+00A0, U+2000 to U+200A, U+202F, U+205F, U+3000, and the beginning and end of a line. Nothing else (U+200B and U+2060 are not spaces).",
+    "digit": "0 to 9 and the Thai digits U+0E50 to U+0E59.",
+    "runs": "Stars that stand together are one run. 1 = italics, 2 = bold, 3 = bold and italics, 4 or more = plain text. Bold and italics are independent: they may touch, nest or overlap.",
+    "letter": "Letters and digits of writing that puts spaces between words, with their separate accents: [0-9A-Za-zU+00AAU+00B5U+00BAU+00C0-U+00D6U+00D8-U+00F6U+00F8-U+02AFU+0300-U+037DU+037F-U+0386U+0388-U+052FU+0531-U+0556U+0561-U+0587U+0591-U+05BDU+05D0-U+05EAU+0610-U+061AU+0620-U+0669U+066E-U+06D3U+06D5-U+06FFU+0900-U+0963U+0966-U+0DF3U+10A0-U+10FAU+10FC-U+11FFU+1E00-U+1FBCU+1FC2-U+1FFCU+3131-U+318EU+AC00-U+D7A3]. Not in it: Thai, Lao, Khmer, Burmese, Chinese, Japanese, emoji, brackets, quotation marks, hyphens, apostrophes.",
+    "insideWord": "A run of any length with a letter (as above) on BOTH sides is plain text. One such neighbor is no obstacle: a Thai character, a hyphen or a bracket on the other side is enough.",
+    "single": "A run of exactly one star between two digits, Thai digits too, is plain text.",
+    "order": "Go through a line's runs from left to right. For each kind in the run: if that kind is open and no space comes before the run, the run closes it. Otherwise, if no space follows the run, the run opens that kind, and an earlier opening of the same kind becomes plain text. Otherwise it is plain text. What is still open at the end of the line is plain text.",
+    "leftover": "When only a part of a run is a mark, the plain stars stand after what the run closes and before what it opens.",
+    "lists": "A line that begins with \"- \", or with 1 to 3 digits 0 to 9, a full stop and a space, and has something other than spaces after it, is a list line. Nothing may stand before it. A number is shown as it was typed, never counted again. Marks inside the line are read after the dash or number.",
+    "plain": "Text without marks: the stars that are marks are gone, everything else stays, also \"- \" and \"1. \". For search, snippets, first lines, AI texts and word checks. A word check reads both forms, the saved text and this one.",
+    "heading": "A text line that has something other than spaces in it, all of it bold.",
+    "preview": "Text without marks, but a heading is left out, with the empty lines after it, when the next line with something in it is a heading too. The last heading always stays. Only then cut.",
+    "cut": "240 characters (code points, as left() in Postgres). An app or page that counts characters as people see them may, as long as it cuts after the marks are gone.",
+    "write": "Per line: spaces at the edges of a marked part stay outside. An edge between two letters (rule \"letter\") moves out to the edge of the word, for bold and italics alike; the person sees it at once. An italic edge between two Thai digits moves out to the edge of the number, unless bold has an edge at the same place. If a line's saved form wouldn't give back the same words (it has stars of the person's own), that line is saved as typed, without its marks: a mark may be lost there, a word never. An entry nobody changed is never written again.",
+    "noStar": "A text without \"*\" has no marks and no headings: the text without marks and the preview are the text itself, with no reading at all. Take this short way first, above all in SQL: search goes over every entry of a person.",
+    "roundTrip": "Every text read and written again is the same, character for character. Every text without a star of its own, marked anywhere, comes back with the same words and, after the rule \"write\", the same marks. With stars of its own: apart from stars no character is lost, added or moved."
+  },
+  "cases": [
+    {
+      "name": "no marks at all",
+      "raw": "A quiet day.",
+      "plain": "A quiet day.",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "A quiet day."
+            }
+          ]
+        }
+      ],
+      "preview240": "A quiet day."
+    },
+    {
+      "name": "empty text",
+      "raw": "",
+      "plain": "",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": []
+        }
+      ],
+      "preview240": ""
+    },
+    {
+      "name": "bold",
+      "raw": "I am **happy** today",
+      "plain": "I am happy today",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "I am "
+            },
+            {
+              "t": "happy",
+              "b": true
+            },
+            {
+              "t": " today"
+            }
+          ]
+        }
+      ],
+      "preview240": "I am happy today"
+    },
+    {
+      "name": "italics",
+      "raw": "I am *happy* today",
+      "plain": "I am happy today",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "I am "
+            },
+            {
+              "t": "happy",
+              "i": true
+            },
+            {
+              "t": " today"
+            }
+          ]
+        }
+      ],
+      "preview240": "I am happy today"
+    },
+    {
+      "name": "bold before a comma and a full stop",
+      "raw": "**Happy**, and *calm*.",
+      "plain": "Happy, and calm.",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Happy",
+              "b": true
+            },
+            {
+              "t": ", and "
+            },
+            {
+              "t": "calm",
+              "i": true
+            },
+            {
+              "t": "."
+            }
+          ]
+        }
+      ],
+      "preview240": "Happy, and calm."
+    },
+    {
+      "name": "bold over several words",
+      "raw": "a **very good day** here",
+      "plain": "a very good day here",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a "
+            },
+            {
+              "t": "very good day",
+              "b": true
+            },
+            {
+              "t": " here"
+            }
+          ]
+        }
+      ],
+      "preview240": "a very good day here"
+    },
+    {
+      "name": "bold and italics on the same words",
+      "raw": "a ***good*** day",
+      "plain": "a good day",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a "
+            },
+            {
+              "t": "good",
+              "b": true,
+              "i": true
+            },
+            {
+              "t": " day"
+            }
+          ]
+        }
+      ],
+      "preview240": "a good day"
+    },
+    {
+      "name": "italics inside bold",
+      "raw": "**a *good* day**",
+      "plain": "a good day",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a ",
+              "b": true
+            },
+            {
+              "t": "good",
+              "b": true,
+              "i": true
+            },
+            {
+              "t": " day",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "preview240": "a good day"
+    },
+    {
+      "name": "bold inside italics",
+      "raw": "*a **good** day*",
+      "plain": "a good day",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a ",
+              "i": true
+            },
+            {
+              "t": "good",
+              "b": true,
+              "i": true
+            },
+            {
+              "t": " day",
+              "i": true
+            }
+          ]
+        }
+      ],
+      "preview240": "a good day"
+    },
+    {
+      "name": "both end together",
+      "raw": "**a good *day***",
+      "plain": "a good day",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a good ",
+              "b": true
+            },
+            {
+              "t": "day",
+              "b": true,
+              "i": true
+            }
+          ]
+        }
+      ],
+      "preview240": "a good day"
+    },
+    {
+      "name": "both begin together, italics end first",
+      "raw": "***a* good day**",
+      "plain": "a good day",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a",
+              "b": true,
+              "i": true
+            },
+            {
+              "t": " good day",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "preview240": "a good day"
+    },
+    {
+      "name": "bold and italics overlap",
+      "raw": "**one *two** three*",
+      "plain": "one two three",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "one ",
+              "b": true
+            },
+            {
+              "t": "two",
+              "b": true,
+              "i": true
+            },
+            {
+              "t": " three",
+              "i": true
+            }
+          ]
+        }
+      ],
+      "preview240": "one two three"
+    },
+    {
+      "name": "bold touching italics",
+      "raw": "**Sun!***Light*",
+      "plain": "Sun!Light",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Sun!",
+              "b": true
+            },
+            {
+              "t": "Light",
+              "i": true
+            }
+          ]
+        }
+      ],
+      "preview240": "Sun!Light"
+    },
+    {
+      "name": "italics touching bold",
+      "raw": "*Sun!***Light**",
+      "plain": "Sun!Light",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Sun!",
+              "i": true
+            },
+            {
+              "t": "Light",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "preview240": "Sun!Light"
+    },
+    {
+      "name": "half of a word with a hyphen",
+      "raw": "well-**known** *well*-known",
+      "plain": "well-known well-known",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "well-"
+            },
+            {
+              "t": "known",
+              "b": true
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "well",
+              "i": true
+            },
+            {
+              "t": "-known"
+            }
+          ]
+        }
+      ],
+      "preview240": "well-known well-known"
+    },
+    {
+      "name": "up to an apostrophe",
+      "raw": "**don**'t, *l*\u2019amour",
+      "plain": "don't, l\u2019amour",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "don",
+              "b": true
+            },
+            {
+              "t": "'t, "
+            },
+            {
+              "t": "l",
+              "i": true
+            },
+            {
+              "t": "\u2019amour"
+            }
+          ]
+        }
+      ],
+      "preview240": "don't, l\u2019amour"
+    },
+    {
+      "name": "after a bracket",
+      "raw": "(**yes**) (*no*)",
+      "plain": "(yes) (no)",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "("
+            },
+            {
+              "t": "yes",
+              "b": true
+            },
+            {
+              "t": ") ("
+            },
+            {
+              "t": "no",
+              "i": true
+            },
+            {
+              "t": ")"
+            }
+          ]
+        }
+      ],
+      "preview240": "(yes) (no)"
+    },
+    {
+      "name": "after quotation marks",
+      "raw": "\"**yes**\" \u201C*no*\u201D \u00AB**si**\u00BB",
+      "plain": "\"yes\" \u201Cno\u201D \u00ABsi\u00BB",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\""
+            },
+            {
+              "t": "yes",
+              "b": true
+            },
+            {
+              "t": "\" \u201C"
+            },
+            {
+              "t": "no",
+              "i": true
+            },
+            {
+              "t": "\u201D \u00AB"
+            },
+            {
+              "t": "si",
+              "b": true
+            },
+            {
+              "t": "\u00BB"
+            }
+          ]
+        }
+      ],
+      "preview240": "\"yes\" \u201Cno\u201D \u00ABsi\u00BB"
+    },
+    {
+      "name": "quotation marks inside bold",
+      "raw": "**\u201Cyes\u201D**",
+      "plain": "\u201Cyes\u201D",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\u201Cyes\u201D",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "preview240": "\u201Cyes\u201D"
+    },
+    {
+      "name": "Thai, bold in the middle of a line without spaces",
+      "raw": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49**\u0E14\u0E35**\u0E21\u0E32\u0E01",
+      "plain": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49\u0E14\u0E35\u0E21\u0E32\u0E01",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49"
+            },
+            {
+              "t": "\u0E14\u0E35",
+              "b": true
+            },
+            {
+              "t": "\u0E21\u0E32\u0E01"
+            }
+          ]
+        }
+      ],
+      "preview240": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49\u0E14\u0E35\u0E21\u0E32\u0E01"
+    },
+    {
+      "name": "Thai, italics in the middle of a line without spaces",
+      "raw": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49*\u0E14\u0E35*\u0E21\u0E32\u0E01",
+      "plain": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49\u0E14\u0E35\u0E21\u0E32\u0E01",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49"
+            },
+            {
+              "t": "\u0E14\u0E35",
+              "i": true
+            },
+            {
+              "t": "\u0E21\u0E32\u0E01"
+            }
+          ]
+        }
+      ],
+      "preview240": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49\u0E14\u0E35\u0E21\u0E32\u0E01"
+    },
+    {
+      "name": "Thai, bold touching italics",
+      "raw": "**\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49***\u0E14\u0E35*\u0E21\u0E32\u0E01",
+      "plain": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49\u0E14\u0E35\u0E21\u0E32\u0E01",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49",
+              "b": true
+            },
+            {
+              "t": "\u0E14\u0E35",
+              "i": true
+            },
+            {
+              "t": "\u0E21\u0E32\u0E01"
+            }
+          ]
+        }
+      ],
+      "preview240": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49\u0E14\u0E35\u0E21\u0E32\u0E01"
+    },
+    {
+      "name": "Thai beside a Latin word",
+      "raw": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49**wow**\u0E14\u0E35",
+      "plain": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49wow\u0E14\u0E35",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49"
+            },
+            {
+              "t": "wow",
+              "b": true
+            },
+            {
+              "t": "\u0E14\u0E35"
+            }
+          ]
+        }
+      ],
+      "preview240": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49wow\u0E14\u0E35"
+    },
+    {
+      "name": "a Latin word beside Thai",
+      "raw": "wow**\u0E14\u0E35**wow *\u0E21\u0E32\u0E01*wow",
+      "plain": "wow\u0E14\u0E35wow \u0E21\u0E32\u0E01wow",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "wow"
+            },
+            {
+              "t": "\u0E14\u0E35",
+              "b": true
+            },
+            {
+              "t": "wow "
+            },
+            {
+              "t": "\u0E21\u0E32\u0E01",
+              "i": true
+            },
+            {
+              "t": "wow"
+            }
+          ]
+        }
+      ],
+      "preview240": "wow\u0E14\u0E35wow \u0E21\u0E32\u0E01wow"
+    },
+    {
+      "name": "a digit beside Thai",
+      "raw": "5**\u0E14\u0E35**5 \u0E27\u0E31\u0E19\u0E19\u0E35\u0E49*5*\u0E21\u0E32\u0E01",
+      "plain": "5\u0E14\u0E355 \u0E27\u0E31\u0E19\u0E19\u0E35\u0E495\u0E21\u0E32\u0E01",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "5"
+            },
+            {
+              "t": "\u0E14\u0E35",
+              "b": true
+            },
+            {
+              "t": "5 \u0E27\u0E31\u0E19\u0E19\u0E35\u0E49"
+            },
+            {
+              "t": "5",
+              "i": true
+            },
+            {
+              "t": "\u0E21\u0E32\u0E01"
+            }
+          ]
+        }
+      ],
+      "preview240": "5\u0E14\u0E355 \u0E27\u0E31\u0E19\u0E19\u0E35\u0E495\u0E21\u0E32\u0E01"
+    },
+    {
+      "name": "Chinese inside a line",
+      "raw": "\u4ECA\u5929**\u5F88**\u597D",
+      "plain": "\u4ECA\u5929\u5F88\u597D",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\u4ECA\u5929"
+            },
+            {
+              "t": "\u5F88",
+              "b": true
+            },
+            {
+              "t": "\u597D"
+            }
+          ]
+        }
+      ],
+      "preview240": "\u4ECA\u5929\u5F88\u597D"
+    },
+    {
+      "name": "a Cyrillic word",
+      "raw": "**\u043F\u0440\u0438\u0432\u0435\u0442** \u043F\u0440*\u0438\u0432*\u0435\u0442",
+      "plain": "\u043F\u0440\u0438\u0432\u0435\u0442 \u043F\u0440*\u0438\u0432*\u0435\u0442",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\u043F\u0440\u0438\u0432\u0435\u0442",
+              "b": true
+            },
+            {
+              "t": " \u043F\u0440*\u0438\u0432*\u0435\u0442"
+            }
+          ]
+        }
+      ],
+      "preview240": "\u043F\u0440\u0438\u0432\u0435\u0442 \u043F\u0440*\u0438\u0432*\u0435\u0442"
+    },
+    {
+      "name": "Thai digits with single stars",
+      "raw": "\u0E52*\u0E53*\u0E54",
+      "plain": "\u0E52*\u0E53*\u0E54",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\u0E52*\u0E53*\u0E54"
+            }
+          ]
+        }
+      ],
+      "preview240": "\u0E52*\u0E53*\u0E54"
+    },
+    {
+      "name": "Vietnamese",
+      "raw": "**h\u00F4m nay r\u1EA5t vui** *vui*",
+      "plain": "h\u00F4m nay r\u1EA5t vui vui",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "h\u00F4m nay r\u1EA5t vui",
+              "b": true
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "vui",
+              "i": true
+            }
+          ]
+        }
+      ],
+      "preview240": "h\u00F4m nay r\u1EA5t vui vui"
+    },
+    {
+      "name": "Vietnamese, letters with separate accents",
+      "raw": "ra\u0302\u0301t **vui ra\u0302\u0301t** vui",
+      "plain": "ra\u0302\u0301t vui ra\u0302\u0301t vui",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "ra\u0302\u0301t "
+            },
+            {
+              "t": "vui ra\u0302\u0301t",
+              "b": true
+            },
+            {
+              "t": " vui"
+            }
+          ]
+        }
+      ],
+      "preview240": "ra\u0302\u0301t vui ra\u0302\u0301t vui"
+    },
+    {
+      "name": "emoji inside and beside bold",
+      "raw": "\uD83C\uDF1E**\uD83C\uDF1E sun**\uD83C\uDF1E",
+      "plain": "\uD83C\uDF1E\uD83C\uDF1E sun\uD83C\uDF1E",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\uD83C\uDF1E"
+            },
+            {
+              "t": "\uD83C\uDF1E sun",
+              "b": true
+            },
+            {
+              "t": "\uD83C\uDF1E"
+            }
+          ]
+        }
+      ],
+      "preview240": "\uD83C\uDF1E\uD83C\uDF1E sun\uD83C\uDF1E"
+    },
+    {
+      "name": "an emoji made of several, in italics",
+      "raw": "*\uD83D\uDC69\u200D\uD83D\uDC67* us",
+      "plain": "\uD83D\uDC69\u200D\uD83D\uDC67 us",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\uD83D\uDC69\u200D\uD83D\uDC67",
+              "i": true
+            },
+            {
+              "t": " us"
+            }
+          ]
+        }
+      ],
+      "preview240": "\uD83D\uDC69\u200D\uD83D\uDC67 us"
+    },
+    {
+      "name": "2*3*4",
+      "raw": "2*3*4",
+      "plain": "2*3*4",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "2*3*4"
+            }
+          ]
+        }
+      ],
+      "preview240": "2*3*4"
+    },
+    {
+      "name": "2*3*4 inside bold",
+      "raw": "**2*3*4**",
+      "plain": "2*3*4",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "2*3*4",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "preview240": "2*3*4"
+    },
+    {
+      "name": "2 * 3 * 4",
+      "raw": "2 * 3 * 4",
+      "plain": "2 * 3 * 4",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "2 * 3 * 4"
+            }
+          ]
+        }
+      ],
+      "preview240": "2 * 3 * 4"
+    },
+    {
+      "name": "a number, then italics",
+      "raw": "3 *4* 5",
+      "plain": "3 4 5",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "3 "
+            },
+            {
+              "t": "4",
+              "i": true
+            },
+            {
+              "t": " 5"
+            }
+          ]
+        }
+      ],
+      "preview240": "3 4 5"
+    },
+    {
+      "name": "* note",
+      "raw": "* note",
+      "plain": "* note",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "* note"
+            }
+          ]
+        }
+      ],
+      "preview240": "* note"
+    },
+    {
+      "name": "* note, twice",
+      "raw": "* one\n* two",
+      "plain": "* one\n* two",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "* one"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "* two"
+            }
+          ]
+        }
+      ],
+      "preview240": "* one\n* two"
+    },
+    {
+      "name": "** alone",
+      "raw": "**",
+      "plain": "**",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "**"
+            }
+          ]
+        }
+      ],
+      "preview240": "**"
+    },
+    {
+      "name": "one star alone",
+      "raw": "*",
+      "plain": "*",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "*"
+            }
+          ]
+        }
+      ],
+      "preview240": "*"
+    },
+    {
+      "name": "stars with nothing between",
+      "raw": "****",
+      "plain": "****",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "****"
+            }
+          ]
+        }
+      ],
+      "preview240": "****"
+    },
+    {
+      "name": "a line of stars",
+      "raw": "*****",
+      "plain": "*****",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "*****"
+            }
+          ]
+        }
+      ],
+      "preview240": "*****"
+    },
+    {
+      "name": "four stars before a word",
+      "raw": "****word****",
+      "plain": "****word****",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "****word****"
+            }
+          ]
+        }
+      ],
+      "preview240": "****word****"
+    },
+    {
+      "name": "** never closed",
+      "raw": "**word",
+      "plain": "**word",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "**word"
+            }
+          ]
+        }
+      ],
+      "preview240": "**word"
+    },
+    {
+      "name": "** closing only",
+      "raw": "word**",
+      "plain": "word**",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "word**"
+            }
+          ]
+        }
+      ],
+      "preview240": "word**"
+    },
+    {
+      "name": "a space after the opening mark",
+      "raw": "** word**",
+      "plain": "** word**",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "** word**"
+            }
+          ]
+        }
+      ],
+      "preview240": "** word**"
+    },
+    {
+      "name": "a space before the closing mark",
+      "raw": "**word **",
+      "plain": "**word **",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "**word **"
+            }
+          ]
+        }
+      ],
+      "preview240": "**word **"
+    },
+    {
+      "name": "a space that is not a normal one",
+      "raw": "**\u00A0word**",
+      "plain": "**\u00A0word**",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "**\u00A0word**"
+            }
+          ]
+        }
+      ],
+      "preview240": "**\u00A0word**"
+    },
+    {
+      "name": "stars rating",
+      "raw": "4* hotel",
+      "plain": "4* hotel",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "4* hotel"
+            }
+          ]
+        }
+      ],
+      "preview240": "4* hotel"
+    },
+    {
+      "name": "a footnote",
+      "raw": "Great day*\n*almost",
+      "plain": "Great day*\n*almost",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Great day*"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "*almost"
+            }
+          ]
+        }
+      ],
+      "preview240": "Great day*\n*almost"
+    },
+    {
+      "name": "the nearest opening counts",
+      "raw": "**one **two**",
+      "plain": "**one two",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "**one "
+            },
+            {
+              "t": "two",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "preview240": "**one two"
+    },
+    {
+      "name": "one star too many after bold",
+      "raw": "**wow***",
+      "plain": "wow*",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "wow",
+              "b": true
+            },
+            {
+              "t": "*"
+            }
+          ]
+        }
+      ],
+      "preview240": "wow*"
+    },
+    {
+      "name": "one star too many before bold",
+      "raw": "***wow**",
+      "plain": "*wow",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "*"
+            },
+            {
+              "t": "wow",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "preview240": "*wow"
+    },
+    {
+      "name": "bold with a star inside",
+      "raw": "**a * b**",
+      "plain": "a * b",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a * b",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "preview240": "a * b"
+    },
+    {
+      "name": "a mark never goes over a line break",
+      "raw": "**one\ntwo**",
+      "plain": "**one\ntwo**",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "**one"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "two**"
+            }
+          ]
+        }
+      ],
+      "preview240": "**one\ntwo**"
+    },
+    {
+      "name": "inside a word: bold",
+      "raw": "un**believ**able",
+      "plain": "un**believ**able",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "un**believ**able"
+            }
+          ]
+        }
+      ],
+      "preview240": "un**believ**able"
+    },
+    {
+      "name": "inside a word: italics",
+      "raw": "sun*flower*s",
+      "plain": "sun*flower*s",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "sun*flower*s"
+            }
+          ]
+        }
+      ],
+      "preview240": "sun*flower*s"
+    },
+    {
+      "name": "inside a word: three stars",
+      "raw": "**sun***light*",
+      "plain": "**sun***light*",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "**sun***light*"
+            }
+          ]
+        }
+      ],
+      "preview240": "**sun***light*"
+    },
+    {
+      "name": "inside a word: letters with accents",
+      "raw": "caf**\u00E9**s Stra*\u00DF*e \u0111**\u01B0\u1EE3**c",
+      "plain": "caf**\u00E9**s Stra*\u00DF*e \u0111**\u01B0\u1EE3**c",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "caf**\u00E9**s Stra*\u00DF*e \u0111**\u01B0\u1EE3**c"
+            }
+          ]
+        }
+      ],
+      "preview240": "caf**\u00E9**s Stra*\u00DF*e \u0111**\u01B0\u1EE3**c"
+    },
+    {
+      "name": "inside a word: separate accents",
+      "raw": "ra\u0302\u0301*t* ra\u0302**\u0301t**",
+      "plain": "ra\u0302\u0301*t* ra\u0302**\u0301t**",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "ra\u0302\u0301*t* ra\u0302**\u0301t**"
+            }
+          ]
+        }
+      ],
+      "preview240": "ra\u0302\u0301*t* ra\u0302**\u0301t**"
+    },
+    {
+      "name": "f*ck",
+      "raw": "f*ck",
+      "plain": "f*ck",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "f*ck"
+            }
+          ]
+        }
+      ],
+      "preview240": "f*ck"
+    },
+    {
+      "name": "f*ck, twice",
+      "raw": "f*ck, f*ck",
+      "plain": "f*ck, f*ck",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "f*ck, f*ck"
+            }
+          ]
+        }
+      ],
+      "preview240": "f*ck, f*ck"
+    },
+    {
+      "name": "sh**t",
+      "raw": "sh**t",
+      "plain": "sh**t",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "sh**t"
+            }
+          ]
+        }
+      ],
+      "preview240": "sh**t"
+    },
+    {
+      "name": "sh**t, twice",
+      "raw": "sh**t and sh**t",
+      "plain": "sh**t and sh**t",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "sh**t and sh**t"
+            }
+          ]
+        }
+      ],
+      "preview240": "sh**t and sh**t"
+    },
+    {
+      "name": "d*mn, d*mn",
+      "raw": "d*mn, d*mn",
+      "plain": "d*mn, d*mn",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "d*mn, d*mn"
+            }
+          ]
+        }
+      ],
+      "preview240": "d*mn, d*mn"
+    },
+    {
+      "name": "d*mn, alone",
+      "raw": "d*mn",
+      "plain": "d*mn",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "d*mn"
+            }
+          ]
+        }
+      ],
+      "preview240": "d*mn"
+    },
+    {
+      "name": "f***",
+      "raw": "f***",
+      "plain": "f***",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "f***"
+            }
+          ]
+        }
+      ],
+      "preview240": "f***"
+    },
+    {
+      "name": "f***, twice",
+      "raw": "f*** and f***!",
+      "plain": "f*** and f***!",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "f*** and f***!"
+            }
+          ]
+        }
+      ],
+      "preview240": "f*** and f***!"
+    },
+    {
+      "name": "s*** happens",
+      "raw": "s*** happens",
+      "plain": "s*** happens",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "s*** happens"
+            }
+          ]
+        }
+      ],
+      "preview240": "s*** happens"
+    },
+    {
+      "name": "sh*t in bold",
+      "raw": "**sh*t** day",
+      "plain": "sh*t day",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "sh*t",
+              "b": true
+            },
+            {
+              "t": " day"
+            }
+          ]
+        }
+      ],
+      "preview240": "sh*t day"
+    },
+    {
+      "name": "a list",
+      "raw": "- milk\n- bread",
+      "plain": "- milk\n- bread",
+      "lines": [
+        {
+          "kind": "bullet",
+          "pieces": [
+            {
+              "t": "milk"
+            }
+          ]
+        },
+        {
+          "kind": "bullet",
+          "pieces": [
+            {
+              "t": "bread"
+            }
+          ]
+        }
+      ],
+      "preview240": "- milk\n- bread"
+    },
+    {
+      "name": "a list after an empty line",
+      "raw": "Today:\n\n- milk\n- **bread**",
+      "plain": "Today:\n\n- milk\n- bread",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Today:"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": []
+        },
+        {
+          "kind": "bullet",
+          "pieces": [
+            {
+              "t": "milk"
+            }
+          ]
+        },
+        {
+          "kind": "bullet",
+          "pieces": [
+            {
+              "t": "bread",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "preview240": "Today:\n\n- milk\n- bread"
+    },
+    {
+      "name": "a list straight after a line",
+      "raw": "Today:\n- milk",
+      "plain": "Today:\n- milk",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Today:"
+            }
+          ]
+        },
+        {
+          "kind": "bullet",
+          "pieces": [
+            {
+              "t": "milk"
+            }
+          ]
+        }
+      ],
+      "preview240": "Today:\n- milk"
+    },
+    {
+      "name": "own numbers stay",
+      "raw": "3. three\n1. one\n07. seven",
+      "plain": "3. three\n1. one\n07. seven",
+      "lines": [
+        {
+          "kind": "number",
+          "number": "3",
+          "pieces": [
+            {
+              "t": "three"
+            }
+          ]
+        },
+        {
+          "kind": "number",
+          "number": "1",
+          "pieces": [
+            {
+              "t": "one"
+            }
+          ]
+        },
+        {
+          "kind": "number",
+          "number": "07",
+          "pieces": [
+            {
+              "t": "seven"
+            }
+          ]
+        }
+      ],
+      "preview240": "3. three\n1. one\n07. seven"
+    },
+    {
+      "name": "a number with bold",
+      "raw": "1. **Walk** first",
+      "plain": "1. Walk first",
+      "lines": [
+        {
+          "kind": "number",
+          "number": "1",
+          "pieces": [
+            {
+              "t": "Walk",
+              "b": true
+            },
+            {
+              "t": " first"
+            }
+          ]
+        }
+      ],
+      "preview240": "1. Walk first"
+    },
+    {
+      "name": "a year is no number",
+      "raw": "2026. What a year",
+      "plain": "2026. What a year",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "2026. What a year"
+            }
+          ]
+        }
+      ],
+      "preview240": "2026. What a year"
+    },
+    {
+      "name": "1.5 is no number",
+      "raw": "1.5 km",
+      "plain": "1.5 km",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "1.5 km"
+            }
+          ]
+        }
+      ],
+      "preview240": "1.5 km"
+    },
+    {
+      "name": "a dash without a space",
+      "raw": "-5 degrees",
+      "plain": "-5 degrees",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "-5 degrees"
+            }
+          ]
+        }
+      ],
+      "preview240": "-5 degrees"
+    },
+    {
+      "name": "a dash with nothing after it",
+      "raw": "- \n-",
+      "plain": "- \n-",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "- "
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "-"
+            }
+          ]
+        }
+      ],
+      "preview240": "- \n-"
+    },
+    {
+      "name": "a dash further in",
+      "raw": "  - milk",
+      "plain": "  - milk",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "  - milk"
+            }
+          ]
+        }
+      ],
+      "preview240": "  - milk"
+    },
+    {
+      "name": "Three good things",
+      "raw": "Three good things\n- Sun\n- A call\n- Tea",
+      "plain": "Three good things\n- Sun\n- A call\n- Tea",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Three good things"
+            }
+          ]
+        },
+        {
+          "kind": "bullet",
+          "pieces": [
+            {
+              "t": "Sun"
+            }
+          ]
+        },
+        {
+          "kind": "bullet",
+          "pieces": [
+            {
+              "t": "A call"
+            }
+          ]
+        },
+        {
+          "kind": "bullet",
+          "pieces": [
+            {
+              "t": "Tea"
+            }
+          ]
+        }
+      ],
+      "preview240": "Three good things\n- Sun\n- A call\n- Tea"
+    },
+    {
+      "name": "old line ends",
+      "raw": "**one**\r\n- two\r\n",
+      "plain": "one\r\n- two\r\n",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "one",
+              "b": true
+            },
+            {
+              "t": "\r"
+            }
+          ]
+        },
+        {
+          "kind": "bullet",
+          "pieces": [
+            {
+              "t": "two\r"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": []
+        }
+      ],
+      "preview240": "one\r\n- two\r\n"
+    },
+    {
+      "name": "a heading with text",
+      "raw": "**Morning**\nCoffee.",
+      "plain": "Morning\nCoffee.",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Morning",
+              "b": true
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Coffee."
+            }
+          ]
+        }
+      ],
+      "preview240": "Morning\nCoffee."
+    },
+    {
+      "name": "a heading with nothing under it",
+      "raw": "**Morning**\n\n**Evening**\nTea.",
+      "plain": "Morning\n\nEvening\nTea.",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Morning",
+              "b": true
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": []
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Evening",
+              "b": true
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Tea."
+            }
+          ]
+        }
+      ],
+      "preview240": "Evening\nTea."
+    },
+    {
+      "name": "the last heading empty: it stays",
+      "raw": "**Morning**\nCoffee.\n\n**Evening**\n",
+      "plain": "Morning\nCoffee.\n\nEvening\n",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Morning",
+              "b": true
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Coffee."
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": []
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Evening",
+              "b": true
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": []
+        }
+      ],
+      "preview240": "Morning\nCoffee.\n\nEvening\n"
+    },
+    {
+      "name": "only headings: the last one stays",
+      "raw": "**Morning**\n\n**Evening**",
+      "plain": "Morning\n\nEvening",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Morning",
+              "b": true
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": []
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Evening",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "preview240": "Evening"
+    },
+    {
+      "name": "a last line in bold stays",
+      "raw": "Long day.\n**I'm proud**",
+      "plain": "Long day.\nI'm proud",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Long day."
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "I'm proud",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "preview240": "Long day.\nI'm proud"
+    },
+    {
+      "name": "one bold line is the whole text",
+      "raw": "**I did it!**",
+      "plain": "I did it!",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "I did it!",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "preview240": "I did it!"
+    },
+    {
+      "name": "a heading over a list",
+      "raw": "**Good things**\n- Sun",
+      "plain": "Good things\n- Sun",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Good things",
+              "b": true
+            }
+          ]
+        },
+        {
+          "kind": "bullet",
+          "pieces": [
+            {
+              "t": "Sun"
+            }
+          ]
+        }
+      ],
+      "preview240": "Good things\n- Sun"
+    },
+    {
+      "name": "a line that is only partly bold is no heading",
+      "raw": "**Morning** was slow\n\n**Evening**\nTea.",
+      "plain": "Morning was slow\n\nEvening\nTea.",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Morning",
+              "b": true
+            },
+            {
+              "t": " was slow"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": []
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Evening",
+              "b": true
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Tea."
+            }
+          ]
+        }
+      ],
+      "preview240": "Morning was slow\n\nEvening\nTea."
+    },
+    {
+      "name": "bold across the cut",
+      "raw": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa **bold** end",
+      "plain": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bold end",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "
+            },
+            {
+              "t": "bold",
+              "b": true
+            },
+            {
+              "t": " end"
+            }
+          ]
+        }
+      ],
+      "preview240": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bol"
+    },
+    {
+      "name": "the marks don't count towards 240",
+      "raw": "**aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa** *aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa*",
+      "plain": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "b": true
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "i": true
+            }
+          ]
+        }
+      ],
+      "preview240": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "name": "the closing mark lies after character 240 of the saved text",
+      "raw": "**aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa** b",
+      "plain": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa b",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "b": true
+            },
+            {
+              "t": " b"
+            }
+          ]
+        }
+      ],
+      "preview240": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "
+    },
+    {
+      "name": "an emoji is one character at the cut",
+      "raw": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa**\uD83C\uDF1E\uD83C\uDF1E**z",
+      "plain": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\uD83C\uDF1E\uD83C\uDF1Ez",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "t": "\uD83C\uDF1E\uD83C\uDF1E",
+              "b": true
+            },
+            {
+              "t": "z"
+            }
+          ]
+        }
+      ],
+      "preview240": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\uD83C\uDF1E\uD83C\uDF1E"
+    },
+    {
+      "name": "an empty heading first, then the cut",
+      "raw": "**Morning**\n\n**Evening**\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plain": "Morning\n\nEvening\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "lines": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Morning",
+              "b": true
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": []
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Evening",
+              "b": true
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        }
+      ],
+      "preview240": "Evening\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "writeCases": [
+    {
+      "name": "spaces at the edges stay outside",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a"
+            },
+            {
+              "t": " good ",
+              "b": true
+            },
+            {
+              "t": "day"
+            }
+          ]
+        }
+      ],
+      "raw": "a **good** day"
+    },
+    {
+      "name": "only spaces marked: nothing",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a"
+            },
+            {
+              "t": " ",
+              "b": true
+            },
+            {
+              "t": "b"
+            }
+          ]
+        }
+      ],
+      "raw": "a b"
+    },
+    {
+      "name": "two pieces side by side",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "Sun!",
+              "b": true
+            },
+            {
+              "t": "Light",
+              "i": true
+            }
+          ]
+        }
+      ],
+      "raw": "**Sun!***Light*"
+    },
+    {
+      "name": "bold and italics in one word: both on the whole word",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "sun",
+              "b": true
+            },
+            {
+              "t": "light",
+              "i": true
+            },
+            {
+              "t": " x"
+            }
+          ]
+        }
+      ],
+      "raw": "***sunlight*** x"
+    },
+    {
+      "name": "bold ends at a space, italics begin after it",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "one ",
+              "b": true
+            },
+            {
+              "t": "two",
+              "i": true
+            }
+          ]
+        }
+      ],
+      "raw": "**one** *two*"
+    },
+    {
+      "name": "marked over two lines",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "one",
+              "b": true
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "two",
+              "b": true
+            },
+            {
+              "t": " three"
+            }
+          ]
+        }
+      ],
+      "raw": "**one**\n**two** three"
+    },
+    {
+      "name": "half of a word: the whole word",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "so "
+            },
+            {
+              "t": "happ",
+              "b": true
+            },
+            {
+              "t": "y now"
+            }
+          ]
+        }
+      ],
+      "raw": "so **happy** now"
+    },
+    {
+      "name": "the middle of a word, italics",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "un"
+            },
+            {
+              "t": "believ",
+              "i": true
+            },
+            {
+              "t": "able"
+            }
+          ]
+        }
+      ],
+      "raw": "*unbelievable*"
+    },
+    {
+      "name": "from the middle of one word to the middle of another",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "ve"
+            },
+            {
+              "t": "ry good d",
+              "b": true
+            },
+            {
+              "t": "ay"
+            }
+          ]
+        }
+      ],
+      "raw": "**very good day**"
+    },
+    {
+      "name": "half of a word with an apostrophe",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "do",
+              "b": true
+            },
+            {
+              "t": "n't go"
+            }
+          ]
+        }
+      ],
+      "raw": "**don**'t go"
+    },
+    {
+      "name": "only the word after an apostrophe",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "l'"
+            },
+            {
+              "t": "amour",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "raw": "l'**amour**"
+    },
+    {
+      "name": "half of a word with a hyphen, marked",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "well-"
+            },
+            {
+              "t": "kno",
+              "b": true
+            },
+            {
+              "t": "wn"
+            }
+          ]
+        }
+      ],
+      "raw": "well-**known**"
+    },
+    {
+      "name": "half of a Vietnamese word with separate accents",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "r"
+            },
+            {
+              "t": "a\u0302",
+              "b": true
+            },
+            {
+              "t": "\u0301t vui"
+            }
+          ]
+        }
+      ],
+      "raw": "**ra\u0302\u0301t** vui"
+    },
+    {
+      "name": "half of a Cyrillic word",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\u043F\u0440\u0438",
+              "i": true
+            },
+            {
+              "t": "\u0432\u0435\u0442"
+            }
+          ]
+        }
+      ],
+      "raw": "*\u043F\u0440\u0438\u0432\u0435\u0442*"
+    },
+    {
+      "name": "Thai next to a Latin word",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49"
+            },
+            {
+              "t": "\u0E14\u0E35",
+              "b": true
+            },
+            {
+              "t": "wow"
+            }
+          ]
+        }
+      ],
+      "raw": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49**\u0E14\u0E35**wow"
+    },
+    {
+      "name": "half of a Latin word next to Thai",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "wo",
+              "b": true
+            },
+            {
+              "t": "w\u0E14\u0E35"
+            }
+          ]
+        }
+      ],
+      "raw": "**wow**\u0E14\u0E35"
+    },
+    {
+      "name": "a digit next to Thai",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "5"
+            },
+            {
+              "t": "\u0E14\u0E35",
+              "b": true
+            },
+            {
+              "t": "5"
+            }
+          ]
+        }
+      ],
+      "raw": "5**\u0E14\u0E35**5"
+    },
+    {
+      "name": "italics inside a number in Thai digits: the whole number",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\u0E52"
+            },
+            {
+              "t": "\u0E53",
+              "i": true
+            },
+            {
+              "t": " x"
+            }
+          ]
+        }
+      ],
+      "raw": "*\u0E52\u0E53* x"
+    },
+    {
+      "name": "Thai, inside a line",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49"
+            },
+            {
+              "t": "\u0E14\u0E35",
+              "b": true
+            },
+            {
+              "t": "\u0E21\u0E32\u0E01"
+            }
+          ]
+        }
+      ],
+      "raw": "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49**\u0E14\u0E35**\u0E21\u0E32\u0E01"
+    },
+    {
+      "name": "italics inside a number: the whole number",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "in 20"
+            },
+            {
+              "t": "26",
+              "i": true
+            },
+            {
+              "t": " we"
+            }
+          ]
+        }
+      ],
+      "raw": "in *2026* we"
+    },
+    {
+      "name": "bold inside a number: the whole number",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "in 20"
+            },
+            {
+              "t": "26",
+              "b": true
+            },
+            {
+              "t": " we"
+            }
+          ]
+        }
+      ],
+      "raw": "in **2026** we"
+    },
+    {
+      "name": "a marked list line: the mark begins after the dash",
+      "marked": [
+        {
+          "kind": "bullet",
+          "pieces": [
+            {
+              "t": "milk",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "raw": "- **milk**"
+    },
+    {
+      "name": "bold on a word with its own star: the star ends up outside",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "word*",
+              "b": true
+            },
+            {
+              "t": " x"
+            }
+          ]
+        }
+      ],
+      "raw": "**word*** x",
+      "readBack": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "word",
+              "b": true
+            },
+            {
+              "t": "* x"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "italics around a*b",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a*b",
+              "i": true
+            }
+          ]
+        }
+      ],
+      "raw": "*a*b*"
+    },
+    {
+      "name": "italics around a* b: saved as typed",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a* b",
+              "i": true
+            }
+          ]
+        }
+      ],
+      "raw": "a* b",
+      "readBack": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a* b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "only that line loses its marks",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a* b",
+              "i": true
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "sun",
+              "b": true
+            }
+          ]
+        }
+      ],
+      "raw": "a* b\n**sun**",
+      "readBack": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "a* b"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "sun",
+              "b": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bold around 2*3*4",
+      "marked": [
+        {
+          "kind": "text",
+          "pieces": [
+            {
+              "t": "2*3*4",
+              "b": true
+            },
+            {
+              "t": " = 24"
+            }
+          ]
+        }
+      ],
+      "raw": "**2*3*4** = 24"
+    }
+  ]
+}

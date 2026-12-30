@@ -7,7 +7,9 @@ import { MAX_ENTRY_CHARS } from "@/lib/journal/entry";
 import { getMe } from "@/lib/journal/me";
 import { parseTags } from "@/lib/journal/tags";
 import { IMPORT_BATCH, MAX_IMPORT_DAYS } from "@/lib/import/journalImport";
+import { checksToAdd, ownCheck, type CheckThere, type ImportCheck } from "@/lib/import/dayChecks";
 import { noteKey } from "@/lib/import/noteDedupe";
+import { importCheckId } from "@/lib/import/uuidv5";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { pageGate } from "@/lib/conditions";
 
@@ -31,7 +33,7 @@ async function signedIn() {
   const { data } = await supabase.auth.getUser();
   if (!data.user) return toSignIn();
   const me = await getMe(supabase);
-  return me ? { supabase, today: me.today } : null;
+  return me ? { supabase, uid: data.user.id, today: me.today, timeZone: me.profile?.time_zone ?? "UTC" } : null;
 }
 
 // Days' moods: a day that already has a check-in keeps ours (M5: its notes
@@ -47,12 +49,15 @@ const extrasOk = (d: ImportCheckIn) =>
   (d.stress === undefined || (Number.isInteger(d.stress) && d.stress >= 1 && d.stress <= 5)) &&
   (d.tags === undefined || (Array.isArray(d.tags) && parseTags(JSON.stringify(d.tags)) !== null));
 
+const dayOk = (d: ImportCheckIn, today: string) =>
+  typeof d?.date === "string" && ISO.test(d.date) && d.date <= today && Number.isInteger(d.mood) && d.mood >= 1 && d.mood <= 5 && extrasOk(d);
+
 export async function importCheckIns(days: ImportCheckIn[]): Promise<ImportBatchResult> {
   if (!Array.isArray(days) || days.length === 0 || days.length > IMPORT_BATCH) return { status: "error" };
   const ctx = await signedIn();
   if (!ctx) return { status: "error" };
   const { supabase, today } = ctx;
-  if (!days.every((d) => typeof d?.date === "string" && ISO.test(d.date) && d.date <= today && Number.isInteger(d.mood) && d.mood >= 1 && d.mood <= 5 && extrasOk(d))) return { status: "error" };
+  if (!days.every((d) => dayOk(d, today))) return { status: "error" };
   const { data: existing, error } = await supabase.from("check_ins").select("local_date").in("local_date", days.map((d) => d.date));
   if (error) return { status: "error" };
   const have = new Set((existing ?? []).map((r) => (r as { local_date: string }).local_date));
@@ -81,6 +86,97 @@ export async function importCheckIns(days: ImportCheckIn[]): Promise<ImportBatch
     written.push(d.date);
   }
   return { status: "ok", written, skipped: days.length - written.length };
+}
+
+// Whether a day can have several check-ins: the server's word, the same one the app reads (get_app_config, many_checkins).
+// Only a true is on; an answer without it (an older server) is off: then a day has one, as before. Asked once per import.
+// "error": no answer. Never taken for off: a day saved as one check-in keeps it, and the file again doesn't mend that.
+export async function severalCheckIns(): Promise<boolean | "error"> {
+  const ctx = await signedIn();
+  if (!ctx) return "error";
+  const { data, error } = await ctx.supabase.rpc("get_app_config", { p_platform: "android" });
+  if (error) return "error";
+  return (data as { many_checkins?: unknown } | null)?.many_checkins === true;
+}
+
+// Days with their check-ins, one by one as the person would add them (check_in_add); what a day has stays as it is.
+// kept: the days that stayed as they were. tooMany: check-ins a day had no room for.
+export type ImportDayChecks = ImportCheckIn & { checks: ImportCheck[] };
+export type ImportChecksResult = { status: "ok"; written: string[]; kept: string[]; tooMany: number } | { status: "error" };
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+// A file has at most this many rows for a day that anybody made by hand; more is refused, not cut.
+const MAX_DAY_ROWS = 5000;
+const checkOk = (c: ImportCheck, date: string) =>
+  c?.date === date &&
+  (c.time === null || (typeof c.time === "string" && TIME.test(c.time))) &&
+  Number.isInteger(c.mood) && c.mood >= 1 && c.mood <= 5 &&
+  Number.isInteger(c.order) && c.order >= 0 &&
+  Number.isInteger(c.dup) && c.dup >= 0 &&
+  (c.dayMood === undefined || Number.isInteger(c.dayMood)) &&
+  (c.wholeDay === undefined || c.wholeDay === true) &&
+  Array.isArray(c.tags) && parseTags(JSON.stringify(c.tags)) !== null;
+
+export async function importDayChecks(days: ImportDayChecks[]): Promise<ImportChecksResult> {
+  if (!Array.isArray(days) || days.length === 0 || days.length > IMPORT_BATCH) return { status: "error" };
+  const ctx = await signedIn();
+  if (!ctx) return { status: "error" };
+  const { supabase, uid, today, timeZone } = ctx;
+  if (!days.every((d) => dayOk(d, today) && Array.isArray(d.checks) && d.checks.length > 0 && d.checks.length <= MAX_DAY_ROWS && d.checks.every((c) => checkOk(c, d.date)))) return { status: "error" };
+  const dates = days.map((d) => d.date);
+  if (new Set(dates).size !== dates.length) return { status: "error" };
+  const there = new Map<string, CheckThere[]>();
+  // The day's row first: it says which single check-in is the day's own, and stands for a day that has no single ones yet.
+  const { data: rows, error } = await supabase.from("check_ins").select("id, local_date, mood, created_at").in("local_date", dates);
+  if (error) return { status: "error" };
+  const own = new Map(((rows ?? []) as Parameters<typeof ownCheck>[0][]).map((r) => [r.local_date, r]));
+  // Past the server's 1,000 rows: 100 days can have more.
+  for (let from = 0; ; from += ROWS_PER_PAGE) {
+    const { data, error: readError } = await supabase
+      .from("day_check_ins")
+      .select("id, local_date, day_time, mood")
+      .in("local_date", dates)
+      .order("id")
+      .range(from, from + ROWS_PER_PAGE - 1);
+    if (readError) return { status: "error" };
+    const page = (data ?? []) as { id: string; local_date: string; day_time: string | null; mood: number }[];
+    for (const c of page) there.set(c.local_date, [...(there.get(c.local_date) ?? []), { id: c.id, time: c.day_time, mood: c.mood, own: c.id === own.get(c.local_date)?.id }]);
+    if (page.length < ROWS_PER_PAGE) break;
+  }
+  for (const [date, row] of own) if (!there.has(date)) there.set(date, [ownCheck(row, timeZone)]);
+
+  const withTags = pageGate("tags-live") !== "hidden";
+  const written: string[] = [];
+  const kept: string[] = [];
+  let tooMany = 0;
+  for (const d of days) {
+    // The ids are made here, from who is signed in: never the browser's.
+    const file = await Promise.all(d.checks.map(async (c) => ({ ...c, id: await importCheckId(uid, c) })));
+    const todo = checksToAdd(file, there.get(d.date) ?? []);
+    tooMany += todo.tooMany;
+    if (todo.kept) kept.push(d.date);
+    for (const [n, c] of todo.add.entries()) {
+      const minutes = c.time === null ? 0 : Number(c.time.slice(0, 2)) * 60 + Number(c.time.slice(3));
+      const { error: writeError } = await supabase.rpc("check_in_add", {
+        p_id: c.id,
+        p_date: d.date,
+        p_mood: c.mood,
+        p_day_time: c.time,
+        // Only its place among those with the same time, or none.
+        p_made_at: new Date(Date.parse(`${d.date}T00:00:00Z`) + minutes * 60_000 + c.order).toISOString(),
+        p_tags: withTags ? c.tags : [],
+        // The day's own values, once; the server fills only empty ones.
+        ...(n === 0 ? { p_sleep_hours: d.sleep_hours ?? null, p_sleep_quality: d.sleep_quality ?? null, p_exercise_minutes: d.exercise_minutes ?? null, p_stress: d.stress ?? null } : {}),
+      });
+      if (writeError?.message.includes("check_ins_too_many")) {
+        // Filled from another phone or another import meanwhile: the rest of this day has no room, the import goes on.
+        tooMany += todo.add.length - n;
+        break;
+      }
+      if (writeError) return { status: "error" };
+      if (!written.includes(d.date)) written.push(d.date);
+    }
+  }
+  return { status: "ok", written, kept, tooMany };
 }
 
 // Notes as entries, with the ids the browser derived from the file (H1:

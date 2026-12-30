@@ -17,7 +17,7 @@ Rencana ini punya enam bagian:
 
 Ketuk **Simpan** di bawah sebuah bagian setelah kamu menulis di dalamnya. Bagian 4 dan 5 masing-masing memuat hingga 10 orang.
 
-Setelah rencanamu berisi sesuatu, **Rencana keselamatanku** juga muncul di bawah nomor-nomor di **Ingin bicara dengan seseorang?**{pending:your_week_live}, dan di sampingnya pada **Mingguanmu** yang berat{/pending}. Rencana yang kosong tidak menampilkan tombol.
+Setelah rencanamu berisi sesuatu, **Rencana keselamatanku** juga muncul di bawah nomor-nomor di **Ingin bicara dengan seseorang?**. Rencana yang kosong tidak menampilkan tombol.
 
 **Siapa yang bisa melihatnya:** hanya kamu. AI Moodbow tidak pernah membaca rencanamu. Rencanamu disertakan saat kamu mengekspor datamu, dan dihapus bersama akunmu.{pending:app_safety_plan}
 

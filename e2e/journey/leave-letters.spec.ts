@@ -156,14 +156,7 @@ test("Letters: leaving with unsaved words asks, by every way out; nothing writte
       page.off("dialog", stay);
     });
 
-    // The same words go on to the help card, which is opened and closed only.
-    await test.step("help opens at once, with no question; the words are there after it", async () => {
-      await page.getByTestId("letters-get-help").click();
-      await expect(page.getByTestId("safety-card")).toBeVisible();
-      await stayed(page);
-      await page.getByTestId("safety-close").click();
-      await expect(page.getByTestId("safety-card")).toHaveCount(0);
-      await stayed(page);
+    await test.step("leaving the words after a question", async () => {
       await page.getByTestId(TAB[0]).click();
       await asked(page);
       await leave(page, TAB[1]);

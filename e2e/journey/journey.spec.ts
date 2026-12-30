@@ -728,7 +728,7 @@ test.describe("importing the same file again", () => {
 // Your week is on Today for everyone, free accounts included (Vitor, 14 Nov, #316); Insights shows
 // a free account the example instead.
 test.describe("Your week on Today", () => {
-  test("a free account: under 4 check-ins no card; a pattern and how it looked; a hard week, only that and the way to help", async ({ page }) => {
+  test("a free account: under 4 check-ins no card; a pattern and how it looked; a week of low days, the usual lines", async ({ page }) => {
     const email = newEmail();
     const password = newPassword();
     try {
@@ -762,7 +762,7 @@ test.describe("Your week on Today", () => {
       await expect(card.getByTestId("your-week-lookMoreGood")).toHaveText(messages.insights.yourWeekLookMoreGood);
       await expect(card.getByTestId("your-week-caption")).toHaveText(messages.insights.yourWeekCaption);
 
-      // A hard week: only that, and the help opens the card.
+      // A week of low days: the usual lines, with no help button and no link to the safety plan.
       await seedCheckIns(email, password, monday, [
         { offset: 0, mood: 1, sleep_hours: 8 },
         { offset: 1, mood: 2, sleep_hours: 8 },
@@ -771,10 +771,8 @@ test.describe("Your week on Today", () => {
         { offset: 4, mood: 4, sleep_hours: 6 },
       ]);
       await page.reload();
-      await expect(card.getByTestId("your-week-hard")).toHaveText(messages.insights.yourWeekHard);
-      await expect(card.locator('[data-testid^="your-week-pattern"], [data-testid^="your-week-look"], [data-testid="your-week-caption"], [data-testid="your-week-moment"]')).toHaveCount(0);
-      await card.getByTestId("your-week-help").click();
-      await expect(page.getByTestId("safety-card")).toBeVisible();
+      await expect(card.getByTestId("your-week-lookMixed")).toHaveText(messages.insights.yourWeekLookMixed);
+      await expect(card.locator("a, button")).toHaveCount(0);
       // On Insights, this free account sees the example, and no Your week there.
       await page.goto("/app/insights");
       await expect(page.getByTestId("insights-example")).toBeVisible({ timeout: 15_000 });
@@ -997,13 +995,12 @@ test.describe("the saved language in the journal", () => {
       await page.goto("/sign-in");
       await signInForm(page, email, password);
       // Today follows the saved language too (Setup comes after first use). The move can't stick, so after one try
-      // it settles here, never on a bare link (#401, UX 20 Nov): Today in this address's language, usable, Get help
-      // there, and a notice in theirs offering it.
+      // it settles here, never on a bare link (#401, UX 20 Nov): Today in this address's language, usable, and a
+      // notice in theirs offering it.
       const notice = page.getByTestId("saved-language-notice");
       await expect(notice).toBeVisible({ timeout: 20_000 });
       await settled(page, "/fr/app", "fr");
       await expect(page.getByTestId("checkin-card")).toBeVisible();
-      await expect(page.getByTestId("today-help")).toBeVisible();
       await expect(notice).toHaveAttribute("role", "status");
       await expect(notice.locator("p")).toHaveAttribute("lang", "en");
       await expect(notice).toContainText("Your journal is set to English.");
@@ -1702,7 +1699,7 @@ test("large text: every help number on the list stays whole on a phone", { tag: 
     await expect(page.getByTestId("checkin-card")).toBeVisible({ timeout: 15_000 });
     const saveProfile = await profileSaver(email, password);
     await cdp.send("Page.setFontSizes", { fontSizes: { standard: 48, fixed: 39 } });
-    // The help button on Me: its words whole, at the capped size, and on the first screen.
+    // The help button on Me: its words whole and at the capped size. It is the last row, so not on the first screen.
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 640 });
       for (const [route, saved] of [["/en", "en"], ["/fr", "fr"], ["/es", "es"], ["/pt-br", "pt"], ["/de", "de"], ["/th", "th"], ["/vi", "vi"], ["/id", "id"]]) {
@@ -1720,9 +1717,9 @@ test("large text: every help number on the list stays whole on a phone", { tag: 
             range.setEnd(text, word.index + word[0].length);
             return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size > 1;
           }).map((word) => word[0]);
-          return { split, size: parseFloat(getComputedStyle(el).fontSize) <= Math.max(innerWidth / 10, 32), onScreen: el.getBoundingClientRect().bottom <= innerHeight };
+          return { split, size: parseFloat(getComputedStyle(el).fontSize) <= Math.max(innerWidth / 10, 32) };
         });
-        expect.soft(button, `Me's help button, ${route} at ${width} px`).toEqual({ split: [], size: true, onScreen: true });
+        expect.soft(button, `Me's help button, ${route} at ${width} px`).toEqual({ split: [], size: true });
       }
     }
     for (const { code, helpline, emergency } of countries.countries) {
@@ -1818,7 +1815,7 @@ test("the Timeline doesn't shift when Share this month arrives (CLS)", async ({ 
   }
 });
 
-test("large text, set in the browser: Print this month stays inside a 320 px phone, help first", async ({ page, browserName }) => {
+test("large text, set in the browser: Print this month stays inside a 320 px phone", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
   test.setTimeout(180_000);
   const email = newEmail();
@@ -1841,11 +1838,7 @@ test("large text, set in the browser: Print this month stays inside a 320 px pho
         const where = `${saved} at ${percent} %`;
         await cdp.send("Page.setFontSizes", { fontSizes: { standard: (16 * percent) / 100, fixed: (13 * percent) / 100 } });
         await page.goto(`${route}/app/print/${month}`);
-        const help = page.getByTestId("print-get-help");
-        await expect(help, where).toBeVisible();
-        const box = (await help.boundingBox())!;
-        expect(box.x + box.width, `${where}: help inside the width`).toBeLessThanOrEqual(320.5);
-        expect(box.y + box.height, `${where}: help in the first view`).toBeLessThanOrEqual(640);
+        await expect(page.locator("h1").first(), where).toBeVisible();
         const title = (await page.locator("h1").first().boundingBox())!;
         expect(title.x + title.width, `${where}: the title inside the width`).toBeLessThanOrEqual(320.5);
         expect(await page.evaluate(() => document.documentElement.scrollWidth), `${where}: no sideways scroll`).toBeLessThanOrEqual(320);
@@ -1857,7 +1850,7 @@ test("large text, set in the browser: Print this month stays inside a 320 px pho
       await setProfileLocale(email, password, saved);
       await axeAtWidths(page, `Print this month (${saved})`, async () => {
         await page.goto(`${route}/app/print/${month}`);
-        await expect(page.getByTestId("print-get-help")).toBeVisible();
+        await expect(page.locator("h1").first()).toBeVisible();
       });
     }
   } finally {
@@ -2388,7 +2381,7 @@ test("axe: the PDF journal page, at 320 and 1280 px", async ({ page }) => {
       await setProfileLocale(email, password, saved);
       await axeAtWidths(page, `PDF journal (${saved})`, async () => {
         await page.goto(`${route}/app/me/journal-pdf`);
-        await expect(page.getByTestId("pdf-get-help")).toBeVisible({ timeout: 15_000 });
+        await expect(page.getByTestId("pdf-picker")).toBeVisible({ timeout: 15_000 });
       });
     }
   } finally {
@@ -2417,7 +2410,7 @@ test("axe: Year in review, at 320 and 1280 px", async ({ page }) => {
       await setProfileLocale(email, password, saved);
       await axeAtWidths(page, `Year in review (${saved})`, async () => {
         await page.goto(`${route}/app/insights/review`);
-        await expect(page.getByTestId("review-get-help")).toBeVisible({ timeout: 15_000 });
+        await expect(page.getByTestId("review-title")).toBeVisible({ timeout: 15_000 });
       });
     }
   } finally {
@@ -2549,19 +2542,9 @@ test("large text, set in the browser: Write is in Today's first view at 320 px, 
       // The card's own Write is always there, after it.
       await expect(page.getByTestId("today-write"), where).toHaveCount(1);
       const top = page.getByTestId("today-write-top");
-      // Today's standing help (UX & PM, 13 Nov): the lifebuoy at every size, 48 px, in the header's
-      // first row and inside the width, beside (never over) the greeting and Write at the top.
-      const help = page.getByTestId("today-help");
-      await expect(help, where).toBeVisible();
-      await expect(help, where).toHaveAccessibleName(messages.me.meGetHelpNow);
-      const lifebuoy = (await help.boundingBox())!;
       const title = (await page.getByTestId("today-greeting").boundingBox())!;
-      console.log(`Today ${where}: help ${Math.round(lifebuoy.x)},${Math.round(lifebuoy.y)} ${Math.round(lifebuoy.width)}×${Math.round(lifebuoy.height)} px; greeting ends at x ${Math.round(title.x + title.width)}`);
-      expect(lifebuoy.width, `${where}: help 48 px wide`).toBeGreaterThanOrEqual(48);
-      expect(lifebuoy.height, `${where}: help 48 px high`).toBeGreaterThanOrEqual(48);
-      expect(lifebuoy.x + lifebuoy.width, `${where}: help inside the width`).toBeLessThanOrEqual(320.5);
-      expect(lifebuoy.y, `${where}: help on the greeting's row`).toBeLessThan(title.y + title.height);
-      expect(title.x + title.width, `${where}: the greeting stops before the help`).toBeLessThanOrEqual(lifebuoy.x);
+      expect(title.x + title.width, `${where}: the greeting inside the width`).toBeLessThanOrEqual(320.5);
+      console.log(`Today ${where}: greeting ends at x ${Math.round(title.x + title.width)}`);
       if (percent === 100) {
         await expect(top, `${where}: no second Write`).toBeHidden();
         continue;
@@ -2577,39 +2560,25 @@ test("large text, set in the browser: Write is in Today's first view at 320 px, 
       expect(box.y + box.height, `${where}: Write above the tab bar, in the first view`).toBeLessThanOrEqual(bar.y);
       expect(box.x + box.width, `${where}: Write inside the width`).toBeLessThanOrEqual(320.5);
       expect(box.height, `${where}: a big enough target`).toBeGreaterThanOrEqual(44);
-      expect(box.x + box.width, `${where}: Write at the top stops before the help`).toBeLessThanOrEqual(lifebuoy.x);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${where}: no sideways scroll`).toBeLessThanOrEqual(320);
     }
     // It opens the editor, as the other one does.
     await page.getByTestId("today-write-top").click();
     await expect(page.getByTestId("entry-text")).toBeVisible({ timeout: 15_000 });
 
-    // 200 % browser zoom on a laptop (1280 × 800 → 640 × 400 CSS px), normal text: the help sits
-    // at the header's end, on the greeting's row, and the card's Write is still on Today.
+    // 200 % browser zoom on a laptop (1280 × 800 → 640 × 400 CSS px), normal text: the card's Write is
+    // still on Today, and nothing goes sideways.
     await cdp.send("Page.setFontSizes", { fontSizes: { standard: 16, fixed: 13 } });
     await page.setViewportSize({ width: 640, height: 400 });
     await page.goto("/app");
     await expect(page.getByTestId("checkin-card")).toBeVisible();
-    const zoomHelp = (await page.getByTestId("today-help").boundingBox())!;
-    const zoomTitle = (await page.getByTestId("today-greeting").boundingBox())!;
-    expect(zoomHelp.x + zoomHelp.width, "200 % zoom: help inside the width").toBeLessThanOrEqual(640.5);
-    expect(zoomHelp.y, "200 % zoom: help on the greeting's row").toBeLessThan(zoomTitle.y + zoomTitle.height);
-    expect(zoomTitle.x + zoomTitle.width, "200 % zoom: the greeting stops before the help").toBeLessThanOrEqual(zoomHelp.x);
     await expect(page.getByTestId("today-write")).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), "200 % zoom: no sideways scroll").toBeLessThanOrEqual(640);
 
-    // It opens Me's help card (neutral), and Close brings focus back to it.
-    await page.getByTestId("today-help").click();
-    await expect(page.getByTestId("safety-card")).toBeVisible();
-    await expect(page.getByTestId("safety-card")).toContainText(messages.safety.safetyBodyNeutral);
-    await page.getByTestId("safety-close").click();
-    await expect(page.getByTestId("safety-card")).toBeHidden();
-    await expect(page.getByTestId("today-help")).toBeFocused();
-
     // No serious or critical axe violation on Today, at 320 and 1280 px (UX, 13 Nov).
-    await axeAtWidths(page, "Today with its help button", async () => {
+    await axeAtWidths(page, "Today", async () => {
       await page.goto("/app");
-      await expect(page.getByTestId("today-help")).toBeVisible();
+      await expect(page.getByTestId("checkin-card")).toBeVisible();
     });
   } finally {
     await cleanup(email);
@@ -2619,7 +2588,7 @@ test("large text, set in the browser: Write is in Today's first view at 320 px, 
 // Insights become Plus (14 Nov): a free person sees the labelled EXAMPLE, and the word "EXAMPLE" is
 // whole at 320 and 1280 px (Vitor), in en and de. Skipped, saying so, until staging has 028's
 // entitlements (without them Plus can't be read, and Insights shows their own, as ruling 5 says).
-test("Insights for a free person: the example, its watermark whole at 320 and 1280 px, help and the tab bar there", async ({ page }) => {
+test("Insights for a free person: the example, its watermark whole at 320 and 1280 px, the tab bar there", async ({ page }) => {
   test.setTimeout(240_000);
   test.skip(!(await plusOnStaging()), "staging doesn't have 028's entitlements table yet: the Plus pages can't be read there");
   const email = newEmail();
@@ -2633,7 +2602,6 @@ test("Insights for a free person: the example, its watermark whole at 320 and 12
         await page.setViewportSize({ width, height: 800 });
         await page.goto(`${route}/app/insights`);
         await expect(page.getByTestId("insights-example")).toBeVisible({ timeout: 15_000 });
-        await expect(page.getByTestId("insights-example-help")).toBeVisible();
         const box = await page.evaluate(() => {
           const text = document.querySelector("[data-testid=insights-example-watermark] text")!.getBoundingClientRect();
           const area = document.querySelector("[data-testid=insights-example]")!.getBoundingClientRect();
@@ -2972,8 +2940,6 @@ test("What lifts me: shown with Plus, an excluded tag never, at large text, and 
       await expect(page.getByTestId("insights-lift"), where).toContainText("Walk");
       await expect(lifts, `${where}: the list's tag never shown`).not.toContainText("Wine");
       await expect(page.getByTestId("insights-lifts-footer"), where).toHaveText(messages.plus.liftsFooter);
-      // No help control of its own any more (audit batch H): the page's lifebuoy is by the title.
-      await expect(page.getByTestId("lifts-get-help"), where).toHaveCount(0);
       for (const testId of ["insights-lift"]) {
         await page.getByTestId(testId).scrollIntoViewIfNeeded();
         const box = (await page.getByTestId(testId).boundingBox())!;
@@ -3055,11 +3021,11 @@ test("axe: the toolbox and breathing, at 320 and 1280 px", async ({ page }) => {
       await setProfileLocale(email, password, saved);
       await axeAtWidths(page, `toolbox (${saved})`, async () => {
         await page.goto(`${route}/app/me/toolbox`);
-        await expect(page.getByTestId("toolbox-get-help")).toBeVisible();
+        await expect(page.getByTestId("toolbox-title")).toBeVisible();
       });
       await axeAtWidths(page, `breathing (${saved})`, async () => {
         await page.goto(`${route}/app/me/toolbox`);
-        await expect(page.getByTestId("toolbox-get-help")).toBeVisible();
+        await expect(page.getByTestId("toolbox-title")).toBeVisible();
           await page.getByTestId("toolbox-breathe").click();
           await expect(page.getByTestId("breathing-stop")).toBeVisible();
       });
@@ -3197,54 +3163,6 @@ test("large text, set in the browser: the appointment summary's title keeps its 
   }
 });
 
-// UX's rule (11 Nov): every page with journal content has Get help now first, beside Back (the
-// Web Tester found the appointment page without it, #268). The toolbox and appointment
-// pages, in en and pt-BR (the longest), at 320 px, 100 % and 300 %: help in the first view, inside
-// the width, above the page's title.
-test("large text, set in the browser: the 1.2 pages' help is in the first view on a 320 px phone", async ({ page, browserName }) => {
-  test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
-  test.setTimeout(180_000);
-  const email = newEmail();
-  const password = newPassword();
-  const cdp = await page.context().newCDPSession(page);
-  try {
-    await signedUpUnconfirmed(email, password);
-    await confirmEmail(email);
-    await page.goto("/sign-in");
-    await page.locator("#email").fill(email);
-    await page.locator("#password").fill(password);
-    await page.locator("main form button[type=submit]").first().click();
-    // Since #314 (fewer taps) sign-in lands on Today (audit trial).
-    await expect(page).toHaveURL(/\/app$/, { timeout: 20_000 });
-    await expect(page.getByTestId("checkin-card")).toBeVisible({ timeout: 15_000 });
-    await page.setViewportSize({ width: 320, height: 640 });
-    const pages = [
-      ["toolbox", "toolbox-get-help", "toolbox-title"],
-      ["appointment", "appointment-get-help", "appointment-title"],
-    ] as const;
-    for (const [route, saved] of [["", "en"], ["/pt-br", "pt"], ["/de", "de"]] as const) {
-      await setProfileLocale(email, password, saved);
-      for (const percent of [100, 300]) {
-        await cdp.send("Page.setFontSizes", { fontSizes: { standard: (16 * percent) / 100, fixed: (13 * percent) / 100 } });
-        for (const [path, helpId, titleId] of pages) {
-          const where = `${path}, ${saved} at ${percent} %`;
-          await page.goto(`${route}/app/me/${path}`);
-          const help = page.getByTestId(helpId);
-          await expect(help, where).toBeVisible();
-          const box = (await help.boundingBox())!;
-          expect(box.y, `${where}: help's top in the first view`).toBeGreaterThanOrEqual(0);
-          expect(box.y + box.height, `${where}: help's bottom in the first view`).toBeLessThanOrEqual(640);
-          expect(box.x + box.width, `${where}: help inside the width`).toBeLessThanOrEqual(320.5);
-          const title = (await page.getByTestId(titleId).boundingBox())!;
-          expect(box.y, `${where}: help above the title`).toBeLessThan(title.y);
-        }
-      }
-    }
-  } finally {
-    await cleanup(email);
-  }
-});
-
 // Automated accessibility (UX, 2026-11-12): no serious or critical axe violation on the appointment summary, at
 // 320 and 1280 px, in en and pt-BR (the longest). axe can't hear a screen reader: the rows stand.
 test("axe: the appointment summary, at 320 and 1280 px", async ({ page }) => {
@@ -3265,7 +3183,7 @@ test("axe: the appointment summary, at 320 and 1280 px", async ({ page }) => {
       await setProfileLocale(email, password, saved);
       await axeAtWidths(page, `appointment summary (${saved})`, async () => {
         await page.goto(`${route}/app/me/appointment`);
-        await expect(page.getByTestId("appointment-get-help")).toBeVisible();
+        await expect(page.getByTestId("appointment-title")).toBeVisible();
       });
     }
   } finally {
@@ -3276,7 +3194,7 @@ test("axe: the appointment summary, at 320 and 1280 px", async ({ page }) => {
 // Grounding (1.3, specs/1.3-grounding-and-good-things.md): 5-4-3-2-1, Body scan and Name it, at
 // 320 px and 300 %: Back and the quiet help on top, and each screen's own way on (Next, Stop, a
 // mood) in the first view, nothing sideways; then axe on each, the close too, at 320 and 1280 px.
-test("grounding: the three at large text on a 320 px phone, help on every screen, and axe", async ({ page, browserName }) => {
+test("grounding: the three at large text on a 320 px phone, and axe", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
   test.setTimeout(240_000);
   const email = newEmail();
@@ -3311,22 +3229,21 @@ test("grounding: the three at large text on a 320 px phone, help on every screen
       await page.getByTestId("toolbox-senses").click();
       await expect(page.getByTestId("senses-step")).toHaveText(messages.toolbox.senses5);
       await loaded();
-      await inView("grounding-get-help", where("5-4-3-2-1"));
+      await inView("senses-step", where("5-4-3-2-1"));
       await inView("senses-next", where("5-4-3-2-1"));
-      // Help in view on every step, the close too (UX 14 Nov: steps 3 to 5 once scrolled it off).
+      // The step in view on every one, the close too (UX 14 Nov: steps 3 to 5 once scrolled the top off).
       for (let i = 0; i < 5; i++) {
         await page.getByTestId("senses-next").click();
         if (i < 4) await expect(page.getByTestId("senses-step")).toHaveAttribute("data-step", String(i + 2));
-        if (i < 4) await inView("grounding-get-help", where(`5-4-3-2-1 step ${i + 2}`));
+        if (i < 4) await inView("senses-step", where(`5-4-3-2-1 step ${i + 2}`));
       }
       await expect(page.getByTestId("senses-end")).toHaveText(messages.toolbox.groundingEnd);
-      await inView("grounding-get-help", where("the close"));
+      await inView("senses-end", where("the close"));
       await inView("grounding-done", where("the close"));
 
       await page.goto("/app/me/toolbox/body-scan");
       await expect(page.getByTestId("body-scan-step")).toHaveText(messages.toolbox.bodyScan1);
       await loaded();
-      await inView("grounding-get-help", where("Body scan"));
       await inView("body-scan-stop", where("Body scan"));
       await inView("body-scan-pause", where("Body scan"));
 
@@ -3334,28 +3251,19 @@ test("grounding: the three at large text on a 320 px phone, help on every screen
       // A new account has no check-ins: the whole fixed list (Ruling 2).
       await expect(page.locator('[data-testid^="name-it-"][aria-pressed]')).toHaveCount(5);
       await loaded();
-      await inView("grounding-get-help", where("Name it"));
       await inView("name-it-1", where("Name it"));
       await page.getByTestId("name-it-3").click();
       await expect(page.getByTestId("name-it-thanks")).toHaveText(messages.toolbox.nameItThanks);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), where("Name it: no sideways scroll")).toBeLessThanOrEqual(320);
     }
-    // The help is Me's card, from any of them.
     await cdp.send("Page.setFontSizes", { fontSizes: { standard: 16, fixed: 13 } });
-    await page.goto("/app/me/toolbox/body-scan");
-    await loaded();
-    await page.getByTestId("grounding-get-help").click();
-    await expect(page.getByTestId("safety-card")).toContainText(messages.safety.safetyBodyNeutral);
-    await page.getByTestId("safety-close").click();
-    await expect(page.getByTestId("safety-card")).toHaveCount(0);
-
     // No serious or critical axe violation (UX, 2026-11-12), en and pt-BR (the longest).
     for (const [route, saved] of [["", "en"], ["/pt-br", "pt"], ["/de", "de"]] as const) {
       await setProfileLocale(email, password, saved);
       for (const exercise of ["5-4-3-2-1", "body-scan", "name-it"]) {
         await axeAtWidths(page, `grounding ${exercise} (${saved})`, async () => {
           await page.goto(`${route}/app/me/toolbox/${exercise}`);
-          await expect(page.getByTestId("grounding-get-help")).toBeVisible();
+          await loaded();
         });
       }
       await axeAtWidths(page, `grounding close (${saved})`, async () => {
@@ -3448,7 +3356,7 @@ test("axe: letters to future me, at 320 and 1280 px", async ({ page }) => {
       await setProfileLocale(email, password, saved);
       await axeAtWidths(page, `letters (${saved})`, async () => {
         await page.goto(`${route}/app/me/letters`);
-        await expect(page.getByTestId("letters-get-help")).toBeVisible();
+        await expect(page.locator("h1").first()).toBeVisible();
       });
     }
   } finally {
@@ -3456,105 +3364,26 @@ test("axe: letters to future me, at 320 and 1280 px", async ({ page }) => {
   }
 });
 
-// Help everywhere (audit batch H, the Reviewer): Insights with Plus has the lifebuoy by its title on
-// every range, the screen's one help control, in the first view at 320 px / 300 %, nothing sideways.
-test("help everywhere: Insights with Plus, every range, one lifebuoy in the first view at 300 % that opens the help card", async ({ page, browserName }) => {
-  test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
-  test.setTimeout(180_000);
-  expect(await plusOnStaging(), "staging has 028's entitlements").toBe(true);
-  const email = newEmail();
-  try {
-    await accountAtSetup(page, email);
-    await grantPlusTrial(email);
-    await page.setViewportSize({ width: 320, height: 640 });
-    const cdp = await page.context().newCDPSession(page);
-    await cdp.send("Page.setFontSizes", { fontSizes: { standard: 48, fixed: 39 } });
-    const help = page.getByRole("link", { name: messages.me.meGetHelpNow });
-    for (const range of ["week", "month", "3months", "year", "all"]) {
-      await page.goto(`/app/insights?range=${range}`);
-      await expect(page.getByTestId("insights-help"), range).toBeVisible({ timeout: 15_000 });
-      const box = await page.getByTestId("insights-help").evaluate((el) => {
-        const r = el.getBoundingClientRect();
-        return { inFirstView: r.top >= 0 && r.bottom <= window.innerHeight + 0.5 && r.right <= window.innerWidth + 0.5, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
-      });
-      expect(box, `${range}: the lifebuoy in the first view, nothing sideways`).toEqual({ inFirstView: true, overflow: 0 });
-      await expect(help, `${range}: exactly one help control`).toHaveCount(1);
-      await help.click();
-      await expect(page.getByTestId("safety-card"), range).toBeVisible();
-      await page.keyboard.press("Escape");
-    }
-    await cdp.send("Page.setFontSizes", { fontSizes: { standard: 16, fixed: 13 } });
-  } finally {
-    await cleanup(email);
-  }
-});
-
-// Help everywhere (audit batch H, UX and the Reviewer, 14 Nov): wherever someone writes their own
-// words or reads back their days, exactly one help control, and it opens the help card.
-// At 320 px with text at 300 % (the Reviewer): Back and the lifebuoy share a row, so each must stay
-// in the first view with nothing sideways.
-test("help everywhere: writing, Three good things, a day and the Timeline each have one lifebuoy in the first view at 300 %, opening the help card", async ({ page, browserName }) => {
-  test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
+// The journal's pages are the same on every day (UX, 30 Dec): none of them has a help button. It's at the end of Me,
+// once, and opens the help card.
+test("no help button on the journal's pages; one in Me, which opens the help card", async ({ page }) => {
   test.setTimeout(150_000);
   const email = newEmail();
   try {
     const password = await accountAtSetup(page, email);
-    // Setup first where this base still asks for it (before #314's fewer taps): the journal's
-    // pages send a new account there until it's done.
-    await page.goto("/setup");
-    const atSetup = await page
-      .getByTestId("setup-done")
-      .waitFor({ state: "visible", timeout: 5_000 })
-      .then(() => true)
-      .catch(() => false);
-    if (atSetup) {
-      await page.getByTestId("setup-done").click();
-      await expect(page.getByTestId("checkin-card")).toBeVisible({ timeout: 15_000 });
-    }
     const today = await journalToday(email, password);
-    await page.setViewportSize({ width: 320, height: 640 });
-    const cdp = await page.context().newCDPSession(page);
-    await cdp.send("Page.setFontSizes", { fontSizes: { standard: 48, fixed: 39 } });
-    const help = page.getByRole("link", { name: messages.me.meGetHelpNow });
-    for (const [path, testId] of [
-      ["/app/write", "editor-help"],
-      ["/app/write/good-things", "editor-help"],
-      [`/app/timeline/${today}`, "day-help"],
-      ["/app/timeline", "timeline-help"],
-    ]) {
+    const help = page.locator("[data-help-entry]");
+    for (const path of ["/app", "/app/write", "/app/write/good-things", "/app/timeline", `/app/timeline/${today}`, "/app/insights", "/app/year", "/app/me/toolbox", "/app/me/letters", "/app/me/routine", "/app/me/appointment", "/app/me/share"]) {
       await page.goto(path);
-      await expect(page.getByTestId(testId), path).toBeVisible({ timeout: 15_000 });
-      const box = await page.getByTestId(testId).evaluate((el) => {
-        const r = el.getBoundingClientRect();
-        return { inFirstView: r.top >= 0 && r.bottom <= window.innerHeight + 0.5 && r.right <= window.innerWidth + 0.5, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
-      });
-      expect(box, `${path}: the lifebuoy in the first view, nothing sideways`).toEqual({ inFirstView: true, overflow: 0 });
-      await expect(help, `${path}: exactly one help control`).toHaveCount(1);
-      await help.click();
-      await expect(page.getByTestId("safety-card"), path).toBeVisible();
-      await page.keyboard.press("Escape");
-      await expect(page.getByTestId("safety-card"), path).toHaveCount(0);
+      await expect(page.locator("main")).toBeVisible({ timeout: 15_000 });
+      await expect(page.locator("h1").first(), path).toBeVisible({ timeout: 15_000 });
+      await expect(help, path).toHaveCount(0);
     }
-    // Every Timeline view keeps the lifebuoy (audit B): the empty list (a new account) is above;
-    // then the calendar, the list again and search, where they're on.
-    await page.goto("/app/timeline");
-    await expect(page.getByTestId("timeline-empty").first()).toBeVisible({ timeout: 15_000 });
-    const views: string[] = ["empty list"];
-    for (const v of ["calendar", "list"]) {
-      if ((await page.getByTestId(`timeline-view-${v}`).count()) === 0) continue;
-      await page.getByTestId(`timeline-view-${v}`).click();
-      await expect(page.getByTestId("timeline-help"), v).toBeVisible();
-      await expect(help, `${v}: exactly one help control`).toHaveCount(1);
-      views.push(v);
-    }
-    if ((await page.getByTestId("timeline-search-open").count()) > 0) {
-      await page.getByTestId("timeline-search-open").click();
-      await expect(page.getByTestId("timeline-search-input")).toBeVisible();
-      await expect(page.getByTestId("timeline-help"), "search").toBeVisible();
-      await expect(help, "search: exactly one help control").toHaveCount(1);
-      views.push("search");
-    }
-    console.log(`Timeline views with the lifebuoy: ${views.join(", ")}`);
+    await page.goto("/app/me");
+    await expect(page.getByTestId("me-get-help")).toBeVisible({ timeout: 15_000 });
+    await expect(help, "Me").toHaveCount(1);
+    await page.getByTestId("me-get-help").click();
+    await expect(page.getByTestId("safety-card")).toBeVisible();
   } finally {
     await cleanup(email);
   }
@@ -3761,7 +3590,7 @@ test("Me → Use Bo off: bo_off is set, the switch goes, the conversation row st
 // Bo's header must never cover a control, at the browser's own large text, on a phone. A
 // click fails if something else would take it, so each control is clicked or tried for
 // real. The function isn't on staging, so /api/bo is stubbed; the consent's yes is real.
-test("Bo's screen at large text: the header covers nothing, and help is reachable", async ({ page, browserName }) => {
+test("Bo's screen at large text: the header covers nothing", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Page.setFontSizes is Chromium's");
   test.setTimeout(240_000);
   const email = newEmail();
@@ -3770,7 +3599,7 @@ test("Bo's screen at large text: the header covers nothing, and help is reachabl
   let failNext = false;
   await page.route("**/api/bo", async (route) => {
     const { action } = route.request().postDataJSON() as { action: string };
-    const reply = { status: "ok", reply: "A short reply, for the length of a line or two on a phone.", showHelp: false, openCard: false, showNotice: false, conversationFull: false };
+    const reply = { status: "ok", reply: "A short reply, for the length of a line or two on a phone.", openCard: false, showNotice: false, conversationFull: false };
     const body = action === "status" ? { status: "ok", available: true, pictures: false, maxChars: 2000 } : failNext ? { status: "error", code: "bo_failed" } : reply;
     failNext = false;
     await route.fulfill({ contentType: "application/json", body: JSON.stringify(body) });
@@ -3821,16 +3650,14 @@ test("Bo's screen at large text: the header covers nothing, and help is reachabl
       await page.getByTestId("bo-text").fill("Another");
       await page.getByTestId("bo-send").click({ trial: true });
 
-      // The line and help are on screen wherever the conversation has got to, at the top
-      // and at the end, whichever holds them at this size.
+      // The line is on screen wherever the conversation has got to, at the top and at the end,
+      // whichever holds it at this size.
       for (const position of ["top", "end"]) {
         await page.evaluate((to) => window.scrollTo(0, to === "top" ? 0 : document.documentElement.scrollHeight), position);
         await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
         const pinnedHere = (await page.getByTestId("bo-header").getAttribute("data-pinned")) !== null;
         const line = pinnedHere ? page.getByRole("heading", { level: 1 }) : page.getByTestId("bo-end-line");
-        const atHand = page.getByTestId(pinnedHere ? "bo-get-help" : "bo-get-help-end");
         await expect(line, `the line, ${position}, ${percent}%`).toBeInViewport({ ratio: 1 });
-        await expect(atHand, `help, ${position}, ${percent}%`).toBeInViewport({ ratio: 1 });
       }
 
       // A long message scrolls inside the box, which stays at most 160 px tall at any size.
@@ -3841,14 +3668,11 @@ test("Bo's screen at large text: the header covers nothing, and help is reachabl
       expect(box.resize, "the box can't be dragged taller").toBe("none");
       await page.getByTestId("bo-text").fill("");
 
-      // Help, from wherever the conversation has got to.
+      // Pinned at the normal size; at large text only while it takes at most a quarter of the window.
       const pinned = (await page.getByTestId("bo-header").getAttribute("data-pinned")) !== null;
-      // Pinned at the normal size; on this phone, not at large text.
-      expect(pinned, `pinned at ${percent}%`).toBe(percent === 100);
-      const help = page.getByTestId(pinned ? "bo-get-help" : "bo-get-help-end");
-      await help.click();
-      await expect(page.getByTestId("safety-card")).toBeVisible();
-      await page.getByTestId("safety-close").click();
+      if (percent === 100) expect(pinned, "pinned at 100%").toBe(true);
+      // No help button in the chat.
+      await expect(page.locator("[data-help-entry]")).toHaveCount(0);
       console.log(`Bo's header at ${percent}%: ${pinned ? "pinned" : "scrolls away"}`);
     }
   } finally {

@@ -25,7 +25,7 @@ describe("yearReview", () => {
   });
   it("entries counted; the year's moments by date, oldest first, with their opening words", () => {
     const r = yearReview("2026", [], 12, [
-      { id: "b", entry_date: "2026-06-02", body: "Second.\n\nMore." },
+      { id: "b", entry_date: "2026-06-02", body: "**Alone**\n**Second.**\n\n*More.*" },
       { id: "a", entry_date: "2026-02-01", body: "First." },
       { id: "c", entry_date: "2025-12-31", body: "Last year." },
       { id: "d", entry_date: "2026-03-03", body: "   " },

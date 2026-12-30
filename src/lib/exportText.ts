@@ -5,6 +5,7 @@
 // export_fixture.txt exactly.
 
 import { localDay } from "./journal/account";
+import { withoutMarks } from "./journal/textMarks";
 
 // A translator for the user's language: t("namespace.key", { … }).
 export type Translate = (key: string, values?: Record<string, string>) => string;
@@ -24,6 +25,10 @@ export type ExportDoc = {
   entries?: EntryRow[];
   // Tags on a check-in (the app's migration 029): each day's, in the order added.
   check_in_tags?: { local_date: string; tag: string }[];
+  // The single check-ins, in the day's order; no such key: the server keeps one a day.
+  day_check_ins?: { date: string; time: string | null; mood: number; tags?: string[] | null }[] | null;
+  // The goals of My year (the app's migration 083), in the server's order.
+  year_goals?: { text: string; year: number; created_on: string; reached_on?: string | null; steps?: { day: string; note?: string | null }[] | null }[];
   // 1.4 F (the app's migration 038): the person's routine items, by position, each with its ticked days.
   routine?: { name: string; position: number; in_appointment: boolean; started_on: string; created_at?: string; ticks: string[] }[];
   // 1.2 (the app's migrations 025, 026, 027): each in the server's order, never re-sorted.
@@ -68,6 +73,9 @@ export function cleanBody(body: string): string {
   return lines.join("\n");
 }
 
+// A line break found in something that has one line is shown as a space.
+const oneLine = (text: string) => text.replace(/\r\n|\r|\n/g, " ");
+
 const QUALITY = { poor: "today.sleepPoor", okay: "today.sleepOkay", good: "today.sleepGood" } as const;
 
 export function renderExportText(doc: ExportDoc, t: Translate): string {
@@ -90,9 +98,18 @@ export function renderExportText(doc: ExportDoc, t: Translate): string {
   const checkIns = doc.check_ins ?? [];
   const tagsByDay = new Map<string, string[]>();
   for (const t of doc.check_in_tags ?? []) tagsByDay.set(t.local_date, [...(tagsByDay.get(t.local_date) ?? []), t.tag]);
+  const moodField = (mood: number) => field(t("export.exportMood"), t("export.exportMoodValue", { label: t(`today.mood${mood}`), value: num(mood) }));
+  // A day with several check-ins: one line each under the day's own, with its time and its own tags.
+  const checksByDay = new Map<string, NonNullable<ExportDoc["day_check_ins"]>>();
+  for (const c of doc.day_check_ins ?? []) checksByDay.set(c.date, [...(checksByDay.get(c.date) ?? []), c]);
+  const singleLines = (date: string) => {
+    const all = checksByDay.get(date) ?? [];
+    if (all.length < 2) return [];
+    return all.map((c) => [`  ${c.time?.slice(0, 5) ?? t("export.oneNoTime")}`, moodField(c.mood), ...(c.tags?.length ? [field(t("export.exportTags"), c.tags.join(", "))] : [])].join(" · "));
+  };
   if (checkIns.length > 0) {
     const lines = checkIns.map((c) => {
-      const parts = [c.local_date, field(t("export.exportMood"), t("export.exportMoodValue", { label: t(`today.mood${c.mood}`), value: num(c.mood) }))];
+      const parts = [c.local_date, moodField(c.mood)];
       if (c.sleep_hours !== null && c.sleep_hours !== undefined) {
         const hours = t("today.sleepHours", { hours: num(c.sleep_hours) });
         parts.push(field(t("export.exportSleep"), c.sleep_quality ? t("export.exportSleepValue", { hours, quality: t(QUALITY[c.sleep_quality]) }) : hours));
@@ -107,14 +124,15 @@ export function renderExportText(doc: ExportDoc, t: Translate): string {
       // The day's tags, last, in the order added ("Tags: Walk, Rain"; UX, 11 Nov).
       const tags = tagsByDay.get(c.local_date);
       if (tags?.length) parts.push(field(t("export.exportTags"), tags.join(", ")));
-      return parts.join(" · ");
+      return [parts.join(" · "), ...singleLines(c.local_date)].join("\n");
     });
     blocks.push([t("export.exportCheckins"), ...lines].join("\n"));
   }
 
   const entries = doc.entries ?? [];
   if (entries.length > 0) {
-    const items = entries.map((e) => `${e.entry_date}${e.is_moment ? ` · ★ ${t("entry.momentBadge")}` : ""}\n${cleanBody(e.body)}`);
+    // To read, so without the stars of bold and italic words; the JSON and the spreadsheet keep them.
+    const items = entries.map((e) => `${e.entry_date}${e.is_moment ? ` · ★ ${t("entry.momentBadge")}` : ""}\n${withoutMarks(cleanBody(e.body))}`);
     blocks.push(`${t("export.exportEntries")}\n${items.join("\n\n")}`);
   }
 
@@ -134,6 +152,18 @@ export function renderExportText(doc: ExportDoc, t: Translate): string {
       return `${head}\n  ${ticks.length > 0 ? t("export.exportRoutineTicked", { dates: ticks.join(", ") }) : t("export.exportRoutineNoTicks")}`;
     });
     blocks.push([t("export.exportRoutine"), ...items].join("\n"));
+  }
+
+  // My goals (083): each with its year and its days, then its steps, a line each. Color, time and place are in the JSON only.
+  const goals = doc.year_goals ?? [];
+  if (goals.length > 0) {
+    const items = goals.map((g) =>
+      [
+        [`- ${oneLine(g.text)}`, String(g.year), t("export.exportRoutineStarted", { date: g.created_on }), ...(g.reached_on ? [t("export.exportYearGoalReached", { date: g.reached_on })] : [])].join(" · "),
+        ...(g.steps ?? []).map((s) => [`  ${s.day}`, ...(s.note?.trim() ? [oneLine(s.note)] : [])].join(" · ")),
+      ].join("\n"),
+    );
+    blocks.push([t("export.exportYearGoals"), ...items].join("\n"));
   }
 
   // 1.2 My safety plan (026): each part that has something in it, in the plan's order. The

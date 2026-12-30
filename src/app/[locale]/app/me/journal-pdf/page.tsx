@@ -69,7 +69,6 @@ export default async function JournalPdfPage({ params, searchParams }: PageProps
         months={months}
         years={years}
         dateLocaleTag={tag}
-        country={me.profile?.country}
         backLabel={ta("navBackTo", { screen: ta("tabMe") })}
       />
     </section>

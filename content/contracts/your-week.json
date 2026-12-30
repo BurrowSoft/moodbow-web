@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "about": "Your week in Insights (no AI; specs/your-week.md, UX 2026-11-06). TEMPORARY HOME: this landed in the web repo first, because the app's side comes after Bo. When the app starts, it moves to the app repo's supabase/contracts, which becomes the source of truth (decision 99), and the web syncs it from there like every other contract. Until then a change here must be repeated by the app. The week is the last complete Monday to Sunday before `today`, and `today` is the date in the person's SAVED time zone on both clients, never the device's. Each check-in keeps the date it was saved under (`local_date`): it is never moved to another day, even if they travelled. A check-in counts if it has a mood. Under minCheckIns: no card. A low mood on more than half, or on at least half with no good mood at all (v2, UX 14 Nov: 2,2,3,3 is hard, 2,2,4,4 isn't): kind hard, nothing else. A hard week shows no moment. Otherwise at most 2 lines, always in this order: first a pattern, else how the week looked; then the moment, else how the week looked if the first line was a pattern. So when all three qualify, the pattern and the moment show, and how the week looked does not. No lines: no card. A pattern's sides are patterns.json's (sleep 7 hours or more / less; moved / didn't; stress 1-2 / 4-5, 3 left out; a missing value left out), each with at least minPerSide days. The gap is from the two rounded averages, the same steps as Patterns, and it must be at least minGap in the expected direction only (a on top). The largest gap wins; a tie goes sleep, movement, stress. lookSteady: the steady mood on more than half. lookMoreGood: more good days than low, and at least minGoodDays good. lookMixed: at least 1 good and at least 1 low. Tried in that order (v2, UX 9 and 14 Nov), so every week of minCheckIns or more that isn't hard gets one; the web's property test checks every week of 4 to 7 check-ins. The moment is the latest in the week; two on one day, the larger id. Its query reads id and date only, never the body. caption: copy.caption shows, with a pattern only; it isn't one of the lines. It's its own string: Patterns' footnote reads \"They\", which has nothing to refer to under one sentence (Reviewer, UX).",
+  "version": 3,
+  "about": "Your week in Insights (no AI; specs/your-week.md, UX 2026-11-06). TEMPORARY HOME: this landed in the web repo first, because the app's side comes after Bo. When the app starts, it moves to the app repo's supabase/contracts, which becomes the source of truth (decision 99), and the web syncs it from there like every other contract. Until then a change here must be repeated by the app. The week is the last complete Monday to Sunday before `today`, and `today` is the date in the person's SAVED time zone on both clients, never the device's. Each check-in keeps the date it was saved under (`local_date`): it is never moved to another day, even if they travelled. A check-in counts if it has a mood. Under minCheckIns: no card. No week is a hard one (UX, 29 Dec 2026): low days take nothing away. At most 2 lines, always in this order: first a pattern, else how the week looked; then the moment, else how the week looked if the first line was a pattern. So when all three qualify, the pattern and the moment show, and how the week looked does not. A pattern's sides are patterns.json's (sleep 7 hours or more / less; moved / didn't; stress 1-2 / 4-5, 3 left out; a missing value left out), each with at least minPerSide days. The gap is from the two rounded averages, the same steps as Patterns, and it must be at least minGap in the expected direction only (a on top). The largest gap wins; a tie goes sleep, movement, stress. lookSteady: the steady mood on more than half. lookMoreGood: more good days than low, and at least minGoodDays good. lookMixed: at least 1 good and at least 1 low. lookMoreLow: where none of those three fits, which is no good day and low on at least half (v3, UX 30 Dec 2026). Tried in that order, so every week of minCheckIns or more gets one, and so a card. The moment is the latest in the week; two on one day, the larger id. Its query reads id and date only, never the body. caption: copy.caption shows, with a pattern only; it isn't one of the lines. It's its own string: Patterns' footnote reads \"They\", which has nothing to refer to under one sentence (Reviewer, UX).",
   "today": "2026-11-04",
   "rules": {
     "minCheckIns": 4,
@@ -19,8 +19,8 @@
     "lookMoreGood": "Your week had more good days than low ones.",
     "lookSteady": "Your week was mostly steady.",
     "lookMixed": "Your week had good days and low ones.",
+    "lookMoreLow": "Your week had more low days than good ones.",
     "moment": "A moment from that week: {date}",
-    "hard": "This looked like a hard week.",
     "caption": "This may show what tends to go together, not what causes what."
   },
   "diagnosisWords": {
@@ -92,7 +92,7 @@
       "expect": null
     },
     {
-      "name": "hard week, 3 of 4 low: only that, even with a pattern's numbers and a moment",
+      "name": "3 of 4 low is a week as any other: its pattern and its moment",
       "rows": [
         { "local_date": "2026-10-26", "mood": 1, "sleep_hours": 5, "stress": 5, "exercise_minutes": 0 },
         { "local_date": "2026-10-27", "mood": 2, "sleep_hours": 5, "stress": 5, "exercise_minutes": 0 },
@@ -100,7 +100,7 @@
         { "local_date": "2026-10-29", "mood": 4, "sleep_hours": 8, "stress": 1, "exercise_minutes": 30 }
       ],
       "moments": [{ "id": "a", "entry_date": "2026-10-29" }],
-      "expect": { "start": "2026-10-26", "end": "2026-11-01", "kind": "hard" }
+      "expect": { "start": "2026-10-26", "end": "2026-11-01", "kind": "lines", "lines": [{ "template": "patternSleep" }, { "template": "moment", "id": "a", "date": "2026-10-29" }], "caption": true }
     },
     {
       "name": "exactly half low with a good day isn't hard: mixed (v2; v1 had no card)",
@@ -254,7 +254,7 @@
       "expect": { "start": "2026-10-26", "end": "2026-11-01", "kind": "lines", "lines": [{ "template": "lookMixed" }], "caption": false }
     },
     {
-      "name": "v2: no good day and low on exactly half (2,2,3,3): hard, with its help",
+      "name": "v3: no good day and low on exactly half (2,2,3,3): more low days than good ones, where none of the other three fits",
       "rows": [
         { "local_date": "2026-10-26", "mood": 2, "sleep_hours": null, "stress": null, "exercise_minutes": null },
         { "local_date": "2026-10-27", "mood": 2, "sleep_hours": null, "stress": null, "exercise_minutes": null },
@@ -262,7 +262,7 @@
         { "local_date": "2026-10-29", "mood": 3, "sleep_hours": null, "stress": null, "exercise_minutes": null }
       ],
       "moments": [],
-      "expect": { "start": "2026-10-26", "end": "2026-11-01", "kind": "hard" }
+      "expect": { "start": "2026-10-26", "end": "2026-11-01", "kind": "lines", "lines": [{ "template": "lookMoreLow" }], "caption": false }
     },
     {
       "name": "v2: good days keep 'more than half low' as hard (2,2,4,4): mixed",
@@ -391,6 +391,28 @@
       ],
       "moments": [],
       "expect": { "start": "2026-10-26", "end": "2026-11-01", "kind": "lines", "lines": [{ "template": "lookSteady" }], "caption": false }
+    },
+    {
+      "name": "v3: only Awful (1,1,1,1): more low days than good ones",
+      "rows": [
+        { "local_date": "2026-10-26", "mood": 1, "sleep_hours": null, "stress": null, "exercise_minutes": null },
+        { "local_date": "2026-10-27", "mood": 1, "sleep_hours": null, "stress": null, "exercise_minutes": null },
+        { "local_date": "2026-10-28", "mood": 1, "sleep_hours": null, "stress": null, "exercise_minutes": null },
+        { "local_date": "2026-10-29", "mood": 1, "sleep_hours": null, "stress": null, "exercise_minutes": null }
+      ],
+      "moments": [],
+      "expect": { "start": "2026-10-26", "end": "2026-11-01", "kind": "lines", "lines": [{ "template": "lookMoreLow" }], "caption": false }
+    },
+    {
+      "name": "v3: a week of low days with a pattern: the pattern, then how the week looked",
+      "rows": [
+        { "local_date": "2026-10-26", "mood": 1, "sleep_hours": 5, "stress": null, "exercise_minutes": null },
+        { "local_date": "2026-10-27", "mood": 1, "sleep_hours": 5, "stress": null, "exercise_minutes": null },
+        { "local_date": "2026-10-28", "mood": 2, "sleep_hours": 8, "stress": null, "exercise_minutes": null },
+        { "local_date": "2026-10-29", "mood": 2, "sleep_hours": 8, "stress": null, "exercise_minutes": null }
+      ],
+      "moments": [],
+      "expect": { "start": "2026-10-26", "end": "2026-11-01", "kind": "lines", "lines": [{ "template": "patternSleep" }, { "template": "lookMoreLow" }], "caption": true }
     }
   ]
 }

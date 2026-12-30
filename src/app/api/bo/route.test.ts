@@ -130,7 +130,7 @@ describe("POST /api/bo: what it answers", () => {
     invoke.mockResolvedValue({ data: { reply: "Hello.", show_help: true, open_card: true, show_notice: true, conversation_full: true }, error: null });
     const res = await post({ action: "send", client_key: KEY, text: "Hi" });
     expect(res.headers.get("cache-control")).toBe("no-store");
-    expect(await res.json()).toEqual({ status: "ok", reply: "Hello.", showHelp: true, openCard: true, showNotice: true, conversationFull: true });
+    expect(await res.json()).toEqual({ status: "ok", reply: "Hello.", openCard: true, showNotice: true, conversationFull: true });
   });
 
   it("no reply in a 200: no answer, never an empty bubble", async () => {

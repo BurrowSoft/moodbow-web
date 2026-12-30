@@ -7,9 +7,7 @@ topic: Your journal
 
 It says one or two short things:
 - **A pattern,** when one stands out: "On days you slept more, your mood was higher.", "On more active days, your mood was higher." or "On lower-stress days, your mood was higher." Under it: "This may show what tends to go together, not what causes what."
-- **How the week looked:** "Your week was mostly steady.", "Your week had more good days than low ones." or "Your week had good days and low ones."
+- **How the week looked:** "Your week was mostly steady.", "Your week had more good days than low ones.", "Your week had good days and low ones." or "Your week had more low days than good ones."
 - **A moment from that week,** if you starred one, with its date. Tap it to open the entry.
-
-If most of your days were low, or half of them were and none were good, the card says only **"This looked like a hard week."**{pending:safety_plan_live} On the web, **My safety plan** is under it if your plan has something in it.{/pending} Nothing about it is recorded.
 
 Your week is for everyone{pending:plus|app_plus}, Plus or not{/pending}. It isn't advice or a diagnosis.{/pending}

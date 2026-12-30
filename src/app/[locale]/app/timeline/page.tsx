@@ -29,9 +29,9 @@ import { monthOf } from "@/lib/journal/calendar";
 import { parseView, VIEW_COOKIE } from "@/lib/journal/timelineView";
 import { onThisDayDates, pickOnThisDay, type MomentRow, type OnThisDayKind } from "@/lib/journal/onThisDay";
 import { preview } from "@/lib/journal/entry";
+import { previewOfMarks } from "@/lib/journal/textMarks";
 import { dateLine } from "@/lib/journal/today";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
-import { GetHelpNow } from "@/components/SafetyCard";
+import { ALL_KEYWORDS } from "@/lib/safety/allKeywords";
 
 // A stuck request ends here at the latest (UX, the timeout audit); each
 // data call gives up after 15 s on its own (lib/supabase/deadline).
@@ -67,7 +67,7 @@ export default async function TimelinePage({ params, searchParams }: PageProps<"
     // recall_months (Memories, 034) only where moment-recall-live is on: a database without 034 has no such column.
     const columns = pageGate("moment-recall-live") !== "hidden" ? "id, entry_date, body, is_moment, created_at, recall_months" : "id, entry_date, body, is_moment, created_at";
     const { data: moments } = await supabase.from("entries").select(columns).eq("is_moment", true).in("entry_date", dates);
-    const picked = pickOnThisDay((moments ?? []) as unknown as MomentRow[], me.today, CRISIS_KEYWORDS);
+    const picked = pickOnThisDay((moments ?? []) as unknown as MomentRow[], me.today, ALL_KEYWORDS);
     if (!picked) return null;
     const { data: checkIn } = await supabase.from("check_ins").select("mood").eq("local_date", picked.entry.entry_date).maybeSingle();
     return { ...picked, mood: (checkIn as { mood: number } | null)?.mood ?? null };
@@ -116,7 +116,7 @@ export default async function TimelinePage({ params, searchParams }: PageProps<"
       kind={onThisDay.kind}
       entryId={onThisDay.entry.id}
       dateLabel={dateLine(onThisDay.entry.entry_date, dateLocaleTag)}
-      preview={preview(onThisDay.entry.body)}
+      preview={preview(previewOfMarks(onThisDay.entry.body))}
       mood={onThisDay.mood}
       uid={user.id}
       today={me.today}
@@ -176,14 +176,9 @@ export default async function TimelinePage({ params, searchParams }: PageProps<"
   return (
     <section>
       {/* Focusable from code only: where focus goes when On this day is hidden. */}
-      {/* Help everywhere (audit batch H): the lifebuoy by the title, as on Today; it covers On this
-          day and the milestone on this screen too. */}
-      <header className="flex items-start gap-[12px]">
-        <h1 id="timeline-title" tabIndex={-1} className={`${JOURNAL_HEADING} min-w-0 flex-1 focus:outline-none`}>
-          {t("timelineTitle")}
-        </h1>
-        <GetHelpNow country={me.profile?.country} testId="timeline-help" counted neutral icon />
-      </header>
+      <h1 id="timeline-title" tabIndex={-1} className={`${JOURNAL_HEADING} focus:outline-none`}>
+        {t("timelineTitle")}
+      </h1>
       {/* Search (1.1 L), when shown: while it's open its results replace
           everything below the title (the list or the calendar). */}
       {pageGate("search-live") !== "hidden" ? <TimelineSearch dateLocaleTag={dateLocaleTag}>{content}</TimelineSearch> : content}

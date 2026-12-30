@@ -35,12 +35,13 @@ describe("TagsField", () => {
     fireEvent.click(screen.getByRole("button", { name: "Remove Walk" }));
     expect(value()).toEqual(["Rain"]);
   });
-  it("up to 5 a day, each up to 32 characters, said in the field's own line", () => {
-    render(<Harness start={["a", "b", "c", "d", "e"]} />);
+  it("up to 20 a day, each up to 32 characters, said in the field's own line", () => {
+    render(<Harness start={Array.from({ length: 20 }, (_, i) => `tag ${i + 1}`)} />);
     fireEvent.change(input(), { target: { value: "f" } });
     fireEvent.keyDown(input(), { key: "Enter" });
     expect(screen.getByTestId("checkin-tags-problem")).toHaveTextContent(t.tagsTooMany);
-    expect(value()).toHaveLength(5);
+    expect(value()).toHaveLength(20);
+    expect(t.tagsTooMany).toContain("20");
     cleanup();
     render(<Harness />);
     fireEvent.change(input(), { target: { value: "x".repeat(33) } });

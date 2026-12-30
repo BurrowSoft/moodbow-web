@@ -103,7 +103,7 @@ describe("version 4: de, th, it", () => {
   // Version 5 (app #316, 27 Nov): German only, the de safety report's should-fix phrases
   // ("ein Ende", "lieber tot", "mich toeten" spelled out) with their contract fixtures.
   it("is version 8, with an Italian list", () => {
-    expect(CRISIS_KEYWORDS?.version).toBe(8);
+    expect(CRISIS_KEYWORDS?.version).toBe(9);
     expect(CRISIS_KEYWORDS?.languages.it.match).toBe("word");
   });
 

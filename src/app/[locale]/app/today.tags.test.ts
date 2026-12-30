@@ -45,8 +45,15 @@ describe("saveCheckIn with tags", () => {
   });
   it("tags breaking a rule: refused before anything is sent", async () => {
     answers({ data: [], error: null });
-    expect(await saveCheckIn(idle, form({ mood: "4", expected_updated_at: "", tags: JSON.stringify(["a", "b", "c", "d", "e", "f"]) }))).toEqual({ status: "error", error: "invalid" });
+    const many = Array.from({ length: 21 }, (_, i) => `tag ${i + 1}`);
+    expect(await saveCheckIn(idle, form({ mood: "4", expected_updated_at: "", tags: JSON.stringify(many) }))).toEqual({ status: "error", error: "invalid" });
     expect(rpc).not.toHaveBeenCalled();
+  });
+  it("twenty tags, as many as a day can have", async () => {
+    const twenty = Array.from({ length: 20 }, (_, i) => `tag ${i + 1}`);
+    answers({ data: twenty.map((tag) => ({ tag })), error: null });
+    expect(await saveCheckIn(idle, form({ mood: "4", expected_updated_at: "", tags: JSON.stringify(twenty) }))).toEqual({ status: "saved", checkIn: ROW, tags: twenty });
+    expect(rpc).toHaveBeenCalledWith("set_check_in_tags", { p_date: "2026-10-02", p_tags: twenty });
   });
   it("no tags in the form (they didn't change): no tags call at all", async () => {
     answers({ data: [], error: null });

@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ALL_LOCALES } from "@/i18n/routing";
-import { findArticle, renderArticle } from "./helpContent";
+import { findArticle, helpArticles, renderArticle } from "./helpContent";
 import { isPendingMet } from "./legalContent";
 
 // The 1.2 features' Help articles (UX & PM, 12 Nov): each shows once the web has the feature
@@ -92,32 +92,28 @@ describe.each(ROWS)("Help: $slug (1.2)", (row) => {
   });
 });
 
-// The plan link on a hard week sits on the rule-based Your week card (your-week-live), not
-// the AI weekly report (Reviewer, #266).
-describe("Help: safety-plan's Your week line", () => {
-  it("shows only with your-week-live, in every language", () => {
-    for (const locale of LOCALES) {
-      const article = findArticle(locale, "safety-plan")!;
-      const render = (yourWeek: boolean) => renderArticle(article, (id) => id === "safety_plan_live" || (id === "your_week_live" ? yourWeek : id === "weekly_report_live" ? true : isPendingMet(id)));
-      expect(render(true), locale).not.toBe(render(false));
-    }
-    expect(renderArticle(findArticle("en", "safety-plan")!, (id) => id === "safety_plan_live" || id === "your_week_live")).toContain("beside it on a hard");
-    expect(renderArticle(findArticle("en", "safety-plan")!, (id) => id === "safety_plan_live" || id === "weekly_report_live")).not.toContain("beside it on a hard");
-  });
-});
-
 // UX 12 Nov (as the app and the web's Today): due letters oldest written first; Not now keeps any
-// letter card off Today for the rest of that day on this device; a help line that was showing stays.
+// letter card off Today for the rest of that day on this device.
 describe("Help: letters' day rules", () => {
-  it("say the order, the day's hide and that the help offer stays, with the help label in each language", () => {
+  it("say the order and the day's hide", () => {
     const on = (id: string) => id === "letters_live" || id === "app_letters" || isPendingMet(id);
     const en = renderArticle(findArticle("en", "letters")!, on);
     expect(en).toContain("the one you wrote first comes first");
     expect(en).toContain("Today shows no letter card again that day on this device");
+  });
+});
+
+// The rule for the whole journal (UX, 29 Dec): it's the same on every day, and the help button stands in Me and on the
+// safety plan. So no other article says it's on a page.
+describe("Help: where the help button is", () => {
+  it("only these articles name it, in every language, with everything met", () => {
     for (const locale of LOCALES) {
       const label = JSON.parse(readFileSync(`src/messages/${locale}.json`, "utf8")).me.meGetHelpNow as string;
-      // marked writes an apostrophe as &#39; (fr: quelqu'un).
-      expect(renderArticle(findArticle(locale, "letters")!, on).replaceAll("&#39;", "'"), locale).toContain(`<strong>${label}</strong>`);
+      const named = helpArticles(locale)
+        .filter((a) => renderArticle(a, () => true).replaceAll("&#39;", "'").replaceAll("&quot;", '"').includes(label))
+        .map((a) => a.slug)
+        .sort();
+      expect(named, locale).toEqual(["ai-reflections", "bo", "get-help-now", "safety-plan"]);
     }
   });
 });

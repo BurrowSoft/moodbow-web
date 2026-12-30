@@ -15,6 +15,7 @@ import { BOM, CSV_COLUMNS, csvCell, renderExportCsv } from "./exportCsv";
 import type { ExportDoc, Translate } from "./exportText";
 import { parseCsv } from "./import/csv";
 import { planImport } from "./import/journalImport";
+import { checkCells } from "./journal/dayChecks";
 
 // A translator over a messages file ("today.mood4").
 const translator =
@@ -88,6 +89,12 @@ describe("renderExportCsv (1.1 P): the round trip through our own import", () =>
 
   it("the shared export fixture comes back identical", () => {
     expectRoundTrip(fixture as unknown as ExportDoc);
+  });
+
+  it("bold, italics and lists keep their marks, so they come back as they were", () => {
+    const source = doc([], [entry("2026-10-03", "**Shop**\n- *milk*\n1. tea")]);
+    expect(renderExportCsv(source, t)).toContain("**Shop**\n- *milk*\n1. tea");
+    expectRoundTrip(source);
   });
 
   it("an entry on a day without a check-in: blank check-in cells, and no check-in on re-import", () => {
@@ -179,6 +186,37 @@ describe("export-csv.json (the contract the app's CSV export matches)", () => {
       expect(renderExportCsv(c.input as unknown as ExportDoc,translator(MESSAGES[c.locale]))).toBe(c.csv);
     });
   }
+});
+
+// A day with several check-ins: one more column, once the server names them (written by hand in the app).
+describe("renderExportCsv: a day's check-ins", () => {
+  for (const c of csvContract.checkCases) {
+    it(`renders "${c.name}" byte for byte`, () => {
+      expect(renderExportCsv(c.input as unknown as ExportDoc, t, { routine: "routine" in c && c.routine === true })).toBe(c.csv);
+    });
+  }
+
+  it("without the server's word for them the file is as it was", () => {
+    const before = { ...csvContract.checkCases[0].input, day_check_ins: undefined };
+    expect(renderExportCsv(before as unknown as ExportDoc, t).split("\r\n")[0].endsWith(",note")).toBe(true);
+  });
+
+  it("read back, every check-in is there, and written again the cells are the same", () => {
+    for (const c of csvContract.checkCases) {
+      const back = planImport(c.csv, TODAY, { tags: true });
+      if (!c.input.check_ins) continue;
+      if (back.status !== "ok") throw new Error(c.name);
+      // The import takes a tag of a check-in only when the day's own tags column has it (one case leaves that empty).
+      const cells = parseCsv(c.csv)!
+        .slice(1)
+        .filter((r) => r.at(-1))
+        .map((r) => r.at(-1)!.replace(/^'/, ""))
+        .map((x) => (parseCsv(c.csv)!.slice(1).some((r) => r[8] !== "") ? x : x.replace(/((?:-|\d\d:\d\d) \d) [^|]+?(?= \||$)/g, "$1")));
+      const byDay = new Map<string, typeof back.checks>();
+      for (const k of back.checks) byDay.set(k.date, [...(byDay.get(k.date) ?? []), k]);
+      expect([...byDay.values()].filter((d) => d.length > 1).map((d) => checkCells(d)), c.name).toEqual(cells);
+    }
+  });
 });
 
 // export-csv.json at the app's 586c90e: only day data has rows; Plus (030, the entitlements row)

@@ -5,6 +5,11 @@
     "monthChoices": [1, 3, 6, 12],
     "maxChars": 20000,
     "notNowDays": 7,
+    "pictures": {
+      "about": "Migration 082. Up to max pictures on a letter, picked while it's written and sent once it's saved. The server takes them for firstMinutes after the letter was saved and only until it's opened, then answers letter_closed. They need Plus as writing does, and the letter saved in the lapsed-draft grace may get its own. While a letter is locked, a client shows nothing about its pictures (no square, no number, no camera) and doesn't read them, except to delete the letter (the rows' paths, never the images) and in the export, which has them as it has the text. Seeing and deleting them never needs Plus.",
+      "max": 3,
+      "firstMinutes": 60
+    },
     "reminders": {
       "maxHeadsUps": 3,
       "quickDays": [1, 7, 14, 30],

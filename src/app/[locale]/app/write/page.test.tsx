@@ -8,14 +8,12 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 
-// The write page's writing prompt (1.1 I, reviewer #83 B1): the prompt and
-// its crisis check are for the day the entry starts on (?date= included).
-let rows: { body: string }[] = [];
-let readError: unknown = null;
-const eq = vi.fn();
+// The write page's writing prompt (1.1 I, reviewer #83 B1): it's for the day the entry starts on (?date=
+// included), and on every day alike: no entry is read for it.
+const from = vi.fn((_table: string) => ({ select: () => ({ eq: async () => ({ data: [], error: null }) }) }));
 const client = {
   auth: { getUser: async () => ({ data: { user: { id: "u1" } } }) },
-  from: () => ({ select: () => ({ eq: async (col: string, val: string) => (eq(col, val), { data: rows, error: readError }) }) }),
+  from: (table: string) => from(table),
 };
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: async () => client }));
 vi.mock("@/lib/journal/me", () => ({ getMe: async () => ({ today: "2026-10-20", profile: { country: null } }) }));
@@ -36,38 +34,25 @@ const open = async (date?: string) => {
 };
 
 beforeEach(() => {
-  rows = [];
-  readError = null;
   gate = "draft";
-  eq.mockClear();
+  from.mockClear();
   editorProps.mockClear();
 });
 
 describe("write page: the writing prompt's day", () => {
-  it("today: checked and picked for today", async () => {
+  it("today: picked for today, with no entry read", async () => {
     expect(await open()).toBe("2026-10-20");
-    expect(eq).toHaveBeenCalledWith("entry_date", "2026-10-20");
+    expect(from.mock.calls.flat()).not.toContain("entries");
   });
 
-  it("an earlier day (?date=): checked and picked for that day", async () => {
+  it("an earlier day (?date=): picked for that day", async () => {
     expect(await open("2026-10-15")).toBe("2026-10-15");
-    expect(eq).toHaveBeenCalledWith("entry_date", "2026-10-15");
-  });
-
-  it("an earlier entry that day is crisis-flagged: no prompt", async () => {
-    rows = [{ body: "A long walk." }, { body: "Some days I want to die." }];
-    expect(await open("2026-10-15")).toBeNull();
-  });
-
-  it("the check can't be read: no prompt (fails closed)", async () => {
-    readError = { message: "boom" };
-    expect(await open()).toBeNull();
   });
 
   it("prompts off: no prompt and no read", async () => {
     gate = "hidden";
     expect(await open()).toBeNull();
-    expect(eq).not.toHaveBeenCalled();
+    expect(from).not.toHaveBeenCalled();
   });
 });
 

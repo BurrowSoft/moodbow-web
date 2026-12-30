@@ -2,13 +2,14 @@ import { render } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // The write page's part of Prompts that follow your mood (1.4 E): the prompt day's check-in mood
-// goes to the editor; a crisis-flagged tag that day means no prompt at all, as an entry does; a
-// tags read that fails, too (fails closed). The rule itself is lib/journal/moodPrompts.
+// goes to the editor, whatever was written or tagged that day: neither is read. The rule itself is
+// lib/journal/moodPrompts.
 vi.mock("@/i18n/navigation", () => ({ Link: ({ children }: { children: React.ReactNode }) => children }));
 let tables: Record<string, { data: unknown[] | null; error: unknown }> = {};
+let read: string[] = [];
 const client = {
   auth: { getUser: async () => ({ data: { user: { id: "u1" } } }) },
-  from: (table: string) => ({ select: () => ({ eq: async () => tables[table] ?? { data: [], error: null } }) }),
+  from: (table: string) => (read.push(table), { select: () => ({ eq: async () => tables[table] ?? { data: [], error: null } }) }),
 };
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: async () => client }));
 vi.mock("@/lib/journal/me", () => ({ getMe: async () => ({ today: "2026-11-18", profile: { country: null } }) }));
@@ -24,7 +25,6 @@ vi.mock("@/lib/conditions", async (orig) => ({ ...(await orig<typeof import("@/l
 const editorProps = vi.fn();
 vi.mock("../entries/EntryEditor", () => ({ EntryEditor: (p: unknown) => (editorProps(p), null) }));
 const { default: WritePage } = await import("./page");
-const { CRISIS_KEYWORDS } = await import("@/lib/safety/keywords");
 
 type Props = { promptDate: string | null; moodPrompt?: { mood: number | null; plus: boolean } };
 const open = async () => {
@@ -33,7 +33,8 @@ const open = async () => {
 };
 
 beforeEach(() => {
-  tables = { entries: { data: [], error: null } };
+  tables = {};
+  read = [];
   gates = {};
   plusKind = null;
   editorProps.mockClear();
@@ -48,34 +49,17 @@ describe("write page: prompts that follow your mood", () => {
     expect(p.moodPrompt).toEqual({ mood: 2, plus: true });
   });
 
+  it("the day's entries and tags aren't read: a prompt as on any day", async () => {
+    tables.check_ins = { data: [{ mood: 1 }], error: null };
+    expect((await open()).promptDate).toBe("2026-11-18");
+    expect(read).toEqual(["check_ins"]);
+  });
+
   it("no check-in today, or it can't be read: no mood (the day's prompt)", async () => {
     tables.check_ins = { data: [], error: null };
     expect((await open()).moodPrompt).toEqual({ mood: null, plus: false });
     tables.check_ins = { data: null, error: { message: "boom" } };
     expect((await open()).moodPrompt).toEqual({ mood: null, plus: false });
-  });
-
-  it("a crisis-flagged tag that day: no prompt at all", async () => {
-    tables.check_ins = { data: [{ mood: 4 }], error: null };
-    tables.check_in_tags = { data: [{ tag: "walk" }, { tag: CRISIS_KEYWORDS!.languages.en.phrases[0] }], error: null };
-    const p = await open();
-    expect(p.promptDate).toBeNull();
-    expect(p.moodPrompt).toBeUndefined();
-  });
-
-  it("the tags can't be read: no prompt at all (fails closed)", async () => {
-    tables.check_ins = { data: [{ mood: 4 }], error: null };
-    tables.check_in_tags = { data: null, error: { message: "boom" } };
-    expect((await open()).promptDate).toBeNull();
-  });
-
-  it("tags off: the tags aren't read, the mood still goes", async () => {
-    gates["tags-live"] = "hidden";
-    tables.check_ins = { data: [{ mood: 3 }], error: null };
-    tables.check_in_tags = { data: null, error: { message: "never read" } };
-    const p = await open();
-    expect(p.promptDate).toBe("2026-11-18");
-    expect(p.moodPrompt).toEqual({ mood: 3, plus: false });
   });
 
   it("off (mood-prompts-live hidden): the editor gets no mood", async () => {

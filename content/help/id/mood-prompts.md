@@ -10,6 +10,4 @@ topic: Your journal
 
 Jika kamu mengubah check-in-mu nanti di hari itu, pemantiknya mengikuti suasana hati yang baru. Tanpa check-in, kamu mendapat pemantik biasa hari itu.
 
-Pemantik hanyalah saran: tidak ditambahkan ke catatanmu, dan kamu bisa langsung mulai menulis. Kamu mendapat satu pemantik untuk suasana hatimu setiap hari, dan **Yang lain** beralih ke pemantik biasa hari itu.{pending:plus|app_plus} Dengan Moodbow Plus, **Yang lain** membawa lebih banyak pemantik untuk suasana hati yang sama dari pustaka pemantik, melanjutkan dari terakhir kali kamu berhenti di perangkat ini.{/pending}
-
-Jika sesuatu yang kamu tulis atau beri tag hari itu terdengar seperti kamu mungkin butuh dukungan, Moodbow tidak menampilkan pemantik hari itu.{/pending}
+Pemantik hanyalah saran: tidak ditambahkan ke catatanmu, dan kamu bisa langsung mulai menulis. Kamu mendapat satu pemantik untuk suasana hatimu setiap hari, dan **Yang lain** beralih ke pemantik biasa hari itu.{pending:plus|app_plus} Dengan Moodbow Plus, **Yang lain** membawa lebih banyak pemantik untuk suasana hati yang sama dari pustaka pemantik, melanjutkan dari terakhir kali kamu berhenti di perangkat ini.{/pending}{/pending}

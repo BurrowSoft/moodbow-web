@@ -28,18 +28,11 @@ const review: YearReview = {
 const show = (r: YearReview | null, soFar = false) =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
-      <YearReviewView year="2026" years={["2026", "2025"]} soFar={soFar} review={r} country="NZ" backLabel="Back to Insights" dateLocaleTag="en-GB" />
+      <YearReviewView year="2026" years={["2026", "2025"]} soFar={soFar} review={r} backLabel="Back to Insights" dateLocaleTag="en-GB" />
     </NextIntlClientProvider>,
   );
 
 describe("YearReviewView", () => {
-  it("help first, before the title and every section", () => {
-    show(review);
-    const help = screen.getByTestId("review-get-help");
-    for (const id of ["review-title", "review-days", "review-mood", "review-factors", "review-moments"]) {
-      expect(help.compareDocumentPosition(screen.getByTestId(id)) & Node.DOCUMENT_POSITION_FOLLOWING, id).toBeTruthy();
-    }
-  });
   it("the year's data as it is: days, writing, the factor lines, and a factor without enough", () => {
     show(review);
     expect(screen.getByTestId("review-title")).toHaveTextContent("Your 2026");

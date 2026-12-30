@@ -22,14 +22,13 @@ import { InsightsTabs, type InsightsSegment } from "./InsightsTabs";
 import { AiPane, WeekPlusPrompt } from "./AiPane";
 import { MorePatternsCard, PlusTabs } from "./PlusInsights";
 import { InsightsExample } from "./InsightsExample";
-import { GetHelpNow } from "@/components/SafetyCard";
 import { readPlusView } from "@/lib/plus/view";
 import { isLongRange, longRangeStart, longSummary } from "@/lib/plus/longRange";
 import { morePatterns, moreWindowStart } from "@/lib/plus/morePatterns";
 import { tagPatterns, tagsByDayFrom, type TagPattern } from "@/lib/plus/tagPatterns";
 import { whatLiftsMe, type Lift } from "@/lib/plus/whatLiftsMe";
-import { CRISIS_KEYWORDS } from "@/lib/safety/keywords";
-import { periodLine, readCheckInsSince, readWrittenDays } from "@/lib/plus/insightsData";
+import { periodLine, readCheckInsSince, readTagsBetween, readWrittenDays } from "@/lib/plus/insightsData";
+import { ALL_KEYWORDS } from "@/lib/safety/allKeywords";
 import { ShareMonth } from "./ShareMonth";
 import { WeeklyReport } from "./WeeklyReport";
 import { INSIGHTS_TAB_RANGE, showedUpShown } from "@/lib/journal/showedUp";
@@ -158,8 +157,7 @@ export default async function InsightsPage({ params, searchParams }: PageProps<"
   // when a complete year has 30 days, naming the year the page will show (UX, 18 Nov).
   const yearRow = rowYear !== null ? <YearInsightsRow year={rowYear} query={previewTodayQuery(yearToday, me.today)} /> : undefined;
   if (plus && plus.kind !== "plus") {
-    const help = <GetHelpNow country={me.profile?.country} testId="insights-example-help" counted neutral icon />;
-    return withSegments(<InsightsExample yearRow={yearRow} help={help} heading={!available} ai={available} />, <InsightsHeading help={help} ai={available} />, false);
+    return withSegments(<InsightsExample yearRow={yearRow} heading={!available} ai={available} />, <InsightsHeading ai={available} />, false);
   }
   const longRange = hasPlus && isLongRange(asked) ? asked : null;
   const moreWindow = longRange === "all" ? "all" : "year";
@@ -189,7 +187,7 @@ export default async function InsightsPage({ params, searchParams }: PageProps<"
       year={pageGate("year-card") !== "hidden" ? yearOnOffer(me.today) : null}
     />
   ) : null;
-  // Your week moved to Today, for everyone (ruling 1): its hard-week help never waits behind Plus.
+  // Your week moved to Today, for everyone (ruling 1).
   let long: React.ComponentProps<typeof InsightsView>["long"];
   if (longRange) {
     const firstCheckIn = rows.length > 0 ? rows[0].local_date : null;
@@ -214,27 +212,22 @@ export default async function InsightsPage({ params, searchParams }: PageProps<"
     // What lifts me (1.3): from the same rows, computed here and now, never stored or logged.
     let lifts: Lift[] | null = null;
     if (pageGate("tags-live") !== "hidden") {
-      const start = moreWindowStart(moreWindow, me.today);
-      let query = supabase.from("check_in_tags").select("local_date, tag, created_at").lte("local_date", me.today);
-      if (start) query = query.gte("local_date", start);
-      const { data: tagRows, error: tagError } = await query;
-      if (!tagError && tagRows) {
-        const byDay = tagsByDayFrom(tagRows as { local_date: string; tag: string; created_at: string | null }[]);
-        tagLines = tagPatterns(rows, me.today, moreWindow, byDay, CRISIS_KEYWORDS);
+      const tagRows = await readTagsBetween(supabase, moreWindowStart(moreWindow, me.today), me.today);
+      if (tagRows) {
+        const byDay = tagsByDayFrom(tagRows);
+        tagLines = tagPatterns(rows, me.today, moreWindow, byDay, ALL_KEYWORDS);
         // With 1.3, not with the Plus stack (lifts-live, UX 14 Nov).
-        if (pageGate("lifts-live") !== "hidden") lifts = whatLiftsMe(rows, me.today, moreWindow, byDay, CRISIS_KEYWORDS);
+        if (pageGate("lifts-live") !== "hidden") lifts = whatLiftsMe(rows, me.today, moreWindow, byDay, ALL_KEYWORDS);
       }
     }
-    plusMore = <MorePatternsCard window={moreWindow} patterns={morePatterns(rows, me.today, moreWindow, written ?? new Set()).filter((p) => written || p.id !== "writing")} tags={tagLines} lifts={lifts} country={me.profile?.country ?? null} />;
+    plusMore = <MorePatternsCard window={moreWindow} patterns={morePatterns(rows, me.today, moreWindow, written ?? new Set()).filter((p) => written || p.id !== "writing")} tags={tagLines} lifts={lifts} />;
   }
-  const help = <GetHelpNow country={me.profile?.country} testId="insights-help" counted neutral icon />;
   return withSegments(
     <InsightsView
       rows={rows}
       today={me.today}
       range={range}
       share={share}
-      help={help}
       heading={!available}
       ai={available}
       summary={null}
@@ -246,7 +239,7 @@ export default async function InsightsPage({ params, searchParams }: PageProps<"
       showedUp={showedUpLine}
       yearRow={yearRow}
     />,
-    <InsightsHeading share={share} help={help} ai={available} />,
+    <InsightsHeading share={share} ai={available} />,
     true,
   );
 }

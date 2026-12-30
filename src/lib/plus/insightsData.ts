@@ -33,6 +33,20 @@ export async function readWrittenDays(supabase: Client, from: string | null, tod
   }
 }
 
+// The tags of a period, paged: with 20 a day a year of them can pass 1,000 rows.
+type TagRow = { local_date: string; tag: string; created_at: string };
+export async function readTagsBetween(supabase: Client, from: string | null, to: string): Promise<TagRow[] | null> {
+  const rows: TagRow[] = [];
+  for (let at = 0; ; at += PAGE) {
+    let q = supabase.from("check_in_tags").select("local_date, tag, created_at").lte("local_date", to);
+    if (from) q = q.gte("local_date", from);
+    const { data, error } = await q.order("local_date").order("created_at").order("tag").range(at, at + PAGE - 1);
+    if (error) return null;
+    rows.push(...((data ?? []) as TagRow[]));
+    if (!data || data.length < PAGE) return rows;
+  }
+}
+
 // The PDF journal's period, paged: check-ins and entries (the person's own words; no AI text).
 export async function readJournalBetween(supabase: Client, from: string, to: string): Promise<{ checkIns: PrintCheckIn[]; entries: PrintEntryRow[] } | null> {
   const checkIns: PrintCheckIn[] = [];

@@ -1,8 +1,8 @@
 // Bo, Moodbow's AI: the web's side of supabase/contracts/bo.md. One function, `bo`,
 // for app and web; on the web it's only ever called from our server, with the
 // person's session and a region token signed there, so neither reaches a browser
-// directly. `show_help` and `open_card` say a turn was flagged: they're never stored
-// or logged, on either side, and stay out of Sentry (rule 6(e)). Nothing here logs
+// directly. `open_card` says that the message it answers asks for the help card: it's never
+// stored or logged, on either side, and stays out of Sentry (rule 6(e)). Nothing here logs
 // any text.
 
 // The contract's worst case is about 56 s, and clients wait 60. The server's own
@@ -28,6 +28,7 @@ export const BO_ERRORS = [
   "in_progress",
   "rate_limited",
   "daily_limit",
+  "slow_down",
   "picture_limit",
   "region_unknown",
   "bo_not_available",
@@ -38,12 +39,12 @@ export const BO_ERRORS = [
 ] as const;
 export type BoError = (typeof BO_ERRORS)[number];
 
-// Every error renders with help on screen. no_answer: offline, a gateway's own page
-// or a timeout, so the client's fixed text, with help and Retry; the same client_key
-// is resent, and the function replays the stored answer if it had finished.
+// no_answer: offline, a gateway's own page or a timeout, so the client's fixed text, with
+// Retry; the same client_key is resent, and the function replays the stored answer if it
+// had finished.
 // helpCountry (status and send): the region token's country once the server verified it, two
 // capital letters, else absent. The card shows its numbers first (UX, 2026-11-09; bo.md).
-export type BoSend = { status: "ok"; reply: string; showHelp: boolean; openCard: boolean; showNotice: boolean; conversationFull: boolean; helpCountry?: string } | { status: "error"; code: BoError } | { status: "no_answer" };
+export type BoSend = { status: "ok"; reply: string; openCard: boolean; showNotice: boolean; conversationFull: boolean; helpCountry?: string } | { status: "error"; code: BoError } | { status: "no_answer" };
 // Why Bo isn't available: the first switch that says no, in the contract's order (bo.md).
 export const BO_REASONS = ["off", "region_off", "region_unknown", "language_off", "age", "budget", "bo_off", "consent"] as const;
 export type BoReason = (typeof BO_REASONS)[number];
@@ -55,7 +56,7 @@ export type BoStatus = { status: "ok"; available: boolean; reason: BoReason | nu
 export const boHelpCountry = (c: unknown): { helpCountry?: string } => (typeof c === "string" && /^[A-Z]{2}$/.test(c) ? { helpCountry: c } : {});
 
 // What each reason shows (bo.md's Client column): the button only where Bo is available, its
-// budget is spent (the line, with help) or it needs consent (the button opens consent).
+// budget is spent (the line) or it needs consent (the button opens consent).
 export const boButtonShows = (s: BoStatus) => s.status === "ok" && (s.available || s.reason === "budget" || s.reason === "consent");
 // Me can offer Bo back where the only no is the person's own, or one Bo's screen explains.
 export const boCanTurnOn = (s: BoStatus) => s.status === "ok" && (s.available || s.reason === "budget" || s.reason === "bo_off" || s.reason === "consent");
@@ -73,7 +74,7 @@ export function parseBoSend(data: unknown): BoSend {
   const d = (data ?? {}) as Record<string, unknown>;
   // Plain text only, as the contract says; a reply that isn't one is never shown.
   if (typeof d.reply !== "string" || d.reply === "") return { status: "no_answer" };
-  return { status: "ok", reply: d.reply, showHelp: d.show_help === true, openCard: d.open_card === true, showNotice: d.show_notice === true, conversationFull: d.conversation_full === true, ...boHelpCountry(d.help_country) };
+  return { status: "ok", reply: d.reply, openCard: d.open_card === true, showNotice: d.show_notice === true, conversationFull: d.conversation_full === true, ...boHelpCountry(d.help_country) };
 }
 
 export function parseBoStatus(data: unknown): BoStatus {
@@ -96,10 +97,6 @@ export const BO_HISTORY_SHOWN = 200;
 export const BO_DEFAULT_MAX_CHARS = 2000;
 export const BO_WAIT_RETRY_MS = 2000;
 
-// The card reopens on each match unless it opened in the last 10 minutes (UX).
-const BO_CARD_QUIET_MS = 10 * 60_000;
-export const boCardMayOpen = (openedAt: number | null, now: number) => openedAt === null || now - openedAt >= BO_CARD_QUIET_MS;
-
 // The line for each stop. The web has no anonymous sessions, so needs_email is
 // neutral here, and pictures_need_email only reads as pictures being off.
 export const BO_ERROR_TEXT = {
@@ -115,6 +112,7 @@ export const BO_ERROR_TEXT = {
   in_progress: "wait",
   rate_limited: "wait",
   daily_limit: "dailyLimit",
+  slow_down: "wait",
   picture_limit: "pictureLimit",
   region_unknown: "regionUnknown",
   bo_not_available: "notAvailableNow",
