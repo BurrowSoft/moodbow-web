@@ -47,8 +47,6 @@ Getting something needs a connection. Putting it on doesn't.
 {pending:!app_paw_extras}**The lamp:** tap it to turn off the lights. The app changes to dark mode, and your pet falls asleep. It wakes up when you write to it, tap it in its Room, pick a mood on **Today**, choose another pet or turn the lights on again. The lamp and **Appearance** in **Me** are the same setting.{/pending}
 {pending:app_paw_extras}**The lamp:** indoors, tap it to turn off the lights. The app changes to dark mode, and your pet falls asleep. It wakes up when you write to it, pick a mood on **Today**, choose another pet, tap **Wake up** in **Options** or turn the lights on again. The lamp and **Appearance** in **Me** are the same setting. Outdoors, tap the sun or the moon to change the time of day.{/pending}
 
-When a day is hard, the Room shows only your pet, the lamp, **Moods** and, with Plus, **Feelings**. Your pet stays awake then, also with the lights off. On such a day, the house button is only in the chat.
-
 All of this works with AI off too.{/pending}
 
 Your pet's face shows in the middle of the bottom bar, and its name shows in the chat. {pending:!paws_live}Your choice is kept for your account on this phone. On a new phone you start with Bo until you choose again.{/pending}{pending:paws_live}Your choice is kept for your account on this phone. On a new phone you start with {pending:!app_two_two}Bo{/pending}{pending:app_two_two}your first pet{/pending}. Pets you got with paws are still yours, so you can choose them again at no cost.{/pending}

@@ -48,8 +48,6 @@ Para conseguir algo necesitas conexión. Para ponérselo, no.
 {pending:!app_paw_extras}**La lámpara:** tócala para apagar la luz. La app cambia al modo oscuro y tu mascota se duerme. Se despierta cuando le escribes, la tocas en su habitación, eliges un estado de ánimo en **Hoy**, eliges otra mascota o vuelves a encender la luz. La lámpara y **Apariencia** en **Yo** son la misma opción.{/pending}
 {pending:app_paw_extras}**La lámpara:** en interiores, tócala para apagar la luz. La app cambia al modo oscuro y tu mascota se duerme. Se despierta cuando le escribes, eliges un estado de ánimo en **Hoy**, eliges otra mascota, tocas **Despertar** en **Opciones** o vuelves a encender la luz. La lámpara y **Apariencia** en **Yo** son la misma opción. Al aire libre, toca el sol o la luna para cambiar el momento del día.{/pending}
 
-Cuando un día es difícil, la habitación muestra solo a tu mascota, la lámpara, **Ánimo** y, con Plus, **Emociones**. Ese día tu mascota sigue despierta, también con la luz apagada. En un día así, el botón de la casita solo está en el chat.
-
 Todo esto funciona también con la IA desactivada.{/pending}
 
 La cara de tu mascota aparece en el centro de la barra inferior, y su nombre aparece en el chat. {pending:!paws_live}Tu elección se guarda para tu cuenta en este teléfono. En un teléfono nuevo empiezas con Bo hasta que vuelvas a elegir.{/pending}{pending:paws_live}Tu elección se guarda para tu cuenta en este teléfono. En un teléfono nuevo empiezas con {pending:!app_two_two}Bo{/pending}{pending:app_two_two}tu primera mascota{/pending}. Las mascotas que adoptaste con patas siguen siendo tuyas, así que puedes volver a elegirlas sin coste.{/pending}

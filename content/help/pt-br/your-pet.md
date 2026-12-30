@@ -48,8 +48,6 @@ Para conseguir algo, você precisa de internet. Para colocar no pet, não.
 {pending:!app_paw_extras}**A luminária:** toque nela para apagar a luz. O app muda para o modo escuro, e seu pet pega no sono. Ele acorda quando você escreve para ele, toca nele no quarto, escolhe um humor em **Hoje**, escolhe outro pet ou acende a luz de novo. A luminária e **Aparência** em **Perfil** são a mesma configuração.{/pending}
 {pending:app_paw_extras}**A luminária:** em ambientes internos, toque nela para apagar a luz. O app muda para o modo escuro, e seu pet pega no sono. Ele acorda quando você escreve para ele, escolhe um humor em **Hoje**, escolhe outro pet, toca em **Acordar** em **Opções** ou acende a luz de novo. A luminária e **Aparência** em **Perfil** são a mesma configuração. Ao ar livre, toque no sol ou na lua para mudar o momento do dia.{/pending}
 
-Quando um dia é difícil, o quarto mostra só o seu pet, a luminária, **Humores** e, com o Plus, **Emoções**. Nesse dia, seu pet continua acordado, mesmo com a luz apagada. Em um dia assim, o botão da casinha fica só na conversa.
-
 Tudo isso funciona também com a IA desativada.{/pending}
 
 O rosto do seu pet aparece no meio da barra de baixo, e o nome dele aparece na conversa. {pending:!paws_live}Sua escolha fica guardada para a sua conta neste celular. Em um celular novo, você começa com o Bo até escolher de novo.{/pending}{pending:paws_live}Sua escolha fica guardada para a sua conta neste celular. Em um celular novo, você começa com {pending:!app_two_two}o Bo{/pending}{pending:app_two_two}seu primeiro pet{/pending}. Os pets que você adotou com patas continuam seus, então você pode escolhê-los de novo sem custo.{/pending}

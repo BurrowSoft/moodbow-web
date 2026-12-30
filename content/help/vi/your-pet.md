@@ -47,8 +47,6 @@ Cần có kết nối để nhận một phụ kiện hoặc một màu. Để d
 {pending:!app_paw_extras}**Chiếc đèn:** chạm vào đó để tắt đèn. Ứng dụng chuyển sang chế độ tối, và thú cưng của bạn ngủ thiếp đi. Nó thức dậy khi bạn nhắn cho nó, chạm vào nó trong phòng của nó, chọn một tâm trạng trên **Hôm nay**, chọn một thú cưng khác hoặc bật đèn trở lại. Chiếc đèn và **Giao diện** trong **Tôi** là cùng một cài đặt.{/pending}
 {pending:app_paw_extras}**Chiếc đèn:** trong nhà, chạm vào đó để tắt đèn. Ứng dụng chuyển sang chế độ tối, và thú cưng của bạn ngủ thiếp đi. Nó thức dậy khi bạn nhắn cho nó, chọn một tâm trạng trên **Hôm nay**, chọn một thú cưng khác, chạm **Đánh thức** trong **Tùy chọn** hoặc bật đèn trở lại. Chiếc đèn và **Giao diện** trong **Tôi** là cùng một cài đặt. Ngoài trời, chạm vào mặt trời hoặc mặt trăng để đổi thời gian trong ngày.{/pending}
 
-Vào một ngày khó khăn, căn phòng chỉ hiện thú cưng của bạn, chiếc đèn và **Tâm trạng**, và nếu có Plus thì có thêm **Cảm xúc**. Thú cưng của bạn vẫn thức, kể cả khi đã tắt đèn. Vào những ngày như vậy, nút hình ngôi nhà chỉ có trong cuộc trò chuyện.
-
 Tất cả những phần này vẫn dùng được khi bạn tắt AI.{/pending}
 
 Khuôn mặt thú cưng của bạn hiện ở giữa thanh dưới cùng, còn tên hiện trong cuộc trò chuyện. {pending:!paws_live}Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với Bo cho đến khi chọn lại.{/pending}{pending:paws_live}Lựa chọn của bạn được lưu cho tài khoản của bạn trên điện thoại này. Trên điện thoại mới, bạn bắt đầu với {pending:!app_two_two}Bo{/pending}{pending:app_two_two}thú cưng đầu tiên của bạn{/pending}. Những thú cưng bạn đã nhận nuôi bằng dấu chân vẫn là của bạn, nên bạn có thể chọn lại chúng mà không mất phí.{/pending}

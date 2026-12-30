@@ -47,8 +47,6 @@ Per ottenere qualcosa serve una connessione. Per usarlo, no.
 {pending:!app_paw_extras}**La lampada:** toccala per spegnere la luce. L'app passa alla modalità scura e la tua mascotte si addormenta. Si sveglia quando le scrivi, la tocchi nella sua stanza, scegli un umore in **Oggi**, scegli un'altra mascotte o riaccendi la luce. La lampada e **Aspetto** in **Profilo** sono la stessa impostazione.{/pending}
 {pending:app_paw_extras}**La lampada:** al chiuso, toccala per spegnere la luce. L'app passa alla modalità scura e la tua mascotte si addormenta. Si sveglia quando le scrivi, scegli un umore in **Oggi**, scegli un'altra mascotte, tocchi **Sveglia** in **Opzioni** o riaccendi la luce. La lampada e **Aspetto** in **Profilo** sono la stessa impostazione. All'aperto, tocca il sole o la luna per cambiare il momento del giorno.{/pending}
 
-Quando una giornata è difficile, la stanza mostra solo la tua mascotte, la lampada, **Umori** e, con Plus, **Emozioni**. Quel giorno la tua mascotte resta sveglia, anche a luce spenta. In una giornata così, il pulsante con la casetta è solo nella chat.
-
 Tutto questo funziona anche con l'IA disattivata.{/pending}
 
 Il viso della tua mascotte compare al centro della barra in basso, e il suo nome nella chat. {pending:!paws_live}La tua scelta viene salvata per il tuo account su questo telefono. Su un telefono nuovo inizi con Bo finché non scegli di nuovo.{/pending}{pending:paws_live}La tua scelta viene salvata per il tuo account su questo telefono. Su un telefono nuovo inizi con {pending:!app_two_two}Bo{/pending}{pending:app_two_two}la tua prima mascotte{/pending}. Le mascotte adottate con le zampette restano tue, quindi puoi sceglierle di nuovo senza costi.{/pending}

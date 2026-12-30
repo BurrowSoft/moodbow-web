@@ -47,8 +47,6 @@ Untuk mendapatkan sesuatu, kamu butuh koneksi. Untuk memakaikannya, tidak perlu.
 {pending:!app_paw_extras}**Lampu:** ketuk untuk mematikan lampu. Aplikasi berubah ke mode gelap, dan peliharaanmu tertidur. Ia bangun saat kamu mengiriminya pesan, mengetuknya di kamarnya, memilih suasana hati di **Hari ini**, memilih peliharaan lain, atau menyalakan lampu lagi. Lampu ini dan **Tampilan** di **Saya** adalah pengaturan yang sama.{/pending}
 {pending:app_paw_extras}**Lampu:** di dalam ruangan, ketuk untuk mematikan lampu. Aplikasi berubah ke mode gelap, dan peliharaanmu tertidur. Ia bangun saat kamu mengiriminya pesan, memilih suasana hati di **Hari ini**, memilih peliharaan lain, mengetuk **Bangunkan** di **Opsi**, atau menyalakan lampu lagi. Lampu ini dan **Tampilan** di **Saya** adalah pengaturan yang sama. Di luar ruangan, ketuk matahari atau bulan untuk mengubah waktu.{/pending}
 
-Saat harimu berat, kamar hanya menampilkan peliharaanmu, lampu, **Suasana hati** dan, dengan Plus, **Perasaan**. Peliharaanmu tetap bangun, juga saat lampu dimatikan. Pada hari seperti itu, tombol bergambar rumah hanya ada di obrolan.
-
 Semua ini juga berfungsi saat AI mati.{/pending}
 
 Wajah peliharaanmu muncul di tengah bilah bawah, dan namanya muncul di obrolan. {pending:!paws_live}Pilihanmu disimpan untuk akunmu di ponsel ini. Di ponsel baru, kamu mulai dengan Bo sampai kamu memilih lagi.{/pending}{pending:paws_live}Pilihanmu disimpan untuk akunmu di ponsel ini. Di ponsel baru, kamu mulai dengan {pending:!app_two_two}Bo{/pending}{pending:app_two_two}peliharaan pertamamu{/pending}. Peliharaan yang kamu adopsi dengan tapak tetap milikmu, jadi kamu bisa memilihnya lagi tanpa biaya.{/pending}
