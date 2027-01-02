@@ -476,7 +476,7 @@
     "what": "Privacy, the health data policy, Help and the Plus page: themes, scenarios, feelings and tones can be had with paws in the app's newest build, and that build's Room has scenarios, room objects, Options and Screenshot. In the policy it changes what the paws line lists and says that the tone goes to Anthropic for whoever has the tones (the owner's OK on those words, 30 Dec, via UX). Met right after moodbow-app's 101 and the pet chat's change are on Production (the totals of what paws are used for start with 101), before that build is in the store, so Help says 'newest version'; together with the policy's dated note and its last-updated day, in both languages and in the health data policy. The web has no pets and keeps its own three themes with Plus."
   },
   "paw-shop-live": {
-    "met": false,
+    "met": true,
     "what": "Terms, privacy and Help: paws can be bought in the app from Google Play. Its own gate, apart from app-paw-extras, because the shop can start later than the build: met only once the shop is switched on in Production and one real purchase and its refund went through. Before it's met: the terms' part on paws, the policy's lines about paw purchases with their dated note, and the last-updated day of both (the owner's OK on the words, 30 Dec, via UX; online only on the owner's own word). Not the old 'purchases' gate, which was written for AI credits."
   }
 }

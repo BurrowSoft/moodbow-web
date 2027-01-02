@@ -1,12 +1,14 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: 7befb24b69bbd3fdf6d7ddeffba32b9d23accea1bb5570d81d49dac8fc326099
+  en-sha256: c0db230ae8e9cff5db23f52c3c9b68ac91b3e91ad25bbc216fb3f32480cf1956
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
 ## Política de privacidad de Moodbow
-Última actualización: 30 de diciembre de 2026
+Última actualización: 2 de enero de 2027
+
+{pending:paw_shop_live}**Qué ha cambiado el 2 de enero de 2027:** ahora puedes comprar patas en la app (§1). Google Play cobra el pago. Guardamos con tu cuenta qué paquete compraste y para qué usaste las patas.{/pending}
 
 {pending:app_paw_extras}**Qué ha cambiado el 30 de diciembre de 2026:** en la versión más reciente de la app, también puedes usar patas para escenarios, temas, emociones y tonos (§1). Lo que conseguiste se guarda con tu cuenta. Así, también puedes tener tonos sin Moodbow Plus, y el tono que elegiste se envía a Anthropic con tus mensajes (§4). También contamos para qué se usan las patas, solo en totales (§1).{/pending}
 

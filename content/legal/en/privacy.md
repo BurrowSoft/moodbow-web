@@ -7,7 +7,9 @@
   (src/lib/legalContent.test.ts).
 -->
 ## Moodbow Privacy Policy
-Last updated: 30 December 2026
+Last updated: 2 January 2027
+
+{pending:paw_shop_live}**What changed on 2 January 2027:** you can now buy paws in the app (§1). Google Play takes the payment. We keep which pack you bought and what you used paws for, with your account.{/pending}
 
 {pending:app_paw_extras}**What changed on 30 December 2026:** in the newest version of the app, you can also use paws for scenarios, themes, feelings and tones (§1). What you've got is kept with your account. So you can have tones without Moodbow Plus too, and the tone you chose goes to Anthropic with your messages (§4). We also count what paws are used for, in totals only (§1).{/pending}
 
