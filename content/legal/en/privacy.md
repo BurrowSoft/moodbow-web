@@ -9,6 +9,8 @@
 ## Moodbow Privacy Policy
 Last updated: 2 January 2027
 
+**What changed on 2 January 2027:** your progress in the pet adventure is now saved with your account (§1), so it's still there when you sign in on a new phone. We also count how the game is played, and look at it in totals only.
+
 {pending:paw_shop_live}**What changed on 2 January 2027:** you can now buy paws in the app (§1). Google Play takes the payment. We keep which pack you bought and what you used paws for, with your account.{/pending}
 
 {pending:app_paw_extras}**What changed on 30 December 2026:** in the newest version of the app, you can also use paws for scenarios, themes, feelings and tones (§1). What you've got is kept with your account. So you can have tones without Moodbow Plus too, and the tone you chose goes to Anthropic with your messages (§4). We also count what paws are used for, in totals only (§1).{/pending}
@@ -87,6 +89,8 @@ To show helplines near you when we don't know your country, we use the country y
 
 {pending:comeback_count_live}**Counts of how Moodbow is used:** we also look at totals for all accounts together: how many there are, with and without an email, how many are new and how many finish the first steps; how many check in each day and each week, and how many come back that week; how many have Moodbow Plus, on which plan, through which store, and how many of those are on a free trial, have it set to end or have a payment problem; which pets people have and how they got them; how many paws are earned, given, used and kept{pending:app_paw_extras}{pending:!paw_shop_live}, and what they're used for{/pending}{/pending}{pending:paw_shop_live}, bought and refunded, for how much, what they're used for and where in the app the shop is opened{/pending}; and how many accounts each country has. Never what you wrote, how you felt or who you are. Countries with few accounts are grouped together. If you asked us to leave your account out, it isn't in the counts of who checks in and who comes back. It still counts in the other totals.{/pending}
 
+**The pet adventure:** when you play the game in the app, we save your progress with your account: your pets' levels, experience and stamina, the gear and potions you've found, your quests, and a level you've left open. We also keep how often you won or lost each level, the weapon types you used and, for each day, how much stamina you used, how many times you sat down to play, and how often your stamina ran out or wasn't enough, so we can make the game better. We look at these only in totals for all players. Each phone you play on gets a random number, so that progress from two phones can be joined. Your game is never sent to the AI, and it holds nothing you wrote or how you felt.
+
 {pending:play_live}**Campaign links to Google Play:** if you came from one of our campaign links and follow our link to Google Play, the link tells Google Play which campaign it was, and Google sees that with your install. We only see totals for each campaign, never who.{/pending}
 
 ### 2. Why we use it, and on what legal basis
@@ -97,7 +101,7 @@ To show helplines near you when we don't know your country, we use the country y
 {pending:trusted_share_live|app_trusted_share}| Sharing a summary of your week with someone you choose | Your explicit consent, given when you make the link. You can withdraw it by stopping the link |{/pending}
 {pending:ai_live}| AI reflections, reports and Bo | Your separate, explicit AI consent. You can withdraw it at any time in Me → AI |{/pending}
 | Keeping the service secure and fixing crashes and errors | Our legitimate interest in a working, safe service |
-{pending:comeback_count_live}| Counting, only in totals, how many new accounts come back and how Moodbow is used | Our legitimate interest in improving Moodbow |{/pending}
+{pending:comeback_count_live}| Counting, only in totals, how many new accounts come back, how Moodbow is used and how the game is played | Our legitimate interest in improving Moodbow |{/pending}
 | Sending you news about Moodbow by email now and then, such as a New Year greeting, until you unsubscribe | Our legitimate interest in telling you what's new |
 | Answering your emails | Our legitimate interest, or our contract with you |
 
@@ -147,6 +151,7 @@ AI features are optional and stay off until you turn them on in Me → AI and ag
 - **Your conversation with Bo** is kept until you clear it or delete your account. A copy of a reply you report is deleted 90 days after the report, unless we have to keep it longer under our procedure for illegal material, and is deleted with your account either way. A record of a stop is kept until we lift the stop, and is deleted with your account. When you delete your account, we also ask Anthropic to delete the ID we created for you; Anthropic may keep its own safety records.
 {pending:app_save_chat}- **Chats you save to a day** are kept until you delete them or delete your account, even if you clear your conversation.{/pending}
 {pending:app_suggest}- **Ideas you send us** and our replies are kept until you delete your account, and are then deleted with it.{/pending}
+- **Your game progress** is kept until you delete your account. The game is still an Alpha: when its Beta comes out, we delete all progress from the Alpha. The counts per day are kept for 35 days; older days are removed the next time you play.
 {pending:plus|app_plus}- Payment records kept by Stripe, Google Play or the App Store{pending:paw_shop_live}, and Google Play's records of the paws you bought,{/pending} follow their own rules; deleting your Moodbow account cancels a web subscription and removes our copy. A Google Play or App Store subscription has to be cancelled there; deleting your account doesn't stop it.{pending:paw_shop_live} The totals of each day, such as how many packs were sold, stay, without anything that leads to an account. Countries with few accounts are grouped together.{/pending}{/pending}
 - Copies in our encrypted backups disappear automatically within {pending:backup_retention}8{/pending} days.
 - Error and crash reports are kept by our error-tracking provider for up to 90 days.

@@ -1,12 +1,14 @@
 <!--
   Spanish of content/legal/en/privacy.md. Wording is Vitor's, as in English. AI translation, checked
   by back-translation, a script and the Code Reviewer; no native lawyer has read it.
-  en-sha256: c0db230ae8e9cff5db23f52c3c9b68ac91b3e91ad25bbc216fb3f32480cf1956
+  en-sha256: 51eae96ac121679ac1373d88ac1079658d5be1e94125caa305ea2c86a3ae7654
   It's the English this translates: legalSpanish.test.ts fails if the English changes, until the
   Spanish follows and this is updated. Shows on Production only once legal-es-approved is met.
 -->
 ## Política de privacidad de Moodbow
 Última actualización: 2 de enero de 2027
+
+**Qué ha cambiado el 2 de enero de 2027:** tu progreso en la aventura de mascotas ahora se guarda con tu cuenta (§1), así que seguirá ahí cuando inicies sesión en un teléfono nuevo. También contamos cómo se juega, y solo lo miramos en totales.
 
 {pending:paw_shop_live}**Qué ha cambiado el 2 de enero de 2027:** ahora puedes comprar patas en la app (§1). Google Play cobra el pago. Guardamos con tu cuenta qué paquete compraste y para qué usaste las patas.{/pending}
 
@@ -86,6 +88,8 @@ Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos e
 
 {pending:comeback_count_live}**Recuentos de cómo se usa Moodbow:** también miramos totales de todas las cuentas juntas: cuántas hay, con y sin correo, cuántas son nuevas y cuántas terminan los primeros pasos; cuántas hacen un registro cada día y cada semana, y cuántas vuelven esa semana; cuántas tienen Moodbow Plus, con qué plan, a través de qué tienda, y en cuántas de ellas es una prueba gratuita, va a terminar o tiene un problema con el pago; qué mascotas tiene la gente y cómo las consiguió; cuántas patas se consiguen, se regalan, se usan y se guardan{pending:app_paw_extras}{pending:!paw_shop_live}, y en qué se usan{/pending}{/pending}{pending:paw_shop_live}, cuántas se compran y se reembolsan, por cuánto dinero, en qué se usan y desde qué parte de la app se abre la tienda{/pending}; y cuántas cuentas hay en cada país. Nunca lo que escribiste, cómo te sentías ni quién eres. Los países con pocas cuentas se agrupan. Si nos pediste que dejáramos tu cuenta fuera, no está en los recuentos de quién hace un registro ni de quién vuelve. Sigue contando en los demás totales.{/pending}
 
+**La aventura de mascotas:** cuando juegas en la app, guardamos tu progreso con tu cuenta: el nivel, la experiencia y el aguante de tus mascotas, el equipo y las pociones que has encontrado, tus misiones y un nivel que hayas dejado abierto. También guardamos cuántas veces ganaste o perdiste cada nivel, los tipos de arma que usaste y, por cada día, cuánto aguante usaste, cuántas veces te pusiste a jugar y cuántas veces se te acabó el aguante o no te alcanzó, para mejorar el juego. Solo miramos estos datos en totales de todos los jugadores. Cada teléfono en el que juegas recibe un número aleatorio, para poder unir el progreso de dos teléfonos. Tu partida nunca se envía a la IA, y no contiene nada de lo que escribiste ni cómo te sentías.
+
 {pending:play_live}**Enlaces de campaña a Google Play:** si llegaste desde uno de nuestros enlaces de campaña y sigues nuestro enlace a Google Play, el enlace le indica a Google Play qué campaña fue, y Google lo ve junto con tu instalación. Nosotros solo vemos totales por campaña, nunca quién.{/pending}
 
 ### 2. Para qué lo usamos y con qué base legal
@@ -96,7 +100,7 @@ Para mostrarte líneas de ayuda cerca de ti cuando no sabemos tu país, usamos e
 {pending:trusted_share_live|app_trusted_share}| Compartir un resumen de tu semana con alguien que eliges | Tu consentimiento explícito, que das al crear el enlace. Puedes retirarlo deteniendo el enlace |{/pending}
 {pending:ai_live}| Reflexiones e informes con IA y Bo | Tu consentimiento explícito y separado para la IA. Puedes retirarlo en cualquier momento en Yo → IA |{/pending}
 | Mantener la seguridad del servicio y solucionar fallos y errores | Nuestro interés legítimo en un servicio seguro y que funcione |
-{pending:comeback_count_live}| Contar, solo en totales, cuántas cuentas nuevas vuelven y cómo se usa Moodbow | Nuestro interés legítimo en mejorar Moodbow |{/pending}
+{pending:comeback_count_live}| Contar, solo en totales, cuántas cuentas nuevas vuelven, cómo se usa Moodbow y cómo se juega | Nuestro interés legítimo en mejorar Moodbow |{/pending}
 | Enviarte por correo novedades de Moodbow de vez en cuando, como un saludo de Año Nuevo, hasta que te des de baja | Nuestro interés legítimo en contarte las novedades |
 | Responder a tus correos | Nuestro interés legítimo o nuestro contrato contigo |
 
@@ -146,6 +150,7 @@ Las funciones de IA son opcionales y siguen desactivadas hasta que las activas e
 - **Tu conversación con Bo** se conserva hasta que la borres o elimines tu cuenta. La copia de una respuesta que reportas se elimina 90 días después del reporte, salvo que debamos conservarla más tiempo según nuestro procedimiento para material ilegal, y se elimina con tu cuenta en cualquier caso. El registro de una detención se conserva hasta que la levantemos, y se elimina con tu cuenta. Cuando eliminas tu cuenta, también pedimos a Anthropic que elimine el identificador que creamos para ti; Anthropic puede conservar sus propios registros de seguridad.
 {pending:app_save_chat}- **Los chats que guardas en un día** se conservan hasta que los elimines o elimines tu cuenta, aunque borres tu conversación.{/pending}
 {pending:app_suggest}- **Las ideas que nos envías** y nuestras respuestas se conservan hasta que elimines tu cuenta, y entonces se eliminan con ella.{/pending}
+- **Tu progreso en el juego** se conserva hasta que elimines tu cuenta. El juego todavía es una Alpha: cuando salga la Beta, eliminaremos todo el progreso de la Alpha. Los recuentos por día se conservan 35 días; los días anteriores se eliminan la próxima vez que juegues.
 {pending:plus|app_plus}- Los registros de pago que guardan Stripe, Google Play o el App Store{pending:paw_shop_live}, y los que guarda Google Play de las patas que compraste,{/pending} siguen sus propias reglas; eliminar tu cuenta de Moodbow cancela una suscripción web y quita nuestra copia. Una suscripción de Google Play o del App Store hay que cancelarla allí; eliminar tu cuenta no la detiene.{pending:paw_shop_live} Los totales de cada día, como cuántos paquetes se vendieron, se conservan, sin nada que lleve a una cuenta. Los países con pocas cuentas se agrupan.{/pending}{/pending}
 - Los datos en nuestras copias de seguridad cifradas desaparecen automáticamente en un plazo de {pending:backup_retention}8{/pending} días.
 - Nuestro proveedor de seguimiento de errores conserva los informes de errores y fallos hasta 90 días.
