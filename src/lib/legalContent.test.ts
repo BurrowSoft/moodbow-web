@@ -333,11 +333,12 @@ describe("section ids (anchors such as /privacy#processors)", () => {
 // #378: the What changed block names the day from the notice id, the same day Today's card and
 // /privacy/next give, or no day at all for an undated notice. Never a typed date that could drift.
 describe("the What changed block's date", () => {
-  // The notes on news by email and on the newest app have no switch, so they always show. They have their own tests below and are
+  // The notes on news by email, on the newest app and on the saved game have no switch, so they always show. They have their own tests below and are
   // left out here.
   const source = legalSource("privacy", "en")
     .replace(/^\*\*What changed on 30 December 2026:\*\* the words you add to a check-in.*\r?\n\r?\n/m, "")
-    .replace(/^\*\*What changed on 29 December 2026:\*\* we may email you news.*\r?\n\r?\n/m, "");
+    .replace(/^\*\*What changed on 29 December 2026:\*\* we may email you news.*\r?\n\r?\n/m, "")
+    .replace(/^\*\*What changed on .+?:\*\* your progress in the pet adventure.*\r?\n\r?\n/m, "");
   // The AI notice (UX, 23 Nov): What changed is the AI one now, and shows with ai-live (Plus's went with it).
   // The release's notes have their own day in the text and their own tests below, so they're left out here.
   const LATER = ["bo_tone_live", "app_pet_room", "app_bo_pictures", "entry_pictures_live", "letter_pictures_live", "app_my_year", "app_paw_extras", "paw_shop_live"];
@@ -406,8 +407,8 @@ describe("the What changed block's date", () => {
   // UX, 25 Dec: the totals have the come-back count's condition: the note at the top, their paragraph in §1, and the three
   // places that name the counts (the short version, §2 and §6).
   const TOTALS = {
-    en: ["we now describe the totals we look at (§1)", "<strong>Counts of how Moodbow is used:</strong>", "and to the totals-only counts in §1,", "Counting, only in totals, how many new accounts come back and how Moodbow is used", "in totals only, for the counts in §1"],
-    es: ["ahora describimos los totales que miramos (§1)", "<strong>Recuentos de cómo se usa Moodbow:</strong>", "y a los recuentos solo de totales del §1,", "Contar, solo en totales, cuántas cuentas nuevas vuelven y cómo se usa Moodbow", "solo en totales, para los recuentos del §1"],
+    en: ["we now describe the totals we look at (§1)", "<strong>Counts of how Moodbow is used:</strong>", "and to the totals-only counts in §1,", "Counting, only in totals, how many new accounts come back, how Moodbow is used and how the game is played", "in totals only, for the counts in §1"],
+    es: ["ahora describimos los totales que miramos (§1)", "<strong>Recuentos de cómo se usa Moodbow:</strong>", "y a los recuentos solo de totales del §1,", "Contar, solo en totales, cuántas cuentas nuevas vuelven, cómo se usa Moodbow y cómo se juega", "solo en totales, para los recuentos del §1"],
   };
   it.each(["en", "es"] as const)("%s: the totals we look at are described in every place with the come-back count, and in none without it", (language) => {
     const text = legalSource("privacy", language);
@@ -831,5 +832,17 @@ describe("paws in the terms and the policy", () => {
     const line = "your pet's name, your language and the tone you chose, if you have tones. If you also turn on";
     expect(times(page("consumer-health-data", "en", true, false, true), line)).toBe(1);
     expect(times(page("consumer-health-data", "en", false, false, true), line)).toBe(0);
+  });
+});
+
+// The saved game: its note, what we keep, what we count and how long, each once and in both languages.
+describe("the saved game in the policy", () => {
+  const LINES = {
+    en: ["your progress in the pet adventure is now saved with your account (§1), so it's still there when you sign in on a new phone. We also count how the game is played, and look at it in totals only.","**The pet adventure:** when you play the game in the app, we save your progress with your account: your pets' levels, experience and stamina, the gear and potions you've found, your quests, and a level you've left open. We also keep how often you won or lost each level, the weapon types you used and, for each day, how much stamina you used, how many times you sat down to play, and how often your stamina ran out or wasn't enough, so we can make the game better. We look at these only in totals for all players. Each phone you play on gets a random number, so that progress from two phones can be joined. Your game is never sent to the AI, and it holds nothing you wrote or how you felt.","how many new accounts come back, how Moodbow is used and how the game is played |","- **Your game progress** is kept until you delete your account. The game is still an Alpha: when its Beta comes out, we delete all progress from the Alpha. The counts per day are kept for 35 days; older days are removed the next time you play."],
+    es: ["tu progreso en la aventura de mascotas ahora se guarda con tu cuenta (§1), así que seguirá ahí cuando inicies sesión en un teléfono nuevo. También contamos cómo se juega, y solo lo miramos en totales.","**La aventura de mascotas:** cuando juegas en la app, guardamos tu progreso con tu cuenta: el nivel, la experiencia y el aguante de tus mascotas, el equipo y las pociones que has encontrado, tus misiones y un nivel que hayas dejado abierto. También guardamos cuántas veces ganaste o perdiste cada nivel, los tipos de arma que usaste y, por cada día, cuánto aguante usaste, cuántas veces te pusiste a jugar y cuántas veces se te acabó el aguante o no te alcanzó, para mejorar el juego. Solo miramos estos datos en totales de todos los jugadores. Cada teléfono en el que juegas recibe un número aleatorio, para poder unir el progreso de dos teléfonos. Tu partida nunca se envía a la IA, y no contiene nada de lo que escribiste ni cómo te sentías.","cuántas cuentas nuevas vuelven, cómo se usa Moodbow y cómo se juega |","- **Tu progreso en el juego** se conserva hasta que elimines tu cuenta. El juego todavía es una Alpha: cuando salga la Beta, eliminaremos todo el progreso de la Alpha. Los recuentos por día se conservan 35 días; los días anteriores se eliminan la próxima vez que juegues."],
+  };
+  it.each(["en", "es"] as const)("%s: says it in every place", (language) => {
+    const text = legalSource("privacy", language);
+    for (const line of LINES[language]) expect(text.split(line), line).toHaveLength(2);
   });
 });
